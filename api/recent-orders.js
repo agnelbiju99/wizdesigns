@@ -27,6 +27,9 @@ const PRODUCT_NOTES = {
   debt: /(^|-)debt(-|$)/,
   // Every Board Exam Tracker order (on its own or with the Digital Detox / Year Reset add-ons).
   board: /^board-exam(-|$)/,
+  // Every order that includes the AI Money Coach Planner: on its own page, as an add-on on any other page
+  // (…-money, …-money-yr) or with the bundle (combo-all-4-planner).
+  "planner-all": /(^|-)money(-|$)|^combo-all-4-planner$/,
 };
 const MAX_AGE_DAYS = 30;
 const MAX_RESULTS = 10;
@@ -63,10 +66,10 @@ export default async function handler(req, res) {
 
   try {
     const now = Math.floor(Date.now() / 1000);
-    // ?days=60 looks further back (up to 90 days) for sales counts; the pop-ups use the default 30.
-    const days = Math.min(90, Math.max(1, parseInt((req.query && req.query.days) || MAX_AGE_DAYS, 10) || MAX_AGE_DAYS));
+    // ?days=60 looks further back (up to 365 days) for sales counts; the pop-ups use the default 30.
+    const days = Math.min(365, Math.max(1, parseInt((req.query && req.query.days) || MAX_AGE_DAYS, 10) || MAX_AGE_DAYS));
     const since = now - days * 24 * 60 * 60;
-    const maxPages = days > MAX_AGE_DAYS ? 40 : MAX_PAGES;
+    const maxPages = days > MAX_AGE_DAYS ? 60 : MAX_PAGES;
 
     // Razorpay returns at most 100 payments per call, newest first, so page through them.
     const items = [];

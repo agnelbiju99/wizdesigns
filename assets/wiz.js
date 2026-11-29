@@ -571,6 +571,29 @@ if (peekTrack) {
     .catch(() => {});
 })();
 
+// ---------- Live sales badge next to the buy button ----------
+// <div class="sales-badge" data-sales="planner-all" data-kind="top"> — filled from real Razorpay orders
+// (/api/recent-orders, counted since launch, your own test payments left out). Hidden until the numbers load,
+// and stays hidden if they're too small to mean anything.
+(function () {
+  document.querySelectorAll(".sales-badge[data-sales]").forEach((el) => {
+    fetch("/api/recent-orders?product=" + encodeURIComponent(el.dataset.sales) + "&days=365")
+      .then((r) => (r.ok ? r.json() : null))
+      .then((d) => {
+        if (!d || !(d.total >= 10)) return;
+        const total = d.total.toLocaleString("en-IN");
+        const name = el.dataset.noun || "sold";
+        if (el.dataset.kind === "trending" && d.last48h >= 5) {
+          el.innerHTML = '<span class="sb-tag">🔥 Trending</span><span class="sb-text"><b>' + d.last48h + "</b> sold in the last 48 hours · <b>" + total + "</b> " + name + " since launch</span>";
+        } else {
+          el.innerHTML = '<span class="sb-tag">🏆 Top-selling product</span><span class="sb-text"><b>' + total + "</b> " + name + " so far" + (d.last24h >= 3 ? " · <b>" + d.last24h + "</b> in the last 24 hours" : "") + "</span>";
+        }
+        el.hidden = false;
+      })
+      .catch(() => {});
+  });
+})();
+
 // ---------- 3D avatars on reviews ----------
 (function () {
   const avatarTpl = document.getElementById("avatar-tpl");
