@@ -746,43 +746,63 @@ const NEW_RELEASES = [
   if (h) h.addEventListener("click", (e) => { e.preventDefault(); window.scrollTo({ top: 0, behavior: "smooth" }); });
 })();
 
-// ---------- Homepage: product rows you swipe sideways, with arrows on wide screens ----------
+// ---------- Homepage: sections as slides ----------
+// Best sellers, New, Packs, Money, Students, Career, Family & life and Trading sit side by side. Swipe left/right
+// to move between them, or tap a chip in the sticky menu. The slider takes the height of the slide on screen.
+// window.WIZ_SHOW_SECTION(el) jumps to the slide that holds el (used by /?product= links).
 (function () {
-  if (!document.body.classList.contains("home")) return;
-  document.querySelectorAll("body.home .guide-grid").forEach((row) => {
-    if (row.children.length < 2) return;
-    const wrap = document.createElement("div"); wrap.className = "row-nav";
-    wrap.innerHTML = '<button type="button" aria-label="Previous">‹</button><button type="button" aria-label="Next">›</button>';
-    const step = () => (row.firstElementChild ? row.firstElementChild.getBoundingClientRect().width + 14 : 300);
-    wrap.children[0].addEventListener("click", () => row.scrollBy({ left: -step(), behavior: "smooth" }));
-    wrap.children[1].addEventListener("click", () => row.scrollBy({ left: step(), behavior: "smooth" }));
-    row.parentNode.insertBefore(wrap, row);
-    const upd = () => { wrap.children[0].disabled = row.scrollLeft < 8; wrap.children[1].disabled = row.scrollLeft + row.clientWidth > row.scrollWidth - 8; };
-    row.addEventListener("scroll", upd, { passive: true }); upd();
+  const track = document.getElementById("sec-track");
+  if (!track) return;
+  const panels = Array.from(track.children);
+  const chips = Array.from(document.querySelectorAll(".cat-nav a[data-sec]"));
+  const dots = document.getElementById("sec-dots");
+  dots.innerHTML = panels.map(() => "<i></i>").join("");
+  let active = -1;
+  const fit = () => { const p = panels[Math.max(0, active)]; if (p) track.style.height = p.offsetHeight + "px"; };
+  function setActive(i) {
+    if (i === active) return;
+    active = i;
+    chips.forEach((c) => c.classList.toggle("on", c.dataset.sec === panels[i].dataset.sec));
+    Array.from(dots.children).forEach((d, k) => d.classList.toggle("on", k === i));
+    const chip = chips.find((c) => c.classList.contains("on"));
+    if (chip) chip.parentNode.scrollTo({ left: chip.offsetLeft - 60, behavior: "smooth" });
+    fit();
+  }
+  function go(i, scrollPage) {
+    i = Math.max(0, Math.min(panels.length - 1, i));
+    track.scrollTo({ left: panels[i].offsetLeft - track.offsetLeft, behavior: "smooth" });
+    setActive(i);
+    if (scrollPage) {
+      const nav = document.querySelector(".cat-nav");
+      const y = track.getBoundingClientRect().top + window.scrollY - (nav ? nav.offsetHeight : 0) - 8;
+      if (window.scrollY > y || window.scrollY < y - window.innerHeight / 2) window.scrollTo({ top: y, behavior: "smooth" });
+    }
+  }
+  track.addEventListener("scroll", () => {
+    const i = Math.round(track.scrollLeft / track.clientWidth);
+    if (panels[i]) setActive(i);
+  }, { passive: true });
+  if ("ResizeObserver" in window) { const ro = new ResizeObserver(fit); panels.forEach((p) => ro.observe(p)); }
+  window.addEventListener("resize", () => { fit(); track.scrollLeft = panels[active].offsetLeft - track.offsetLeft; });
+  // menu chips and any link to a slide (#best, #packs …) switch slides instead of scrolling down
+  document.querySelectorAll('a[href^="#"]').forEach((a) => {
+    const id = a.getAttribute("href").slice(1);
+    const i = panels.findIndex((p) => p.dataset.sec === id || p.querySelector("#" + CSS.escape(id || "x")));
+    if (i < 0 || a.classList.contains("js-choose")) return;
+    a.addEventListener("click", (e) => { e.preventDefault(); go(i, true); });
   });
-
-  // Rows also slide on their own, slowly, one card every few seconds, like a slideshow; back to the first
-  // card after the last. Stops for a while whenever the visitor touches or scrolls a row, and only runs
-  // for rows on screen.
-  const rows = Array.from(document.querySelectorAll("body.home .guide-grid")).filter((r) => r.children.length > 1);
-  rows.forEach((row, i) => {
-    let pauseUntil = 0, visible = false, auto = false;
-    const hold = () => { if (!auto) pauseUntil = Date.now() + 8000; };
-    ["pointerdown", "touchstart", "wheel"].forEach((ev) => row.addEventListener(ev, hold, { passive: true }));
-    row.addEventListener("scroll", hold, { passive: true });
-    row.addEventListener("mouseenter", () => { pauseUntil = Infinity; });
-    row.addEventListener("mouseleave", () => { pauseUntil = Date.now() + 2000; });
-    if ("IntersectionObserver" in window) new IntersectionObserver((en) => { visible = en[0].isIntersecting; }, { threshold: 0.6 }).observe(row);
-    setTimeout(() => setInterval(() => {
-      if (!visible || Date.now() < pauseUntil || document.hidden || document.body.classList.contains("modal-open")) return;
-      if (row.scrollWidth - row.clientWidth < 8) return;          // everything already fits
-      const card = row.firstElementChild.getBoundingClientRect().width + 14;
-      const atEnd = row.scrollLeft + row.clientWidth >= row.scrollWidth - 8;
-      auto = true;
-      row.scrollTo({ left: atEnd ? 0 : row.scrollLeft + card, behavior: "smooth" });
-      setTimeout(() => { auto = false; }, 900);
-    }, 4200), i * 700);
+  window.WIZ_SHOW_SECTION = (el) => { const i = panels.findIndex((p) => p.contains(el)); if (i >= 0) { track.scrollLeft = panels[i].offsetLeft - track.offsetLeft; setActive(i); } };
+  // a "Next: …" button at the end of every slide, for visitors who don't think to swipe
+  panels.forEach((p, i) => {
+    const nxt = panels[(i + 1) % panels.length];
+    const btn = document.createElement("button");
+    btn.type = "button"; btn.className = "sec-next";
+    btn.textContent = i + 1 < panels.length ? "Next: " + nxt.getAttribute("aria-label") + " →" : "Back to " + nxt.getAttribute("aria-label") + " ↺";
+    btn.addEventListener("click", () => go((i + 1) % panels.length, true));
+    p.appendChild(btn);
   });
+  setActive(0);
+  window.addEventListener("load", fit);
 })();
 
 // ---------- 3D avatars on reviews ----------

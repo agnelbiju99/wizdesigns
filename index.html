@@ -120,7 +120,7 @@ src="https://www.facebook.com/tr?id=3457495557772098&ev=PageView&noscript=1"
 
   <!-- ===== CATEGORY CHIPS (sticky on scroll) ===== -->
   <nav class="cat-nav" aria-label="Categories">
-    <a class="nav-home" href="#" aria-label="Back to the top"><svg class="logo-mark" viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="lmG2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F7DE9A"/><stop offset=".55" stop-color="#E8C46A"/><stop offset="1" stop-color="#C9963B"/></linearGradient></defs><rect x="1" y="1" width="30" height="30" rx="9" fill="#0B1513" stroke="url(#lmG2)" stroke-width="1.4"/><path d="M7.5 10.5l3.6 11 4.9-8.6 4.9 8.6 3.6-11" fill="none" stroke="url(#lmG2)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="24.6" cy="7.6" r="1.7" fill="#00C9A7"/></svg></a><a href="#best">Best sellers</a><a href="#new">New</a><a href="#choose" class="js-choose">Help me choose</a><a href="#packs">Packs</a><a href="#money">Money</a><a href="#students">Students</a><a href="#career">Career</a><a href="#family">Family &amp; life</a><a href="#trading">Trading</a>
+    <a class="nav-home" href="#" aria-label="Back to the top"><svg class="logo-mark" viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="lmG2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F7DE9A"/><stop offset=".55" stop-color="#E8C46A"/><stop offset="1" stop-color="#C9963B"/></linearGradient></defs><rect x="1" y="1" width="30" height="30" rx="9" fill="#0B1513" stroke="url(#lmG2)" stroke-width="1.4"/><path d="M7.5 10.5l3.6 11 4.9-8.6 4.9 8.6 3.6-11" fill="none" stroke="url(#lmG2)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="24.6" cy="7.6" r="1.7" fill="#00C9A7"/></svg></a><a href="#best" data-sec="best">Best sellers</a><a href="#new" data-sec="new">New</a><a href="#packs" data-sec="packs">Packs</a><a href="#money" data-sec="money">Money</a><a href="#students" data-sec="students">Students</a><a href="#career" data-sec="career">Career</a><a href="#family" data-sec="family">Family &amp; life</a><a href="#trading" data-sec="trading">Trading</a><a href="#choose" class="js-choose">Help me choose</a>
   </nav>
 
   <div id="status-message"></div>
@@ -130,7 +130,15 @@ src="https://www.facebook.com/tr?id=3457495557772098&ev=PageView&noscript=1"
     <p><b>Educational eBooks (PDF) only.</b> No stocks, bonds, derivatives, trading accounts or brokerage services are offered — you can't invest or trade through this site. Not investment advice. The author is an educator, not a SEBI-registered adviser. <a href="/disclaimer.html">Full disclaimer</a></p>
   </div>
 
-  <section class="reveal home-cat" id="best">
+  <section class="reveal home-cat" id="choose">
+    <button type="button" class="choose-banner js-choose"><span><span class="cb-k">Not sure what to pick?</span><span class="cb-t">Help me choose</span></span><span class="cb-go" aria-hidden="true">→</span></button>
+  </section>
+
+  <!-- ===== SECTIONS AS SLIDES: swipe sideways, or tap a chip in the menu ===== -->
+  <div class="sec-slider" id="sec-slider">
+    <div class="sec-track" id="sec-track">
+      <div class="sec-panel" data-sec="best" aria-label="Best sellers">
+  <section class="home-cat" id="best">
     <p class="eyebrow">Best sellers</p>
     <h2>What everyone is buying right now</h2>
     <p class="sub-note">Live counts from real orders.</p>
@@ -162,11 +170,9 @@ src="https://www.facebook.com/tr?id=3457495557772098&ev=PageView&noscript=1"
     </div>
   </section>
 
-  <section class="reveal home-cat" id="choose">
-    <button type="button" class="choose-banner js-choose"><span><span class="cb-k">Not sure what to pick?</span><span class="cb-t">Help me choose</span></span><span class="cb-go" aria-hidden="true">→</span></button>
-  </section>
-
-  <section class="reveal home-cat" id="new">
+      </div>
+      <div class="sec-panel" data-sec="new" aria-label="New">
+  <section class="home-cat" id="new">
     <p class="eyebrow">New releases</p>
     <h2>New this week</h2>
     <p class="sub-note">Just launched. Be one of the first to try them.</p>
@@ -207,7 +213,9 @@ src="https://www.facebook.com/tr?id=3457495557772098&ev=PageView&noscript=1"
     </div>
   </section>
 
-  <section class="reveal home-cat" id="packs">
+      </div>
+      <div class="sec-panel" data-sec="packs" aria-label="Packs">
+  <section class="home-cat" id="packs">
     <p class="eyebrow">Save with a pack</p>
     <h2>Ready-made packs</h2>
     <div class="guide-grid">
@@ -254,7 +262,9 @@ src="https://www.facebook.com/tr?id=3457495557772098&ev=PageView&noscript=1"
     </div>
   </section>
 
-  <section class="reveal home-cat" id="money">
+      </div>
+      <div class="sec-panel" data-sec="money" aria-label="Money">
+  <section class="home-cat" id="money">
     <p class="eyebrow">Money</p>
     <h2>Plan your money</h2>
     <div class="guide-grid">
@@ -305,7 +315,9 @@ src="https://www.facebook.com/tr?id=3457495557772098&ev=PageView&noscript=1"
     </div>
   </section>
 
-  <section class="reveal home-cat" id="students">
+      </div>
+      <div class="sec-panel" data-sec="students" aria-label="Students">
+  <section class="home-cat" id="students">
     <p class="eyebrow">Students</p>
     <h2>For school and college</h2>
     <div class="guide-grid">
@@ -345,7 +357,9 @@ src="https://www.facebook.com/tr?id=3457495557772098&ev=PageView&noscript=1"
     </div>
   </section>
 
-  <section class="reveal home-cat" id="career">
+      </div>
+      <div class="sec-panel" data-sec="career" aria-label="Career">
+  <section class="home-cat" id="career">
     <p class="eyebrow">Career</p>
     <h2>Get the job, check the offer</h2>
     <div class="guide-grid">
@@ -374,7 +388,9 @@ src="https://www.facebook.com/tr?id=3457495557772098&ev=PageView&noscript=1"
     </div>
   </section>
 
-  <section class="reveal home-cat" id="family">
+      </div>
+      <div class="sec-panel" data-sec="family" aria-label="Family &amp; life">
+  <section class="home-cat" id="family">
     <p class="eyebrow">Family &amp; life</p>
     <h2>Home, family and the year ahead</h2>
     <div class="guide-grid">
@@ -414,15 +430,17 @@ src="https://www.facebook.com/tr?id=3457495557772098&ev=PageView&noscript=1"
     </div>
   </section>
 
+      </div>
+      <div class="sec-panel" data-sec="trading" aria-label="Trading">
   <!-- ===== TRADING ===== -->
-  <section class="reveal home-cat" id="trading">
+  <section class="home-cat" id="trading">
     <p class="eyebrow">Trading</p>
     <h2>Learn how the stock market works, step by step</h2>
     <p class="sub-note">Clear, beginner-friendly PDF guides — from your very first chart to reading patterns and managing risk.</p>
   </section>
 
   <!-- ===== FEATURED: COMPLETE BUNDLE ===== -->
-  <div class="feature reveal" id="buy-box" data-card="combo-all-4">
+  <div class="feature" id="buy-box" data-card="combo-all-4">
     <picture>
       <source srcset="images/combo-all-4-cover-v4.webp" type="image/webp" />
       <img class="f-img" src="images/combo-all-4-cover-v4-small.jpg" width="1200" height="675" alt="The Complete Trading Bundle — all 4 guides" />
@@ -458,7 +476,7 @@ src="https://www.facebook.com/tr?id=3457495557772098&ev=PageView&noscript=1"
     </div>
   </div>
 
-  <div class="stats reveal">
+  <div class="stats">
     <div class="stat card"><div class="num grad-gold"><span class="count" data-to="100">100</span>+</div><div class="lbl">bundles sold in 2 weeks</div></div>
     <div class="stat card"><div class="num grad-teal"><span class="count" data-to="10000" data-format="in">10,000</span>+</div><div class="lbl">Instagram followers</div></div>
     <div class="stat card"><div class="num"><span class="count" data-to="152">152</span></div><div class="lbl">pages across 4 guides</div></div>
@@ -467,7 +485,7 @@ src="https://www.facebook.com/tr?id=3457495557772098&ev=PageView&noscript=1"
   <a class="peek-link" href="/combo-all-4.html#payments"><svg class="icon"><use href="#i-receipt"/></svg>See real orders from buyers</a>
 
   <!-- ===== SINGLE GUIDES ===== -->
-  <section class="reveal" id="guides">
+  <section class="" id="guides">
     <p class="eyebrow">The guides</p>
     <h2>Buy a single guide</h2>
     <div class="guide-grid">
@@ -519,7 +537,7 @@ src="https://www.facebook.com/tr?id=3457495557772098&ev=PageView&noscript=1"
   </section>
 
   <!-- ===== COMBOS ===== -->
-  <section class="reveal" id="combos">
+  <section class="" id="combos">
     <p class="eyebrow">Save with a pair</p>
     <h2>Combo deals</h2>
     <div class="guide-grid">
@@ -547,6 +565,11 @@ src="https://www.facebook.com/tr?id=3457495557772098&ev=PageView&noscript=1"
       </div>
     </div>
   </section>
+
+      </div>
+    </div>
+    <div class="sec-dots" id="sec-dots" aria-hidden="true"></div>
+  </div>
 
   <!-- ===== HELP ===== -->
   <section class="reveal">
@@ -662,6 +685,7 @@ src="https://www.facebook.com/tr?id=3457495557772098&ev=PageView&noscript=1"
     const targetBtn = document.querySelector('button[data-product="' + targetProduct + '"]');
     if (!card || !targetBtn) return;
 
+    if (window.WIZ_SHOW_SECTION) window.WIZ_SHOW_SECTION(card);
     card.classList.add("highlight", "in");
     card.scrollIntoView({ behavior: "smooth", block: "center" });
 

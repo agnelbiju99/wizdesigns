@@ -756,16 +756,19 @@ body.home .gcard .g-actions .btn-outline .icon { color: var(--gold); }
 .pick-item .pi-why { font-size: 12.5px; color: var(--text-2); display: block; line-height: 1.4; }
 .pick-item .pi-price { margin-left: auto; font-family: var(--font-display); font-weight: 800; color: var(--gold); white-space: nowrap; }
 
-/* ---------- Homepage rows: each section's products in a sideways row ---------- */
-body.home .guide-grid { display: flex; gap: 14px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; margin: 0 -16px; padding: 4px 16px 10px; scroll-padding: 0 16px; -webkit-overflow-scrolling: touch; }
-body.home .guide-grid::-webkit-scrollbar { display: none; }
-body.home .guide-grid > .gcard { flex: 0 0 min(82%, 330px); scroll-snap-align: start; }
-.row-nav { display: none; }
-@media (hover: hover) and (min-width: 700px) {
-  .row-nav { display: flex; gap: 8px; justify-content: flex-end; margin: -46px 0 14px; }
-  .row-nav button { width: 38px; height: 38px; border-radius: 50%; border: 1px solid var(--line-2); background: var(--surface); color: var(--text); font-size: 22px; line-height: 1; cursor: pointer; }
-  .row-nav button:disabled { opacity: .3; cursor: default; }
-}
+/* ---------- Homepage: sections as slides ---------- */
+.sec-slider { margin: 8px -16px 0; }
+.sec-track { display: flex; align-items: flex-start; overflow-x: auto; overflow-y: hidden; scroll-snap-type: x mandatory; scrollbar-width: none; -webkit-overflow-scrolling: touch; transition: height .3s ease; }
+.sec-track::-webkit-scrollbar { display: none; }
+.sec-panel { flex: 0 0 100%; min-width: 0; scroll-snap-align: start; scroll-snap-stop: always; padding: 0 16px 8px; box-sizing: border-box; }
+body.home .sec-panel section.home-cat { margin-top: 18px; }
+body.home .sec-panel section.home-cat::before { display: none; }
+.sec-panel .feature, .sec-panel .stats { margin-top: 18px; }
+.sec-dots { display: flex; justify-content: center; gap: 7px; padding: 14px 0 4px; }
+.sec-dots i { width: 7px; height: 7px; border-radius: 99px; background: var(--line-2); transition: all .25s ease; }
+.sec-dots i.on { width: 22px; background: var(--gold); }
+.sec-next { display: block; width: 100%; margin: 22px 0 6px; padding: 15px; border-radius: 14px; border: 1px solid rgba(232,196,106,0.45); background: rgba(232,196,106,0.07); color: var(--gold); font: inherit; font-weight: 700; font-size: 15px; cursor: pointer; }
+.cat-nav a.on { background: var(--gold-grad); color: #1B1405; border-color: transparent; }
 
 /* logo in the sticky menu */
 .cat-nav .nav-home { padding: 0; border: 0; background: none; display: inline-flex; align-items: center; }
