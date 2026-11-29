@@ -6,6 +6,7 @@ import Razorpay from "razorpay";
 //   /api/recent-orders?product=planner → AI Money Coach Planner orders
 //   /api/recent-orders?product=wedding → Wedding Planning Dashboard orders
 //   /api/recent-orders?product=debt    → orders that include the Debt-Free Tracker (on its own, with add-ons, or as an add-on)
+//   /api/recent-orders?product=board   → Board Exam Tracker orders (with or without add-ons)
 
 const PRODUCTS = {
   // All prices the bundle has been sold at, so recent sales keep showing after each price change:
@@ -23,6 +24,8 @@ const PRODUCT_NOTES = {
   // Every order that includes the Debt-Free Tracker: bought on its page (debt-tracker, debt-tracker-money, …)
   // or as an add-on on another page (money-planner-debt, money-planner-debt-yr, year-reset-debt, year-reset-money-debt).
   debt: /(^|-)debt(-|$)/,
+  // Every Board Exam Tracker order (on its own or with the Digital Detox / Year Reset add-ons).
+  board: /^board-exam(-|$)/,
 };
 const MAX_AGE_DAYS = 30;
 const MAX_RESULTS = 10;

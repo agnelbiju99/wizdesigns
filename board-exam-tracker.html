@@ -198,6 +198,25 @@ src="https://www.facebook.com/tr?id=3457495557772098&ev=PageView&noscript=1"
     </div>
   </section>
 
+  <!-- ===== PAYMENT PROOF ===== -->
+  <section id="payments" class="reveal">
+    <p class="eyebrow">Real orders</p>
+    <h2><span class="grad-gold">Students are getting it</span> every day</h2>
+    <p class="sub-note">Recent orders from our Razorpay dashboard. Tap any screenshot to zoom in.</p>
+    <div class="marquee" id="proof-marquee" style="--dur:30s">
+      <div class="marquee-track">
+      <div class="proof-card" onclick="openBoardProof(0)"><img src="images/proof/board-1.jpg" alt="Razorpay dashboard: captured payments" loading="lazy" width="810" height="576" /></div>
+      <div class="proof-card" onclick="openBoardProof(1)"><img src="images/proof/board-2.jpg" alt="Razorpay dashboard: captured payments" loading="lazy" width="810" height="576" /></div>
+      <div class="proof-card" onclick="openBoardProof(2)"><img src="images/proof/board-3.jpg" alt="Razorpay dashboard: captured payments" loading="lazy" width="894" height="745" /></div>
+      <div class="proof-card" onclick="openBoardProof(3)"><img src="images/proof/board-4.jpg" alt="Razorpay dashboard: captured payments" loading="lazy" width="894" height="745" /></div>
+      </div>
+    </div>
+    <p class="proof-note"><svg class="icon"><use href="#i-shield"/></svg>Buyer details hidden for privacy</p>
+    <script>
+      function openBoardProof(i) { openGallery(["images/proof/board-1.jpg", "images/proof/board-2.jpg", "images/proof/board-3.jpg", "images/proof/board-4.jpg"], i); }
+    </script>
+  </section>
+
   <!-- ===== CONTENTS ===== -->
   <section class="reveal">
     <p class="eyebrow">Contents</p>
@@ -354,6 +373,13 @@ src="https://www.facebook.com/tr?id=3457495557772098&ev=PageView&noscript=1"
   <div class="sp"><span class="now grad-gold">₹46</span></div>
   <button class="buy js-buy-proxy">Get the exam tracker</button>
   <a class="wa-mini js-wa" href="#" data-msg="Hi! I&#x27;m on the Board Exam Tracker page and have a question." aria-label="Ask on WhatsApp"><svg class="icon"><use href="#i-chat"/></svg></a>
+</div>
+
+<!-- Recent purchase pop-up: filled from real Razorpay orders by /api/recent-orders -->
+<div class="buy-toast" id="buy-toast" data-product="board" role="status" aria-live="polite">
+  <span class="bt-ico"><svg class="icon"><use href="#i-check-circle"/></svg></span>
+  <span><span class="bt-t">Someone bought the Board Exam Tracker</span><span class="bt-m"><svg class="icon"><use href="#i-shield"/></svg><span id="bt-when"></span>&nbsp;·&nbsp;Verified order</span><span class="bt-c" id="bt-count" hidden></span></span>
+  <button class="bt-x" id="bt-close" aria-label="Close">&times;</button>
 </div>
 
 <div class="lightbox-overlay" id="lightbox-overlay" onclick="if(event.target===this) closeLightbox()">
