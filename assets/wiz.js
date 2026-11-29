@@ -889,7 +889,7 @@ setupAddons({
   },
 });
 
-// College Survival Dashboard page: Digital Detox ₹39, Job Hunt Tracker ₹39 and AI Money Coach Planner ₹58, only with the dashboard.
+// Attendance & CGPA Tracker page: Digital Detox ₹39, Job Hunt Tracker ₹39 and AI Money Coach Planner ₹58, only with the dashboard.
 setupAddons({
   source: "college-survival",
   basePrice: 44,
@@ -899,14 +899,14 @@ setupAddons({
     { id: "csd-money-addon", key: "money", price: 58, event: "AddPlannerAddon", imgs: ["images/planner-cover.jpg", "images/planner-daily.jpg", "images/planner-payday.jpg", "images/planner-goals.jpg", "images/planner-ai-coach.jpg"] },
   ],
   combos: {
-    "": { product: "college-survival", name: "College Survival Dashboard", label: "Get the dashboard", short: "Get the dashboard" },
-    "detox": { product: "college-survival-detox", name: "College Survival Dashboard + Digital Detox", label: "Get Dashboard + Detox", short: "Get both" },
-    "job": { product: "college-survival-job", name: "College Survival Dashboard + Job Hunt Tracker", label: "Get Dashboard + Job Tracker", short: "Get both" },
-    "money": { product: "college-survival-money", name: "College Survival Dashboard + AI Money Coach Planner", label: "Get Dashboard + Money Planner", short: "Get both" },
-    "detox+job": { product: "college-survival-detox-job", name: "College Survival Dashboard + Digital Detox + Job Hunt Tracker", label: "Get all 3", short: "Get all 3" },
-    "detox+money": { product: "college-survival-detox-money", name: "College Survival Dashboard + Digital Detox + AI Money Coach Planner", label: "Get all 3", short: "Get all 3" },
-    "job+money": { product: "college-survival-job-money", name: "College Survival Dashboard + Job Hunt Tracker + AI Money Coach Planner", label: "Get all 3", short: "Get all 3" },
-    "detox+job+money": { product: "college-survival-detox-job-money", name: "College Survival Dashboard + Digital Detox + Job Hunt Tracker + AI Money Coach Planner", label: "Get all 4", short: "Get all 4" },
+    "": { product: "college-survival", name: "Attendance & CGPA Tracker", label: "Get the tracker", short: "Get the tracker" },
+    "detox": { product: "college-survival-detox", name: "Attendance & CGPA Tracker + Digital Detox", label: "Get Tracker + Detox", short: "Get both" },
+    "job": { product: "college-survival-job", name: "Attendance & CGPA Tracker + Job Hunt Tracker", label: "Get Tracker + Job Tracker", short: "Get both" },
+    "money": { product: "college-survival-money", name: "Attendance & CGPA Tracker + AI Money Coach Planner", label: "Get Tracker + Money Planner", short: "Get both" },
+    "detox+job": { product: "college-survival-detox-job", name: "Attendance & CGPA Tracker + Digital Detox + Job Hunt Tracker", label: "Get all 3", short: "Get all 3" },
+    "detox+money": { product: "college-survival-detox-money", name: "Attendance & CGPA Tracker + Digital Detox + AI Money Coach Planner", label: "Get all 3", short: "Get all 3" },
+    "job+money": { product: "college-survival-job-money", name: "Attendance & CGPA Tracker + Job Hunt Tracker + AI Money Coach Planner", label: "Get all 3", short: "Get all 3" },
+    "detox+job+money": { product: "college-survival-detox-job-money", name: "Attendance & CGPA Tracker + Digital Detox + Job Hunt Tracker + AI Money Coach Planner", label: "Get all 4", short: "Get all 4" },
   },
 });
 

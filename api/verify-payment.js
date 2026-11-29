@@ -32,7 +32,7 @@ const MEAL_PLANNER = "/meal-planner-app-11a8f92c6f8b.html";
 const DIGITAL_DETOX = "/digital-detox-app-3886733794de.html";
 // Board Exam Tracker 2027: the app itself, hosted on this site at a hard-to-guess address (not linked anywhere, not indexed).
 const BOARD_EXAM = "/board-exam-app-3ed203953c75.html";
-// College Survival Dashboard: the app itself, hosted on this site at a hard-to-guess address (not linked anywhere, not indexed).
+// Attendance & CGPA Tracker: the app itself, hosted on this site at a hard-to-guess address (not linked anywhere, not indexed).
 const COLLEGE_SURVIVAL = "/college-survival-app-31f0de15aa0e.html";
 // Family Docs Tracker: the app itself, hosted on this site at a hard-to-guess address (not linked anywhere, not indexed).
 const FAMILY_DOCS = "/family-docs-app-630307c5d2f9.html";
@@ -103,14 +103,14 @@ const PRODUCT_NAMES = {
   "board-exam-detox": "Board Exam Tracker 2027 + Digital Detox",
   "board-exam-yr": "Board Exam Tracker 2027 + 2027 Year Reset",
   "board-exam-detox-yr": "Board Exam Tracker 2027 + Digital Detox + 2027 Year Reset",
-  "college-survival": "College Survival Dashboard",
-  "college-survival-detox": "College Survival Dashboard + Digital Detox",
-  "college-survival-job": "College Survival Dashboard + Job Hunt Tracker",
-  "college-survival-money": "College Survival Dashboard + AI Money Coach Planner",
-  "college-survival-detox-job": "College Survival Dashboard + Digital Detox + Job Hunt Tracker",
-  "college-survival-detox-money": "College Survival Dashboard + Digital Detox + AI Money Coach Planner",
-  "college-survival-job-money": "College Survival Dashboard + Job Hunt Tracker + AI Money Coach Planner",
-  "college-survival-detox-job-money": "College Survival Dashboard + Digital Detox + Job Hunt Tracker + AI Money Coach Planner",
+  "college-survival": "Attendance & CGPA Tracker",
+  "college-survival-detox": "Attendance & CGPA Tracker + Digital Detox",
+  "college-survival-job": "Attendance & CGPA Tracker + Job Hunt Tracker",
+  "college-survival-money": "Attendance & CGPA Tracker + AI Money Coach Planner",
+  "college-survival-detox-job": "Attendance & CGPA Tracker + Digital Detox + Job Hunt Tracker",
+  "college-survival-detox-money": "Attendance & CGPA Tracker + Digital Detox + AI Money Coach Planner",
+  "college-survival-job-money": "Attendance & CGPA Tracker + Job Hunt Tracker + AI Money Coach Planner",
+  "college-survival-detox-job-money": "Attendance & CGPA Tracker + Digital Detox + Job Hunt Tracker + AI Money Coach Planner",
   "family-docs": "Family Docs Tracker",
   "family-docs-money": "Family Docs Tracker + AI Money Coach Planner",
   "family-docs-yr": "Family Docs Tracker + 2027 Year Reset",
@@ -292,36 +292,36 @@ const PRODUCT_FILES = {
     { label: "Open Digital Detox", url: DIGITAL_DETOX },
     ...YEAR_RESET_FILES,
   ],
-  "college-survival": [{ label: "Open College Survival Dashboard", url: COLLEGE_SURVIVAL }],
+  "college-survival": [{ label: "Open Attendance & CGPA Tracker", url: COLLEGE_SURVIVAL }],
   "college-survival-detox": [
-    { label: "Open College Survival Dashboard", url: COLLEGE_SURVIVAL },
+    { label: "Open Attendance & CGPA Tracker", url: COLLEGE_SURVIVAL },
     { label: "Open Digital Detox", url: DIGITAL_DETOX },
   ],
   "college-survival-job": [
-    { label: "Open College Survival Dashboard", url: COLLEGE_SURVIVAL },
+    { label: "Open Attendance & CGPA Tracker", url: COLLEGE_SURVIVAL },
     { label: "Open Job Hunt Tracker", url: JOB_TRACKER },
   ],
   "college-survival-money": [
-    { label: "Open College Survival Dashboard", url: COLLEGE_SURVIVAL },
+    { label: "Open Attendance & CGPA Tracker", url: COLLEGE_SURVIVAL },
     ...PLANNER_FILES,
   ],
   "college-survival-detox-job": [
-    { label: "Open College Survival Dashboard", url: COLLEGE_SURVIVAL },
+    { label: "Open Attendance & CGPA Tracker", url: COLLEGE_SURVIVAL },
     { label: "Open Digital Detox", url: DIGITAL_DETOX },
     { label: "Open Job Hunt Tracker", url: JOB_TRACKER },
   ],
   "college-survival-detox-money": [
-    { label: "Open College Survival Dashboard", url: COLLEGE_SURVIVAL },
+    { label: "Open Attendance & CGPA Tracker", url: COLLEGE_SURVIVAL },
     { label: "Open Digital Detox", url: DIGITAL_DETOX },
     ...PLANNER_FILES,
   ],
   "college-survival-job-money": [
-    { label: "Open College Survival Dashboard", url: COLLEGE_SURVIVAL },
+    { label: "Open Attendance & CGPA Tracker", url: COLLEGE_SURVIVAL },
     { label: "Open Job Hunt Tracker", url: JOB_TRACKER },
     ...PLANNER_FILES,
   ],
   "college-survival-detox-job-money": [
-    { label: "Open College Survival Dashboard", url: COLLEGE_SURVIVAL },
+    { label: "Open Attendance & CGPA Tracker", url: COLLEGE_SURVIVAL },
     { label: "Open Digital Detox", url: DIGITAL_DETOX },
     { label: "Open Job Hunt Tracker", url: JOB_TRACKER },
     ...PLANNER_FILES,
