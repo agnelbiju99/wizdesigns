@@ -238,7 +238,7 @@ function showCheckoutHelp(btn) {
         "<h3>Didn't go through, or still deciding?</h3>" +
         "<p>No money was taken. If your UPI app didn't open or you have a question, message me on WhatsApp — I'll help you finish, or you can pay by direct UPI.</p>" +
         '<div class="ch-actions">' +
-          '<a class="ch-wa" target="_blank" rel="noopener">💬 Chat on WhatsApp</a>' +
+          '<a class="ch-wa" target="_blank" rel="noopener">Chat on WhatsApp</a>' +
           '<button class="ch-retry">Try again</button>' +
         "</div>" +
         '<span class="ch-note">Tap Try again to reopen the secure payment window.</span>' +
@@ -300,7 +300,7 @@ function showDownloadLink(productName, files, paymentId, productId, payment) {
     box.className = "offer-box";
     box.id = "offer-box";
     box.innerHTML =
-      '<div class="ob-top">🎁 Thank-you offer · next 48 hours</div>' +
+      '<div class="ob-top">Thank-you offer · next 48 hours</div>' +
       '<div class="ob-title">All 4 trading guides for <b>₹974</b> <s>₹1,279</s></div>' +
       '<p class="ob-text">From Zero to Trader, NSE Screener Guide, Chart Setups Bible and Price Action Strategies — only for planner buyers.</p>' +
       '<a class="ob-btn" href="/bundle-offer.html?p=' + encodeURIComponent(paymentId) + '" target="_blank" rel="noopener">See the offer →</a>';
@@ -331,7 +331,7 @@ function addReviewBox(productName, payment) {
     '<div class="rv-title">How do you like the ' + short.replace(/[<>&]/g, "") + '?</div>' +
     '<p class="rv-sub">Try it first, then leave a quick rating. It helps other buyers.</p>' +
     '<div class="rv-stars" role="radiogroup" aria-label="Your rating">' +
-    [1, 2, 3, 4, 5].map((n) => '<button type="button" role="radio" aria-checked="false" aria-label="' + n + ' star' + (n > 1 ? "s" : "") + '" data-n="' + n + '">★</button>').join("") +
+    [1, 2, 3, 4, 5].map((n) => '<button type="button" role="radio" aria-checked="false" aria-label="' + n + ' star' + (n > 1 ? "s" : "") + '" data-n="' + n + '"></button>').join("") +
     "</div>" +
     '<div class="rv-more" hidden>' +
     '<textarea id="rv-text" maxlength="250" rows="3" placeholder="What did you like? What could be better?"></textarea>' +
@@ -369,7 +369,7 @@ function addReviewBox(productName, payment) {
         }),
       });
       if (!r.ok) throw new Error("save failed");
-      box.innerHTML = '<div class="rv-title">Thank you! 🙏</div><p class="rv-sub">Your review was sent to Agnel.</p>';
+      box.innerHTML = '<div class="rv-title">Thank you</div><p class="rv-sub">Your review was sent to Agnel.</p>';
       if (typeof fbq === "function") fbq("trackCustom", "ReviewSent", { value: stars });
     } catch (e) {
       send.disabled = false;
@@ -549,9 +549,9 @@ if (peekTrack) {
       if (count) {
         const lines = [];
         if (product === "planner") {
-          if (data.last7d >= 3) lines.push("🔥 " + data.last7d + " orders in the last 7 days");
+          if (data.last7d >= 3) lines.push("" + data.last7d + " orders in the last 7 days");
         } else if (data.last24h >= 3) {
-          lines.push("🔥 " + data.last24h + " orders in the last 24 hours");
+          lines.push("" + data.last24h + " orders in the last 24 hours");
         }
         count.textContent = "";
         lines.forEach((t) => { const s = document.createElement("span"); s.textContent = t; s.style.display = "block"; count.appendChild(s); });
@@ -584,9 +584,9 @@ if (peekTrack) {
         const total = d.total.toLocaleString("en-IN");
         const name = el.dataset.noun || "sold";
         if (el.dataset.kind === "trending" && d.last48h >= 5) {
-          el.innerHTML = '<span class="sb-tag">🔥 Trending</span><span class="sb-text"><b>' + d.last48h + "</b> sold in the last 48 hours · <b>" + total + "</b> " + name + " since launch</span>";
+          el.innerHTML = '<span class="sb-tag">Trending</span><span class="sb-text"><b>' + d.last48h + "</b> sold in the last 48 hours · <b>" + total + "</b> " + name + " since launch</span>";
         } else {
-          el.innerHTML = '<span class="sb-tag">🏆 Top-selling product</span><span class="sb-text"><b>' + total + "</b> " + name + " so far" + (d.last24h >= 3 ? " · <b>" + d.last24h + "</b> in the last 24 hours" : "") + "</span>";
+          el.innerHTML = '<span class="sb-tag">Top-selling product</span><span class="sb-text"><b>' + total + "</b> " + name + " so far" + (d.last24h >= 3 ? " · <b>" + d.last24h + "</b> in the last 24 hours" : "") + "</span>";
         }
         el.hidden = false;
       })
@@ -660,7 +660,7 @@ const NEW_RELEASES = [
   const card = document.createElement("a");
   card.className = "nr-card"; card.href = item.url; card.setAttribute("role", "status");
   card.innerHTML = '<img src="' + item.img + '" alt="" width="64" height="64" loading="lazy" />' +
-    '<span class="nr-body"><span class="nr-tag">🆕 New release</span><span class="nr-name"></span><span class="nr-desc"></span><span class="nr-go">See it · ' + item.price + ' →</span></span>' +
+    '<span class="nr-body"><span class="nr-tag">New release</span><span class="nr-name"></span><span class="nr-desc"></span><span class="nr-go">See it · ' + item.price + ' →</span></span>' +
     '<button type="button" class="nr-x" aria-label="Close">&times;</button>';
   card.querySelector(".nr-name").textContent = item.name;
   card.querySelector(".nr-desc").textContent = item.desc;

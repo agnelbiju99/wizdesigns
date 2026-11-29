@@ -107,7 +107,8 @@
   .price-block .now { font-family: var(--font-display); font-size: 38px; font-weight: 800; letter-spacing: -1px; }
   .sales-badge { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 6px 8px; margin: 0 0 12px; padding: 9px 12px; border-radius: 12px; background: rgba(232,196,106,0.08); border: 1px solid rgba(232,196,106,0.35); text-align: center; }
   .sales-badge[hidden] { display: none; }
-  .sales-badge .sb-tag { font-size: 12px; font-weight: 800; letter-spacing: .04em; text-transform: uppercase; color: #1B1405; background: linear-gradient(135deg, #F5D27A, #E0A93B); padding: 3px 9px; border-radius: 999px; }
+  .sales-badge .sb-tag { display: inline-flex; align-items: center; gap: 7px; font-size: 10.5px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--gold); padding: 5px 11px 5px 10px; border-radius: 999px; border: 1px solid rgba(232,196,106,0.5); }
+  .sales-badge .sb-tag::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--gold); box-shadow: 0 0 8px var(--gold); }
   .sales-badge .sb-text { font-size: 13.5px; color: var(--text-2); }
   .sales-badge .sb-text b { color: var(--text); }
   .save-badge {
@@ -686,11 +687,11 @@ button.btn-gold:disabled { opacity: 0.6; cursor: not-allowed; }
 .cat-nav a:hover, .cat-nav a:focus-visible { border-color: var(--teal); }
 .home-cat { scroll-margin-top: 70px; }
 .gcard .g-img { position: relative; }
-.g-flag { position: absolute; top: 10px; left: 10px; z-index: 2; font-size: 12px; font-weight: 800; letter-spacing: .03em; padding: 4px 10px; border-radius: 999px; box-shadow: 0 6px 16px -6px rgba(0,0,0,.6); }
-.g-flag.gold { color: #1B1405; background: linear-gradient(135deg, #F5D27A, #E0A93B); }
-.g-flag.hot { color: #fff; background: linear-gradient(135deg, #FF7A45, #E0453B); }
-.g-flag.new { color: #04130F; background: var(--teal-grad); }
-.g-flag.pack { color: #1B1405; background: linear-gradient(135deg, #F5D27A, #E0A93B); }
+.g-flag { --c: #E8C46A; position: absolute; top: 12px; left: 12px; z-index: 2; display: inline-flex; align-items: center; gap: 7px; font-family: var(--font-body); font-size: 10.5px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--c); padding: 6px 11px 6px 10px; border-radius: 999px; background: rgba(6,11,10,0.78); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); border: 1px solid color-mix(in srgb, var(--c) 55%, transparent); box-shadow: 0 8px 20px -10px rgba(0,0,0,.7); }
+.g-flag::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--c); box-shadow: 0 0 8px var(--c); }
+.g-flag.gold, .g-flag.pack { --c: #E8C46A; }
+.g-flag.hot { --c: #FF8A5C; }
+.g-flag.new { --c: #2EE6C4; }
 .gcard.best { border-color: rgba(232,196,106,0.45); }
 .gcard .sales-badge { margin: 0 0 10px; }
 .proof-pill[hidden] { display: none; }
@@ -703,7 +704,8 @@ button.btn-gold:disabled { opacity: 0.6; cursor: not-allowed; }
 body.sticky-on .nr-card { bottom: 84px; }
 .nr-card img { width: 64px; height: 64px; border-radius: 12px; object-fit: cover; flex-shrink: 0; }
 .nr-card .nr-body { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
-.nr-card .nr-tag { font-size: 11px; font-weight: 800; letter-spacing: .05em; text-transform: uppercase; color: var(--teal); }
+.nr-card .nr-tag { display: inline-flex; align-items: center; gap: 6px; font-size: 10.5px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: #2EE6C4; }
+.nr-card .nr-tag::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: #2EE6C4; box-shadow: 0 0 8px #2EE6C4; }
 .nr-card .nr-name { font-weight: 700; font-size: 14.5px; line-height: 1.25; }
 .nr-card .nr-desc { font-size: 12.5px; color: var(--text-2); line-height: 1.35; }
 .nr-card .nr-go { font-size: 12.5px; font-weight: 700; color: #F5C451; margin-top: 2px; }
