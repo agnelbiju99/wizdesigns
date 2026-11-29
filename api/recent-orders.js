@@ -94,13 +94,21 @@ export default async function handler(req, res) {
     const byProduct = {};
     matched.forEach((p) => { const k = (productOf(p) || "unknown") + " ₹" + p.amount / 100; byProduct[k] = (byProduct[k] || 0) + 1; });
 
+    // Orders and money received per calendar day in India (IST), newest day first.
+    const byDay = {};
+    matched.forEach((p) => {
+      const d = new Date((p.created_at + 5.5 * 3600) * 1000).toISOString().slice(0, 10);
+      const x = byDay[d] || (byDay[d] = { orders: 0, revenue: 0 });
+      x.orders += 1; x.revenue += p.amount / 100;
+    });
+
     const last24h = times.filter((t) => t >= now - 24 * 60 * 60).length;
     const last48h = times.filter((t) => t >= now - 48 * 60 * 60).length;
     const last7d = times.filter((t) => t >= now - 7 * 24 * 60 * 60).length;
 
     // Let Vercel cache this for 5 minutes so visitors don't each call Razorpay.
     res.setHeader("Cache-Control", "s-maxage=300, stale-while-revalidate=600");
-    return res.status(200).json({ purchases: times.slice(0, MAX_RESULTS), last24h, last48h, last7d, last30d: times.filter((t) => t >= now - 30 * 24 * 60 * 60).length, total: times.length, days, byProduct });
+    return res.status(200).json({ purchases: times.slice(0, MAX_RESULTS), last24h, last48h, last7d, last30d: times.filter((t) => t >= now - 30 * 24 * 60 * 60).length, total: times.length, days, byProduct, byDay });
   } catch (err) {
     console.error("Recent orders fetch failed:", err);
     return res.status(500).json({ purchases: [], last24h: 0, last48h: 0, last7d: 0 });
