@@ -61,6 +61,10 @@ const PRODUCTS = {
   "college-survival-detox-money": { name: "College Survival Dashboard + Digital Detox + AI Money Coach Planner", amount: 14100 },
   "college-survival-job-money": { name: "College Survival Dashboard + Job Hunt Tracker + AI Money Coach Planner", amount: 14100 },
   "college-survival-detox-job-money": { name: "College Survival Dashboard + Digital Detox + Job Hunt Tracker + AI Money Coach Planner", amount: 18000 },
+  "family-docs": { name: "Family Docs Tracker", amount: 7800 },
+  "family-docs-money": { name: "Family Docs Tracker + AI Money Coach Planner", amount: 13600 },
+  "family-docs-yr": { name: "Family Docs Tracker + 2027 Year Reset", amount: 12600 },
+  "family-docs-money-yr": { name: "Family Docs Tracker + AI Money Coach Planner + 2027 Year Reset", amount: 18400 },
   // Thank-you offer for planner buyers: only valid with a recent planner payment (checked below).
   "combo-all-4-offer": { name: "Complete Bundle (Planner buyer offer)", amount: 97400 },
 };

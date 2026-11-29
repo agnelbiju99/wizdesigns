@@ -809,6 +809,22 @@ setupAddons({
   },
 });
 
+// Family Docs Tracker page: AI Money Coach Planner ₹58 and 2027 Year Reset ₹48, only with the tracker.
+setupAddons({
+  source: "family-docs",
+  basePrice: 78,
+  addons: [
+    { id: "fd-money-addon", key: "money", price: 58, event: "AddPlannerAddon", imgs: ["images/planner-cover.jpg", "images/planner-daily.jpg", "images/planner-payday.jpg", "images/planner-goals.jpg", "images/planner-ai-coach.jpg"] },
+    { id: "fd-yr-addon", key: "yr", price: 48, event: "AddYearResetAddon", imgs: ["images/yr-cover.jpg", "images/yr-phone-dashboard.jpg", "images/yr-app-goals.jpg", "images/yr-vision-phone.jpg", "images/yr-habits-phone.jpg", "images/yr-malayalam-phone.jpg"] },
+  ],
+  combos: {
+    "":         { product: "family-docs", name: "Family Docs Tracker", label: "Get the tracker", short: "Get the tracker" },
+    "money":    { product: "family-docs-money", name: "Family Docs Tracker + AI Money Coach Planner", label: "Get Tracker + Money Planner", short: "Get both" },
+    "yr":       { product: "family-docs-yr", name: "Family Docs Tracker + 2027 Year Reset", label: "Get Tracker + Year Reset", short: "Get both" },
+    "money+yr": { product: "family-docs-money-yr", name: "Family Docs Tracker + AI Money Coach Planner + 2027 Year Reset", label: "Get all 3", short: "Get all 3" },
+  },
+});
+
 // ---------- Demo video on product pages ----------
 // A muted, looping preview plays in the .demo-hero box once the page has loaded and it is near the screen (not on data saver
 // or reduced motion: then the poster shows with a play button). Tapping it, or "Watch with sound",

@@ -28,6 +28,8 @@ const DIGITAL_DETOX = "/digital-detox-app-3886733794de.html";
 const BOARD_EXAM = "/board-exam-app-3ed203953c75.html";
 // College Survival Dashboard: the app itself, hosted on this site at a hard-to-guess address (not linked anywhere, not indexed).
 const COLLEGE_SURVIVAL = "/college-survival-app-31f0de15aa0e.html";
+// Family Docs Tracker: the app itself, hosted on this site at a hard-to-guess address (not linked anywhere, not indexed).
+const FAMILY_DOCS = "/family-docs-app-630307c5d2f9.html";
 const MONEY_PLANNER = "https://drive.google.com/drive/folders/1ZWEOXSbZQ6lVgjLlLZ_xgkUHIBJY1Mh5?usp=sharing";
 // Online versions hosted on this site at hard-to-guess addresses (not linked anywhere).
 // Buyers get "Open … online" first, plus the Drive folder to download a copy.
@@ -103,6 +105,10 @@ const PRODUCT_NAMES = {
   "college-survival-detox-money": "College Survival Dashboard + Digital Detox + AI Money Coach Planner",
   "college-survival-job-money": "College Survival Dashboard + Job Hunt Tracker + AI Money Coach Planner",
   "college-survival-detox-job-money": "College Survival Dashboard + Digital Detox + Job Hunt Tracker + AI Money Coach Planner",
+  "family-docs": "Family Docs Tracker",
+  "family-docs-money": "Family Docs Tracker + AI Money Coach Planner",
+  "family-docs-yr": "Family Docs Tracker + 2027 Year Reset",
+  "family-docs-money-yr": "Family Docs Tracker + AI Money Coach Planner + 2027 Year Reset",
 };
 
 const BUNDLE_FILES = [
@@ -313,6 +319,20 @@ const PRODUCT_FILES = {
     { label: "Open Digital Detox", url: DIGITAL_DETOX },
     { label: "Open Job Hunt Tracker", url: JOB_TRACKER },
     ...PLANNER_FILES,
+  ],
+  "family-docs": [{ label: "Open Family Docs Tracker", url: FAMILY_DOCS }],
+  "family-docs-money": [
+    { label: "Open Family Docs Tracker", url: FAMILY_DOCS },
+    ...PLANNER_FILES,
+  ],
+  "family-docs-yr": [
+    { label: "Open Family Docs Tracker", url: FAMILY_DOCS },
+    { label: "2027 Year Reset", url: YEAR_RESET },
+  ],
+  "family-docs-money-yr": [
+    { label: "Open Family Docs Tracker", url: FAMILY_DOCS },
+    ...PLANNER_FILES,
+    { label: "2027 Year Reset", url: YEAR_RESET },
   ],
 };
 

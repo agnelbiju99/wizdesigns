@@ -70,9 +70,9 @@ export default async function handler(req, res) {
       .filter((p) => p.status === "captured" && !isOwnPayment(p))
       .filter((p) => notesMatch
         ? notesMatch.test(productOf(p))
-        // By amount. Debt-Free / Job Hunt Tracker / Offer Check combos share amounts with others
+        // By amount. Debt-Free / Job Hunt Tracker / Offer Check / Family Docs combos share amounts with others
         // (₹174 = old wedding price), so leave them out.
-        : amounts.includes(p.amount) && !/^((debt|job)-tracker|offer-check)/.test(productOf(p)))
+        : amounts.includes(p.amount) && !/^((debt|job)-tracker|offer-check|family-docs)/.test(productOf(p)))
       .map((p) => p.created_at)
       .sort((a, b) => b - a);
 
