@@ -816,10 +816,16 @@ const NEW_RELEASES = [
       if (!en[0].isIntersecting || nudged || active !== 0) return;
       nudged = true; io.disconnect();
       try { sessionStorage.setItem("wizNudged", "1"); } catch (e) {}
+      let touched = false;
+      ["pointerdown", "touchstart", "wheel"].forEach((ev) => track.addEventListener(ev, () => { touched = true; track.style.scrollSnapType = ""; }, { passive: true, once: true }));
       setTimeout(() => {
+        if (touched) return;
         track.style.scrollSnapType = "none";
         track.scrollTo({ left: 90, behavior: "smooth" });
-        setTimeout(() => { track.scrollTo({ left: 0, behavior: "smooth" }); setTimeout(() => { track.style.scrollSnapType = ""; }, 500); }, 650);
+        setTimeout(() => {
+          if (!touched) track.scrollTo({ left: 0, behavior: "smooth" });
+          setTimeout(() => { track.style.scrollSnapType = ""; }, 500);
+        }, 650);
       }, 600);
     }, { threshold: 0.35 });
     io.observe(track);
