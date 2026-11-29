@@ -7,6 +7,7 @@ import Razorpay from "razorpay";
 //   /api/recent-orders?product=wedding → Wedding Planning Dashboard orders
 //   /api/recent-orders?product=debt    → orders that include the Debt-Free Tracker (on its own, with add-ons, or as an add-on)
 //   /api/recent-orders?product=board   → Board Exam Tracker orders (with or without add-ons)
+//   /api/recent-orders?product=<product id> → orders for that product, with or without add-ons (e.g. college-survival)
 
 const PRODUCTS = {
   // All prices the bundle has been sold at, so recent sales keep showing after each price change:
@@ -47,7 +48,11 @@ export default async function handler(req, res) {
   }
 
   const key = (req.query && req.query.product) || "bundle";
-  const notesMatch = PRODUCT_NOTES[key];
+  // Any product, by the start of its product id: ?product=college-survival counts college-survival,
+  // college-survival-detox, college-survival-job-money, … (every order that started on that page).
+  const custom = /^[a-z0-9]+(-[a-z0-9]+)*$/.test(key) && !PRODUCTS[key] && !PRODUCT_NOTES[key]
+    ? new RegExp("^" + key + "(-|$)") : null;
+  const notesMatch = PRODUCT_NOTES[key] || custom;
   const amounts = PRODUCTS[key] || PRODUCTS.bundle;
   const productOf = (p) => String((p.notes && p.notes.product) || "");
 
@@ -85,7 +90,7 @@ export default async function handler(req, res) {
 
     // Let Vercel cache this for 5 minutes so visitors don't each call Razorpay.
     res.setHeader("Cache-Control", "s-maxage=300, stale-while-revalidate=600");
-    return res.status(200).json({ purchases: times.slice(0, MAX_RESULTS), last24h, last48h, last7d });
+    return res.status(200).json({ purchases: times.slice(0, MAX_RESULTS), last24h, last48h, last7d, last30d: times.length });
   } catch (err) {
     console.error("Recent orders fetch failed:", err);
     return res.status(500).json({ purchases: [], last24h: 0, last48h: 0, last7d: 0 });
