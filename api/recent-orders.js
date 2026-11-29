@@ -63,11 +63,14 @@ export default async function handler(req, res) {
 
   try {
     const now = Math.floor(Date.now() / 1000);
-    const since = now - MAX_AGE_DAYS * 24 * 60 * 60;
+    // ?days=60 looks further back (up to 90 days) for sales counts; the pop-ups use the default 30.
+    const days = Math.min(90, Math.max(1, parseInt((req.query && req.query.days) || MAX_AGE_DAYS, 10) || MAX_AGE_DAYS));
+    const since = now - days * 24 * 60 * 60;
+    const maxPages = days > MAX_AGE_DAYS ? 40 : MAX_PAGES;
 
     // Razorpay returns at most 100 payments per call, newest first, so page through them.
     const items = [];
-    for (let page = 0; page < MAX_PAGES; page++) {
+    for (let page = 0; page < maxPages; page++) {
       const result = await instance.payments.all({ from: since, count: 100, skip: page * 100 });
       const batch = result.items || [];
       items.push(...batch);
@@ -92,7 +95,7 @@ export default async function handler(req, res) {
 
     // Let Vercel cache this for 5 minutes so visitors don't each call Razorpay.
     res.setHeader("Cache-Control", "s-maxage=300, stale-while-revalidate=600");
-    return res.status(200).json({ purchases: times.slice(0, MAX_RESULTS), last24h, last48h, last7d, last30d: times.length, byProduct });
+    return res.status(200).json({ purchases: times.slice(0, MAX_RESULTS), last24h, last48h, last7d, last30d: times.filter((t) => t >= now - 30 * 24 * 60 * 60).length, total: times.length, days, byProduct });
   } catch (err) {
     console.error("Recent orders fetch failed:", err);
     return res.status(500).json({ purchases: [], last24h: 0, last48h: 0, last7d: 0 });
