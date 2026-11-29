@@ -788,6 +788,27 @@ setupAddons({
   },
 });
 
+// College Survival Dashboard page: Digital Detox ₹39, Job Hunt Tracker ₹39 and AI Money Coach Planner ₹58, only with the dashboard.
+setupAddons({
+  source: "college-survival",
+  basePrice: 44,
+  addons: [
+    { id: "csd-detox-addon", key: "detox", price: 39, event: "AddDetoxAddon", imgs: ["images/detox-cover-v2.jpg", "images/detox-p-urge.jpg", "images/detox-p-plan.jpg", "images/detox-p-kerala.jpg", "images/detox-p-wallchart.jpg"] },
+    { id: "csd-job-addon", key: "job", price: 39, event: "AddJobTrackerAddon", imgs: ["images/jht-cover-v2.jpg", "images/jht-p-interviews.jpg", "images/jht-m-message.jpg", "images/jht-p-flatlay.jpg", "images/jht-p-laptop.jpg"] },
+    { id: "csd-money-addon", key: "money", price: 58, event: "AddPlannerAddon", imgs: ["images/planner-cover.jpg", "images/planner-daily.jpg", "images/planner-payday.jpg", "images/planner-goals.jpg", "images/planner-ai-coach.jpg"] },
+  ],
+  combos: {
+    "": { product: "college-survival", name: "College Survival Dashboard", label: "Get the dashboard", short: "Get the dashboard" },
+    "detox": { product: "college-survival-detox", name: "College Survival Dashboard + Digital Detox", label: "Get Dashboard + Detox", short: "Get both" },
+    "job": { product: "college-survival-job", name: "College Survival Dashboard + Job Hunt Tracker", label: "Get Dashboard + Job Tracker", short: "Get both" },
+    "money": { product: "college-survival-money", name: "College Survival Dashboard + AI Money Coach Planner", label: "Get Dashboard + Money Planner", short: "Get both" },
+    "detox+job": { product: "college-survival-detox-job", name: "College Survival Dashboard + Digital Detox + Job Hunt Tracker", label: "Get all 3", short: "Get all 3" },
+    "detox+money": { product: "college-survival-detox-money", name: "College Survival Dashboard + Digital Detox + AI Money Coach Planner", label: "Get all 3", short: "Get all 3" },
+    "job+money": { product: "college-survival-job-money", name: "College Survival Dashboard + Job Hunt Tracker + AI Money Coach Planner", label: "Get all 3", short: "Get all 3" },
+    "detox+job+money": { product: "college-survival-detox-job-money", name: "College Survival Dashboard + Digital Detox + Job Hunt Tracker + AI Money Coach Planner", label: "Get all 4", short: "Get all 4" },
+  },
+});
+
 // ---------- Demo video on product pages ----------
 // A muted, looping preview plays in the .demo-hero box once the page has loaded and it is near the screen (not on data saver
 // or reduced motion: then the poster shows with a play button). Tapping it, or "Watch with sound",

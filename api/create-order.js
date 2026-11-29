@@ -53,6 +53,14 @@ const PRODUCTS = {
   "board-exam-detox": { name: "Board Exam Tracker 2027 + Digital Detox", amount: 8500 },
   "board-exam-yr": { name: "Board Exam Tracker 2027 + 2027 Year Reset", amount: 9400 },
   "board-exam-detox-yr": { name: "Board Exam Tracker 2027 + Digital Detox + 2027 Year Reset", amount: 13300 },
+  "college-survival": { name: "College Survival Dashboard", amount: 4400 },
+  "college-survival-detox": { name: "College Survival Dashboard + Digital Detox", amount: 8300 },
+  "college-survival-job": { name: "College Survival Dashboard + Job Hunt Tracker", amount: 8300 },
+  "college-survival-money": { name: "College Survival Dashboard + AI Money Coach Planner", amount: 10200 },
+  "college-survival-detox-job": { name: "College Survival Dashboard + Digital Detox + Job Hunt Tracker", amount: 12200 },
+  "college-survival-detox-money": { name: "College Survival Dashboard + Digital Detox + AI Money Coach Planner", amount: 14100 },
+  "college-survival-job-money": { name: "College Survival Dashboard + Job Hunt Tracker + AI Money Coach Planner", amount: 14100 },
+  "college-survival-detox-job-money": { name: "College Survival Dashboard + Digital Detox + Job Hunt Tracker + AI Money Coach Planner", amount: 18000 },
   // Thank-you offer for planner buyers: only valid with a recent planner payment (checked below).
   "combo-all-4-offer": { name: "Complete Bundle (Planner buyer offer)", amount: 97400 },
 };
