@@ -760,10 +760,20 @@ body.home .gcard .g-actions .btn-outline .icon { color: var(--gold); }
 .sec-slider { margin: 8px -16px 0; }
 .sec-track { display: flex; align-items: flex-start; overflow-x: auto; overflow-y: hidden; scroll-snap-type: x mandatory; scrollbar-width: none; -webkit-overflow-scrolling: touch; transition: height .3s ease; }
 .sec-track::-webkit-scrollbar { display: none; }
-.sec-panel { flex: 0 0 100%; min-width: 0; scroll-snap-align: start; scroll-snap-stop: always; padding: 0 16px 8px; box-sizing: border-box; }
+.sec-panel { flex: 0 0 calc(100% - 34px); min-width: 0; scroll-snap-align: start; scroll-snap-stop: always; padding: 0 16px 8px; box-sizing: border-box; }
 body.home .sec-panel section.home-cat { margin-top: 18px; }
 body.home .sec-panel section.home-cat::before { display: none; }
 .sec-panel .feature, .sec-panel .stats { margin-top: 18px; }
+.sec-slider { position: relative; }
+.sec-hint { position: sticky; top: 56px; z-index: 40; display: flex; align-items: center; gap: 10px; margin: 6px 16px 0; padding: 8px; border-radius: 14px; background: rgba(10,19,17,0.92); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border: 1px solid rgba(232,196,106,0.3); }
+.sh-mid { flex: 1; text-align: center; line-height: 1.25; }
+.sh-name { display: block; font-family: var(--font-display); font-weight: 700; font-size: 15px; }
+.sh-sub { font-size: 12px; color: var(--muted); }
+.sh-swipe { color: var(--gold); }
+.sh-arrow { width: 40px; height: 40px; flex-shrink: 0; border-radius: 50%; border: 1px solid rgba(232,196,106,0.5); background: rgba(232,196,106,0.08); color: var(--gold); font-size: 24px; line-height: 1; cursor: pointer; }
+.sh-arrow.next:not(:disabled) { background: var(--gold-grad); color: #1B1405; border-color: transparent; animation: shPulse 2.4s ease-in-out infinite; }
+.sh-arrow:disabled { opacity: .3; cursor: default; animation: none; }
+@keyframes shPulse { 0%, 100% { transform: translateX(0); } 50% { transform: translateX(3px); } }
 .sec-dots { display: flex; justify-content: center; gap: 7px; padding: 14px 0 4px; }
 .sec-dots i { width: 7px; height: 7px; border-radius: 99px; background: var(--line-2); transition: all .25s ease; }
 .sec-dots i.on { width: 22px; background: var(--gold); }

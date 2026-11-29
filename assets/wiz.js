@@ -764,6 +764,10 @@ const NEW_RELEASES = [
     active = i;
     chips.forEach((c) => c.classList.toggle("on", c.dataset.sec === panels[i].dataset.sec));
     Array.from(dots.children).forEach((d, k) => d.classList.toggle("on", k === i));
+    const nm = document.getElementById("sh-name"), ct = document.getElementById("sh-count");
+    if (nm) { nm.textContent = panels[i].getAttribute("aria-label").replace("&amp;", "&"); ct.textContent = (i + 1) + " / " + panels.length; }
+    const pv = document.getElementById("sh-prev"), nx = document.getElementById("sh-next");
+    if (pv) { pv.disabled = i === 0; nx.disabled = i === panels.length - 1; }
     const chip = chips.find((c) => c.classList.contains("on"));
     if (chip) chip.parentNode.scrollTo({ left: chip.offsetLeft - 60, behavior: "smooth" });
     fit();
@@ -779,7 +783,8 @@ const NEW_RELEASES = [
     }
   }
   track.addEventListener("scroll", () => {
-    const i = Math.round(track.scrollLeft / track.clientWidth);
+    let i = 0, best = Infinity;
+    panels.forEach((p, k) => { const d = Math.abs(p.offsetLeft - track.offsetLeft - track.scrollLeft); if (d < best) { best = d; i = k; } });
     if (panels[i]) setActive(i);
   }, { passive: true });
   if ("ResizeObserver" in window) { const ro = new ResizeObserver(fit); panels.forEach((p) => ro.observe(p)); }
@@ -801,6 +806,24 @@ const NEW_RELEASES = [
     btn.addEventListener("click", () => go((i + 1) % panels.length, true));
     p.appendChild(btn);
   });
+  const pv = document.getElementById("sh-prev"), nx = document.getElementById("sh-next");
+  if (pv) { pv.addEventListener("click", () => go(active - 1, false)); nx.addEventListener("click", () => go(active + 1, false)); }
+  // one gentle nudge the first time the sections come into view, to show they move sideways
+  let nudged = false;
+  try { nudged = sessionStorage.getItem("wizNudged") === "1"; } catch (e) {}
+  if (!nudged && "IntersectionObserver" in window) {
+    const io = new IntersectionObserver((en) => {
+      if (!en[0].isIntersecting || nudged || active !== 0) return;
+      nudged = true; io.disconnect();
+      try { sessionStorage.setItem("wizNudged", "1"); } catch (e) {}
+      setTimeout(() => {
+        track.style.scrollSnapType = "none";
+        track.scrollTo({ left: 90, behavior: "smooth" });
+        setTimeout(() => { track.scrollTo({ left: 0, behavior: "smooth" }); setTimeout(() => { track.style.scrollSnapType = ""; }, 500); }, 650);
+      }, 600);
+    }, { threshold: 0.35 });
+    io.observe(track);
+  }
   setActive(0);
   window.addEventListener("load", fit);
 })();
