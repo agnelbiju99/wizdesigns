@@ -760,6 +760,29 @@ const NEW_RELEASES = [
     const upd = () => { wrap.children[0].disabled = row.scrollLeft < 8; wrap.children[1].disabled = row.scrollLeft + row.clientWidth > row.scrollWidth - 8; };
     row.addEventListener("scroll", upd, { passive: true }); upd();
   });
+
+  // Rows also slide on their own, slowly, one card every few seconds, like a slideshow; back to the first
+  // card after the last. Stops for a while whenever the visitor touches or scrolls a row, and only runs
+  // for rows on screen.
+  const rows = Array.from(document.querySelectorAll("body.home .guide-grid")).filter((r) => r.children.length > 1);
+  rows.forEach((row, i) => {
+    let pauseUntil = 0, visible = false, auto = false;
+    const hold = () => { if (!auto) pauseUntil = Date.now() + 8000; };
+    ["pointerdown", "touchstart", "wheel"].forEach((ev) => row.addEventListener(ev, hold, { passive: true }));
+    row.addEventListener("scroll", hold, { passive: true });
+    row.addEventListener("mouseenter", () => { pauseUntil = Infinity; });
+    row.addEventListener("mouseleave", () => { pauseUntil = Date.now() + 2000; });
+    if ("IntersectionObserver" in window) new IntersectionObserver((en) => { visible = en[0].isIntersecting; }, { threshold: 0.6 }).observe(row);
+    setTimeout(() => setInterval(() => {
+      if (!visible || Date.now() < pauseUntil || document.hidden || document.body.classList.contains("modal-open")) return;
+      if (row.scrollWidth - row.clientWidth < 8) return;          // everything already fits
+      const card = row.firstElementChild.getBoundingClientRect().width + 14;
+      const atEnd = row.scrollLeft + row.clientWidth >= row.scrollWidth - 8;
+      auto = true;
+      row.scrollTo({ left: atEnd ? 0 : row.scrollLeft + card, behavior: "smooth" });
+      setTimeout(() => { auto = false; }, 900);
+    }, 4200), i * 700);
+  });
 })();
 
 // ---------- 3D avatars on reviews ----------
