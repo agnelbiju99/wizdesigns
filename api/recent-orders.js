@@ -74,15 +74,17 @@ export default async function handler(req, res) {
       if (batch.length < 100) break;
     }
 
-    const times = items
+    const matched = items
       .filter((p) => p.status === "captured" && !isOwnPayment(p))
       .filter((p) => notesMatch
         ? notesMatch.test(productOf(p))
         // By amount. Debt-Free / Job Hunt Tracker / Offer Check / Family Docs combos share amounts with others
         // (₹174 = old wedding price), so leave them out.
-        : amounts.includes(p.amount) && !/^((debt|job)-tracker|offer-check|family-docs)/.test(productOf(p)))
-      .map((p) => p.created_at)
-      .sort((a, b) => b - a);
+        : amounts.includes(p.amount) && !/^((debt|job)-tracker|offer-check|family-docs)/.test(productOf(p)));
+    const times = matched.map((p) => p.created_at).sort((a, b) => b - a);
+    // How many of those orders were each product / add-on combination, and the amount paid (counts only).
+    const byProduct = {};
+    matched.forEach((p) => { const k = (productOf(p) || "unknown") + " ₹" + p.amount / 100; byProduct[k] = (byProduct[k] || 0) + 1; });
 
     const last24h = times.filter((t) => t >= now - 24 * 60 * 60).length;
     const last48h = times.filter((t) => t >= now - 48 * 60 * 60).length;
@@ -90,7 +92,7 @@ export default async function handler(req, res) {
 
     // Let Vercel cache this for 5 minutes so visitors don't each call Razorpay.
     res.setHeader("Cache-Control", "s-maxage=300, stale-while-revalidate=600");
-    return res.status(200).json({ purchases: times.slice(0, MAX_RESULTS), last24h, last48h, last7d, last30d: times.length });
+    return res.status(200).json({ purchases: times.slice(0, MAX_RESULTS), last24h, last48h, last7d, last30d: times.length, byProduct });
   } catch (err) {
     console.error("Recent orders fetch failed:", err);
     return res.status(500).json({ purchases: [], last24h: 0, last48h: 0, last7d: 0 });
