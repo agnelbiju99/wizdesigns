@@ -112,15 +112,15 @@ src="https://www.facebook.com/tr?id=3457495557772098&ev=PageView&noscript=1"
   <div class="hero2">
     <div class="proof-pill" id="orders-pill" hidden><span class="dot"></span><span id="orders-pill-text"></span></div>
     <h1 class="h2-title">Everyday apps,<br /><em>made for Kerala.</em></h1>
-    <p class="h2-sub">Planners and trackers for your money, studies and family. On your phone, in English and മലയാളം. Pay once, keep it forever.</p>
-    <div class="h2-cta"><a class="h2-btn" href="#best">Shop best sellers <span aria-hidden="true">↓</span></a><a class="h2-link" href="#choose">Help me choose</a></div>
-    <ul class="trust-row"><li>Instant access</li><li>UPI · GPay · PhonePe</li><li>3-day refund</li><li>No login, private</li></ul>
+    <p class="h2-sub">Money, studies and family, sorted on your phone.</p>
+    <div class="h2-cta"><a class="h2-btn" href="#best">Shop best sellers <span aria-hidden="true">↓</span></a><a class="h2-link js-choose" href="#choose">Help me choose</a></div>
+    <ul class="trust-row"><li>Pay once, yours forever</li><li>English + Malayalam</li><li>UPI · GPay · PhonePe</li><li>3-day refund</li></ul>
   </div>
   <div class="marquee hero-strip" style="--dur:60s" aria-label="Our products"><div class="marquee-track"><a class="hs-item" href="/money-planner.html"><img src="images/card/planner-cover.jpg" alt="AI Money Coach Planner" width="800" height="600" loading="lazy" /><span>AI Money Coach Planner</span></a><a class="hs-item" href="/board-exam-tracker.html"><img src="images/card/board-cover.jpg" alt="Board Exam Tracker" width="800" height="600" loading="lazy" /><span>Board Exam Tracker</span></a><a class="hs-item" href="/college-survival.html"><img src="images/card/csd-cover.jpg" alt="Attendance &amp; CGPA Tracker" width="800" height="600" loading="lazy" /><span>Attendance &amp; CGPA Tracker</span></a><a class="hs-item" href="/family-docs.html"><img src="images/card/fd2-cover.jpg" alt="Family Docs Tracker" width="800" height="600" loading="lazy" /><span>Family Docs Tracker</span></a><a class="hs-item" href="/debt-free-tracker.html"><img src="images/card/dft-cover.jpg" alt="Debt-Free Tracker" width="800" height="600" loading="lazy" /><span>Debt-Free Tracker</span></a><a class="hs-item" href="/digital-detox.html"><img src="images/card/detox-cover-v2.jpg" alt="Digital Detox" width="800" height="600" loading="lazy" /><span>Digital Detox</span></a><a class="hs-item" href="/job-hunt-tracker.html"><img src="images/card/jht-cover-v2.jpg" alt="Job Hunt Tracker" width="800" height="600" loading="lazy" /><span>Job Hunt Tracker</span></a><a class="hs-item" href="/wedding-planner.html"><img src="images/card/wedding-cover.jpg" alt="Wedding Planner" width="800" height="600" loading="lazy" /><span>Wedding Planner</span></a></div></div>
 
   <!-- ===== CATEGORY CHIPS (sticky on scroll) ===== -->
   <nav class="cat-nav" aria-label="Categories">
-    <a href="#best">Best sellers</a><a href="#new">New</a><a href="#choose">Help me choose</a><a href="#packs">Packs</a><a href="#money">Money</a><a href="#students">Students</a><a href="#career">Career</a><a href="#family">Family &amp; life</a><a href="#trading">Trading</a>
+    <a class="nav-home" href="#" aria-label="Back to the top"><svg class="logo-mark" viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="lmG2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F7DE9A"/><stop offset=".55" stop-color="#E8C46A"/><stop offset="1" stop-color="#C9963B"/></linearGradient></defs><rect x="1" y="1" width="30" height="30" rx="9" fill="#0B1513" stroke="url(#lmG2)" stroke-width="1.4"/><path d="M7.5 10.5l3.6 11 4.9-8.6 4.9 8.6 3.6-11" fill="none" stroke="url(#lmG2)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="24.6" cy="7.6" r="1.7" fill="#00C9A7"/></svg></a><a href="#best">Best sellers</a><a href="#new">New</a><a href="#choose" class="js-choose">Help me choose</a><a href="#packs">Packs</a><a href="#money">Money</a><a href="#students">Students</a><a href="#career">Career</a><a href="#family">Family &amp; life</a><a href="#trading">Trading</a>
   </nav>
 
   <div id="status-message"></div>
@@ -163,15 +163,7 @@ src="https://www.facebook.com/tr?id=3457495557772098&ev=PageView&noscript=1"
   </section>
 
   <section class="reveal home-cat" id="choose">
-    <p class="eyebrow">Help me choose</p>
-    <h2>Who is it for?</h2>
-    <div class="picker" role="tablist" aria-label="Pick who it's for">
-      <button type="button" role="tab" data-pick="school">School student</button>
-      <button type="button" role="tab" data-pick="college">College student</button>
-      <button type="button" role="tab" data-pick="work">Working / job hunting</button>
-      <button type="button" role="tab" data-pick="family">Family &amp; home</button>
-    </div>
-    <div class="pick-out" id="pick-out" aria-live="polite"></div>
+    <button type="button" class="choose-banner js-choose"><span><span class="cb-k">Not sure what to pick?</span><span class="cb-t">Help me choose</span></span><span class="cb-go" aria-hidden="true">→</span></button>
   </section>
 
   <section class="reveal home-cat" id="new">
@@ -618,6 +610,24 @@ src="https://www.facebook.com/tr?id=3457495557772098&ev=PageView&noscript=1"
   <span class="bt-ico"><svg class="icon"><use href="#i-check-circle"/></svg></span>
   <span><span class="bt-t">Someone bought the AI Money Coach Planner</span><span class="bt-m"><svg class="icon"><use href="#i-shield"/></svg><span id="bt-when"></span>&nbsp;·&nbsp;Verified order</span><span class="bt-c" id="bt-count" hidden></span></span>
   <button class="bt-x" id="bt-close" aria-label="Close">&times;</button>
+</div>
+
+<!-- "Help me choose" pop-up -->
+<div class="choose-overlay" id="choose-overlay" hidden>
+  <div class="choose-box" role="dialog" aria-modal="true" aria-labelledby="choose-title">
+    <div class="choose-head">
+      <button type="button" class="choose-back" id="choose-back" hidden>← Back</button>
+      <h3 id="choose-title">Who is it for?</h3>
+      <button type="button" class="choose-x" id="choose-x" aria-label="Close">&times;</button>
+    </div>
+    <div class="picker" id="picker">
+      <button type="button" data-pick="school">School student</button>
+      <button type="button" data-pick="college">College student</button>
+      <button type="button" data-pick="work">Working / job hunting</button>
+      <button type="button" data-pick="family">Family &amp; home</button>
+    </div>
+    <div class="pick-out" id="pick-out" hidden></div>
+  </div>
 </div>
 
 <div class="lightbox-overlay" id="lightbox-overlay" onclick="if(event.target===this) closeLightbox()">

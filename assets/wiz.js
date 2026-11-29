@@ -689,10 +689,14 @@ const NEW_RELEASES = [
   setTimeout(tryShow, 20000);
 })();
 
-// ---------- Homepage: "Help me choose" ----------
+// ---------- Homepage: "Help me choose" pop-up ----------
+// Opens from the hero link, the menu chip or the banner. Step 1: who is it for (4 choices).
+// Step 2: the picks for that choice, with "← Back" to the 4 choices again. × / tap outside / Esc closes.
 (function () {
-  const out = document.getElementById("pick-out");
-  if (!out) return;
+  const ov = document.getElementById("choose-overlay");
+  if (!ov) return;
+  const out = document.getElementById("pick-out"), picker = document.getElementById("picker");
+  const back = document.getElementById("choose-back"), title = document.getElementById("choose-title");
   const P = {
     board: ["/board-exam-tracker.html", "images/card/board-cover.jpg", "Board Exam Tracker 2027", "Countdown + daily study plan for SSLC, Plus Two & CBSE", "₹46"],
     exam: ["/?product=board-exam-detox-yr#packs", "images/card/board-cover.jpg", "Exam Pack", "Exam Tracker + Digital Detox + Year Reset", "₹133"],
@@ -709,15 +713,53 @@ const NEW_RELEASES = [
   };
   const PICKS = { school: ["board", "exam", "detox"], college: ["att", "college", "detox"], work: ["planner", "job", "offer", "debt"], family: ["docs", "planner", "debt", "wedding", "meal"] };
   const planner = () => (typeof plannerPriceLive === "function" && plannerPriceLive() ? "₹278" : "₹88");
-  const btns = document.querySelectorAll(".picker button");
-  btns.forEach((b) => b.addEventListener("click", () => {
-    btns.forEach((x) => x.setAttribute("aria-selected", String(x === b)));
+  function step1() {
+    picker.hidden = false; out.hidden = true; out.innerHTML = ""; back.hidden = true; title.textContent = "Who is it for?";
+    picker.querySelectorAll("button").forEach((x) => x.setAttribute("aria-pressed", "false"));
+  }
+  function open(e) {
+    if (e) e.preventDefault();
+    step1(); ov.hidden = false; document.body.classList.add("modal-open");
+    requestAnimationFrame(() => ov.classList.add("open"));
+    if (typeof fbq === "function") fbq("trackCustom", "HelpMeChooseOpen");
+  }
+  function close() { ov.classList.remove("open"); document.body.classList.remove("modal-open"); setTimeout(() => { ov.hidden = true; }, 200); }
+  document.querySelectorAll(".js-choose").forEach((el) => el.addEventListener("click", open));
+  document.getElementById("choose-x").addEventListener("click", close);
+  ov.addEventListener("click", (e) => { if (e.target === ov) close(); });
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !ov.hidden) close(); });
+  back.addEventListener("click", step1);
+  picker.querySelectorAll("button").forEach((b) => b.addEventListener("click", () => {
+    picker.hidden = true; out.hidden = false; back.hidden = false; title.textContent = b.textContent;
     out.innerHTML = PICKS[b.dataset.pick].map((k) => {
       const [u, img, name, why, price] = P[k];
       return '<a class="pick-item" href="' + u + '"><img src="' + img + '" alt="" loading="lazy" /><span><span class="pi-name">' + name.replace(/&/g, "&amp;") + '</span><span class="pi-why">' + why.replace(/&/g, "&amp;") + '</span></span><span class="pi-price">' + (price || planner()) + "</span></a>";
     }).join("");
+    out.querySelectorAll("a").forEach((a) => a.addEventListener("click", close));   // links to sections on this page
     if (typeof fbq === "function") fbq("trackCustom", "HelpMeChoose", { choice: b.dataset.pick });
   }));
+})();
+
+// ---------- Homepage: logo in the sticky menu goes back to the top ----------
+(function () {
+  const h = document.querySelector(".nav-home");
+  if (h) h.addEventListener("click", (e) => { e.preventDefault(); window.scrollTo({ top: 0, behavior: "smooth" }); });
+})();
+
+// ---------- Homepage: product rows you swipe sideways, with arrows on wide screens ----------
+(function () {
+  if (!document.body.classList.contains("home")) return;
+  document.querySelectorAll("body.home .guide-grid").forEach((row) => {
+    if (row.children.length < 2) return;
+    const wrap = document.createElement("div"); wrap.className = "row-nav";
+    wrap.innerHTML = '<button type="button" aria-label="Previous">‹</button><button type="button" aria-label="Next">›</button>';
+    const step = () => (row.firstElementChild ? row.firstElementChild.getBoundingClientRect().width + 14 : 300);
+    wrap.children[0].addEventListener("click", () => row.scrollBy({ left: -step(), behavior: "smooth" }));
+    wrap.children[1].addEventListener("click", () => row.scrollBy({ left: step(), behavior: "smooth" }));
+    row.parentNode.insertBefore(wrap, row);
+    const upd = () => { wrap.children[0].disabled = row.scrollLeft < 8; wrap.children[1].disabled = row.scrollLeft + row.clientWidth > row.scrollWidth - 8; };
+    row.addEventListener("scroll", upd, { passive: true }); upd();
+  });
 })();
 
 // ---------- 3D avatars on reviews ----------
@@ -746,20 +788,65 @@ const NEW_RELEASES = [
   });
 })();
 
-// ---------- Auto-scrolling marquees ----------
-// The track's content is duplicated so the loop is seamless. Touch/hover pauses it.
-// Runs even with "reduce motion" on: battery-saver modes switch that on and left the strips stuck.
+// ---------- Auto-scrolling strips (marquees) you can swipe ----------
+// Each strip moves on its own. Drag it with a finger (or mouse) to move it yourself; a quick flick sends it
+// faster, then it eases back to its normal speed and keeps going after you let go. Links inside still work
+// on a tap, but not at the end of a drag. The content is duplicated so the loop has no gap.
 {
   document.querySelectorAll(".marquee").forEach((marquee) => {
     const track = marquee.querySelector(".marquee-track");
+    if (!track || !track.children.length) return;
     Array.from(track.children).forEach((child) => {
       const clone = child.cloneNode(true);
       clone.setAttribute("aria-hidden", "true");
       track.appendChild(clone);
     });
-    let resumeTimer;
-    marquee.addEventListener("touchstart", () => { clearTimeout(resumeTimer); marquee.classList.add("paused"); }, { passive: true });
-    marquee.addEventListener("touchend", () => { resumeTimer = setTimeout(() => marquee.classList.remove("paused"), 2500); }, { passive: true });
+    marquee.classList.add("js");
+    const dir = marquee.classList.contains("rtl") ? -1 : 1;      // 1 = moves left to right
+    const dur = parseFloat(getComputedStyle(marquee).getPropertyValue("--dur")) || 45;
+    let half = 0, base = 0, x = 0, v = 0, dragging = false, hover = false, visible = true, moved = 0;
+    let lastX = 0, lastT = 0, last = performance.now();
+    const measure = () => { half = track.scrollWidth / 2; base = (half / dur) * dir; };
+    measure();
+    x = dir > 0 ? -half : 0; v = base;
+    window.addEventListener("resize", measure);
+    track.querySelectorAll("img").forEach((im) => im.complete || im.addEventListener("load", measure, { once: true }));
+
+    function frame(now) {
+      const dt = Math.min(0.05, (now - last) / 1000); last = now;
+      if (!dragging && visible) {
+        const target = hover ? 0 : base;
+        v += (target - v) * Math.min(1, dt * 1.6);     // flick speed eases back to the normal speed
+        x += v * dt;
+      }
+      if (half > 0) { while (x > 0) x -= half; while (x < -half) x += half; }
+      track.style.transform = "translate3d(" + x.toFixed(2) + "px,0,0)";
+      requestAnimationFrame(frame);
+    }
+    requestAnimationFrame(frame);
+
+    marquee.addEventListener("pointerdown", (e) => {
+      if (e.pointerType === "mouse" && e.button !== 0) return;
+      dragging = true; moved = 0; lastX = e.clientX; lastT = performance.now(); v = 0;
+    });
+    window.addEventListener("pointermove", (e) => {
+      if (!dragging) return;
+      const now = performance.now(), dx = e.clientX - lastX, dt = Math.max(0.001, (now - lastT) / 1000);
+      x += dx; moved += Math.abs(dx);
+      v = v * 0.5 + (dx / dt) * 0.5;                    // follow the finger's speed
+      lastX = e.clientX; lastT = now;
+    });
+    const end = () => { if (!dragging) return; dragging = false; v = Math.max(-2500, Math.min(2500, v)); };
+    window.addEventListener("pointerup", end);
+    window.addEventListener("pointercancel", end);
+    // a drag shouldn't count as a tap on a link / screenshot
+    marquee.addEventListener("click", (e) => { if (moved > 8) { e.preventDefault(); e.stopPropagation(); } }, true);
+    marquee.addEventListener("dragstart", (e) => e.preventDefault());
+    if (matchMedia("(hover: hover)").matches) {
+      marquee.addEventListener("mouseenter", () => { hover = true; });
+      marquee.addEventListener("mouseleave", () => { hover = false; });
+    }
+    if ("IntersectionObserver" in window) new IntersectionObserver((en) => { visible = en[0].isIntersecting; }).observe(marquee);
   });
 }
 
