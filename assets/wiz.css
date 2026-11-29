@@ -374,6 +374,17 @@
   .success-box p.sub { color: var(--muted); font-size: 14px; margin: 0 0 18px; }
   .success-box a.download-btn { display: block; background: var(--teal-grad); color: #04130F; padding: 12px 20px; border-radius: 10px; text-decoration: none; font-weight: 700; margin: 10px 0; }
   .success-box .close-note { margin-top: 14px; font-size: 12.5px; color: var(--muted); line-height: 1.5; }
+  .review-box { margin: 16px 0 4px; padding: 14px; border: 1px solid var(--line-2); border-radius: 14px; background: rgba(255,255,255,0.03); text-align: center; }
+  .review-box .rv-title { font-weight: 700; font-size: 15.5px; }
+  .review-box .rv-sub { color: var(--muted); font-size: 12.5px; margin: 4px 0 8px; line-height: 1.45; }
+  .review-box .rv-stars { display: flex; justify-content: center; gap: 4px; }
+  .review-box .rv-stars button { background: none; border: 0; font-size: 32px; line-height: 1; color: #3a4350; cursor: pointer; padding: 4px; min-width: 44px; min-height: 44px; }
+  .review-box .rv-stars button.on { color: #F5C451; }
+  .review-box textarea, .review-box input:not([type]) { display: block; width: 100%; box-sizing: border-box; margin-top: 10px; background: var(--bg); color: var(--text); border: 1px solid var(--line-2); border-radius: 10px; padding: 10px 12px; font: inherit; font-size: 16px; }
+  .review-box .rv-ok { display: flex; gap: 8px; align-items: center; justify-content: center; font-size: 13px; color: var(--muted); margin-top: 10px; }
+  .review-box .rv-send { margin-top: 10px; width: 100%; background: var(--teal-grad); color: #04130F; border: 0; border-radius: 10px; padding: 11px; font-weight: 700; font-size: 15px; cursor: pointer; }
+  .review-box .rv-send:disabled { opacity: .6; }
+  .review-box .rv-msg { font-size: 12.5px; color: var(--muted); margin: 6px 0 0; min-height: 1em; }
   .success-box button.dismiss { margin-top: 14px; background: none; border: 1px solid var(--line-2); color: var(--muted); padding: 8px 20px; border-radius: 8px; cursor: pointer; }
 
   /* ---------- Scroll reveal ---------- */

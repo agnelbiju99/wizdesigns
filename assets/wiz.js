@@ -172,7 +172,7 @@ function startCheckout(btn) {
             }
 
             setStatus("");
-            showDownloadLink(result.productName, result.files, response.razorpay_payment_id, productId);
+            showDownloadLink(result.productName, result.files, response.razorpay_payment_id, productId, response);
           } catch (err) {
             setStatus(
               "Payment succeeded but we couldn't fetch your download link automatically. " +
@@ -275,7 +275,7 @@ if (mainBuyBtn && new URLSearchParams(location.search).get("buy") === "1") {
   window.addEventListener("load", () => setTimeout(() => mainBuyBtn.click(), 600));
 }
 
-function showDownloadLink(productName, files, paymentId, productId) {
+function showDownloadLink(productName, files, paymentId, productId, payment) {
   document.getElementById("success-product-name").textContent = productName + " is ready!";
 
   const container = document.getElementById("success-download-links");
@@ -308,11 +308,74 @@ function showDownloadLink(productName, files, paymentId, productId) {
     if (typeof fbq === "function") fbq("trackCustom", "OfferShown", { content_name: "Planner buyer bundle offer" });
   }
 
+  if (payment) addReviewBox(productName, payment);
+
   document.getElementById("success-overlay").classList.add("open");
 
   if (files.length === 1) {
     window.open(files[0].url, "_blank", "noopener");
   }
+}
+
+// ---------- Review box on the thank-you screen ----------
+// Stars + a short review, saved by /api/review onto the buyer's own Razorpay payment (verified purchases only).
+// The buyer chooses whether it may be shown on the website; you pick which ones to use.
+function addReviewBox(productName, payment) {
+  const old = document.getElementById("review-box");
+  if (old) old.remove();
+  const short = productName.split(" + ")[0];
+  const box = document.createElement("div");
+  box.className = "review-box";
+  box.id = "review-box";
+  box.innerHTML =
+    '<div class="rv-title">How do you like the ' + short.replace(/[<>&]/g, "") + '?</div>' +
+    '<p class="rv-sub">Try it first, then leave a quick rating. It helps other buyers.</p>' +
+    '<div class="rv-stars" role="radiogroup" aria-label="Your rating">' +
+    [1, 2, 3, 4, 5].map((n) => '<button type="button" role="radio" aria-checked="false" aria-label="' + n + ' star' + (n > 1 ? "s" : "") + '" data-n="' + n + '">★</button>').join("") +
+    "</div>" +
+    '<div class="rv-more" hidden>' +
+    '<textarea id="rv-text" maxlength="250" rows="3" placeholder="What did you like? What could be better?"></textarea>' +
+    '<input id="rv-name" maxlength="60" placeholder="Your first name and place (optional), e.g. Anu, Kochi" />' +
+    '<label class="rv-ok"><input type="checkbox" id="rv-ok" /> You can show my review on the website</label>' +
+    '<button type="button" class="rv-send">Send review</button>' +
+    '<p class="rv-msg" role="status"></p>' +
+    "</div>";
+  document.querySelector("#success-overlay .success-box").insertBefore(box, document.querySelector("#success-overlay .close-note").nextSibling);
+
+  let stars = 0;
+  const btns = box.querySelectorAll(".rv-stars button");
+  btns.forEach((b) => b.addEventListener("click", () => {
+    stars = +b.dataset.n;
+    btns.forEach((x) => { const on = +x.dataset.n <= stars; x.classList.toggle("on", on); x.setAttribute("aria-checked", String(+x.dataset.n === stars)); });
+    box.querySelector(".rv-more").hidden = false;
+  }));
+
+  const send = box.querySelector(".rv-send"), msg = box.querySelector(".rv-msg");
+  send.addEventListener("click", async () => {
+    if (!stars) { msg.textContent = "Tap the stars first."; return; }
+    send.disabled = true; msg.textContent = "Sending…";
+    try {
+      const r = await fetch("/api/review", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          razorpay_payment_id: payment.razorpay_payment_id,
+          razorpay_order_id: payment.razorpay_order_id,
+          razorpay_signature: payment.razorpay_signature,
+          rating: stars,
+          text: document.getElementById("rv-text").value,
+          name: document.getElementById("rv-name").value,
+          ok: document.getElementById("rv-ok").checked,
+        }),
+      });
+      if (!r.ok) throw new Error("save failed");
+      box.innerHTML = '<div class="rv-title">Thank you! 🙏</div><p class="rv-sub">Your review was sent to Agnel.</p>';
+      if (typeof fbq === "function") fbq("trackCustom", "ReviewSent", { value: stars });
+    } catch (e) {
+      send.disabled = false;
+      msg.textContent = "Couldn't send it. Please try again in a minute.";
+    }
+  });
 }
 
 function closeSuccessModal() {
