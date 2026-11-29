@@ -1,0 +1,61 @@
+// Emails a buyer their download links from your Gmail (not a route: the file name starts with "_").
+// Needs two Vercel environment variables:
+//   GMAIL_USER          your Gmail address, e.g. wizdesigns@gmail.com
+//   GMAIL_APP_PASSWORD  a Gmail "app password" (16 letters), from myaccount.google.com/apppasswords
+// While they're missing, nothing is sent and the site works as before.
+import nodemailer from "nodemailer";
+
+const SITE = "https://wizdesigns.vercel.app";
+const WHATSAPP = "918301070364";
+
+export const mailReady = () => !!(process.env.GMAIL_USER && process.env.GMAIL_APP_PASSWORD);
+
+export function validEmail(e) {
+  return typeof e === "string" && e.length <= 120 && /^[^\s@<>"',;]+@[^\s@<>"',;]+\.[a-z]{2,}$/i.test(e) && !/@razorpay\.com$/i.test(e);
+}
+
+const esc = (s) => String(s || "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+const abs = (u) => (u.startsWith("/") ? SITE + u : u);
+
+let transport = null;
+function mailer() {
+  if (!transport) {
+    transport = nodemailer.createTransport({
+      service: "gmail",
+      auth: { user: process.env.GMAIL_USER, pass: String(process.env.GMAIL_APP_PASSWORD).replace(/\s+/g, "") },
+    });
+  }
+  return transport;
+}
+
+export async function sendFilesEmail({ to, productName, files, paymentId }) {
+  if (!mailReady()) return { sent: false, reason: "not-configured" };
+  if (!validEmail(to)) return { sent: false, reason: "bad-email" };
+  const buttons = files.map((f) =>
+    `<tr><td style="padding:6px 0"><a href="${esc(abs(f.url))}" style="display:block;background:#00C9A7;color:#04130F;text-decoration:none;font-weight:700;font-size:16px;padding:14px 18px;border-radius:10px;text-align:center">${esc(f.label)}</a></td></tr>`).join("");
+  const list = files.map((f) => `${f.label}: ${abs(f.url)}`).join("\n");
+  const help = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent("Hi! I need help with my order " + paymentId)}`;
+  const html = `<!doctype html><html><body style="margin:0;background:#f4f2ec;font-family:Arial,Helvetica,sans-serif;color:#1b2b24">
+<table width="100%" cellpadding="0" cellspacing="0" style="background:#f4f2ec;padding:24px 12px"><tr><td align="center">
+<table width="100%" cellpadding="0" cellspacing="0" style="max-width:520px;background:#ffffff;border-radius:16px;padding:28px 24px">
+<tr><td style="font-size:14px;font-weight:700;color:#0B1513;letter-spacing:.5px">WIZ DESIGNS</td></tr>
+<tr><td style="padding:14px 0 6px;font-size:22px;font-weight:700">Your ${esc(productName)} is ready</td></tr>
+<tr><td style="font-size:15px;line-height:1.6;color:#44524b;padding-bottom:12px">Thank you for your order. Tap a button below to open your files. Keep this email: the links work any time, on any phone.</td></tr>
+${buttons}
+<tr><td style="font-size:14px;line-height:1.6;color:#44524b;padding-top:16px"><b>Tip:</b> open the app link in Chrome or Safari, then tap <b>Add to Home screen</b> so it opens like an app.</td></tr>
+<tr><td style="font-size:13px;line-height:1.6;color:#7a857f;padding-top:18px;border-top:1px solid #eee;margin-top:18px">Order ID: ${esc(paymentId)}<br/>Need help? <a href="${help}" style="color:#00A88C">Message us on WhatsApp</a> or reply to this email.<br/><a href="${SITE}" style="color:#00A88C">wizdesigns.vercel.app</a></td></tr>
+</table></td></tr></table></body></html>`;
+  const text = `Your ${productName} is ready.\n\nOpen your files:\n${list}\n\nTip: open the app link in Chrome or Safari, then tap Add to Home screen.\n\nOrder ID: ${paymentId}\nNeed help? WhatsApp: ${help}\n${SITE}`;
+  await mailer().sendMail({
+    from: `"Wiz Designs" <${process.env.GMAIL_USER}>`,
+    to,
+    replyTo: process.env.GMAIL_USER,
+    subject: `Your ${productName}: download links`,
+    text,
+    html,
+  });
+  return { sent: true };
+}
+
+// "ab***@gmail.com" for showing on screen
+export const maskEmail = (e) => String(e || "").replace(/^(.{2})[^@]*(@.*)$/, (m, a, b) => a + "***" + b);

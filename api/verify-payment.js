@@ -1,5 +1,6 @@
 import crypto from "crypto";
 import Razorpay from "razorpay";
+import { sendFilesEmail, validEmail, maskEmail, mailReady } from "./_mail.js";
 
 const ZERO_TO_TRADER = "https://drive.google.com/file/d/1WUH-JyctTKCeYb7d5OA5NIgyymOKeBHJ/view?usp=sharing";
 const SCREENER_GUIDE = "https://drive.google.com/file/d/1bCGHwBVjoOmcaCyIO5xd6bthgoT_7KH6/view?usp=sharing";
@@ -52,7 +53,7 @@ const WEDDING_FILES = [
   { label: "Download the wedding planner + guide (Drive)", url: WEDDING_PLANNER },
 ];
 
-const PRODUCT_NAMES = {
+export const PRODUCT_NAMES = {
   "zero-to-trader": "From Zero to Trader",
   "screener-guide": "NSE Stock Screener Guide",
   "chart-setups-bible": "Chart Setups Bible",
@@ -130,7 +131,7 @@ const BUNDLE_FILES = [
   { label: "Price Action Strategies", url: PRICE_ACTION_STRATEGIES },
 ];
 
-const PRODUCT_FILES = {
+export const PRODUCT_FILES = {
   "zero-to-trader": [{ label: "From Zero to Trader", url: ZERO_TO_TRADER }],
   "screener-guide": [{ label: "NSE Stock Screener Guide", url: SCREENER_GUIDE }],
   "chart-setups-bible": [{ label: "Chart Setups Bible", url: CHART_SETUPS_BIBLE }],
@@ -362,13 +363,34 @@ const PRODUCT_FILES = {
   ],
 };
 
-function driveDirectDownloadUrl(shareUrl) {
+export function driveDirectDownloadUrl(shareUrl) {
   if (shareUrl.includes("/drive/folders/")) {
     return shareUrl;
   }
   const match = shareUrl.match(/\/d\/([^/]+)/);
   const fileId = match ? match[1] : null;
   return fileId ? `https://drive.google.com/uc?export=download&id=${fileId}` : shareUrl;
+}
+
+export const filesFor = (productId) => (PRODUCT_FILES[productId] || []).map((f) => ({ label: f.label, url: driveDirectDownloadUrl(f.url) }));
+
+// Email the buyer their files and note it on the Razorpay payment (emailed_at / emailed_to), so the webhook
+// backup and "Email me again" know what happened. force = send even if it was sent before.
+export async function deliverByEmail(instance, paymentId, { force = false, to = null } = {}) {
+  if (!mailReady()) return { sent: false, reason: "not-configured" };
+  const p = await instance.payments.fetch(paymentId);
+  if (!["captured", "authorized"].includes(p.status)) return { sent: false, reason: "not-paid" };
+  const notes = { ...(p.notes || {}) };
+  const productId = notes.product;
+  if (!productId || !PRODUCT_FILES[productId]) return { sent: false, reason: "unknown-product" };
+  if (!force && notes.emailed_at) return { sent: false, reason: "already", to: notes.emailed_to };
+  const email = [to, notes.email, p.email].find((e) => validEmail(e));
+  if (!email) return { sent: false, reason: "no-email" };
+  await sendFilesEmail({ to: email, productName: PRODUCT_NAMES[productId], files: filesFor(productId), paymentId });
+  notes.emailed_at = new Date().toISOString().slice(0, 16).replace("T", " ") + " UTC";
+  notes.emailed_to = email.slice(0, 120);
+  try { await instance.payments.edit(paymentId, { notes }); } catch (e) { console.error("Could not note the email on the payment:", e && (e.error || e.message)); }
+  return { sent: true, to: email };
 }
 
 export default async function handler(req, res) {
@@ -411,9 +433,22 @@ export default async function handler(req, res) {
       url: driveDirectDownloadUrl(f.url),
     }));
 
+    // Email the files too (from your Gmail), so the buyer has them even after closing this page.
+    let email = { sent: false };
+    // (at most 7 seconds, so a slow Gmail never holds up the download screen; the webhook backup sends it then)
+    try {
+      email = await Promise.race([
+        deliverByEmail(instance, razorpay_payment_id),
+        new Promise((r) => setTimeout(() => r({ sent: false, reason: "slow" }), 7000)),
+      ]);
+    } catch (e) { console.error("Email failed:", e && (e.message || e)); email = { sent: false, reason: "error" }; }
+
     return res.status(200).json({
       productName: PRODUCT_NAMES[productId],
       files,
+      emailed: !!email.sent || email.reason === "already",
+      emailedTo: email.to ? maskEmail(email.to) : null,
+      emailReady: mailReady(),
     });
   } catch (err) {
     console.error("Order fetch failed:", err);

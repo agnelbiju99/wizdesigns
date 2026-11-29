@@ -1,5 +1,6 @@
 import Razorpay from "razorpay";
 import { findCoupon } from "./_coupons.js";
+import { validEmail } from "./_mail.js";
 
 const PRODUCTS = {
   "zero-to-trader": { name: "From Zero to Trader", amount: 28900 },
@@ -120,7 +121,7 @@ export default async function handler(req, res) {
     return res.status(405).json({ error: "Method not allowed" });
   }
 
-  const { productId, offerPaymentId, coupon } = req.body || {};
+  const { productId, offerPaymentId, coupon, email } = req.body || {};
   const product = PRODUCTS[productId];
 
   if (!product) {
@@ -143,6 +144,9 @@ export default async function handler(req, res) {
 
   const notes = { product: productId };
   if (cp) notes.coupon = cp.code;
+  // where to email the files after payment (asked on the site before checkout)
+  const em = String(email || "").trim().toLowerCase();
+  if (validEmail(em)) notes.email = em;
   if (productId === "combo-all-4-offer") {
     try {
       const p = await instance.payments.fetch(String(offerPaymentId || ""));

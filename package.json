@@ -4,6 +4,7 @@
   "private": true,
   "description": "Wiz Designs — trading guides & tools store",
   "dependencies": {
-    "razorpay": "^2.9.4"
+    "razorpay": "^2.9.4",
+    "nodemailer": "^6.9.16"
   }
 }

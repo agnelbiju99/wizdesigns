@@ -1,12 +1,14 @@
-// Razorpay webhook — kept as a background record of payments, purely for
-// your own logging/backup. Not used for delivery anymore (that now
-// happens instantly on-page via /api/verify-payment). Safe to leave
-// connected in Razorpay's dashboard as-is.
+// Razorpay webhook (payment.captured). Logs every payment, and is the backup for emailing the files:
+// the thank-you page normally emails them straight away (/api/verify-payment); if the buyer closed the page
+// before that, this sends them a few seconds later. Each payment is emailed once (noted on the payment).
 
 import crypto from "crypto";
+import Razorpay from "razorpay";
+import { deliverByEmail } from "./verify-payment.js";
 
 export const config = {
   api: { bodyParser: false },
+  maxDuration: 30,
 };
 
 function readRawBody(req) {
@@ -43,6 +45,15 @@ export default async function handler(req, res) {
     console.log(
       `Payment captured: ${payment.id}, order ${payment.order_id}, product ${payment.notes?.product}, amount ₹${payment.amount / 100}`
     );
+    // give the thank-you page a head start, then email only if it hasn't
+    await new Promise((r) => setTimeout(r, 12000));
+    try {
+      const instance = new Razorpay({ key_id: process.env.RAZORPAY_KEY_ID, key_secret: process.env.RAZORPAY_KEY_SECRET });
+      const r = await deliverByEmail(instance, payment.id);
+      console.log(`Email for ${payment.id}: ${r.sent ? "sent" : r.reason}`);
+    } catch (e) {
+      console.error("Webhook email failed:", e && (e.error || e.message || e));
+    }
   }
 
   return res.status(200).json({ status: "logged" });

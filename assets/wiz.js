@@ -125,6 +125,8 @@ function startCheckout(btn) {
     return;
   }
 
+  askEmail().then((email) => {
+  if (!email) return;   // closed the email box
   btn.disabled = true;
   const originalText = btn.textContent;
   btn.textContent = "Opening checkout...";
@@ -133,7 +135,7 @@ function startCheckout(btn) {
   fetch("/api/create-order", {
     method: "POST",
     headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ productId, offerPaymentId: btn.dataset.offer || undefined, coupon: btn.dataset.coupon || undefined }),
+    body: JSON.stringify({ productId, email, offerPaymentId: btn.dataset.offer || undefined, coupon: btn.dataset.coupon || undefined }),
   })
     .then((orderRes) => {
       if (!orderRes.ok) throw new Error("Could not start checkout. Please try again.");
@@ -176,7 +178,7 @@ function startCheckout(btn) {
             }
 
             setStatus("");
-            showDownloadLink(result.productName, result.files, response.razorpay_payment_id, productId, response);
+            showDownloadLink(result.productName, result.files, response.razorpay_payment_id, productId, response, result);
           } catch (err) {
             setStatus(
               "Payment succeeded but we couldn't fetch your download link automatically. " +
@@ -194,6 +196,7 @@ function startCheckout(btn) {
             showCheckoutHelp(btn);
           },
         },
+        prefill: { email },
         theme: { color: "#00C9A7" },
       };
 
@@ -213,6 +216,7 @@ function startCheckout(btn) {
       btn.disabled = false;
       btn.textContent = originalText;
     });
+  });
 }
 
 document.querySelectorAll("button[data-product]").forEach((btn) => {
@@ -279,7 +283,7 @@ if (mainBuyBtn && new URLSearchParams(location.search).get("buy") === "1") {
   window.addEventListener("load", () => setTimeout(() => mainBuyBtn.click(), 600));
 }
 
-function showDownloadLink(productName, files, paymentId, productId, payment) {
+function showDownloadLink(productName, files, paymentId, productId, payment, result) {
   document.getElementById("success-product-name").textContent = productName + " is ready!";
 
   const container = document.getElementById("success-download-links");
@@ -292,7 +296,7 @@ function showDownloadLink(productName, files, paymentId, productId, payment) {
 
   const successWa = document.getElementById("success-wa");
   if (WHATSAPP_NUMBER && successWa) {
-    successWa.href = waLink("Hi! I just bought " + productName + ". Payment ID: " + paymentId + ". Please send me the files here too.");
+    successWa.href = waLink("Hi! I bought " + productName + " (payment ID " + paymentId + ") and need help with my order.");
   }
 
   // Thank-you offer for planner buyers: the bundle at ₹974 for 48 hours (checked on the server).
@@ -312,6 +316,7 @@ function showDownloadLink(productName, files, paymentId, productId, payment) {
     if (typeof fbq === "function") fbq("trackCustom", "OfferShown", { content_name: "Planner buyer bundle offer" });
   }
 
+  if (payment) addMailBox(payment, result || {});
   if (payment) addReviewBox(productName, payment);
 
   document.getElementById("success-overlay").classList.add("open");
@@ -335,7 +340,7 @@ function addReviewBox(productName, payment) {
     '<div class="rv-title">How do you like the ' + short.replace(/[<>&]/g, "") + '?</div>' +
     '<p class="rv-sub">Try it first, then leave a quick rating. It helps other buyers.</p>' +
     '<div class="rv-stars" role="radiogroup" aria-label="Your rating">' +
-    [1, 2, 3, 4, 5].map((n) => '<button type="button" role="radio" aria-checked="false" aria-label="' + n + ' star' + (n > 1 ? "s" : "") + '" data-n="' + n + '"></button>').join("") +
+    [1, 2, 3, 4, 5].map((n) => '<button type="button" role="radio" aria-checked="false" aria-label="' + n + ' star' + (n > 1 ? "s" : "") + '" data-n="' + n + '">★</button>').join("") +
     "</div>" +
     '<div class="rv-more" hidden>' +
     '<textarea id="rv-text" maxlength="250" rows="3" placeholder="What did you like? What could be better?"></textarea>' +
@@ -380,6 +385,85 @@ function addReviewBox(productName, payment) {
       msg.textContent = "Couldn't send it. Please try again in a minute.";
     }
   });
+}
+
+// ---------- Ask for the buyer's email before checkout ----------
+// The files are emailed after payment, so we ask once (remembered on this phone) and fill it into Razorpay.
+const EMAIL_RE = /^[^\s@<>"',;]+@[^\s@<>"',;]+\.[a-z]{2,}$/i;
+function askEmail() {
+  return new Promise((resolve) => {
+    let saved = "";
+    try { saved = localStorage.getItem("wizEmail") || ""; } catch (e) {}
+    let ov = document.getElementById("email-sheet");
+    if (!ov) {
+      ov = document.createElement("div");
+      ov.id = "email-sheet"; ov.className = "email-sheet";
+      ov.innerHTML =
+        '<form class="es-box" novalidate role="dialog" aria-modal="true" aria-labelledby="es-title">' +
+        '<button type="button" class="es-x" aria-label="Close">&times;</button>' +
+        '<h3 id="es-title">Where should we send your files?</h3>' +
+        '<p class="es-sub">We email your download links right after payment, so you never lose them.</p>' +
+        '<input type="email" id="es-email" name="email" autocomplete="email" inputmode="email" placeholder="you@gmail.com" required />' +
+        '<p class="es-err" role="alert"></p>' +
+        '<button type="submit" class="es-go">Continue to payment</button>' +
+        '<p class="es-note">Only used to send your files. No spam.</p>' +
+        "</form>";
+      document.body.appendChild(ov);
+    }
+    const form = ov.querySelector("form"), input = ov.querySelector("#es-email"), err = ov.querySelector(".es-err");
+    input.value = saved; err.textContent = "";
+    const done = (val) => {
+      ov.classList.remove("open"); document.body.classList.remove("modal-open");
+      form.onsubmit = null; ov.onclick = null; ov.querySelector(".es-x").onclick = null;
+      resolve(val);
+    };
+    form.onsubmit = (e) => {
+      e.preventDefault();
+      const v = input.value.trim().toLowerCase();
+      if (!EMAIL_RE.test(v)) { err.textContent = "Please type a full email, like name@gmail.com"; input.focus(); return; }
+      try { localStorage.setItem("wizEmail", v); } catch (x) {}
+      done(v);
+    };
+    ov.querySelector(".es-x").onclick = () => done(null);
+    ov.onclick = (e) => { if (e.target === ov) done(null); };
+    ov.classList.add("open"); document.body.classList.add("modal-open");
+    setTimeout(() => { if (!saved) input.focus(); }, 250);
+  });
+}
+
+// ---------- Thank-you screen: "We've emailed your files" + Email me again ----------
+function addMailBox(payment, result) {
+  const box = document.getElementById("success-mail");
+  if (!box) return;
+  if (!result.emailReady) { box.hidden = true; return; }
+  const dl = document.getElementById("success-download-links");
+  if (dl && dl.nextElementSibling !== box) dl.after(box);   // right under the download buttons
+  box.hidden = false;
+  const render = (msg, sentTo) => {
+    box.innerHTML =
+      (sentTo ? '<p class="sm-ok">Sent to <b></b>. Check your inbox (and Spam).</p>' : '<p class="sm-ok">' + msg + "</p>") +
+      '<div class="sm-row"><button type="button" class="sm-again">Email me again</button><button type="button" class="sm-other">Use a different email</button></div>' +
+      '<form class="sm-form" hidden><input type="email" autocomplete="email" inputmode="email" placeholder="you@gmail.com" /><button type="submit">Send</button></form>' +
+      '<p class="sm-msg" role="status"></p>';
+    if (sentTo) box.querySelector(".sm-ok b").textContent = sentTo;
+    const msg2 = box.querySelector(".sm-msg"), form = box.querySelector(".sm-form");
+    const send = async (email) => {
+      msg2.textContent = "Sending…";
+      try {
+        const r = await fetch("/api/resend-files", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ razorpay_payment_id: payment.razorpay_payment_id, razorpay_order_id: payment.razorpay_order_id, razorpay_signature: payment.razorpay_signature, email: email || undefined }) });
+        const j = await r.json().catch(() => ({}));
+        if (!r.ok) { msg2.textContent = j.error || "Couldn't send it. Please try again."; return; }
+        if (email) { try { localStorage.setItem("wizEmail", email); } catch (e) {} }
+        render("", j.to);
+        box.querySelector(".sm-msg").textContent = "Sent again.";
+      } catch (e) { msg2.textContent = "Couldn't send it. Please check your connection."; }
+    };
+    box.querySelector(".sm-again").onclick = () => send(null);
+    box.querySelector(".sm-other").onclick = () => { form.hidden = false; form.querySelector("input").focus(); };
+    form.onsubmit = (e) => { e.preventDefault(); const v = form.querySelector("input").value.trim().toLowerCase(); if (!EMAIL_RE.test(v)) { msg2.textContent = "Please type a full email, like name@gmail.com"; return; } send(v); };
+  };
+  if (result.emailed && result.emailedTo) render("", result.emailedTo);
+  else render("We'll also email your files. Tap below if it hasn't arrived in a minute.", null);
 }
 
 function closeSuccessModal() {
