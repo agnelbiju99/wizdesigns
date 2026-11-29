@@ -758,9 +758,10 @@ body.home .gcard .g-actions .btn-outline .icon { color: var(--gold); }
 
 /* ---------- Homepage: sections as slides ---------- */
 .sec-slider { margin: 8px -16px 0; }
-.sec-track { display: flex; align-items: flex-start; overflow-x: auto; overflow-y: hidden; scroll-snap-type: x mandatory; scrollbar-width: none; -webkit-overflow-scrolling: touch; transition: height .3s ease; }
+.sec-track { position: relative; overflow: hidden; touch-action: pan-y; transition: height .3s ease; }
+.sec-rail { display: flex; align-items: flex-start; will-change: transform; }
 .sec-track::-webkit-scrollbar { display: none; }
-.sec-panel { flex: 0 0 calc(100% - 34px); min-width: 0; scroll-snap-align: start; scroll-snap-stop: always; padding: 0 16px 8px; box-sizing: border-box; }
+.sec-panel { flex: 0 0 100%; min-width: 0; padding: 0 16px 8px; box-sizing: border-box; }
 body.home .sec-panel section.home-cat { margin-top: 18px; }
 body.home .sec-panel section.home-cat::before { display: none; }
 .sec-panel .feature, .sec-panel .stats { margin-top: 18px; }

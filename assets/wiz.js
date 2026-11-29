@@ -747,91 +747,144 @@ const NEW_RELEASES = [
 })();
 
 // ---------- Homepage: sections as slides ----------
-// Best sellers, New, Packs, Money, Students, Career, Family & life and Trading sit side by side. Swipe left/right
-// to move between them, or tap a chip in the sticky menu. The slider takes the height of the slide on screen.
+// Best sellers, New, Packs, Money, Students, Career, Family & life and Trading sit side by side. A swipe moves
+// exactly one section (however fast the flick), the slide snaps cleanly into place, and the page jumps to the
+// top of the new section so you start at its first product. Chips, arrows, dots and "Next" do the same.
+// Vertical scrolling works as normal: a swipe only counts once the finger clearly moves sideways.
 // window.WIZ_SHOW_SECTION(el) jumps to the slide that holds el (used by /?product= links).
 (function () {
   const track = document.getElementById("sec-track");
   if (!track) return;
   const panels = Array.from(track.children);
+  const rail = document.createElement("div");
+  rail.className = "sec-rail";
+  panels.forEach((p) => rail.appendChild(p));
+  track.appendChild(rail);
   const chips = Array.from(document.querySelectorAll(".cat-nav a[data-sec]"));
   const dots = document.getElementById("sec-dots");
   dots.innerHTML = panels.map(() => "<i></i>").join("");
-  let active = -1;
-  const fit = () => { const p = panels[Math.max(0, active)]; if (p) track.style.height = p.offsetHeight + "px"; };
-  function setActive(i) {
-    if (i === active) return;
-    active = i;
-    chips.forEach((c) => c.classList.toggle("on", c.dataset.sec === panels[i].dataset.sec));
-    Array.from(dots.children).forEach((d, k) => d.classList.toggle("on", k === i));
-    const nm = document.getElementById("sh-name"), ct = document.getElementById("sh-count");
-    if (nm) { nm.textContent = panels[i].getAttribute("aria-label").replace("&amp;", "&"); ct.textContent = (i + 1) + " / " + panels.length; }
-    const pv = document.getElementById("sh-prev"), nx = document.getElementById("sh-next");
-    if (pv) { pv.disabled = i === 0; nx.disabled = i === panels.length - 1; }
+  const nm = document.getElementById("sh-name"), ct = document.getElementById("sh-count");
+  const pv = document.getElementById("sh-prev"), nx = document.getElementById("sh-next");
+  const nav = document.querySelector(".cat-nav"), hint = document.getElementById("sec-hint");
+  let active = 0;
+
+  const W = () => track.clientWidth;
+  const fit = () => { track.style.height = panels[active].offsetHeight + "px"; };
+  const place = (px, animate) => {
+    rail.style.transition = animate ? "transform .38s cubic-bezier(.22,.8,.24,1)" : "none";
+    rail.style.transform = "translate3d(" + px + "px,0,0)";
+  };
+  function ui() {
+    chips.forEach((c) => c.classList.toggle("on", c.dataset.sec === panels[active].dataset.sec));
+    Array.from(dots.children).forEach((d, k) => d.classList.toggle("on", k === active));
     const chip = chips.find((c) => c.classList.contains("on"));
     if (chip) chip.parentNode.scrollTo({ left: chip.offsetLeft - 60, behavior: "smooth" });
-    fit();
+    if (nm) { nm.textContent = panels[active].getAttribute("aria-label").replace("&amp;", "&"); ct.textContent = (active + 1) + " / " + panels.length; }
+    if (pv) { pv.disabled = active === 0; nx.disabled = active === panels.length - 1; }
+    panels.forEach((p, k) => p.setAttribute("aria-hidden", String(k !== active)));
   }
-  function go(i, scrollPage) {
+  // bring the top of the slides into view (first product of the section)
+  function toTop(force) {
+    const offset = (nav ? nav.offsetHeight : 0) + (hint ? hint.offsetHeight : 0) + 10;
+    const y = track.getBoundingClientRect().top + window.scrollY - offset;
+    if (force || window.scrollY > y + 4) window.scrollTo({ top: Math.max(0, y), behavior: "smooth" });
+  }
+  function go(i, opts) {
+    opts = opts || {};
     i = Math.max(0, Math.min(panels.length - 1, i));
-    track.scrollTo({ left: panels[i].offsetLeft - track.offsetLeft, behavior: "smooth" });
-    setActive(i);
-    if (scrollPage) {
-      const nav = document.querySelector(".cat-nav");
-      const y = track.getBoundingClientRect().top + window.scrollY - (nav ? nav.offsetHeight : 0) - 8;
-      if (window.scrollY > y || window.scrollY < y - window.innerHeight / 2) window.scrollTo({ top: y, behavior: "smooth" });
-    }
+    const changed = i !== active;
+    active = i;
+    place(-i * W(), opts.animate !== false);
+    fit(); ui();
+    if (changed || opts.scroll) toTop(opts.scroll === "force");
   }
-  track.addEventListener("scroll", () => {
-    let i = 0, best = Infinity;
-    panels.forEach((p, k) => { const d = Math.abs(p.offsetLeft - track.offsetLeft - track.scrollLeft); if (d < best) { best = d; i = k; } });
-    if (panels[i]) setActive(i);
-  }, { passive: true });
+
+  // --- swipe handling (touch + mouse) ---
+  let x0 = 0, y0 = 0, t0 = 0, dx = 0, mode = null, lastX = 0, lastT = 0, vx = 0;
+  function start(x, y) { x0 = lastX = x; y0 = y; t0 = lastT = performance.now(); dx = 0; vx = 0; mode = null; }
+  function move(x, y, e) {
+    if (mode === null) {
+      const ax = Math.abs(x - x0), ay = Math.abs(y - y0);
+      if (ax < 8 && ay < 8) return;
+      mode = ax > ay * 1.2 ? "x" : "y";           // decide once: sideways swipe or page scroll
+    }
+    if (mode !== "x") return;
+    if (e && e.cancelable) e.preventDefault();
+    const now = performance.now();
+    vx = (x - lastX) / Math.max(1, now - lastT); lastX = x; lastT = now;
+    dx = x - x0;
+    const edge = (active === 0 && dx > 0) || (active === panels.length - 1 && dx < 0);
+    place(-active * W() + (edge ? dx * 0.3 : dx), false);
+  }
+  function end() {
+    if (mode === "x") {
+      const w = W(), fast = Math.abs(vx) > 0.45 && Math.abs(dx) > 24;
+      let i = active;
+      if (dx < -w * 0.18 || (fast && vx < 0)) i = active + 1;
+      else if (dx > w * 0.18 || (fast && vx > 0)) i = active - 1;
+      go(i);                                          // exactly one step, or back to where it was
+      if (i === active && Math.abs(dx) > 8) suppressClick = true;
+    }
+    mode = null;
+  }
+  let suppressClick = false;
+  track.addEventListener("touchstart", (e) => { if (e.touches.length === 1) start(e.touches[0].clientX, e.touches[0].clientY); }, { passive: true });
+  track.addEventListener("touchmove", (e) => { if (e.touches.length === 1) move(e.touches[0].clientX, e.touches[0].clientY, e); }, { passive: false });
+  track.addEventListener("touchend", end, { passive: true });
+  track.addEventListener("touchcancel", () => { if (mode === "x") go(active); mode = null; }, { passive: true });
+  let mouseDown = false;
+  track.addEventListener("mousedown", (e) => { if (e.button === 0) { mouseDown = true; start(e.clientX, e.clientY); } });
+  window.addEventListener("mousemove", (e) => { if (mouseDown) move(e.clientX, e.clientY, null); });
+  window.addEventListener("mouseup", () => { if (mouseDown) { mouseDown = false; if (mode === "x") suppressClick = true; end(); } });
+  track.addEventListener("click", (e) => { if (suppressClick) { e.preventDefault(); e.stopPropagation(); suppressClick = false; } }, true);
+  track.addEventListener("dragstart", (e) => { if (mode === "x") e.preventDefault(); });
+
+  if (pv) { pv.addEventListener("click", () => go(active - 1)); nx.addEventListener("click", () => go(active + 1)); }
   if ("ResizeObserver" in window) { const ro = new ResizeObserver(fit); panels.forEach((p) => ro.observe(p)); }
-  window.addEventListener("resize", () => { fit(); track.scrollLeft = panels[active].offsetLeft - track.offsetLeft; });
+  window.addEventListener("resize", () => { place(-active * W(), false); fit(); });
+  window.addEventListener("load", fit);
+
   // menu chips and any link to a slide (#best, #packs …) switch slides instead of scrolling down
   document.querySelectorAll('a[href^="#"]').forEach((a) => {
     const id = a.getAttribute("href").slice(1);
     const i = panels.findIndex((p) => p.dataset.sec === id || p.querySelector("#" + CSS.escape(id || "x")));
     if (i < 0 || a.classList.contains("js-choose")) return;
-    a.addEventListener("click", (e) => { e.preventDefault(); go(i, true); });
+    a.addEventListener("click", (e) => { e.preventDefault(); go(i, { scroll: "force" }); });
   });
-  window.WIZ_SHOW_SECTION = (el) => { const i = panels.findIndex((p) => p.contains(el)); if (i >= 0) { track.scrollLeft = panels[i].offsetLeft - track.offsetLeft; setActive(i); } };
+  window.WIZ_SHOW_SECTION = (el) => { const i = panels.findIndex((p) => p.contains(el)); if (i >= 0) { active = i; place(-i * W(), false); fit(); ui(); } };
+
   // a "Next: …" button at the end of every slide, for visitors who don't think to swipe
   panels.forEach((p, i) => {
     const nxt = panels[(i + 1) % panels.length];
     const btn = document.createElement("button");
     btn.type = "button"; btn.className = "sec-next";
-    btn.textContent = i + 1 < panels.length ? "Next: " + nxt.getAttribute("aria-label") + " →" : "Back to " + nxt.getAttribute("aria-label") + " ↺";
-    btn.addEventListener("click", () => go((i + 1) % panels.length, true));
+    btn.textContent = i + 1 < panels.length ? "Next: " + nxt.getAttribute("aria-label").replace("&amp;", "&") + " →" : "Back to " + nxt.getAttribute("aria-label") + " ↺";
+    btn.addEventListener("click", () => go((i + 1) % panels.length, { scroll: "force" }));
     p.appendChild(btn);
   });
-  const pv = document.getElementById("sh-prev"), nx = document.getElementById("sh-next");
-  if (pv) { pv.addEventListener("click", () => go(active - 1, false)); nx.addEventListener("click", () => go(active + 1, false)); }
+
   // one gentle nudge the first time the sections come into view, to show they move sideways
   let nudged = false;
   try { nudged = sessionStorage.getItem("wizNudged") === "1"; } catch (e) {}
   if (!nudged && "IntersectionObserver" in window) {
+    let touched = false;
+    track.addEventListener("touchstart", () => { touched = true; }, { passive: true, once: true });
     const io = new IntersectionObserver((en) => {
       if (!en[0].isIntersecting || nudged || active !== 0) return;
       nudged = true; io.disconnect();
       try { sessionStorage.setItem("wizNudged", "1"); } catch (e) {}
-      let touched = false;
-      ["pointerdown", "touchstart", "wheel"].forEach((ev) => track.addEventListener(ev, () => { touched = true; track.style.scrollSnapType = ""; }, { passive: true, once: true }));
       setTimeout(() => {
-        if (touched) return;
-        track.style.scrollSnapType = "none";
-        track.scrollTo({ left: 90, behavior: "smooth" });
-        setTimeout(() => {
-          if (!touched) track.scrollTo({ left: 0, behavior: "smooth" });
-          setTimeout(() => { track.style.scrollSnapType = ""; }, 500);
-        }, 650);
+        if (touched || active !== 0) return;
+        place(-70, true);
+        setTimeout(() => { if (!touched && active === 0 && mode === null) place(0, true); }, 520);
       }, 600);
     }, { threshold: 0.35 });
     io.observe(track);
   }
-  setActive(0);
-  window.addEventListener("load", fit);
+
+  // scrollIntoView() on a product could scroll the hidden overflow sideways; the rail does the moving
+  track.addEventListener("scroll", () => { if (track.scrollLeft) track.scrollLeft = 0; });
+  place(0, false); fit(); ui();
 })();
 
 // ---------- 3D avatars on reviews ----------
