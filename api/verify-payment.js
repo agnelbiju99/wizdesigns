@@ -36,6 +36,8 @@ const BOARD_EXAM = "/board-exam-app-3ed203953c75.html";
 const COLLEGE_SURVIVAL = "/college-survival-app-31f0de15aa0e.html";
 // Family Docs Tracker: the app itself, hosted on this site at a hard-to-guess address (not linked anywhere, not indexed).
 const FAMILY_DOCS = "/family-docs-app-630307c5d2f9.html";
+// AI Study Prompts: the app itself, hosted on this site at a hard-to-guess address (not linked anywhere, not indexed).
+const STUDY_PROMPTS = "/study-prompts-app-c5f051d6d18b.html";
 const MONEY_PLANNER = "https://drive.google.com/drive/folders/1ZWEOXSbZQ6lVgjLlLZ_xgkUHIBJY1Mh5?usp=sharing";
 // Online versions hosted on this site at hard-to-guess addresses (not linked anywhere).
 // Buyers get "Open … online" first, plus the Drive folder to download a copy.
@@ -115,6 +117,10 @@ const PRODUCT_NAMES = {
   "family-docs-money": "Family Docs Tracker + AI Money Coach Planner",
   "family-docs-yr": "Family Docs Tracker + 2027 Year Reset",
   "family-docs-money-yr": "Family Docs Tracker + AI Money Coach Planner + 2027 Year Reset",
+  "study-prompts": "AI Study Prompts",
+  "study-prompts-att": "AI Study Prompts + Attendance & CGPA Tracker",
+  "study-prompts-detox": "AI Study Prompts + Digital Detox",
+  "study-prompts-att-detox": "AI Study Prompts + Attendance & CGPA Tracker + Digital Detox",
 };
 
 const BUNDLE_FILES = [
@@ -339,6 +345,20 @@ const PRODUCT_FILES = {
     { label: "Open Family Docs Tracker", url: FAMILY_DOCS },
     ...PLANNER_FILES,
     ...YEAR_RESET_FILES,
+  ],
+  "study-prompts": [{ label: "Open AI Study Prompts", url: STUDY_PROMPTS }],
+  "study-prompts-att": [
+    { label: "Open AI Study Prompts", url: STUDY_PROMPTS },
+    { label: "Open Attendance & CGPA Tracker", url: COLLEGE_SURVIVAL },
+  ],
+  "study-prompts-detox": [
+    { label: "Open AI Study Prompts", url: STUDY_PROMPTS },
+    { label: "Open Digital Detox", url: DIGITAL_DETOX },
+  ],
+  "study-prompts-att-detox": [
+    { label: "Open AI Study Prompts", url: STUDY_PROMPTS },
+    { label: "Open Attendance & CGPA Tracker", url: COLLEGE_SURVIVAL },
+    { label: "Open Digital Detox", url: DIGITAL_DETOX },
   ],
 };
 

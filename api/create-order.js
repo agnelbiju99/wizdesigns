@@ -65,6 +65,10 @@ const PRODUCTS = {
   "family-docs-money": { name: "Family Docs Tracker + AI Money Coach Planner", amount: 13600 },
   "family-docs-yr": { name: "Family Docs Tracker + 2027 Year Reset", amount: 12600 },
   "family-docs-money-yr": { name: "Family Docs Tracker + AI Money Coach Planner + 2027 Year Reset", amount: 18400 },
+  "study-prompts": { name: "AI Study Prompts", amount: 7800 },
+  "study-prompts-att": { name: "AI Study Prompts + Attendance & CGPA Tracker", amount: 11700 },
+  "study-prompts-detox": { name: "AI Study Prompts + Digital Detox", amount: 11700 },
+  "study-prompts-att-detox": { name: "AI Study Prompts + Attendance & CGPA Tracker + Digital Detox", amount: 15600 },
   // Thank-you offer for planner buyers: only valid with a recent planner payment (checked below).
   "combo-all-4-offer": { name: "Complete Bundle (Planner buyer offer)", amount: 97400 },
 };

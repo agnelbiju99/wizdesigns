@@ -643,6 +643,7 @@ function makeSwipeable(el, onDismiss) {
 // Shows one newly launched product (never the page you're on) once you've scrolled a bit, when no other
 // pop-up is open. Stays 12 seconds; close with × or a swipe. Once per visit.
 const NEW_RELEASES = [
+  { id: "study-prompts", url: "/study-prompts.html", name: "AI Study Prompts", desc: "Ready prompts that make ChatGPT and Gemini teach and quiz you.", price: "₹78", img: "images/card/asp-cover.jpg" },
   { id: "college-survival", url: "/college-survival.html", name: "Attendance & CGPA Tracker", desc: "How many classes you can still miss, and the SGPA you need.", price: "₹44", img: "images/csd-cover.jpg" },
   { id: "family-docs", url: "/family-docs.html", name: "Family Docs Tracker", desc: "Every family document and renewal date in one app.", price: "₹78", img: "images/fd2-cover.jpg" },
   { id: "board-exam", url: "/board-exam-tracker.html", name: "Board Exam Tracker 2027", desc: "Countdown and study plan for SSLC, Plus Two and CBSE.", price: "₹46", img: "images/board-cover.jpg" },
@@ -709,9 +710,10 @@ const NEW_RELEASES = [
     debt: ["/debt-free-tracker.html", "images/card/dft-cover.jpg", "Debt-Free Tracker", "EMIs, cards, gold loans and chitty in one plan", "₹78"],
     docs: ["/family-docs.html", "images/card/fd2-cover.jpg", "Family Docs Tracker", "Every document and renewal date for the family", "₹78"],
     wedding: ["/wedding-planner.html", "images/card/wedding-cover.jpg", "Wedding Planning Dashboard", "Budget, guests, vendors and sadya in one place", "₹134"],
+    prompts: ["/study-prompts.html", "images/card/asp-cover.jpg", "AI Study Prompts", "Make ChatGPT and Gemini teach you, quiz you and prep you", "₹78"],
     meal: ["/meal-planner.html", "images/card/meal-cover.jpg", "Budget Meal Planner", "A week of cheap home meals inside your budget", "₹44"],
   };
-  const PICKS = { school: ["board", "exam", "detox"], college: ["att", "college", "detox"], work: ["planner", "job", "offer", "debt"], family: ["docs", "planner", "debt", "wedding", "meal"] };
+  const PICKS = { school: ["board", "prompts", "exam", "detox"], college: ["att", "prompts", "college", "detox"], work: ["planner", "job", "offer", "debt"], family: ["docs", "planner", "debt", "wedding", "meal"] };
   const planner = () => (typeof plannerPriceLive === "function" && plannerPriceLive() ? "₹278" : "₹88");
   function step1() {
     picker.hidden = false; out.hidden = true; out.innerHTML = ""; back.hidden = true; title.textContent = "Who is it for?";
@@ -1246,6 +1248,22 @@ setupAddons({
     "money":    { product: "family-docs-money", name: "Family Docs Tracker + AI Money Coach Planner", label: "Get Tracker + Money Planner", short: "Get both" },
     "yr":       { product: "family-docs-yr", name: "Family Docs Tracker + 2027 Year Reset", label: "Get Tracker + Year Reset", short: "Get both" },
     "money+yr": { product: "family-docs-money-yr", name: "Family Docs Tracker + AI Money Coach Planner + 2027 Year Reset", label: "Get all 3", short: "Get all 3" },
+  },
+});
+
+// AI Study Prompts page: Attendance & CGPA Tracker ₹39 and Digital Detox ₹39, only with the prompts.
+setupAddons({
+  source: "study-prompts",
+  basePrice: 78,
+  addons: [
+    { id: "asp-att-addon", key: "att", price: 39, event: "AddAttendanceAddon", imgs: ["images/csd-cover.jpg", "images/csd-p-subjects.jpg", "images/csd-p-laptop.jpg", "images/csd-p-cgpa.jpg", "images/csd-p-malayalam.jpg"] },
+    { id: "asp-detox-addon", key: "detox", price: 39, event: "AddDetoxAddon", imgs: ["images/detox-cover-v2.jpg", "images/detox-p-urge.jpg", "images/detox-p-plan.jpg", "images/detox-p-kerala.jpg", "images/detox-p-wallchart.jpg"] },
+  ],
+  combos: {
+    "":          { product: "study-prompts", name: "AI Study Prompts", label: "Get the prompts", short: "Get the prompts" },
+    "att":       { product: "study-prompts-att", name: "AI Study Prompts + Attendance & CGPA Tracker", label: "Get Prompts + Attendance", short: "Get both" },
+    "detox":     { product: "study-prompts-detox", name: "AI Study Prompts + Digital Detox", label: "Get Prompts + Detox", short: "Get both" },
+    "att+detox": { product: "study-prompts-att-detox", name: "AI Study Prompts + Attendance & CGPA Tracker + Digital Detox", label: "Get all 3", short: "Get all 3" },
   },
 });
 
