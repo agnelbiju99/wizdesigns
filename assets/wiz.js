@@ -528,7 +528,7 @@ if (peekTrack) {
 
   // Don't pop up over the checkout, a zoomed image or the download screen.
   function busy() {
-    return currentRzp || document.querySelector(".lightbox-overlay.open, .success-overlay.open, .checkout-help.open");
+    return currentRzp || document.querySelector(".lightbox-overlay.open, .success-overlay.open, .checkout-help.open, .nr-card.show");
   }
 
   document.getElementById("bt-close").addEventListener("click", () => {
@@ -607,6 +607,86 @@ if (peekTrack) {
       pill.hidden = false;
     })
     .catch(() => {});
+})();
+
+// ---------- Swipe a pop-up sideways to close it ----------
+// Works on the order pop-up and the new-release card: drag it left or right past 70px and it's dismissed
+// (same as tapping ×). A short drag springs back.
+function makeSwipeable(el, onDismiss) {
+  let x0 = null, dx = 0;
+  el.addEventListener("touchstart", (e) => { x0 = e.touches[0].clientX; dx = 0; el.style.transition = "none"; }, { passive: true });
+  el.addEventListener("touchmove", (e) => {
+    if (x0 === null) return;
+    dx = e.touches[0].clientX - x0;
+    el.style.transform = "translateX(" + dx + "px)";
+    el.style.opacity = String(Math.max(0.2, 1 - Math.abs(dx) / 260));
+  }, { passive: true });
+  el.addEventListener("touchend", () => {
+    if (x0 === null) return;
+    x0 = null;
+    el.style.transition = "transform 0.25s ease, opacity 0.25s ease";
+    if (Math.abs(dx) > 70) {
+      el.style.transform = "translateX(" + (dx < 0 ? -120 : 120) + "%)"; el.style.opacity = "0";
+      setTimeout(() => { el.style.transform = ""; el.style.opacity = ""; el.style.transition = ""; onDismiss(); }, 250);
+    } else {
+      el.style.transform = ""; el.style.opacity = "";
+      setTimeout(() => { el.style.transition = ""; }, 260);
+    }
+  });
+}
+(function () {
+  const toast = document.getElementById("buy-toast"), x = document.getElementById("bt-close");
+  if (toast && x) makeSwipeable(toast, () => x.click());
+})();
+
+// ---------- New releases: a small card on product pages ----------
+// Shows one newly launched product (never the page you're on) once you've scrolled a bit, when no other
+// pop-up is open. Stays 12 seconds; close with × or a swipe. Once per visit.
+const NEW_RELEASES = [
+  { id: "college-survival", url: "/college-survival.html", name: "Attendance & CGPA Tracker", desc: "How many classes you can still miss, and the SGPA you need.", price: "₹44", img: "images/csd-cover.jpg" },
+  { id: "family-docs", url: "/family-docs.html", name: "Family Docs Tracker", desc: "Every family document and renewal date in one app.", price: "₹78", img: "images/fd2-cover.jpg" },
+  { id: "board-exam", url: "/board-exam-tracker.html", name: "Board Exam Tracker 2027", desc: "Countdown and study plan for SSLC, Plus Two and CBSE.", price: "₹46", img: "images/board-cover.jpg" },
+];
+(function () {
+  const here = location.pathname.replace(/\/$/, "/index.html");
+  if (here === "/index.html" || !document.getElementById("buy-btn")) return;   // homepage has its own section
+  let seen = 0;
+  try { if (sessionStorage.getItem("wizNrClosed") === "1") return; seen = +sessionStorage.getItem("wizNrCount") || 0; } catch (e) {}
+  const list = NEW_RELEASES.filter((p) => p.url !== here);
+  if (!list.length) return;
+  const item = list[seen % list.length];
+  try { sessionStorage.setItem("wizNrCount", String(seen + 1)); } catch (e) {}
+
+  const card = document.createElement("a");
+  card.className = "nr-card"; card.href = item.url; card.setAttribute("role", "status");
+  card.innerHTML = '<img src="' + item.img + '" alt="" width="64" height="64" loading="lazy" />' +
+    '<span class="nr-body"><span class="nr-tag">🆕 New release</span><span class="nr-name"></span><span class="nr-desc"></span><span class="nr-go">See it · ' + item.price + ' →</span></span>' +
+    '<button type="button" class="nr-x" aria-label="Close">&times;</button>';
+  card.querySelector(".nr-name").textContent = item.name;
+  card.querySelector(".nr-desc").textContent = item.desc;
+  document.body.appendChild(card);
+
+  let shown = false, hideTimer;
+  const close = () => { card.classList.remove("show"); clearTimeout(hideTimer); try { sessionStorage.setItem("wizNrClosed", "1"); } catch (e) {} };
+  card.querySelector(".nr-x").addEventListener("click", (e) => { e.preventDefault(); e.stopPropagation(); close(); });
+  card.addEventListener("click", () => { if (typeof fbq === "function") fbq("trackCustom", "NewReleaseClick", { content_name: item.name }); });
+  makeSwipeable(card, close);
+
+  function free() {
+    return !document.querySelector(".buy-toast.show, .lightbox-overlay.open, .success-overlay.open, .checkout-help.open, .demo-overlay") && !currentRzp;
+  }
+  function tryShow() {
+    if (shown) return;
+    if (!free()) { setTimeout(tryShow, 2500); return; }
+    shown = true;
+    card.classList.add("show");
+    if (typeof fbq === "function") fbq("trackCustom", "NewReleaseShown", { content_name: item.name });
+    hideTimer = setTimeout(() => card.classList.remove("show"), 12000);
+  }
+  // after the visitor has scrolled a third of the page, or 20 seconds in
+  const onScroll = () => { if (window.scrollY > document.body.scrollHeight * 0.33) { window.removeEventListener("scroll", onScroll); tryShow(); } };
+  window.addEventListener("scroll", onScroll, { passive: true });
+  setTimeout(tryShow, 20000);
 })();
 
 // ---------- 3D avatars on reviews ----------

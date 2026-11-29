@@ -104,7 +104,7 @@ src="https://www.facebook.com/tr?id=3457495557772098&ev=PageView&noscript=1"
 </template>
 <div class="page">
   <div class="topbar">
-    <span class="brand"><b>Wiz</b> Designs</span>
+    <a class="brand" href="/" aria-label="Wiz Designs: home"><b>Wiz</b> Designs</a>
     <a class="ig-top" href="https://instagram.com/agnel_biju" target="_blank" rel="noopener"><svg class="icon"><use href="#i-insta"/></svg>@agnel_biju</a>
   </div>
 
@@ -123,7 +123,7 @@ src="https://www.facebook.com/tr?id=3457495557772098&ev=PageView&noscript=1"
 
   <!-- ===== CATEGORY CHIPS (sticky on scroll) ===== -->
   <nav class="cat-nav" aria-label="Categories">
-    <a href="#best">🏆 Best sellers</a><a href="#packs">🎁 Packs</a><a href="#money">💰 Money</a><a href="#students">🎓 Students</a><a href="#career">💼 Career</a><a href="#family">🏠 Family &amp; life</a><a href="#trading">📈 Trading</a>
+    <a href="#best">🏆 Best sellers</a><a href="#new">🆕 New</a><a href="#packs">🎁 Packs</a><a href="#money">💰 Money</a><a href="#students">🎓 Students</a><a href="#career">💼 Career</a><a href="#family">🏠 Family &amp; life</a><a href="#trading">📈 Trading</a>
   </nav>
 
   <div id="status-message"></div>
@@ -154,6 +154,47 @@ src="https://www.facebook.com/tr?id=3457495557772098&ev=PageView&noscript=1"
         <a class="g-img" href="/board-exam-tracker.html"><span class="g-flag hot">🔥 Trending</span><img src="images/board-cover.jpg" alt="Board Exam Tracker 2027" loading="lazy" /></a>
         <div class="g-body">
           <div class="sales-badge" data-sales="board" data-kind="trending" data-noun="students" role="status" hidden></div>
+          <span class="g-meta">Web app · English + മലയാളം</span>
+          <h3>Board Exam Tracker 2027</h3>
+          <p class="g-desc">Countdown to every paper and a day-by-day study plan for Kerala SSLC, Plus Two and CBSE Class 10 and 12.</p>
+          <div class="g-price"><span class="now grad-gold">₹46</span></div>
+          <div class="g-actions"><button class="buy" data-product="board-exam" data-name="Board Exam Tracker 2027" data-amount="4600">Buy ₹46</button><a class="btn-outline" href="/board-exam-tracker.html">See inside <svg class="icon"><use href="#i-right"/></svg></a></div>
+
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="reveal home-cat" id="new">
+    <p class="eyebrow">🆕 New releases</p>
+    <h2>New this week</h2>
+    <p class="sub-note">Just launched. Be one of the first to try them.</p>
+    <div class="guide-grid">
+      <div class="gcard card" data-new="college-survival" data-price-fixed>
+        <a class="g-img" href="/college-survival.html"><span class="g-flag new">🆕 New · 29 Nov</span><img src="images/csd-cover.jpg" alt="Attendance &amp; CGPA Tracker" loading="lazy" /></a>
+        <div class="g-body">
+          <span class="g-meta">Web app · English + മലയാളം</span>
+          <h3>Attendance &amp; CGPA Tracker</h3>
+          <p class="g-desc">How many classes you can still miss in every subject, leave planning, and the SGPA you need for your target CGPA.</p>
+          <div class="g-price"><span class="now grad-gold">₹44</span></div>
+          <div class="g-actions"><button class="buy" data-product="college-survival" data-name="Attendance &amp; CGPA Tracker" data-amount="4400">Buy ₹44</button><a class="btn-outline" href="/college-survival.html">See inside <svg class="icon"><use href="#i-right"/></svg></a></div>
+
+        </div>
+      </div>
+      <div class="gcard card" data-new="family-docs" data-price-fixed>
+        <a class="g-img" href="/family-docs.html"><span class="g-flag new">🆕 New · 29 Nov</span><img src="images/fd2-cover.jpg" alt="Family Docs Tracker" loading="lazy" /></a>
+        <div class="g-body">
+          <span class="g-meta">Web app · English + മലയാളം</span>
+          <h3>Family Docs Tracker</h3>
+          <p class="g-desc">Every family document in one app: when it expires, when to start renewing, what to carry and what it costs.</p>
+          <div class="g-price"><span class="now grad-gold">₹78</span></div>
+          <div class="g-actions"><button class="buy" data-product="family-docs" data-name="Family Docs Tracker" data-amount="7800">Buy ₹78</button><a class="btn-outline" href="/family-docs.html">See inside <svg class="icon"><use href="#i-right"/></svg></a></div>
+
+        </div>
+      </div>
+      <div class="gcard card" data-new="board-exam" data-price-fixed>
+        <a class="g-img" href="/board-exam-tracker.html"><span class="g-flag new">🆕 New · 27 Nov</span><img src="images/board-cover.jpg" alt="Board Exam Tracker 2027" loading="lazy" /></a>
+        <div class="g-body">
           <span class="g-meta">Web app · English + മലയാളം</span>
           <h3>Board Exam Tracker 2027</h3>
           <p class="g-desc">Countdown to every paper and a day-by-day study plan for Kerala SSLC, Plus Two and CBSE Class 10 and 12.</p>
@@ -562,13 +603,6 @@ src="https://www.facebook.com/tr?id=3457495557772098&ev=PageView&noscript=1"
 <nav class="footer-links" aria-label="Policies">
   <a href="/refund-policy.html">Refund &amp; Cancellation</a><a href="/terms.html">Terms</a><a href="/privacy.html">Privacy</a><a href="/disclaimer.html">Disclaimer</a><a href="/contact.html">Contact</a>
 </nav>
-
-<!-- Sticky buy bar: appears once the main Buy button scrolls off screen -->
-<div class="sticky-bar" id="sticky-bar">
-  <div class="sp"><span class="strike">₹986</span><span class="now grad-gold">₹749</span></div>
-  <button class="buy js-buy-proxy">Get All 4 Guides</button>
-  <a class="wa-mini js-wa" href="#" data-msg="Hi! I&#x27;m on the Wiz Designs website and have a question." aria-label="Ask on WhatsApp"><svg class="icon"><use href="#i-chat"/></svg></a>
-</div>
 
 <!-- Recent purchase pop-up: filled from real Razorpay orders by /api/recent-orders -->
 <div class="buy-toast" id="buy-toast" data-product="planner-all" role="status" aria-live="polite">
