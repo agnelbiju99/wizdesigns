@@ -594,6 +594,21 @@ if (peekTrack) {
   });
 })();
 
+// ---------- Homepage: live count of real orders ----------
+(function () {
+  const pill = document.getElementById("orders-pill");
+  if (!pill) return;
+  fetch("/api/recent-orders?product=all&days=365")
+    .then((r) => (r.ok ? r.json() : null))
+    .then((d) => {
+      if (!d || !(d.total >= 50)) return;
+      const n = Math.floor(d.total / 10) * 10;   // rounded down: "320+"
+      document.getElementById("orders-pill-text").textContent = n.toLocaleString("en-IN") + "+ real orders · " + d.last24h + " in the last 24 hours";
+      pill.hidden = false;
+    })
+    .catch(() => {});
+})();
+
 // ---------- 3D avatars on reviews ----------
 (function () {
   const avatarTpl = document.getElementById("avatar-tpl");

@@ -497,7 +497,7 @@ button.alt-buy:disabled { opacity: 0.6; }
 
 .guide-grid { display: grid; grid-template-columns: 1fr; gap: 14px; }
 @media (min-width: 620px) { .guide-grid { grid-template-columns: 1fr 1fr; } }
-.gcard { display: flex; flex-direction: column; overflow: hidden; padding: 0; transition: border-color 0.2s ease, box-shadow 0.2s ease; }
+.gcard { position: relative; display: flex; flex-direction: column; overflow: hidden; padding: 0; transition: border-color 0.2s ease, box-shadow 0.2s ease; }
 .gcard.highlight { border-color: var(--teal); box-shadow: 0 0 0 2px rgba(0,201,167,0.35); }
 .gcard .g-img { display: block; background: var(--bg-2); aspect-ratio: 4 / 3; overflow: hidden; }
 .gcard .g-img img { width: 100%; height: 100%; object-fit: contain; display: block; }
@@ -676,3 +676,19 @@ button.btn-gold:disabled { opacity: 0.6; cursor: not-allowed; }
 .coupon.ok .coupon-msg { color: var(--teal, #00c9a7); font-weight: 600; }
 .coupon-was { opacity: .55; font-size: .7em; margin-right: 4px; }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* ---------- Homepage categories ---------- */
+.cat-nav { position: sticky; top: 0; z-index: 50; display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; margin: 18px -16px 8px; padding: 10px 16px; background: rgba(7,9,13,0.88); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border-bottom: 1px solid var(--line-2); }
+.cat-nav::-webkit-scrollbar { display: none; }
+.cat-nav a { flex: 0 0 auto; padding: 8px 14px; border-radius: 999px; border: 1px solid var(--line-2); background: var(--bg-2); color: var(--text); font-size: 14px; font-weight: 600; text-decoration: none; white-space: nowrap; }
+.cat-nav a:hover, .cat-nav a:focus-visible { border-color: var(--teal); }
+.home-cat { scroll-margin-top: 70px; }
+.gcard .g-img { position: relative; }
+.g-flag { position: absolute; top: 10px; left: 10px; z-index: 2; font-size: 12px; font-weight: 800; letter-spacing: .03em; padding: 4px 10px; border-radius: 999px; box-shadow: 0 6px 16px -6px rgba(0,0,0,.6); }
+.g-flag.gold { color: #1B1405; background: linear-gradient(135deg, #F5D27A, #E0A93B); }
+.g-flag.hot { color: #fff; background: linear-gradient(135deg, #FF7A45, #E0453B); }
+.g-flag.new { color: #04130F; background: var(--teal-grad); }
+.g-flag.pack { color: #1B1405; background: linear-gradient(135deg, #F5D27A, #E0A93B); }
+.gcard.best { border-color: rgba(232,196,106,0.45); }
+.gcard .sales-badge { margin: 0 0 10px; }
+.proof-pill[hidden] { display: none; }

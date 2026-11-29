@@ -110,16 +110,21 @@ src="https://www.facebook.com/tr?id=3457495557772098&ev=PageView&noscript=1"
 
   <!-- ===== HERO ===== -->
   <div class="home-hero">
-    <div class="proof-pill"><span class="dot"></span>100+ bundles sold in the last 2 weeks</div>
-    <h1>Learn how the stock market works, <span class="grad-teal">step by step</span></h1>
-    <p class="subtitle">Clear, beginner-friendly PDF guides — from your very first chart to reading patterns and managing risk.</p>
+    <div class="proof-pill" id="orders-pill" hidden><span class="dot"></span><span id="orders-pill-text"></span></div>
+    <h1>Simple apps for your <span class="grad-teal">money, studies and family</span></h1>
+    <p class="subtitle">Made for Kerala: planners, trackers and guides that work on your phone, in English and മലയാളം. Pay once, keep it forever.</p>
     <div class="chips">
-      <span class="chip"><svg class="icon"><use href="#i-lang"/></svg>Simple English</span>
-      <span class="chip"><svg class="icon"><use href="#i-cap"/></svg>Beginner friendly</span>
-      <span class="chip"><svg class="icon"><use href="#i-zap"/></svg>Instant PDF download</span>
+      <span class="chip"><svg class="icon"><use href="#i-lang"/></svg>English + മലയാളം</span>
+      <span class="chip"><svg class="icon"><use href="#i-phone"/></svg>Made for your phone</span>
+      <span class="chip"><svg class="icon"><use href="#i-zap"/></svg>Instant access</span>
       <span class="chip"><svg class="icon"><use href="#i-lock"/></svg>Pay by UPI</span>
     </div>
   </div>
+
+  <!-- ===== CATEGORY CHIPS (sticky on scroll) ===== -->
+  <nav class="cat-nav" aria-label="Categories">
+    <a href="#best">🏆 Best sellers</a><a href="#packs">🎁 Packs</a><a href="#money">💰 Money</a><a href="#students">🎓 Students</a><a href="#career">💼 Career</a><a href="#family">🏠 Family &amp; life</a><a href="#trading">📈 Trading</a>
+  </nav>
 
   <div id="status-message"></div>
   <!-- ===== Education notice (above the fold, on every product page) ===== -->
@@ -127,6 +132,252 @@ src="https://www.facebook.com/tr?id=3457495557772098&ev=PageView&noscript=1"
     <svg class="icon"><use href="#i-shield"/></svg>
     <p><b>Educational eBooks (PDF) only.</b> No stocks, bonds, derivatives, trading accounts or brokerage services are offered — you can't invest or trade through this site. Not investment advice. The author is an educator, not a SEBI-registered adviser. <a href="/disclaimer.html">Full disclaimer</a></p>
   </div>
+
+  <section class="reveal home-cat" id="best">
+    <p class="eyebrow">Best sellers</p>
+    <h2>What everyone is buying right now</h2>
+    <p class="sub-note">Live counts from real orders.</p>
+    <div class="guide-grid">
+      <div class="gcard card best" data-best="money-planner">
+        <a class="g-img" href="/money-planner.html"><span class="g-flag gold">🏆 Top seller</span><img src="images/planner-cover.jpg" alt="AI Money Coach Planner" loading="lazy" /></a>
+        <div class="g-body">
+          <div class="sales-badge" data-sales="planner-all" data-kind="top" data-noun="planners sold" role="status" hidden></div>
+          <span class="g-meta">HTML app · works offline</span>
+          <h3>AI Money Coach Planner</h3>
+          <p class="g-desc">Budget tracker, savings goals, a 50/30/20 payday split and a built-in Money Coach — on your phone or laptop. ₹1,300+ on Etsy.</p>
+          <div class="g-price"><span class="now grad-gold"><span data-later="₹278">₹88</span></span></div>
+          <div class="g-actions"><button class="buy" data-product="money-planner" data-name="AI Money Coach Planner" data-amount="8800" data-amount-later="27800">Buy <span data-later="₹278">₹88</span></button><a class="btn-outline" href="/money-planner.html">See inside <svg class="icon"><use href="#i-right"/></svg></a></div>
+          
+        </div>
+      </div>
+      <div class="gcard card best" data-best="board-exam" data-price-fixed>
+        <a class="g-img" href="/board-exam-tracker.html"><span class="g-flag hot">🔥 Trending</span><img src="images/board-cover.jpg" alt="Board Exam Tracker 2027" loading="lazy" /></a>
+        <div class="g-body">
+          <div class="sales-badge" data-sales="board" data-kind="trending" data-noun="students" role="status" hidden></div>
+          <span class="g-meta">Web app · English + മലയാളം</span>
+          <h3>Board Exam Tracker 2027</h3>
+          <p class="g-desc">Countdown to every paper and a day-by-day study plan for Kerala SSLC, Plus Two and CBSE Class 10 and 12.</p>
+          <div class="g-price"><span class="now grad-gold">₹46</span></div>
+          <div class="g-actions"><button class="buy" data-product="board-exam" data-name="Board Exam Tracker 2027" data-amount="4600">Buy ₹46</button><a class="btn-outline" href="/board-exam-tracker.html">See inside <svg class="icon"><use href="#i-right"/></svg></a></div>
+
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="reveal home-cat" id="packs">
+    <p class="eyebrow">Save with a pack</p>
+    <h2>Ready-made packs</h2>
+    <div class="guide-grid">
+      <div class="gcard card pack" data-card="board-exam-detox-yr" data-price-fixed>
+        <div class="g-img"><span class="g-flag pack">PACK · SAVE ₹46</span><img src="images/board-cover.jpg" alt="Board Exam Tracker, Digital Detox and 2027 Year Reset" loading="lazy" /></div>
+        <div class="g-body">
+          <span class="g-meta">Board Exam Tracker + Digital Detox + 2027 Year Reset</span>
+          <h3>Exam Pack</h3>
+          <p class="g-desc">For SSLC, Plus Two and CBSE students: the exam countdown and study plan, less phone time, and goals for the new year.</p>
+          <div class="g-price"><span class="now grad-gold">₹133</span></div>
+          <div class="g-actions" style="grid-template-columns:1fr"><button class="buy" data-product="board-exam-detox-yr" data-name="Exam Pack" data-amount="13300">Buy the pack ₹133</button></div>
+        </div>
+      </div>
+      <div class="gcard card pack" data-card="college-survival-detox-job" data-price-fixed>
+        <div class="g-img"><span class="g-flag pack">PACK · SAVE ₹10</span><img src="images/csd-cover.jpg" alt="College Survival Dashboard, Digital Detox and Job Hunt Tracker" loading="lazy" /></div>
+        <div class="g-body">
+          <span class="g-meta">College Survival + Digital Detox + Job Hunt Tracker</span>
+          <h3>College Pack</h3>
+          <p class="g-desc">Attendance, leave and CGPA, less scrolling, and every placement application in one place.</p>
+          <div class="g-price"><span class="now grad-gold">₹122</span></div>
+          <div class="g-actions" style="grid-template-columns:1fr"><button class="buy" data-product="college-survival-detox-job" data-name="College Pack" data-amount="12200">Buy the pack ₹122</button></div>
+        </div>
+      </div>
+      <div class="gcard card pack" data-card="debt-tracker-money" data-price-fixed>
+        <div class="g-img"><span class="g-flag pack">PACK · SAVE <span data-later="₹220">₹30</span></span><img src="images/dft-cover.jpg" alt="Debt-Free Tracker and AI Money Coach Planner" loading="lazy" /></div>
+        <div class="g-body">
+          <span class="g-meta">Debt-Free Tracker + AI Money Coach Planner</span>
+          <h3>Money Pack</h3>
+          <p class="g-desc">Clear your EMIs, cards and gold loans, and plan every rupee with the budget planner and Money Coach.</p>
+          <div class="g-price"><span class="now grad-gold">₹136</span></div>
+          <div class="g-actions" style="grid-template-columns:1fr"><button class="buy" data-product="debt-tracker-money" data-name="Money Pack" data-amount="13600">Buy the pack ₹136</button></div>
+        </div>
+      </div>
+      <div class="gcard card pack" data-card="family-docs-money" data-price-fixed>
+        <div class="g-img"><span class="g-flag pack">PACK · SAVE <span data-later="₹220">₹30</span></span><img src="images/fd2-cover.jpg" alt="Family Docs Tracker and AI Money Coach Planner" loading="lazy" /></div>
+        <div class="g-body">
+          <span class="g-meta">Family Docs Tracker + AI Money Coach Planner</span>
+          <h3>Family Pack</h3>
+          <p class="g-desc">Every family document and renewal date, plus a budget planner for the fees, premiums and bills.</p>
+          <div class="g-price"><span class="now grad-gold">₹136</span></div>
+          <div class="g-actions" style="grid-template-columns:1fr"><button class="buy" data-product="family-docs-money" data-name="Family Pack" data-amount="13600">Buy the pack ₹136</button></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="reveal home-cat" id="money">
+    <p class="eyebrow">💰 Money</p>
+    <h2>Plan your money</h2>
+    <div class="guide-grid">
+      <div class="gcard card" data-card="money-planner">
+        <a class="g-img" href="/money-planner.html"><img src="images/planner-cover.jpg" alt="AI Money Coach Planner" loading="lazy" /></a>
+        <div class="g-body">
+          <span class="g-meta">HTML app · works offline</span>
+          <h3>AI Money Coach Planner</h3>
+          <p class="g-desc">Budget tracker, savings goals, a 50/30/20 payday split and a built-in Money Coach — on your phone or laptop. ₹1,300+ on Etsy.</p>
+          <div class="g-price"><span class="now grad-gold"><span data-later="₹278">₹88</span></span></div>
+          <div class="g-actions"><button class="buy" data-product="money-planner" data-name="AI Money Coach Planner" data-amount="8800" data-amount-later="27800">Buy <span data-later="₹278">₹88</span></button><a class="btn-outline" href="/money-planner.html">See inside <svg class="icon"><use href="#i-right"/></svg></a></div>
+          
+        </div>
+      </div>
+      <div class="gcard card" data-card="debt-tracker" data-price-fixed>
+        <a class="g-img" href="/debt-free-tracker.html"><img src="images/dft-cover.jpg" alt="Debt-Free Tracker" loading="lazy" /></a>
+        <div class="g-body">
+          <span class="g-meta">Web app · English + മലയാളം</span>
+          <h3>Debt-Free Tracker</h3>
+          <p class="g-desc">Every EMI, credit card, gold loan, chitty and Pay Later due in one app, with a due-date calendar and a plan to become debt-free.</p>
+          <div class="g-price"><span class="now grad-gold">₹78</span></div>
+          <div class="g-actions"><button class="buy" data-product="debt-tracker" data-name="Debt-Free Tracker" data-amount="7800">Buy ₹78</button><a class="btn-outline" href="/debt-free-tracker.html">See inside <svg class="icon"><use href="#i-right"/></svg></a></div>
+
+        </div>
+      </div>
+      <div class="gcard card" data-card="meal-planner" data-price-fixed>
+        <a class="g-img" href="/meal-planner.html"><img src="images/meal-cover.jpg" alt="Budget Meal Planner" loading="lazy" /></a>
+        <div class="g-body">
+          <span class="g-meta">Web app · English + മലയാളം</span>
+          <h3>Budget Meal Planner</h3>
+          <p class="g-desc">A week of cheap home meals inside your food budget: cost of every plate in ₹, a grocery list that builds itself, and cost splitting for roommates.</p>
+          <div class="g-price"><span class="now grad-gold">₹44</span></div>
+          <div class="g-actions"><button class="buy" data-product="meal-planner" data-name="Budget Meal Planner" data-amount="4400">Buy ₹44</button><a class="btn-outline" href="/meal-planner.html">See inside <svg class="icon"><use href="#i-right"/></svg></a></div>
+
+        </div>
+      </div>
+      <div class="gcard card" data-card="affirmation-cards" data-price-fixed>
+        <a class="g-img" href="/affirmation-cards.html"><img src="images/cards-cover-v2.jpg" alt="Financial Affirmation Cards" loading="lazy" /></a>
+        <div class="g-body">
+          <span class="g-meta">Printable PDF · 40 cards</span>
+          <h3>Financial Affirmation Cards</h3>
+          <p class="g-desc">40 elegant dark-and-gold money-mindset cards across 5 themes — print, cut and pull one each morning.</p>
+          <div class="g-price"><span class="now grad-gold">₹88</span></div>
+          <div class="g-actions"><button class="buy" data-product="affirmation-cards" data-name="Financial Affirmation Cards" data-amount="8800">Buy ₹88</button><a class="btn-outline" href="/affirmation-cards.html">See inside <svg class="icon"><use href="#i-right"/></svg></a></div>
+          
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="reveal home-cat" id="students">
+    <p class="eyebrow">🎓 Students</p>
+    <h2>For school and college</h2>
+    <div class="guide-grid">
+      <div class="gcard card" data-card="board-exam" data-price-fixed>
+        <a class="g-img" href="/board-exam-tracker.html"><img src="images/board-cover.jpg" alt="Board Exam Tracker 2027" loading="lazy" /></a>
+        <div class="g-body">
+          <span class="g-meta">Web app · English + മലയാളം</span>
+          <h3>Board Exam Tracker 2027</h3>
+          <p class="g-desc">Countdown to every paper and a day-by-day study plan for Kerala SSLC, Plus Two and CBSE Class 10 and 12.</p>
+          <div class="g-price"><span class="now grad-gold">₹46</span></div>
+          <div class="g-actions"><button class="buy" data-product="board-exam" data-name="Board Exam Tracker 2027" data-amount="4600">Buy ₹46</button><a class="btn-outline" href="/board-exam-tracker.html">See inside <svg class="icon"><use href="#i-right"/></svg></a></div>
+
+        </div>
+      </div>
+      <div class="gcard card" data-card="college-survival" data-price-fixed>
+        <a class="g-img" href="/college-survival.html"><span class="g-flag new">🆕 New</span><img src="images/csd-cover.jpg" alt="College Survival Dashboard" loading="lazy" /></a>
+        <div class="g-body">
+          <span class="g-meta">Web app · English + മലയാളം</span>
+          <h3>College Survival Dashboard</h3>
+          <p class="g-desc">How many classes you can still miss in every subject, leave planning, and the SGPA you need for your target CGPA.</p>
+          <div class="g-price"><span class="now grad-gold">₹44</span></div>
+          <div class="g-actions"><button class="buy" data-product="college-survival" data-name="College Survival Dashboard" data-amount="4400">Buy ₹44</button><a class="btn-outline" href="/college-survival.html">See inside <svg class="icon"><use href="#i-right"/></svg></a></div>
+
+        </div>
+      </div>
+      <div class="gcard card" data-card="digital-detox" data-price-fixed>
+        <a class="g-img" href="/digital-detox.html"><img src="images/detox-cover-v2.jpg" alt="Digital Detox 30-Day Challenge" loading="lazy" /></a>
+        <div class="g-body">
+          <span class="g-meta">Web app · English + മലയാളം</span>
+          <h3>Digital Detox 30-Day Challenge</h3>
+          <p class="g-desc">Cut your screen time one small step a day: goals from your own screen-time number, a daily task, and swaps for when you feel like scrolling.</p>
+          <div class="g-price"><span class="now grad-gold">₹44</span></div>
+          <div class="g-actions"><button class="buy" data-product="digital-detox" data-name="Digital Detox 30-Day Challenge" data-amount="4400">Buy ₹44</button><a class="btn-outline" href="/digital-detox.html">See inside <svg class="icon"><use href="#i-right"/></svg></a></div>
+
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="reveal home-cat" id="career">
+    <p class="eyebrow">💼 Career</p>
+    <h2>Get the job, check the offer</h2>
+    <div class="guide-grid">
+      <div class="gcard card" data-card="job-tracker" data-price-fixed>
+        <a class="g-img" href="/job-hunt-tracker.html"><img src="images/jht-cover-v2.jpg" alt="Job Hunt Tracker" loading="lazy" /></a>
+        <div class="g-body">
+          <span class="g-meta">Web app · English + മലയാളം</span>
+          <h3>Job Hunt Tracker</h3>
+          <p class="g-desc">Every job application in one app: who to follow up with each day, ready follow-up messages, interview rounds and which source replies.</p>
+          <div class="g-price"><span class="now grad-gold">₹44</span></div>
+          <div class="g-actions"><button class="buy" data-product="job-tracker" data-name="Job Hunt Tracker" data-amount="4400">Buy ₹44</button><a class="btn-outline" href="/job-hunt-tracker.html">See inside <svg class="icon"><use href="#i-right"/></svg></a></div>
+
+        </div>
+      </div>
+      <div class="gcard card" data-card="offer-check" data-price-fixed>
+        <a class="g-img" href="/offer-check.html"><img src="images/oc-cover-v3.jpg" alt="Offer Check" loading="lazy" /></a>
+        <div class="g-body">
+          <span class="g-meta">Web app · English + മലയാളം</span>
+          <h3>Offer Check</h3>
+          <p class="g-desc">Turn the CTC on your offer letter into your real monthly in-hand salary, and compare up to 3 offers with rent and travel in each city.</p>
+          <div class="g-price"><span class="now grad-gold">₹44</span></div>
+          <div class="g-actions"><button class="buy" data-product="offer-check" data-name="Offer Check" data-amount="4400">Buy ₹44</button><a class="btn-outline" href="/offer-check.html">See inside <svg class="icon"><use href="#i-right"/></svg></a></div>
+
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="reveal home-cat" id="family">
+    <p class="eyebrow">🏠 Family &amp; life</p>
+    <h2>Home, family and the year ahead</h2>
+    <div class="guide-grid">
+      <div class="gcard card" data-card="family-docs" data-price-fixed>
+        <a class="g-img" href="/family-docs.html"><span class="g-flag new">🆕 New</span><img src="images/fd2-cover.jpg" alt="Family Docs Tracker" loading="lazy" /></a>
+        <div class="g-body">
+          <span class="g-meta">Web app · English + മലയാളം</span>
+          <h3>Family Docs Tracker</h3>
+          <p class="g-desc">Every family document in one app: when it expires, when to start renewing, what to carry and what it costs.</p>
+          <div class="g-price"><span class="now grad-gold">₹78</span></div>
+          <div class="g-actions"><button class="buy" data-product="family-docs" data-name="Family Docs Tracker" data-amount="7800">Buy ₹78</button><a class="btn-outline" href="/family-docs.html">See inside <svg class="icon"><use href="#i-right"/></svg></a></div>
+
+        </div>
+      </div>
+      <div class="gcard card" data-card="wedding-planner" data-price-fixed>
+        <a class="g-img" href="/wedding-planner.html"><img src="images/wedding-cover.jpg" alt="Wedding Planning Dashboard" loading="lazy" /></a>
+        <div class="g-body">
+          <span class="g-meta">HTML app · Kerala Wedding mode</span>
+          <h3>Wedding Planning Dashboard</h3>
+          <p class="g-desc">18 modules in one dashboard: budget in lakhs, guest list with RSVP, seating, vendors, muhurtham &amp; functions, sadya planner and more.</p>
+          <div class="g-price"><span class="now grad-gold">₹134</span></div>
+          <div class="g-actions"><button class="buy" data-product="wedding-planner" data-name="Wedding Planning Dashboard" data-amount="13400">Buy ₹134</button><a class="btn-outline" href="/wedding-planner.html">See inside <svg class="icon"><use href="#i-right"/></svg></a></div>
+          
+        </div>
+      </div>
+      <div class="gcard card" data-card="year-reset" data-price-fixed>
+        <a class="g-img" href="/year-reset-2027.html"><img src="images/yr-cover.jpg" alt="2027 Year Reset" loading="lazy" /></a>
+        <div class="g-body">
+          <span class="g-meta">HTML app · English + മലയാളം</span>
+          <h3>2027 Year Reset</h3>
+          <p class="g-desc">Reflect on 2026, pick your word for 2027, set goals with a first small step, build a vision board and track daily habits.</p>
+          <div class="g-price"><span class="now grad-gold">₹89</span></div>
+          <div class="g-actions"><button class="buy" data-product="year-reset" data-name="2027 Year Reset" data-amount="8900">Buy ₹89</button><a class="btn-outline" href="/year-reset-2027.html">See inside <svg class="icon"><use href="#i-right"/></svg></a></div>
+
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== TRADING ===== -->
+  <section class="reveal home-cat" id="trading">
+    <p class="eyebrow">📈 Trading</p>
+    <h2>Learn how the stock market works, step by step</h2>
+    <p class="sub-note">Clear, beginner-friendly PDF guides — from your very first chart to reading patterns and managing risk.</p>
+  </section>
 
   <!-- ===== FEATURED: COMPLETE BUNDLE ===== -->
   <div class="feature reveal" id="buy-box" data-card="combo-all-4">
@@ -255,162 +506,6 @@ src="https://www.facebook.com/tr?id=3457495557772098&ev=PageView&noscript=1"
     </div>
   </section>
 
-  <!-- ===== MONEY TOOLS ===== -->
-  <section class="reveal" id="tools">
-    <p class="eyebrow">Money tools</p>
-    <h2>Plan your money, not just your trades</h2>
-    <div class="guide-grid">
-      <div class="gcard card" data-card="money-planner">
-        <a class="g-img" href="/money-planner.html"><img src="images/planner-cover.jpg" alt="AI Money Coach Planner" loading="lazy" /></a>
-        <div class="g-body">
-          <span class="g-meta">HTML app · works offline</span>
-          <h3>AI Money Coach Planner</h3>
-          <p class="g-desc">Budget tracker, savings goals, a 50/30/20 payday split and a built-in Money Coach — on your phone or laptop. ₹1,300+ on Etsy.</p>
-          <div class="g-price"><span class="now grad-gold"><span data-later="₹278">₹88</span></span></div>
-          <div class="g-actions"><button class="buy" data-product="money-planner" data-name="AI Money Coach Planner" data-amount="8800" data-amount-later="27800">Buy <span data-later="₹278">₹88</span></button><a class="btn-outline" href="/money-planner.html">See inside <svg class="icon"><use href="#i-right"/></svg></a></div>
-          
-        </div>
-      </div>
-      <div class="gcard card" data-card="affirmation-cards" data-price-fixed>
-        <a class="g-img" href="/affirmation-cards.html"><img src="images/cards-cover-v2.jpg" alt="Financial Affirmation Cards" loading="lazy" /></a>
-        <div class="g-body">
-          <span class="g-meta">Printable PDF · 40 cards</span>
-          <h3>Financial Affirmation Cards</h3>
-          <p class="g-desc">40 elegant dark-and-gold money-mindset cards across 5 themes — print, cut and pull one each morning.</p>
-          <div class="g-price"><span class="now grad-gold">₹88</span></div>
-          <div class="g-actions"><button class="buy" data-product="affirmation-cards" data-name="Financial Affirmation Cards" data-amount="8800">Buy ₹88</button><a class="btn-outline" href="/affirmation-cards.html">See inside <svg class="icon"><use href="#i-right"/></svg></a></div>
-          
-        </div>
-      </div>
-      <div class="gcard card" data-card="debt-tracker" data-price-fixed>
-        <a class="g-img" href="/debt-free-tracker.html"><img src="images/dft-cover.jpg" alt="Debt-Free Tracker" loading="lazy" /></a>
-        <div class="g-body">
-          <span class="g-meta">Web app · English + മലയാളം</span>
-          <h3>Debt-Free Tracker</h3>
-          <p class="g-desc">Every EMI, credit card, gold loan, chitty and Pay Later due in one app, with a due-date calendar and a plan to become debt-free.</p>
-          <div class="g-price"><span class="now grad-gold">₹78</span></div>
-          <div class="g-actions"><button class="buy" data-product="debt-tracker" data-name="Debt-Free Tracker" data-amount="7800">Buy ₹78</button><a class="btn-outline" href="/debt-free-tracker.html">See inside <svg class="icon"><use href="#i-right"/></svg></a></div>
-
-        </div>
-      </div>
-      <div class="gcard card" data-card="job-tracker" data-price-fixed>
-        <a class="g-img" href="/job-hunt-tracker.html"><img src="images/jht-cover-v2.jpg" alt="Job Hunt Tracker" loading="lazy" /></a>
-        <div class="g-body">
-          <span class="g-meta">Web app · English + മലയാളം</span>
-          <h3>Job Hunt Tracker</h3>
-          <p class="g-desc">Every job application in one app: who to follow up with each day, ready follow-up messages, interview rounds and which source replies.</p>
-          <div class="g-price"><span class="now grad-gold">₹44</span></div>
-          <div class="g-actions"><button class="buy" data-product="job-tracker" data-name="Job Hunt Tracker" data-amount="4400">Buy ₹44</button><a class="btn-outline" href="/job-hunt-tracker.html">See inside <svg class="icon"><use href="#i-right"/></svg></a></div>
-
-        </div>
-      </div>
-      <div class="gcard card" data-card="offer-check" data-price-fixed>
-        <a class="g-img" href="/offer-check.html"><img src="images/oc-cover-v3.jpg" alt="Offer Check" loading="lazy" /></a>
-        <div class="g-body">
-          <span class="g-meta">Web app · English + മലയാളം</span>
-          <h3>Offer Check</h3>
-          <p class="g-desc">Turn the CTC on your offer letter into your real monthly in-hand salary, and compare up to 3 offers with rent and travel in each city.</p>
-          <div class="g-price"><span class="now grad-gold">₹44</span></div>
-          <div class="g-actions"><button class="buy" data-product="offer-check" data-name="Offer Check" data-amount="4400">Buy ₹44</button><a class="btn-outline" href="/offer-check.html">See inside <svg class="icon"><use href="#i-right"/></svg></a></div>
-
-        </div>
-      </div>
-      <div class="gcard card" data-card="meal-planner" data-price-fixed>
-        <a class="g-img" href="/meal-planner.html"><img src="images/meal-cover.jpg" alt="Budget Meal Planner" loading="lazy" /></a>
-        <div class="g-body">
-          <span class="g-meta">Web app · English + മലയാളം</span>
-          <h3>Budget Meal Planner</h3>
-          <p class="g-desc">A week of cheap home meals inside your food budget: cost of every plate in ₹, a grocery list that builds itself, and cost splitting for roommates.</p>
-          <div class="g-price"><span class="now grad-gold">₹44</span></div>
-          <div class="g-actions"><button class="buy" data-product="meal-planner" data-name="Budget Meal Planner" data-amount="4400">Buy ₹44</button><a class="btn-outline" href="/meal-planner.html">See inside <svg class="icon"><use href="#i-right"/></svg></a></div>
-
-        </div>
-      </div>
-      <div class="gcard card" data-card="digital-detox" data-price-fixed>
-        <a class="g-img" href="/digital-detox.html"><img src="images/detox-cover-v2.jpg" alt="Digital Detox 30-Day Challenge" loading="lazy" /></a>
-        <div class="g-body">
-          <span class="g-meta">Web app · English + മലയാളം</span>
-          <h3>Digital Detox 30-Day Challenge</h3>
-          <p class="g-desc">Cut your screen time one small step a day: goals from your own screen-time number, a daily task, and swaps for when you feel like scrolling.</p>
-          <div class="g-price"><span class="now grad-gold">₹44</span></div>
-          <div class="g-actions"><button class="buy" data-product="digital-detox" data-name="Digital Detox 30-Day Challenge" data-amount="4400">Buy ₹44</button><a class="btn-outline" href="/digital-detox.html">See inside <svg class="icon"><use href="#i-right"/></svg></a></div>
-
-        </div>
-      </div>
-      <div class="gcard card" data-card="board-exam" data-price-fixed>
-        <a class="g-img" href="/board-exam-tracker.html"><img src="images/board-cover.jpg" alt="Board Exam Tracker 2027" loading="lazy" /></a>
-        <div class="g-body">
-          <span class="g-meta">Web app · English + മലയാളം</span>
-          <h3>Board Exam Tracker 2027</h3>
-          <p class="g-desc">Countdown to every paper and a day-by-day study plan for Kerala SSLC, Plus Two and CBSE Class 10 and 12.</p>
-          <div class="g-price"><span class="now grad-gold">₹46</span></div>
-          <div class="g-actions"><button class="buy" data-product="board-exam" data-name="Board Exam Tracker 2027" data-amount="4600">Buy ₹46</button><a class="btn-outline" href="/board-exam-tracker.html">See inside <svg class="icon"><use href="#i-right"/></svg></a></div>
-
-        </div>
-      </div>
-      <div class="gcard card" data-card="college-survival" data-price-fixed>
-        <a class="g-img" href="/college-survival.html"><img src="images/csd-cover.jpg" alt="College Survival Dashboard" loading="lazy" /></a>
-        <div class="g-body">
-          <span class="g-meta">Web app · English + മലയാളം</span>
-          <h3>College Survival Dashboard</h3>
-          <p class="g-desc">How many classes you can still miss in every subject, leave planning, and the SGPA you need for your target CGPA.</p>
-          <div class="g-price"><span class="now grad-gold">₹44</span></div>
-          <div class="g-actions"><button class="buy" data-product="college-survival" data-name="College Survival Dashboard" data-amount="4400">Buy ₹44</button><a class="btn-outline" href="/college-survival.html">See inside <svg class="icon"><use href="#i-right"/></svg></a></div>
-
-        </div>
-      </div>
-      <div class="gcard card" data-card="family-docs" data-price-fixed>
-        <a class="g-img" href="/family-docs.html"><img src="images/fd2-cover.jpg" alt="Family Docs Tracker" loading="lazy" /></a>
-        <div class="g-body">
-          <span class="g-meta">Web app · English + മലയാളം</span>
-          <h3>Family Docs Tracker</h3>
-          <p class="g-desc">Every family document in one app: when it expires, when to start renewing, what to carry and what it costs.</p>
-          <div class="g-price"><span class="now grad-gold">₹78</span></div>
-          <div class="g-actions"><button class="buy" data-product="family-docs" data-name="Family Docs Tracker" data-amount="7800">Buy ₹78</button><a class="btn-outline" href="/family-docs.html">See inside <svg class="icon"><use href="#i-right"/></svg></a></div>
-
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ===== NEW YEAR ===== -->
-  <section class="reveal" id="new-year">
-    <p class="eyebrow">New year planning</p>
-    <h2>Close 2026 well. Start 2027 with a plan.</h2>
-    <div class="guide-grid">
-      <div class="gcard card" data-card="year-reset" data-price-fixed>
-        <a class="g-img" href="/year-reset-2027.html"><img src="images/yr-cover.jpg" alt="2027 Year Reset" loading="lazy" /></a>
-        <div class="g-body">
-          <span class="g-meta">HTML app · English + മലയാളം</span>
-          <h3>2027 Year Reset</h3>
-          <p class="g-desc">Reflect on 2026, pick your word for 2027, set goals with a first small step, build a vision board and track daily habits.</p>
-          <div class="g-price"><span class="now grad-gold">₹89</span></div>
-          <div class="g-actions"><button class="buy" data-product="year-reset" data-name="2027 Year Reset" data-amount="8900">Buy ₹89</button><a class="btn-outline" href="/year-reset-2027.html">See inside <svg class="icon"><use href="#i-right"/></svg></a></div>
-
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ===== WEDDING ===== -->
-  <section class="reveal" id="wedding">
-    <p class="eyebrow">Wedding planning</p>
-    <h2>Plan your Kerala wedding in one place</h2>
-    <div class="guide-grid">
-      <div class="gcard card" data-card="wedding-planner" data-price-fixed>
-        <a class="g-img" href="/wedding-planner.html"><img src="images/wedding-cover.jpg" alt="Wedding Planning Dashboard" loading="lazy" /></a>
-        <div class="g-body">
-          <span class="g-meta">HTML app · Kerala Wedding mode</span>
-          <h3>Wedding Planning Dashboard</h3>
-          <p class="g-desc">18 modules in one dashboard: budget in lakhs, guest list with RSVP, seating, vendors, muhurtham &amp; functions, sadya planner and more.</p>
-          <div class="g-price"><span class="now grad-gold">₹134</span></div>
-          <div class="g-actions"><button class="buy" data-product="wedding-planner" data-name="Wedding Planning Dashboard" data-amount="13400">Buy ₹134</button><a class="btn-outline" href="/wedding-planner.html">See inside <svg class="icon"><use href="#i-right"/></svg></a></div>
-          
-        </div>
-      </div>
-    </div>
-  </section>
-
   <!-- ===== HELP ===== -->
   <section class="reveal">
     <div class="help-card card">
@@ -476,9 +571,9 @@ src="https://www.facebook.com/tr?id=3457495557772098&ev=PageView&noscript=1"
 </div>
 
 <!-- Recent purchase pop-up: filled from real Razorpay orders by /api/recent-orders -->
-<div class="buy-toast" id="buy-toast" data-product="bundle" role="status" aria-live="polite">
+<div class="buy-toast" id="buy-toast" data-product="planner-all" role="status" aria-live="polite">
   <span class="bt-ico"><svg class="icon"><use href="#i-check-circle"/></svg></span>
-  <span><span class="bt-t">Someone bought the Complete Bundle</span><span class="bt-m"><svg class="icon"><use href="#i-shield"/></svg><span id="bt-when"></span>&nbsp;·&nbsp;Verified order</span><span class="bt-c" id="bt-count" hidden></span></span>
+  <span><span class="bt-t">Someone bought the AI Money Coach Planner</span><span class="bt-m"><svg class="icon"><use href="#i-shield"/></svg><span id="bt-when"></span>&nbsp;·&nbsp;Verified order</span><span class="bt-c" id="bt-count" hidden></span></span>
   <button class="bt-x" id="bt-close" aria-label="Close">&times;</button>
 </div>
 

@@ -30,7 +30,7 @@ const PRODUCT_NOTES = {
   // Every order that includes the AI Money Coach Planner: on its own page, as an add-on on any other page
   // (…-money, …-money-yr) or with the bundle (combo-all-4-planner).
   "planner-all": /(^|-)money(-|$)|^combo-all-4-planner$/,
-  // Every paid order on the site.
+  // Every paid order on the site (for the homepage "real orders" line).
   all: /^/,
 };
 const MAX_AGE_DAYS = 30;
