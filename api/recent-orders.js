@@ -27,6 +27,9 @@ const PRODUCT_NOTES = {
   debt: /(^|-)debt(-|$)/,
   // Every Board Exam Tracker order (on its own or with the Digital Detox / Year Reset add-ons).
   board: /^board-exam(-|$)/,
+  // Every order that includes the AI Money Coach Planner: on its own page, as an add-on on any other page
+  // (…-money, …-money-yr) or with the bundle (combo-all-4-planner).
+  "planner-all": /(^|-)money(-|$)|^combo-all-4-planner$/,
   // Every paid order on the site.
   all: /^/,
 };
