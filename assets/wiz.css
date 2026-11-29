@@ -804,3 +804,8 @@ body.home .sec-panel section.home-cat::before { display: none; }
 .choose-x { flex-shrink: 0; width: 40px; height: 40px; border-radius: 50%; border: 1px solid var(--line-2); background: var(--surface); color: var(--text); font-size: 22px; line-height: 1; cursor: pointer; }
 body.modal-open { overflow: hidden; }
 .picker[hidden], .pick-out[hidden] { display: none; }
+
+/* offer price tags until 4 Dec (removed by the price switch) */
+.gcard .g-price .g-off, .title-price .off-tag { font-size: 11px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: #2EE6C4; border: 1px solid rgba(46,230,196,0.5); padding: 3px 8px; border-radius: 999px; align-self: center; }
+.title-price s.pre-strike { color: var(--muted); font-weight: 500; }
+.price-block .strike.pre-strike { color: var(--muted); text-decoration: line-through; font-size: 20px; font-weight: 600; margin-right: 2px; }

@@ -30,13 +30,17 @@ if (newPricesLive()) {
   });
 }
 
-// ---------- Scheduled planner price change: 3 Dec 2026, 12:00 AM IST (₹88 extended by one week, to 2 Dec, on customer request) ----------
-// Elements marked data-later / data-amount-later switch to the new planner price at that moment.
+// ---------- Scheduled price change for the planner and all apps: 5 Dec 2026, 12:00 AM IST ----------
+// Offer prices run until 4 Dec, 11:59 PM IST. Elements marked data-later / data-amount-later switch to the new
+// price at that moment; the countdowns, struck-out "was" prices and "% off" tags (.pre-strike) disappear.
 // The server (api/create-order.js) changes what it charges at the same time.
-const PLANNER_CHANGE_AT = Date.parse("2026-12-02T18:30:00Z");
+const PLANNER_CHANGE_AT = Date.parse("2026-12-04T18:30:00Z");
 const plannerPriceLive = () => Date.now() >= PLANNER_CHANGE_AT;
+// shown prices of the apps after the change (for prices built in this script)
+const APP_LATER = { "₹44": "₹70", "₹46": "₹74", "₹78": "₹125", "₹88": "₹141", "₹89": "₹142", "₹134": "₹214", "₹133": "₹161", "₹122": "₹148" };
+const appPrice = (t) => (plannerPriceLive() && APP_LATER[t] ? APP_LATER[t] : t);
 if (plannerPriceLive()) {
-  document.querySelectorAll(".offer-countdown").forEach((el) => el.remove());
+  document.querySelectorAll(".offer-countdown, .pre-strike").forEach((el) => el.remove());
   document.querySelectorAll("[data-later]").forEach((el) => { el.textContent = el.dataset.later; });
   document.querySelectorAll("[data-amount-later]").forEach((b) => { b.dataset.amount = b.dataset.amountLater; });
 }
@@ -661,7 +665,7 @@ const NEW_RELEASES = [
   const card = document.createElement("a");
   card.className = "nr-card"; card.href = item.url; card.setAttribute("role", "status");
   card.innerHTML = '<img src="' + item.img + '" alt="" width="64" height="64" loading="lazy" />' +
-    '<span class="nr-body"><span class="nr-tag">New release</span><span class="nr-name"></span><span class="nr-desc"></span><span class="nr-go">See it · ' + item.price + ' →</span></span>' +
+    '<span class="nr-body"><span class="nr-tag">New release</span><span class="nr-name"></span><span class="nr-desc"></span><span class="nr-go">See it · ' + appPrice(item.price) + ' →</span></span>' +
     '<button type="button" class="nr-x" aria-label="Close">&times;</button>';
   card.querySelector(".nr-name").textContent = item.name;
   card.querySelector(".nr-desc").textContent = item.desc;
@@ -735,7 +739,7 @@ const NEW_RELEASES = [
     picker.hidden = true; out.hidden = false; back.hidden = false; title.textContent = b.textContent;
     out.innerHTML = PICKS[b.dataset.pick].map((k) => {
       const [u, img, name, why, price] = P[k];
-      return '<a class="pick-item" href="' + u + '"><img src="' + img + '" alt="" loading="lazy" /><span><span class="pi-name">' + name.replace(/&/g, "&amp;") + '</span><span class="pi-why">' + why.replace(/&/g, "&amp;") + '</span></span><span class="pi-price">' + (price || planner()) + "</span></a>";
+      return '<a class="pick-item" href="' + u + '"><img src="' + img + '" alt="" loading="lazy" /><span><span class="pi-name">' + name.replace(/&/g, "&amp;") + '</span><span class="pi-why">' + why.replace(/&/g, "&amp;") + '</span></span><span class="pi-price">' + (price ? appPrice(price) : planner()) + "</span></a>";
     }).join("");
     out.querySelectorAll("a").forEach((a) => a.addEventListener("click", close));   // links to sections on this page
     if (typeof fbq === "function") fbq("trackCustom", "HelpMeChoose", { choice: b.dataset.pick });
@@ -1068,7 +1072,7 @@ function setupAddons(cfg) {
 // Planner page: Debt-Free Tracker ₹48 and 2027 Year Reset ₹48, only with the planner.
 setupAddons({
   source: "money-planner",
-  basePrice: plannerPriceLive() ? 278 : 88,   // planner price: ₹88 until 2 Dec, then ₹278
+  basePrice: plannerPriceLive() ? 278 : 88,   // planner price: ₹88 until 4 Dec, then ₹278
   addons: [
     { id: "debt-addon", key: "debt", price: 48, event: "AddDebtTrackerAddon", imgs: ["images/dft-cover.jpg", "images/dft-m-laptop.jpg", "images/dft-m-plan.jpg", "images/dft-m-cards.jpg", "images/dft-m-malayalam.jpg", "images/dft-m-dark.jpg"] },
     { id: "pl-yr-addon", key: "yr", price: 48, event: "AddYearResetAddon", imgs: ["images/yr-cover.jpg", "images/yr-phone-dashboard.jpg", "images/yr-app-goals.jpg", "images/yr-vision-phone.jpg", "images/yr-habits-phone.jpg", "images/yr-malayalam-phone.jpg"] },
@@ -1084,7 +1088,7 @@ setupAddons({
 // Wedding planner page: AI Money Coach Planner ₹58 and Debt-Free Tracker ₹48, only with the wedding planner.
 setupAddons({
   source: "wedding",
-  basePrice: 134,
+  basePrice: plannerPriceLive() ? 214 : 134,
   addons: [
     { id: "wedding-addon", key: "money", price: 58, event: "AddPlannerAddon", imgs: ["images/planner-cover.jpg", "images/planner-daily.jpg", "images/planner-payday.jpg", "images/planner-goals.jpg", "images/planner-ai-coach.jpg"] },
     { id: "wedding-debt-addon", key: "debt", price: 48, event: "AddDebtTrackerAddon", imgs: ["images/dft-cover.jpg", "images/dft-m-laptop.jpg", "images/dft-m-plan.jpg", "images/dft-m-cards.jpg", "images/dft-m-malayalam.jpg", "images/dft-m-dark.jpg"] },
@@ -1100,7 +1104,7 @@ setupAddons({
 // Year Reset page: AI Money Coach Planner ₹58 and Debt-Free Tracker ₹48, only with the Year Reset.
 setupAddons({
   source: "year-reset",
-  basePrice: 89,
+  basePrice: plannerPriceLive() ? 142 : 89,
   addons: [
     { id: "yr-addon", key: "money", price: 58, event: "AddPlannerAddon", imgs: ["images/planner-cover.jpg", "images/planner-daily.jpg", "images/planner-payday.jpg", "images/planner-goals.jpg", "images/planner-ai-coach.jpg"] },
     { id: "yr-debt-addon", key: "debt", price: 48, event: "AddDebtTrackerAddon", imgs: ["images/dft-cover.jpg", "images/dft-m-laptop.jpg", "images/dft-m-plan.jpg", "images/dft-m-cards.jpg", "images/dft-m-malayalam.jpg", "images/dft-m-dark.jpg"] },
@@ -1116,7 +1120,7 @@ setupAddons({
 // Debt-Free Tracker page: AI Money Coach Planner ₹58 and 2027 Year Reset ₹48, only with the tracker.
 setupAddons({
   source: "debt-tracker",
-  basePrice: 78,
+  basePrice: plannerPriceLive() ? 125 : 78,
   addons: [
     { id: "dft-addon", key: "money", price: 58, event: "AddPlannerAddon", imgs: ["images/planner-cover.jpg", "images/planner-daily.jpg", "images/planner-payday.jpg", "images/planner-goals.jpg", "images/planner-ai-coach.jpg"] },
     { id: "dft-yr-addon", key: "yr", price: 48, event: "AddYearResetAddon", imgs: ["images/yr-cover.jpg", "images/yr-phone-dashboard.jpg", "images/yr-app-goals.jpg", "images/yr-vision-phone.jpg", "images/yr-habits-phone.jpg", "images/yr-malayalam-phone.jpg"] },
@@ -1132,7 +1136,7 @@ setupAddons({
 // Job Hunt Tracker page: AI Money Coach Planner ₹48, 2027 Year Reset ₹48 and Offer Check ₹39, only with the tracker.
 setupAddons({
   source: "job-tracker",
-  basePrice: 44,
+  basePrice: plannerPriceLive() ? 70 : 44,
   addons: [
     { id: "jht-addon", key: "money", price: 48, event: "AddPlannerAddon", imgs: ["images/planner-cover.jpg", "images/planner-daily.jpg", "images/planner-payday.jpg", "images/planner-goals.jpg", "images/planner-ai-coach.jpg"] },
     { id: "jht-yr-addon", key: "yr", price: 48, event: "AddYearResetAddon", imgs: ["images/yr-cover.jpg", "images/yr-phone-dashboard.jpg", "images/yr-app-goals.jpg", "images/yr-vision-phone.jpg", "images/yr-habits-phone.jpg", "images/yr-malayalam-phone.jpg"] },
@@ -1153,7 +1157,7 @@ setupAddons({
 // Offer Check page: Job Hunt Tracker ₹39 and AI Money Coach Planner ₹48, only with Offer Check.
 setupAddons({
   source: "offer-check",
-  basePrice: 44,
+  basePrice: plannerPriceLive() ? 70 : 44,
   addons: [
     { id: "oc-job-addon", key: "job", price: 39, event: "AddJobTrackerAddon", imgs: ["images/jht-cover-v2.jpg", "images/jht-p-interviews.jpg", "images/jht-m-message.jpg", "images/jht-p-flatlay.jpg", "images/jht-p-laptop.jpg"] },
     { id: "oc-money-addon", key: "money", price: 48, event: "AddPlannerAddon", imgs: ["images/planner-cover.jpg", "images/planner-daily.jpg", "images/planner-payday.jpg", "images/planner-goals.jpg", "images/planner-ai-coach.jpg"] },
@@ -1169,7 +1173,7 @@ setupAddons({
 // Budget Meal Planner page: AI Money Coach Planner ₹58 and Debt-Free Tracker ₹48, only with the meal planner.
 setupAddons({
   source: "meal-planner",
-  basePrice: 44,
+  basePrice: plannerPriceLive() ? 70 : 44,
   addons: [
     { id: "meal-money-addon", key: "money", price: 58, event: "AddPlannerAddon", imgs: ["images/planner-cover.jpg", "images/planner-daily.jpg", "images/planner-payday.jpg", "images/planner-goals.jpg", "images/planner-ai-coach.jpg"] },
     { id: "meal-debt-addon", key: "debt", price: 48, event: "AddDebtTrackerAddon", imgs: ["images/dft-cover.jpg", "images/dft-m-laptop.jpg", "images/dft-m-plan.jpg", "images/dft-m-cards.jpg", "images/dft-m-malayalam.jpg", "images/dft-m-dark.jpg"] },
@@ -1185,7 +1189,7 @@ setupAddons({
 // Digital Detox page: 2027 Year Reset ₹48 and AI Money Coach Planner ₹58, only with the challenge.
 setupAddons({
   source: "digital-detox",
-  basePrice: 44,
+  basePrice: plannerPriceLive() ? 70 : 44,
   addons: [
     { id: "detox-yr-addon", key: "yr", price: 48, event: "AddYearResetAddon", imgs: ["images/yr-cover.jpg", "images/yr-phone-dashboard.jpg", "images/yr-app-goals.jpg", "images/yr-vision-phone.jpg", "images/yr-habits-phone.jpg", "images/yr-malayalam-phone.jpg"] },
     { id: "detox-money-addon", key: "money", price: 58, event: "AddPlannerAddon", imgs: ["images/planner-cover.jpg", "images/planner-daily.jpg", "images/planner-payday.jpg", "images/planner-goals.jpg", "images/planner-ai-coach.jpg"] },
@@ -1201,7 +1205,7 @@ setupAddons({
 // Board Exam Tracker page: Digital Detox ₹39 and 2027 Year Reset ₹48, only with the exam tracker.
 setupAddons({
   source: "board-exam",
-  basePrice: 46,
+  basePrice: plannerPriceLive() ? 74 : 46,
   addons: [
     { id: "board-detox-addon", key: "detox", price: 39, event: "AddDetoxAddon", imgs: ["images/detox-cover-v2.jpg", "images/detox-p-urge.jpg", "images/detox-p-plan.jpg", "images/detox-p-kerala.jpg", "images/detox-p-wallchart.jpg"] },
     { id: "board-yr-addon", key: "yr", price: 48, event: "AddYearResetAddon", imgs: ["images/yr-cover.jpg", "images/yr-phone-dashboard.jpg", "images/yr-app-goals.jpg", "images/yr-vision-phone.jpg", "images/yr-habits-phone.jpg", "images/yr-malayalam-phone.jpg"] },
@@ -1217,7 +1221,7 @@ setupAddons({
 // Attendance & CGPA Tracker page: Digital Detox ₹39, Job Hunt Tracker ₹39 and AI Money Coach Planner ₹58, only with the dashboard.
 setupAddons({
   source: "college-survival",
-  basePrice: 44,
+  basePrice: plannerPriceLive() ? 70 : 44,
   addons: [
     { id: "csd-detox-addon", key: "detox", price: 39, event: "AddDetoxAddon", imgs: ["images/detox-cover-v2.jpg", "images/detox-p-urge.jpg", "images/detox-p-plan.jpg", "images/detox-p-kerala.jpg", "images/detox-p-wallchart.jpg"] },
     { id: "csd-job-addon", key: "job", price: 39, event: "AddJobTrackerAddon", imgs: ["images/jht-cover-v2.jpg", "images/jht-p-interviews.jpg", "images/jht-m-message.jpg", "images/jht-p-flatlay.jpg", "images/jht-p-laptop.jpg"] },
@@ -1238,7 +1242,7 @@ setupAddons({
 // Family Docs Tracker page: AI Money Coach Planner ₹58 and 2027 Year Reset ₹48, only with the tracker.
 setupAddons({
   source: "family-docs",
-  basePrice: 78,
+  basePrice: plannerPriceLive() ? 125 : 78,
   addons: [
     { id: "fd-money-addon", key: "money", price: 58, event: "AddPlannerAddon", imgs: ["images/planner-cover.jpg", "images/planner-daily.jpg", "images/planner-payday.jpg", "images/planner-goals.jpg", "images/planner-ai-coach.jpg"] },
     { id: "fd-yr-addon", key: "yr", price: 48, event: "AddYearResetAddon", imgs: ["images/yr-cover.jpg", "images/yr-phone-dashboard.jpg", "images/yr-app-goals.jpg", "images/yr-vision-phone.jpg", "images/yr-habits-phone.jpg", "images/yr-malayalam-phone.jpg"] },
@@ -1254,7 +1258,7 @@ setupAddons({
 // AI Study Prompts page: Attendance & CGPA Tracker ₹39 and Digital Detox ₹39, only with the prompts.
 setupAddons({
   source: "study-prompts",
-  basePrice: 78,
+  basePrice: plannerPriceLive() ? 125 : 78,
   addons: [
     { id: "asp-att-addon", key: "att", price: 39, event: "AddAttendanceAddon", imgs: ["images/csd-cover.jpg", "images/csd-p-subjects.jpg", "images/csd-p-laptop.jpg", "images/csd-p-cgpa.jpg", "images/csd-p-malayalam.jpg"] },
     { id: "asp-detox-addon", key: "detox", price: 39, event: "AddDetoxAddon", imgs: ["images/detox-cover-v2.jpg", "images/detox-p-urge.jpg", "images/detox-p-plan.jpg", "images/detox-p-kerala.jpg", "images/detox-p-wallchart.jpg"] },

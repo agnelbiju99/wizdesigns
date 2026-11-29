@@ -90,9 +90,9 @@ const NEW_AMOUNTS = {
   "combo-all-4-planner": 132800,
 };
 
-// Scheduled planner price change: from 3 Dec 2026, 12:00 AM IST
-// (₹88 extended by one week, to the end of 2 Dec, on customer request).
-const PLANNER_CHANGE_AT = Date.parse("2026-12-02T18:30:00Z");
+// Scheduled price change for the planner and all the apps: offer prices until 4 Dec 2026, 11:59 PM IST;
+// from 5 Dec 2026, 12:00 AM IST the new prices below are charged. (Trading guides and combos are not affected.)
+const PLANNER_CHANGE_AT = Date.parse("2026-12-04T18:30:00Z");
 const PLANNER_NEW_AMOUNTS = {
   "money-planner": 27800,
   "money-planner-cards": 32600,
@@ -100,6 +100,20 @@ const PLANNER_NEW_AMOUNTS = {
   "money-planner-yr": 32600,
   "money-planner-debt-yr": 37400,
 };
+
+// Apps: each product (and every add-on combination that starts with it) goes up by the main product's
+// increase in rupees; add-on prices stay the same. +60%: ₹44→70, ₹46→74, ₹78→125, ₹88→141, ₹89→142, ₹134→214.
+const APP_INCREASE = {
+  "job-tracker": 2600, "offer-check": 2600, "meal-planner": 2600, "digital-detox": 2600, "college-survival": 2600,
+  "board-exam": 2800,
+  "debt-tracker": 4700, "family-docs": 4700, "study-prompts": 4700,
+  "affirmation-cards": 5300, "year-reset": 5300,
+  "wedding-planner": 8000,
+};
+function appIncrease(id) {
+  for (const k in APP_INCREASE) if (id === k || id.startsWith(k + "-")) return APP_INCREASE[k];
+  return 0;
+}
 
 export default async function handler(req, res) {
   if (req.method !== "POST") {
@@ -116,6 +130,7 @@ export default async function handler(req, res) {
   let amount = product.amount;
   if (Date.now() >= PRICE_CHANGE_AT && NEW_AMOUNTS[productId]) amount = NEW_AMOUNTS[productId];
   if (Date.now() >= PLANNER_CHANGE_AT && PLANNER_NEW_AMOUNTS[productId]) amount = PLANNER_NEW_AMOUNTS[productId];
+  if (Date.now() >= PLANNER_CHANGE_AT) amount += appIncrease(productId);
 
   const instance = new Razorpay({
     key_id: process.env.RAZORPAY_KEY_ID,
