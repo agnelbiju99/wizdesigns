@@ -14,6 +14,12 @@ const AFFIRMATION_CARDS = "/financial-affirmation-cards-0517e912d076.pdf";
 const WEDDING_PLANNER = "https://drive.google.com/drive/folders/1eZ2M4a_Y5du5x7OhKDQASVO0HoRLZLxr?usp=drive_link";
 // 2027 Year Reset app: Google Drive folder (share: "Anyone with the link").
 const YEAR_RESET = "https://drive.google.com/drive/folders/1POBtLWwvBAY1VCNHHdNs7m_XtDuDdzUO?usp=drive_link";
+// 2027 Year Reset app, hosted on this site at a hard-to-guess address (not linked anywhere, not indexed).
+const YEAR_RESET_APP = "/year-reset-app-6c6966f58990.html";
+const YEAR_RESET_FILES = [
+  { label: "Open 2027 Year Reset online", url: YEAR_RESET_APP },
+  { label: "2027 Year Reset (Drive)", url: YEAR_RESET },
+];
 // Debt-Free Tracker: the app itself, hosted on this site at a hard-to-guess address (not linked anywhere, not indexed).
 const DEBT_TRACKER = "/debt-free-tracker-app-6c0b6ccc4898.html";
 // Job Hunt Tracker: the app itself, hosted on this site at a hard-to-guess address (not linked anywhere, not indexed).
@@ -137,12 +143,12 @@ const PRODUCT_FILES = {
   ],
   "money-planner-yr": [
     ...PLANNER_FILES,
-    { label: "2027 Year Reset", url: YEAR_RESET },
+    ...YEAR_RESET_FILES,
   ],
   "money-planner-debt-yr": [
     ...PLANNER_FILES,
     { label: "Open Debt-Free Tracker", url: DEBT_TRACKER },
-    { label: "2027 Year Reset", url: YEAR_RESET },
+    ...YEAR_RESET_FILES,
   ],
   "affirmation-cards": [{ label: "Financial Affirmation Cards", url: AFFIRMATION_CARDS }],
   "combo-zero-screener": [
@@ -168,17 +174,17 @@ const PRODUCT_FILES = {
     ...PLANNER_FILES,
     { label: "Open Debt-Free Tracker", url: DEBT_TRACKER },
   ],
-  "year-reset": [{ label: "2027 Year Reset", url: YEAR_RESET }],
+  "year-reset": YEAR_RESET_FILES,
   "year-reset-money": [
-    { label: "2027 Year Reset", url: YEAR_RESET },
+    ...YEAR_RESET_FILES,
     ...PLANNER_FILES,
   ],
   "year-reset-debt": [
-    { label: "2027 Year Reset", url: YEAR_RESET },
+    ...YEAR_RESET_FILES,
     { label: "Open Debt-Free Tracker", url: DEBT_TRACKER },
   ],
   "year-reset-money-debt": [
-    { label: "2027 Year Reset", url: YEAR_RESET },
+    ...YEAR_RESET_FILES,
     ...PLANNER_FILES,
     { label: "Open Debt-Free Tracker", url: DEBT_TRACKER },
   ],
@@ -189,12 +195,12 @@ const PRODUCT_FILES = {
   ],
   "debt-tracker-yr": [
     { label: "Open Debt-Free Tracker", url: DEBT_TRACKER },
-    { label: "2027 Year Reset", url: YEAR_RESET },
+    ...YEAR_RESET_FILES,
   ],
   "debt-tracker-money-yr": [
     { label: "Open Debt-Free Tracker", url: DEBT_TRACKER },
     ...PLANNER_FILES,
-    { label: "2027 Year Reset", url: YEAR_RESET },
+    ...YEAR_RESET_FILES,
   ],
   "job-tracker": [{ label: "Open Job Hunt Tracker", url: JOB_TRACKER }],
   "job-tracker-money": [
@@ -203,12 +209,12 @@ const PRODUCT_FILES = {
   ],
   "job-tracker-yr": [
     { label: "Open Job Hunt Tracker", url: JOB_TRACKER },
-    { label: "2027 Year Reset", url: YEAR_RESET },
+    ...YEAR_RESET_FILES,
   ],
   "job-tracker-money-yr": [
     { label: "Open Job Hunt Tracker", url: JOB_TRACKER },
     ...PLANNER_FILES,
-    { label: "2027 Year Reset", url: YEAR_RESET },
+    ...YEAR_RESET_FILES,
   ],
   "job-tracker-offer": [
     { label: "Open Job Hunt Tracker", url: JOB_TRACKER },
@@ -221,13 +227,13 @@ const PRODUCT_FILES = {
   ],
   "job-tracker-yr-offer": [
     { label: "Open Job Hunt Tracker", url: JOB_TRACKER },
-    { label: "2027 Year Reset", url: YEAR_RESET },
+    ...YEAR_RESET_FILES,
     { label: "Open Offer Check", url: OFFER_CHECK },
   ],
   "job-tracker-money-yr-offer": [
     { label: "Open Job Hunt Tracker", url: JOB_TRACKER },
     ...PLANNER_FILES,
-    { label: "2027 Year Reset", url: YEAR_RESET },
+    ...YEAR_RESET_FILES,
     { label: "Open Offer Check", url: OFFER_CHECK },
   ],
   "offer-check": [{ label: "Open Offer Check", url: OFFER_CHECK }],
@@ -261,7 +267,7 @@ const PRODUCT_FILES = {
   "digital-detox": [{ label: "Open Digital Detox", url: DIGITAL_DETOX }],
   "digital-detox-yr": [
     { label: "Open Digital Detox", url: DIGITAL_DETOX },
-    { label: "2027 Year Reset", url: YEAR_RESET },
+    ...YEAR_RESET_FILES,
   ],
   "digital-detox-money": [
     { label: "Open Digital Detox", url: DIGITAL_DETOX },
@@ -269,7 +275,7 @@ const PRODUCT_FILES = {
   ],
   "digital-detox-yr-money": [
     { label: "Open Digital Detox", url: DIGITAL_DETOX },
-    { label: "2027 Year Reset", url: YEAR_RESET },
+    ...YEAR_RESET_FILES,
     ...PLANNER_FILES,
   ],
   "board-exam": [{ label: "Open Board Exam Tracker", url: BOARD_EXAM }],
@@ -279,12 +285,12 @@ const PRODUCT_FILES = {
   ],
   "board-exam-yr": [
     { label: "Open Board Exam Tracker", url: BOARD_EXAM },
-    { label: "2027 Year Reset", url: YEAR_RESET },
+    ...YEAR_RESET_FILES,
   ],
   "board-exam-detox-yr": [
     { label: "Open Board Exam Tracker", url: BOARD_EXAM },
     { label: "Open Digital Detox", url: DIGITAL_DETOX },
-    { label: "2027 Year Reset", url: YEAR_RESET },
+    ...YEAR_RESET_FILES,
   ],
   "college-survival": [{ label: "Open College Survival Dashboard", url: COLLEGE_SURVIVAL }],
   "college-survival-detox": [
@@ -327,12 +333,12 @@ const PRODUCT_FILES = {
   ],
   "family-docs-yr": [
     { label: "Open Family Docs Tracker", url: FAMILY_DOCS },
-    { label: "2027 Year Reset", url: YEAR_RESET },
+    ...YEAR_RESET_FILES,
   ],
   "family-docs-money-yr": [
     { label: "Open Family Docs Tracker", url: FAMILY_DOCS },
     ...PLANNER_FILES,
-    { label: "2027 Year Reset", url: YEAR_RESET },
+    ...YEAR_RESET_FILES,
   ],
 };
 
