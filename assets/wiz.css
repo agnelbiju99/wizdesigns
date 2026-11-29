@@ -1,8 +1,8 @@
 /* Wiz Designs shared theme — used by the homepage and product pages.
    (combo-all-4.html keeps its own copy of these styles inline.) */
   :root {
-    --bg: #07090D;
-    --bg-2: #0C1017;
+    --bg: #050A09;
+    --bg-2: #0A1311;
     --surface: rgba(255, 255, 255, 0.035);
     --surface-2: rgba(255, 255, 255, 0.06);
     --line: rgba(255, 255, 255, 0.08);
@@ -31,8 +31,8 @@
     margin: 0;
     font-family: var(--font-body);
     background:
-      radial-gradient(900px 500px at 85% -10%, rgba(0, 201, 167, 0.12), transparent 60%),
-      radial-gradient(700px 420px at -10% 8%, rgba(232, 196, 106, 0.08), transparent 60%),
+      radial-gradient(900px 520px at 85% -10%, rgba(0, 201, 167, 0.11), transparent 60%),
+      radial-gradient(760px 460px at -12% 6%, rgba(232, 196, 106, 0.10), transparent 62%),
       var(--bg);
     background-repeat: no-repeat;
     color: var(--text);
@@ -52,7 +52,8 @@
   .back-link { color: var(--muted); text-decoration: none; font-size: 14px; display: inline-flex; gap: 6px; align-items: center; }
   .back-link:hover { color: var(--teal); }
   .brand { font-family: var(--font-display); font-weight: 700; font-size: 14px; letter-spacing: 0.4px; color: var(--text-2); text-decoration: none; }
-  a.brand { padding: 8px 4px; margin: -8px -4px; }
+  a.brand { display: inline-flex; align-items: center; gap: 8px; padding: 6px 4px; margin: -6px -4px; font-size: 15px; color: var(--text); }
+  .logo-mark { width: 28px; height: 28px; flex-shrink: 0; filter: drop-shadow(0 4px 10px rgba(232,196,106,0.18)); }
   .brand b { color: var(--teal); }
 
   /* ---------- Hero ---------- */
@@ -708,3 +709,44 @@ body.sticky-on .nr-card { bottom: 84px; }
 .nr-card .nr-go { font-size: 12.5px; font-weight: 700; color: #F5C451; margin-top: 2px; }
 .nr-card .nr-x { position: absolute; top: 4px; right: 4px; width: 32px; height: 32px; border: 0; background: none; color: var(--muted); font-size: 20px; cursor: pointer; }
 .buy-toast { touch-action: pan-y; }
+
+/* ---------- Premium homepage ---------- */
+.hero2 { text-align: left; padding: 18px 2px 6px; }
+.hero2 .proof-pill { margin: 0 0 18px; }
+.h2-title { font-family: var(--font-display); font-weight: 800; font-size: 38px; line-height: 1.08; letter-spacing: -1px; margin: 0 0 14px; }
+.h2-title em { font-family: var(--font-quote); font-style: italic; font-weight: 500; letter-spacing: -0.5px; background: var(--gold-grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.h2-sub { font-size: 16px; line-height: 1.65; color: var(--text-2); max-width: 520px; margin: 0 0 20px; }
+.h2-cta { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; margin-bottom: 18px; }
+.h2-btn { display: inline-flex; align-items: center; gap: 8px; padding: 14px 22px; border-radius: 14px; background: var(--gold-grad); color: #1B1405; font-weight: 800; font-size: 16px; text-decoration: none; box-shadow: 0 14px 34px -14px rgba(232,196,106,0.6); }
+.h2-link { color: var(--text); font-weight: 600; font-size: 15px; text-decoration: none; border-bottom: 1px solid rgba(232,196,106,0.5); padding-bottom: 2px; }
+.trust-row { list-style: none; display: flex; flex-wrap: wrap; gap: 6px 16px; padding: 0; margin: 0; }
+.trust-row li { font-size: 13px; color: var(--muted); display: inline-flex; align-items: center; gap: 6px; }
+.trust-row li::before { content: ""; width: 5px; height: 5px; border-radius: 50%; background: var(--gold); opacity: .8; }
+.hero-strip { margin: 22px -16px 4px !important; padding: 4px 0 8px; }
+.hero-strip .marquee-track { gap: 12px; }
+.hs-item { flex: 0 0 auto; width: 210px; text-decoration: none; color: var(--text-2); font-size: 12.5px; font-weight: 600; }
+.hs-item img { display: block; width: 210px; height: 158px; object-fit: cover; border-radius: 14px; border: 1px solid var(--line-2); margin-bottom: 7px; box-shadow: 0 16px 34px -18px rgba(0,0,0,0.9); }
+@media (min-width: 700px) { .h2-title { font-size: 54px; } .hs-item, .hs-item img { width: 250px; } .hs-item img { height: 188px; } }
+
+/* sections: more room, thin gold divider */
+body.home section.home-cat { margin-top: 56px; position: relative; }
+body.home section.home-cat::before { content: ""; display: block; height: 1px; margin: 0 0 26px; background: linear-gradient(90deg, rgba(232,196,106,0.55), rgba(232,196,106,0.08) 70%, transparent); }
+body.home section.home-cat h2 { font-size: 25px; }
+
+/* cards: one clear button, "See inside" as a quiet link */
+body.home .gcard { border-color: rgba(255,255,255,0.07); background: linear-gradient(180deg, rgba(255,255,255,0.045), rgba(255,255,255,0.015)); }
+body.home .gcard:hover { border-color: rgba(232,196,106,0.4); }
+body.home .gcard .g-actions { grid-template-columns: 1fr; }
+body.home .gcard .g-actions .btn-outline { order: 2; background: none; border: 0; padding: 4px 0 0; min-height: 0; color: var(--text-2); font-weight: 600; font-size: 13.5px; }
+body.home .gcard .g-actions .btn-outline .icon { color: var(--gold); }
+
+/* help me choose */
+.picker { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.picker button { padding: 14px 12px; border-radius: 14px; border: 1px solid var(--line-2); background: var(--surface); color: var(--text); font: inherit; font-weight: 600; font-size: 14.5px; cursor: pointer; text-align: left; min-height: 56px; }
+.picker button[aria-selected="true"] { border-color: var(--gold); background: rgba(232,196,106,0.10); }
+.pick-out { display: grid; gap: 10px; margin-top: 14px; }
+.pick-item { display: flex; gap: 12px; align-items: center; padding: 10px; border-radius: 14px; border: 1px solid var(--line-2); background: var(--surface); text-decoration: none; color: var(--text); }
+.pick-item img { width: 72px; height: 54px; object-fit: cover; border-radius: 10px; flex-shrink: 0; }
+.pick-item .pi-name { font-weight: 700; font-size: 14.5px; display: block; }
+.pick-item .pi-why { font-size: 12.5px; color: var(--text-2); display: block; line-height: 1.4; }
+.pick-item .pi-price { margin-left: auto; font-family: var(--font-display); font-weight: 800; color: var(--gold); white-space: nowrap; }

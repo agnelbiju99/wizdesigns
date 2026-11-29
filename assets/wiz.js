@@ -689,6 +689,37 @@ const NEW_RELEASES = [
   setTimeout(tryShow, 20000);
 })();
 
+// ---------- Homepage: "Help me choose" ----------
+(function () {
+  const out = document.getElementById("pick-out");
+  if (!out) return;
+  const P = {
+    board: ["/board-exam-tracker.html", "images/card/board-cover.jpg", "Board Exam Tracker 2027", "Countdown + daily study plan for SSLC, Plus Two & CBSE", "₹46"],
+    exam: ["/?product=board-exam-detox-yr#packs", "images/card/board-cover.jpg", "Exam Pack", "Exam Tracker + Digital Detox + Year Reset", "₹133"],
+    detox: ["/digital-detox.html", "images/card/detox-cover-v2.jpg", "Digital Detox Challenge", "Less phone, more focus, one small step a day", "₹44"],
+    att: ["/college-survival.html", "images/card/csd-cover.jpg", "Attendance & CGPA Tracker", "Classes you can still miss, and the SGPA you need", "₹44"],
+    college: ["/?product=college-survival-detox-job#packs", "images/card/csd-cover.jpg", "College Pack", "Attendance & CGPA + Detox + Job Hunt Tracker", "₹122"],
+    job: ["/job-hunt-tracker.html", "images/card/jht-cover-v2.jpg", "Job Hunt Tracker", "Every application, follow-up and interview", "₹44"],
+    offer: ["/offer-check.html", "images/card/oc-cover-v3.jpg", "Offer Check", "Your real in-hand salary from the CTC", "₹44"],
+    planner: ["/money-planner.html", "images/card/planner-cover.jpg", "AI Money Coach Planner", "Our top seller: budget, savings and a Money Coach", null],
+    debt: ["/debt-free-tracker.html", "images/card/dft-cover.jpg", "Debt-Free Tracker", "EMIs, cards, gold loans and chitty in one plan", "₹78"],
+    docs: ["/family-docs.html", "images/card/fd2-cover.jpg", "Family Docs Tracker", "Every document and renewal date for the family", "₹78"],
+    wedding: ["/wedding-planner.html", "images/card/wedding-cover.jpg", "Wedding Planning Dashboard", "Budget, guests, vendors and sadya in one place", "₹134"],
+    meal: ["/meal-planner.html", "images/card/meal-cover.jpg", "Budget Meal Planner", "A week of cheap home meals inside your budget", "₹44"],
+  };
+  const PICKS = { school: ["board", "exam", "detox"], college: ["att", "college", "detox"], work: ["planner", "job", "offer", "debt"], family: ["docs", "planner", "debt", "wedding", "meal"] };
+  const planner = () => (typeof plannerPriceLive === "function" && plannerPriceLive() ? "₹278" : "₹88");
+  const btns = document.querySelectorAll(".picker button");
+  btns.forEach((b) => b.addEventListener("click", () => {
+    btns.forEach((x) => x.setAttribute("aria-selected", String(x === b)));
+    out.innerHTML = PICKS[b.dataset.pick].map((k) => {
+      const [u, img, name, why, price] = P[k];
+      return '<a class="pick-item" href="' + u + '"><img src="' + img + '" alt="" loading="lazy" /><span><span class="pi-name">' + name.replace(/&/g, "&amp;") + '</span><span class="pi-why">' + why.replace(/&/g, "&amp;") + '</span></span><span class="pi-price">' + (price || planner()) + "</span></a>";
+    }).join("");
+    if (typeof fbq === "function") fbq("trackCustom", "HelpMeChoose", { choice: b.dataset.pick });
+  }));
+})();
+
 // ---------- 3D avatars on reviews ----------
 (function () {
   const avatarTpl = document.getElementById("avatar-tpl");
