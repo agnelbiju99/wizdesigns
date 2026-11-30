@@ -8,13 +8,15 @@ import { pageFor, tip, digits, EXCLUDE_PHONES, EXCLUDE_EMAILS } from "./_failed.
 // Only buyers who typed their email before paying; only 20 minutes to 24 hours after the failure; never if
 // they paid afterwards; once per order (noted on the Razorpay order) and once per email per run.
 // Safe to call any time: it only does what hasn't been done yet, and Vercel reuses the result for 5 minutes.
-const MIN_AGE = 20 * 60, MAX_AGE = 24 * 3600, MAX_PER_RUN = 15;
+const MIN_AGE = 20 * 60, MAX_PER_RUN = 25;
 
 export default async function handler(req, res) {
   res.setHeader("Cache-Control", "s-maxage=300");
   if (!mailReady()) return res.status(200).json({ ok: true, sent: 0, note: "Gmail not set up" });
   const instance = new Razorpay({ key_id: process.env.RAZORPAY_KEY_ID, key_secret: process.env.RAZORPAY_KEY_SECRET });
   const now = Math.floor(Date.now() / 1000);
+  // normally the last 24 hours; ?hours=48 reaches back up to 48 hours (used once to catch up)
+  const MAX_AGE = Math.min(48, Math.max(1, parseInt((req.query && req.query.hours) || "24", 10) || 24)) * 3600;
   const items = [];
   try {
     for (let page = 0; page < 10; page++) {
