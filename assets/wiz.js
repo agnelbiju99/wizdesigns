@@ -731,7 +731,7 @@ function makeSwipeable(el, onDismiss) {
 // Shows one newly launched product (never the page you're on) once you've scrolled a bit, when no other
 // pop-up is open. Stays 12 seconds; close with × or a swipe. Once per visit.
 const NEW_RELEASES = [
-  { id: "gym-tracker", url: "/gym-tracker.html", name: "Gym Progress Tracker", desc: "Know what to lift today, log it in seconds, watch your strength grow.", price: "₹84", img: "images/card/gym-cover.jpg" },
+  { id: "gym-tracker", url: "/gym-tracker.html", name: "Gym Progress Tracker", desc: "Know what to lift today, log it in seconds, watch your strength grow.", price: "₹84", img: "images/card/gym2-today.jpg" },
   { id: "study-prompts", url: "/study-prompts.html", name: "AI Study Prompts", desc: "Ready prompts that make ChatGPT and Gemini teach and quiz you.", price: "₹78", img: "images/card/asp-cover.jpg" },
   { id: "college-survival", url: "/college-survival.html", name: "Attendance & CGPA Tracker", desc: "How many classes you can still miss, and the SGPA you need.", price: "₹44", img: "images/csd-cover.jpg" },
   { id: "family-docs", url: "/family-docs.html", name: "Family Docs Tracker", desc: "Every family document and renewal date in one app.", price: "₹78", img: "images/fd2-cover.jpg" },
@@ -800,7 +800,7 @@ const NEW_RELEASES = [
     docs: ["/family-docs.html", "images/card/fd2-cover.jpg", "Family Docs Tracker", "Every document and renewal date for the family", "₹78"],
     wedding: ["/wedding-planner.html", "images/card/wedding-cover.jpg", "Wedding Planning Dashboard", "Budget, guests, vendors and sadya in one place", "₹134"],
     prompts: ["/study-prompts.html", "images/card/asp-cover.jpg", "AI Study Prompts", "Make ChatGPT and Gemini teach you, quiz you and prep you", "₹78"],
-    gym: ["/gym-tracker.html", "images/card/gym-cover.jpg", "Gym Progress Tracker", "What to lift today, every set logged, strength charts", "₹84"],
+    gym: ["/gym-tracker.html", "images/card/gym2-today.jpg", "Gym Progress Tracker", "What to lift today, every set logged, strength charts", "₹84"],
     meal: ["/meal-planner.html", "images/card/meal-cover.jpg", "Budget Meal Planner", "A week of cheap home meals inside your budget", "₹44"],
   };
   const PICKS = { school: ["board", "prompts", "exam", "detox"], college: ["att", "prompts", "college", "gym", "detox"], work: ["planner", "gym", "job", "offer", "debt"], family: ["docs", "planner", "debt", "wedding", "meal"] };
