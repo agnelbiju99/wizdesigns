@@ -1,0 +1,12 @@
+# Every 30 minutes, ask the site to email buyers whose payment failed (see api/failed-sweep.js).
+name: Failed-payment emails
+on:
+  schedule:
+    - cron: "7,37 * * * *"
+  workflow_dispatch:
+jobs:
+  sweep:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - run: curl -sS --max-time 90 "https://wizdesigns.vercel.app/api/failed-sweep?t=$(date +%s)"

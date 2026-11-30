@@ -57,5 +57,25 @@ ${buttons}
   return { sent: true };
 }
 
+// Payment didn't go through: a short, friendly email with the link to try again.
+export async function sendRetryEmail({ to, productName, url, tip }) {
+  if (!mailReady()) return { sent: false, reason: "not-configured" };
+  if (!validEmail(to)) return { sent: false, reason: "bad-email" };
+  const help = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent("Hi! My payment for " + productName + " didn't go through. Can you help?")}`;
+  const html = `<!doctype html><html><body style="margin:0;background:#f4f2ec;font-family:Arial,Helvetica,sans-serif;color:#1b2b24">
+<table width="100%" cellpadding="0" cellspacing="0" style="background:#f4f2ec;padding:24px 12px"><tr><td align="center">
+<table width="100%" cellpadding="0" cellspacing="0" style="max-width:520px;background:#ffffff;border-radius:16px;padding:28px 24px">
+<tr><td style="font-size:14px;font-weight:700;color:#0B1513;letter-spacing:.5px">WIZ DESIGNS</td></tr>
+<tr><td style="padding:14px 0 6px;font-size:21px;font-weight:700">Your payment didn't go through</td></tr>
+<tr><td style="font-size:15px;line-height:1.6;color:#44524b;padding-bottom:14px">You tried to buy the <b>${esc(productName)}</b>, but the payment wasn't completed, so no money was taken. It only takes a minute to try again.</td></tr>
+<tr><td style="padding:4px 0"><a href="${esc(url)}" style="display:block;background:#00C9A7;color:#04130F;text-decoration:none;font-weight:700;font-size:16px;padding:14px 18px;border-radius:10px;text-align:center">Try again</a></td></tr>
+<tr><td style="font-size:14px;line-height:1.6;color:#44524b;padding-top:14px"><b>Tip:</b> ${esc(tip)}</td></tr>
+<tr><td style="font-size:13px;line-height:1.6;color:#7a857f;padding-top:18px">Already bought it? Then you can ignore this email.<br/>Need help? <a href="${help}" style="color:#00A88C">Message us on WhatsApp</a> or reply to this email.</td></tr>
+</table></td></tr></table></body></html>`;
+  const text = `Your payment for ${productName} didn't go through, so no money was taken.\n\nTry again: ${url}\n\nTip: ${tip}\n\nAlready bought it? Ignore this email.\nNeed help? WhatsApp: ${help}`;
+  await mailer().sendMail({ from: `"Wiz Designs" <${process.env.GMAIL_USER}>`, to, replyTo: process.env.GMAIL_USER, subject: `Your ${productName} payment didn't go through`, text, html });
+  return { sent: true };
+}
+
 // "ab***@gmail.com" for showing on screen
 export const maskEmail = (e) => String(e || "").replace(/^(.{2})[^@]*(@.*)$/, (m, a, b) => a + "***" + b);

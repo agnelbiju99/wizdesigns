@@ -1,6 +1,7 @@
 import crypto from "crypto";
 import Razorpay from "razorpay";
 import { PRODUCT_NAMES } from "./verify-payment.js";
+import { pageFor, tip, digits, EXCLUDE_PHONES } from "./_failed.js";
 
 // Your private follow-up list of failed payments, with one-tap WhatsApp messages.
 // Open: https://wizdesigns.vercel.app/api/failed-payments?key=YOUR_KEY            (last 48 hours)
@@ -9,25 +10,17 @@ import { PRODUCT_NAMES } from "./verify-payment.js";
 // One row per phone number; anyone who paid successfully after failing is left out.
 // "Done" ticks are kept on the phone/laptop you tick them on.
 
-const SITE = "https://wizdesigns.vercel.app";
-const EXCLUDE_PHONES = ["8301070364"];           // your own test payments
-const PAGE = {
-  "money-planner": "/money-planner.html", "debt-tracker": "/debt-free-tracker.html", "year-reset": "/year-reset-2027.html",
-  "wedding-planner": "/wedding-planner.html", "job-tracker": "/job-hunt-tracker.html", "offer-check": "/offer-check.html",
-  "meal-planner": "/meal-planner.html", "digital-detox": "/digital-detox.html", "board-exam": "/board-exam-tracker.html",
-  "college-survival": "/college-survival.html", "family-docs": "/family-docs.html", "study-prompts": "/study-prompts.html",
-  "affirmation-cards": "/affirmation-cards.html", "combo-all-4": "/combo-all-4.html", "zero-to-trader": "/zero-to-trader.html",
-  "screener-guide": "/screener-guide.html", "chart-setups-bible": "/chart-setups-bible.html", "price-action-strategies": "/price-action-strategies.html",
-};
-const pageFor = (id) => { for (const k in PAGE) if (id === k || id.startsWith(k + "-")) return SITE + PAGE[k]; return SITE + "/"; };
 const esc = (s) => String(s == null ? "" : s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
-const digits = (s) => String(s || "").replace(/\D/g, "");
+const Tip = (r) => "Tip: " + tip(r).charAt(0).toUpperCase() + tip(r).slice(1);
 
-function tip(reason) {
-  const r = String(reason || "").toLowerCase();
-  if (r.includes("insufficient")) return "Tip: try another UPI app or bank account, or ask Amma/Achan to pay.";
-  if (r.includes("invalid") || r.includes("declined") || r.includes("issuer")) return "Tip: try a different UPI app (GPay/PhonePe) or another bank account.";
-  return "Tip: open the link in Chrome and pay with GPay/PhonePe, and finish the payment in the app within a few minutes.";
+// Three wordings, picked per person, so WhatsApp doesn't see the same text going to many new chats.
+function message(name, amount, reason, url, phone) {
+  const v = [
+    `Hi 👋 Agnel from Wiz Designs.\n\nYour ${name} payment didn't go through. No worries 🙂 It's still just ₹${amount}.\n\n${Tip(reason)}\n\n👉 ${url}\n\nReply here if you need help 🙏`,
+    `Hello! This is Agnel from Wiz Designs 🙂\n\nI noticed your payment for the ${name} (₹${amount}) wasn't completed. No money was taken.\n\n${Tip(reason)}\n\nHere's the link again: ${url}\n\nAny trouble, just reply to this message.`,
+    `Hi, Agnel here (Wiz Designs) 👋\n\nLooks like the ₹${amount} payment for ${name} got stuck. Happens sometimes with UPI!\n\n${Tip(reason)}\n\nTry again here 👉 ${url}\n\nHappy to help if you reply here 🙏`,
+  ];
+  return v[Number(String(phone).slice(-2)) % v.length];
 }
 
 export default async function handler(req, res) {
@@ -64,7 +57,7 @@ export default async function handler(req, res) {
     if (paid[d] && paid[d] >= p.created_at) return;
     const r = rows[d] || (rows[d] = { phone: d, tries: 0, at: 0 });
     r.tries += 1;
-    if (p.created_at > r.at) Object.assign(r, { at: p.created_at, amount: p.amount / 100, product: (p.notes && p.notes.product) || "", reason: p.error_description || p.error_reason || "", email: p.email && !/razorpay\.com$/.test(p.email) ? p.email : (p.notes && p.notes.email) || "" });
+    if (p.created_at > r.at) Object.assign(r, { at: p.created_at, amount: p.amount / 100, product: (p.notes && p.notes.product) || "", reason: p.error_description || p.error_reason || "", emailed: !!(p.notes && p.notes.failed_emailed), email: p.email && !/razorpay\.com$/.test(p.email) ? p.email : (p.notes && p.notes.email) || "" });
   });
   const list = Object.values(rows).sort((a, b) => b.at - a.at);
 
@@ -75,25 +68,31 @@ export default async function handler(req, res) {
 .i{flex:1;min-width:0}.p{font-weight:700;font-size:16px}.d{font-size:13px;color:#b9c2cd;margin-top:2px}.e{color:#ff9a7a;font-size:12.5px;margin-top:2px}
 .b{display:flex;flex-direction:column;gap:6px}.wa{background:#25D366;color:#04130F;text-decoration:none;font-weight:800;padding:10px 14px;border-radius:10px;text-align:center}
 .dn{background:none;border:1px solid #3a4656;color:#e8edf2;border-radius:10px;padding:8px;font:inherit;font-size:13px}
+.ok{color:#3ddc97;font-size:12.5px;margin-top:3px}.m2{color:#8a97a8;font-size:12.5px;margin-top:3px}#rate{border-radius:10px;padding:10px 12px;margin:10px 0;font-size:14px;background:#151b23;border:1px solid #253041}#rate.warn{background:#3a1f12;border-color:#ff8a5c;color:#ffd2bf}
 .top{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}.top a,.top button{color:#e8edf2;border:1px solid #3a4656;border-radius:999px;padding:6px 12px;text-decoration:none;font-size:13px;background:none;font:inherit}</style></head><body>
 <h1>Failed payments · ${list.length} people</h1>
 <p class="m">Last ${hours} hours, newest first. Anyone who paid successfully afterwards is left out. Your own test number is hidden.</p>
+<div id="rate"></div>
 <p class="m" id="upd">Updated ${new Date(Date.now() + 5.5 * 3600 * 1000).toISOString().slice(11, 16)} IST · refreshes by itself every 2 minutes</p>
 <div class="top"><a href="?key=${encodeURIComponent(given)}&hours=24">24 h</a><a href="?key=${encodeURIComponent(given)}&hours=48">48 h</a><a href="?key=${encodeURIComponent(given)}&hours=168">7 days</a><button type="button" id="showdone">Hide done</button><button type="button" id="appmode">Opens: WhatsApp Business</button></div>
 ${list.map((r) => {
     const name = PRODUCT_NAMES[r.product] || "your order";
-    const msg = `Hi 👋 Agnel from Wiz Designs.\n\nYour ${name} payment didn't go through. No worries 🙂 It's still just ₹${r.amount}.\n\n${tip(r.reason)}\n\n👉 ${pageFor(r.product)}\n\nReply here if you need help 🙏`;
+    const msg = message(name, r.amount, r.reason, pageFor(r.product), r.phone);
     const wa = `https://wa.me/91${r.phone}?text=${encodeURIComponent(msg)}`;
     return `<div class="r" data-phone="${r.phone}"><div class="i"><div class="p">+91 ${r.phone.slice(0, 5)} ${r.phone.slice(5)}</div>
 <div class="d">${esc(name)} · ₹${r.amount} · ${ist(r.at)} IST${r.tries > 1 ? ` · ${r.tries} tries` : ""}</div>
-<div class="e">${esc(r.reason || "Failed")}${r.email ? ` · ${esc(r.email)}` : ""}</div></div>
+<div class="e">${esc(r.reason || "Failed")}${r.email ? ` · ${esc(r.email)}` : ""}</div>${r.emailed ? '<div class="ok">✉ Already emailed automatically</div>' : r.email && Date.now() / 1000 - r.at < 24 * 3600 ? '<div class="m2">✉ Will be emailed automatically</div>' : ""}</div>
 <div class="b"><a class="wa" href="${wa}" data-phone="91${r.phone}" data-text="${encodeURIComponent(msg)}" target="_blank" rel="noopener">WhatsApp</a><button type="button" class="dn">✓ Done</button></div></div>`;
   }).join("") || '<p class="m">Nobody to follow up right now.</p>'}
 <script>
 (function(){var K="wizFailedDone",done={};try{done=JSON.parse(localStorage.getItem(K)||"{}")}catch(e){}
 var hide=false;function paint(){document.querySelectorAll(".r").forEach(function(r){var d=!!done[r.dataset.phone];r.classList.toggle("done",d);r.style.display=hide&&d?"none":"";r.querySelector(".dn").textContent=d?"Undo":"✓ Done"})}
 document.querySelectorAll(".r").forEach(function(r){r.querySelector(".dn").onclick=function(){var p=r.dataset.phone;if(done[p])delete done[p];else done[p]=Date.now();try{localStorage.setItem(K,JSON.stringify(done))}catch(e){}paint()};
-r.querySelector(".wa").addEventListener("click",function(){done[r.dataset.phone]=Date.now();try{localStorage.setItem(K,JSON.stringify(done))}catch(e){}setTimeout(paint,500)})});
+r.querySelector(".wa").addEventListener("click",function(e){var n=sentLastHour();if(n>=8&&!confirm("You've started "+n+" new WhatsApp chats in the last hour. WhatsApp may restrict your account if you send more now. Send anyway?")){e.preventDefault();return}
+var t=[];try{t=JSON.parse(localStorage.getItem("wizWaSent")||"[]")}catch(x){}t.push(Date.now());try{localStorage.setItem("wizWaSent",JSON.stringify(t.slice(-50)))}catch(x){}
+done[r.dataset.phone]=Date.now();try{localStorage.setItem(K,JSON.stringify(done))}catch(x){}setTimeout(function(){paint();rate()},500)})});
+function sentLastHour(){var t=[];try{t=JSON.parse(localStorage.getItem("wizWaSent")||"[]")}catch(x){}return t.filter(function(x){return Date.now()-x<3600000}).length}
+function rate(){var n=sentLastHour(),el=document.getElementById("rate");el.className=n>=8?"warn":"";el.textContent=n>=8?"⚠ "+n+" new chats in the last hour. Take a break: WhatsApp restricts accounts that start many chats quickly. Try again in an hour.":"New chats in the last hour: "+n+" of about 8 safe. Spread the rest across the day."}rate();
 try{hide=localStorage.getItem("wizFailedHide")==="1"}catch(e){}
 // which app the WhatsApp buttons open: WhatsApp Business (default) or normal WhatsApp
 var mode="biz";try{mode=localStorage.getItem("wizWaApp")||"biz"}catch(e){}

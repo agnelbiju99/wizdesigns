@@ -1,0 +1,65 @@
+import Razorpay from "razorpay";
+import { PRODUCT_NAMES } from "./verify-payment.js";
+import { sendRetryEmail, validEmail, mailReady } from "./_mail.js";
+import { pageFor, tip, digits, EXCLUDE_PHONES, EXCLUDE_EMAILS } from "./_failed.js";
+
+// Emails buyers whose payment failed: "it didn't go through, here's the link to try again".
+// Runs every 30 minutes (GitHub Actions calls this URL; see .github/workflows/failed-sweep.yml).
+// Only buyers who typed their email before paying; only 20 minutes to 24 hours after the failure; never if
+// they paid afterwards; once per order (noted on the Razorpay order) and once per email per run.
+// Safe to call any time: it only does what hasn't been done yet, and Vercel reuses the result for 5 minutes.
+const MIN_AGE = 20 * 60, MAX_AGE = 24 * 3600, MAX_PER_RUN = 15;
+
+export default async function handler(req, res) {
+  res.setHeader("Cache-Control", "s-maxage=300");
+  if (!mailReady()) return res.status(200).json({ ok: true, sent: 0, note: "Gmail not set up" });
+  const instance = new Razorpay({ key_id: process.env.RAZORPAY_KEY_ID, key_secret: process.env.RAZORPAY_KEY_SECRET });
+  const now = Math.floor(Date.now() / 1000);
+  const items = [];
+  try {
+    for (let page = 0; page < 10; page++) {
+      const r = await instance.payments.all({ from: now - MAX_AGE - 3600, count: 100, skip: page * 100 });
+      const batch = r.items || [];
+      items.push(...batch);
+      if (batch.length < 100) break;
+    }
+  } catch (err) {
+    console.error("Sweep: could not list payments", err);
+    return res.status(500).json({ ok: false });
+  }
+  const emailOf = (p) => String((p.notes && p.notes.email) || (validEmail(p.email) ? p.email : "")).toLowerCase();
+  // who paid, and when (by phone and by email)
+  const paidAt = {};
+  items.filter((p) => p.status === "captured").forEach((p) => {
+    [digits(p.contact).slice(-10), emailOf(p)].filter(Boolean).forEach((k) => { paidAt[k] = Math.max(paidAt[k] || 0, p.created_at); });
+  });
+  const already = new Set(items.filter((p) => p.notes && p.notes.failed_emailed).map(emailOf));
+  const todo = {};
+  items.filter((p) => p.status === "failed").forEach((p) => {
+    const email = emailOf(p), phone = digits(p.contact).slice(-10), age = now - p.created_at;
+    if (!validEmail(email) || EXCLUDE_EMAILS.includes(email) || EXCLUDE_PHONES.includes(phone)) return;
+    if (age < MIN_AGE || age > MAX_AGE) return;
+    if ((paidAt[email] || 0) >= p.created_at || (phone && (paidAt[phone] || 0) >= p.created_at)) return;
+    if (already.has(email) || (p.notes && p.notes.failed_emailed)) return;
+    if (!todo[email] || p.created_at > todo[email].created_at) todo[email] = p;   // newest failure per person
+  });
+  let sent = 0;
+  const done = [];
+  for (const [email, p] of Object.entries(todo).slice(0, MAX_PER_RUN)) {
+    try {
+      const order = await instance.orders.fetch(p.order_id);
+      if (order.status === "paid" || (order.notes && order.notes.failed_emailed)) continue;
+      const stamp = new Date().toISOString().slice(0, 16).replace("T", " ") + " UTC";
+      // note it on the order first, so nobody is ever emailed twice even if sending is retried
+      await instance.orders.edit(p.order_id, { notes: { ...(order.notes || {}), failed_emailed: stamp } });
+      const product = (p.notes && p.notes.product) || order.notes.product || "";
+      await sendRetryEmail({ to: email, productName: PRODUCT_NAMES[product] || "your order", url: pageFor(product), tip: tip(p.error_description || p.error_reason) });
+      try { await instance.payments.edit(p.id, { notes: { ...(p.notes || {}), failed_emailed: stamp } }); } catch (e) { /* the order note is enough */ }
+      sent++; done.push(p.id);
+    } catch (e) {
+      console.error("Sweep: could not email", p.id, e && (e.error || e.message || e));
+    }
+  }
+  console.log(`Failed-payment sweep: ${Object.keys(todo).length} to email, ${sent} sent`, done.join(" "));
+  return res.status(200).json({ ok: true, sent });
+}
