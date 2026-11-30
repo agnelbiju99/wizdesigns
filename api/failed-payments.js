@@ -79,7 +79,7 @@ export default async function handler(req, res) {
 <h1>Failed payments · ${list.length} people</h1>
 <p class="m">Last ${hours} hours, newest first. Anyone who paid successfully afterwards is left out. Your own test number is hidden.</p>
 <p class="m" id="upd">Updated ${new Date(Date.now() + 5.5 * 3600 * 1000).toISOString().slice(11, 16)} IST · refreshes by itself every 2 minutes</p>
-<div class="top"><a href="?key=${encodeURIComponent(given)}&hours=24">24 h</a><a href="?key=${encodeURIComponent(given)}&hours=48">48 h</a><a href="?key=${encodeURIComponent(given)}&hours=168">7 days</a><button type="button" id="showdone">Hide done</button></div>
+<div class="top"><a href="?key=${encodeURIComponent(given)}&hours=24">24 h</a><a href="?key=${encodeURIComponent(given)}&hours=48">48 h</a><a href="?key=${encodeURIComponent(given)}&hours=168">7 days</a><button type="button" id="showdone">Hide done</button><button type="button" id="appmode">Opens: WhatsApp Business</button></div>
 ${list.map((r) => {
     const name = PRODUCT_NAMES[r.product] || "your order";
     const msg = `Hi 👋 Agnel from Wiz Designs.\n\nYour ${name} payment didn't go through. No worries 🙂 It's still just ₹${r.amount}.\n\n${tip(r.reason)}\n\n👉 ${pageFor(r.product)}\n\nReply here if you need help 🙏`;
@@ -87,7 +87,7 @@ ${list.map((r) => {
     return `<div class="r" data-phone="${r.phone}"><div class="i"><div class="p">+91 ${r.phone.slice(0, 5)} ${r.phone.slice(5)}</div>
 <div class="d">${esc(name)} · ₹${r.amount} · ${ist(r.at)} IST${r.tries > 1 ? ` · ${r.tries} tries` : ""}</div>
 <div class="e">${esc(r.reason || "Failed")}${r.email ? ` · ${esc(r.email)}` : ""}</div></div>
-<div class="b"><a class="wa" href="${wa}" target="_blank" rel="noopener">WhatsApp</a><button type="button" class="dn">✓ Done</button></div></div>`;
+<div class="b"><a class="wa" href="${wa}" data-phone="91${r.phone}" data-text="${encodeURIComponent(msg)}" target="_blank" rel="noopener">WhatsApp</a><button type="button" class="dn">✓ Done</button></div></div>`;
   }).join("") || '<p class="m">Nobody to follow up right now.</p>'}
 <script>
 (function(){var K="wizFailedDone",done={};try{done=JSON.parse(localStorage.getItem(K)||"{}")}catch(e){}
@@ -95,6 +95,15 @@ var hide=false;function paint(){document.querySelectorAll(".r").forEach(function
 document.querySelectorAll(".r").forEach(function(r){r.querySelector(".dn").onclick=function(){var p=r.dataset.phone;if(done[p])delete done[p];else done[p]=Date.now();try{localStorage.setItem(K,JSON.stringify(done))}catch(e){}paint()};
 r.querySelector(".wa").addEventListener("click",function(){done[r.dataset.phone]=Date.now();try{localStorage.setItem(K,JSON.stringify(done))}catch(e){}setTimeout(paint,500)})});
 try{hide=localStorage.getItem("wizFailedHide")==="1"}catch(e){}
+// which app the WhatsApp buttons open: WhatsApp Business (default) or normal WhatsApp
+var mode="biz";try{mode=localStorage.getItem("wizWaApp")||"biz"}catch(e){}
+var ua=navigator.userAgent,ios=/iPhone|iPad|iPod/.test(ua),android=/Android/.test(ua);
+function links(){document.querySelectorAll("a.wa").forEach(function(a){var ph=a.dataset.phone,tx=a.dataset.text,web="https://wa.me/"+ph+"?text="+tx;
+ if(mode==="biz"&&ios){a.href="whatsapp-business://send?phone="+ph+"&text="+tx;a.removeAttribute("target")}
+ else if(mode==="biz"&&android){a.href="intent://send/?phone="+ph+"&text="+tx+"#Intent;scheme=whatsapp;package=com.whatsapp.w4b;S.browser_fallback_url="+encodeURIComponent(web)+";end";a.removeAttribute("target")}
+ else{a.href=web;a.target="_blank"}});
+ document.getElementById("appmode").textContent="Opens: "+(mode==="biz"?"WhatsApp Business":"normal WhatsApp")+" (tap to switch)"}
+document.getElementById("appmode").onclick=function(){mode=mode==="biz"?"normal":"biz";try{localStorage.setItem("wizWaApp",mode)}catch(e){}links()};links();
 var sd=document.getElementById("showdone");sd.textContent=hide?"Show done":"Hide done";
 sd.onclick=function(){hide=!hide;try{localStorage.setItem("wizFailedHide",hide?"1":"0")}catch(e){}this.textContent=hide?"Show done":"Hide done";paint()};paint();
 // self-refresh: every 2 minutes, but never while you're in the middle of something (waits for 45 s without a tap or scroll)
