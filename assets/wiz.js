@@ -1496,3 +1496,17 @@ document.querySelectorAll(".offer-countdown[data-deadline]").forEach((box) => {
     })
     .catch(() => show("offer-expired"));
 })();
+
+// Backup for the "payment failed, try again" emails: GitHub's 30-minute timer doesn't always fire,
+// so a visit to the site also asks for a sweep (at most once per visitor every 30 minutes; the server
+// caches the result for 5 minutes and never emails the same order twice).
+(function () {
+  try {
+    const last = +localStorage.getItem("wizSweep") || 0;
+    if (Date.now() - last < 30 * 60 * 1000) return;
+    localStorage.setItem("wizSweep", String(Date.now()));
+  } catch (e) { /* storage blocked: still fine to ask once */ }
+  const go = () => fetch("/api/failed-sweep", { keepalive: true }).catch(() => {});
+  if ("requestIdleCallback" in window) requestIdleCallback(() => setTimeout(go, 4000));
+  else setTimeout(go, 6000);
+})();
