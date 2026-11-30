@@ -78,6 +78,7 @@ export default async function handler(req, res) {
 .top{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}.top a,.top button{color:#e8edf2;border:1px solid #3a4656;border-radius:999px;padding:6px 12px;text-decoration:none;font-size:13px;background:none;font:inherit}</style></head><body>
 <h1>Failed payments · ${list.length} people</h1>
 <p class="m">Last ${hours} hours, newest first. Anyone who paid successfully afterwards is left out. Your own test number is hidden.</p>
+<p class="m" id="upd">Updated ${new Date(Date.now() + 5.5 * 3600 * 1000).toISOString().slice(11, 16)} IST · refreshes by itself every 2 minutes</p>
 <div class="top"><a href="?key=${encodeURIComponent(given)}&hours=24">24 h</a><a href="?key=${encodeURIComponent(given)}&hours=48">48 h</a><a href="?key=${encodeURIComponent(given)}&hours=168">7 days</a><button type="button" id="showdone">Hide done</button></div>
 ${list.map((r) => {
     const name = PRODUCT_NAMES[r.product] || "your order";
@@ -93,7 +94,14 @@ ${list.map((r) => {
 var hide=false;function paint(){document.querySelectorAll(".r").forEach(function(r){var d=!!done[r.dataset.phone];r.classList.toggle("done",d);r.style.display=hide&&d?"none":"";r.querySelector(".dn").textContent=d?"Undo":"✓ Done"})}
 document.querySelectorAll(".r").forEach(function(r){r.querySelector(".dn").onclick=function(){var p=r.dataset.phone;if(done[p])delete done[p];else done[p]=Date.now();try{localStorage.setItem(K,JSON.stringify(done))}catch(e){}paint()};
 r.querySelector(".wa").addEventListener("click",function(){done[r.dataset.phone]=Date.now();try{localStorage.setItem(K,JSON.stringify(done))}catch(e){}setTimeout(paint,500)})});
-document.getElementById("showdone").onclick=function(){hide=!hide;this.textContent=hide?"Show done":"Hide done";paint()};paint()})();
+try{hide=localStorage.getItem("wizFailedHide")==="1"}catch(e){}
+var sd=document.getElementById("showdone");sd.textContent=hide?"Show done":"Hide done";
+sd.onclick=function(){hide=!hide;try{localStorage.setItem("wizFailedHide",hide?"1":"0")}catch(e){}this.textContent=hide?"Show done":"Hide done";paint()};paint();
+// self-refresh: every 2 minutes, but never while you're in the middle of something (waits for 45 s without a tap or scroll)
+var loaded=Date.now(),touched=0;["touchstart","scroll","click","keydown"].forEach(function(ev){window.addEventListener(ev,function(){touched=Date.now()},{passive:true})});
+setInterval(function(){if(document.hidden)return;if(Date.now()-loaded<120000||Date.now()-touched<45000)return;sessionStorage.setItem("wizFailedY",String(scrollY));location.reload()},15000);
+document.addEventListener("visibilitychange",function(){if(!document.hidden&&Date.now()-loaded>120000){sessionStorage.setItem("wizFailedY",String(scrollY));location.reload()}});
+var y=+sessionStorage.getItem("wizFailedY")||0;if(y)window.scrollTo(0,y);sessionStorage.removeItem("wizFailedY")})();
 </script></body></html>`;
   res.setHeader("Content-Type", "text/html; charset=utf-8");
   res.setHeader("Cache-Control", "no-store");
