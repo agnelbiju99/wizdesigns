@@ -1,2 +1,12 @@
 # Source, tests and build output of the Resume Kit stay in the repo but are not served by the site.
 resume-kit/
+# Large original mockup files that no page uses (kept in the repo, not uploaded with every deployment).
+images/Elegant Wedding Budget Dashboard Mockup.png
+images/Elegant Wedding Guest List Dashboard.png
+images/Elegant Wedding Planning Dashboard Poster.png
+images/Elegant Wedding Planning Dashboard.png
+images/Kerala Wedding Planner Dashboard Display.png
+images/Mockup_6_Kerala_Malayalam.png
+images/Mockup_7_Three_Phones.png
+images/combo-all-4-cover-v4.jpg
+images/preview-mobile.png
