@@ -37,7 +37,7 @@ if (newPricesLive()) {
 const PLANNER_CHANGE_AT = Date.parse("2026-12-04T18:30:00Z");
 const plannerPriceLive = () => Date.now() >= PLANNER_CHANGE_AT;
 // shown prices of the apps after the change (for prices built in this script)
-const APP_LATER = { "₹44": "₹70", "₹46": "₹74", "₹78": "₹125", "₹88": "₹141", "₹89": "₹142", "₹134": "₹214", "₹133": "₹161", "₹122": "₹148" };
+const APP_LATER = { "₹84": "₹134", "₹44": "₹70", "₹46": "₹74", "₹78": "₹125", "₹88": "₹141", "₹89": "₹142", "₹134": "₹214", "₹133": "₹161", "₹122": "₹148" };
 const appPrice = (t) => (plannerPriceLive() && APP_LATER[t] ? APP_LATER[t] : t);
 if (plannerPriceLive()) {
   document.querySelectorAll(".offer-countdown, .pre-strike").forEach((el) => el.remove());
@@ -731,6 +731,7 @@ function makeSwipeable(el, onDismiss) {
 // Shows one newly launched product (never the page you're on) once you've scrolled a bit, when no other
 // pop-up is open. Stays 12 seconds; close with × or a swipe. Once per visit.
 const NEW_RELEASES = [
+  { id: "gym-tracker", url: "/gym-tracker.html", name: "Gym Progress Tracker", desc: "Know what to lift today, log it in seconds, watch your strength grow.", price: "₹84", img: "images/card/gym-cover.jpg" },
   { id: "study-prompts", url: "/study-prompts.html", name: "AI Study Prompts", desc: "Ready prompts that make ChatGPT and Gemini teach and quiz you.", price: "₹78", img: "images/card/asp-cover.jpg" },
   { id: "college-survival", url: "/college-survival.html", name: "Attendance & CGPA Tracker", desc: "How many classes you can still miss, and the SGPA you need.", price: "₹44", img: "images/csd-cover.jpg" },
   { id: "family-docs", url: "/family-docs.html", name: "Family Docs Tracker", desc: "Every family document and renewal date in one app.", price: "₹78", img: "images/fd2-cover.jpg" },
@@ -799,9 +800,10 @@ const NEW_RELEASES = [
     docs: ["/family-docs.html", "images/card/fd2-cover.jpg", "Family Docs Tracker", "Every document and renewal date for the family", "₹78"],
     wedding: ["/wedding-planner.html", "images/card/wedding-cover.jpg", "Wedding Planning Dashboard", "Budget, guests, vendors and sadya in one place", "₹134"],
     prompts: ["/study-prompts.html", "images/card/asp-cover.jpg", "AI Study Prompts", "Make ChatGPT and Gemini teach you, quiz you and prep you", "₹78"],
+    gym: ["/gym-tracker.html", "images/card/gym-cover.jpg", "Gym Progress Tracker", "What to lift today, every set logged, strength charts", "₹84"],
     meal: ["/meal-planner.html", "images/card/meal-cover.jpg", "Budget Meal Planner", "A week of cheap home meals inside your budget", "₹44"],
   };
-  const PICKS = { school: ["board", "prompts", "exam", "detox"], college: ["att", "prompts", "college", "detox"], work: ["planner", "job", "offer", "debt"], family: ["docs", "planner", "debt", "wedding", "meal"] };
+  const PICKS = { school: ["board", "prompts", "exam", "detox"], college: ["att", "prompts", "college", "gym", "detox"], work: ["planner", "gym", "job", "offer", "debt"], family: ["docs", "planner", "debt", "wedding", "meal"] };
   const planner = () => (typeof plannerPriceLive === "function" && plannerPriceLive() ? "₹278" : "₹88");
   function step1() {
     picker.hidden = false; out.hidden = true; out.innerHTML = ""; back.hidden = true; title.textContent = "Who is it for?";
@@ -1352,6 +1354,22 @@ setupAddons({
     "att":       { product: "study-prompts-att", name: "AI Study Prompts + Attendance & CGPA Tracker", label: "Get Prompts + Attendance", short: "Get both" },
     "detox":     { product: "study-prompts-detox", name: "AI Study Prompts + Digital Detox", label: "Get Prompts + Detox", short: "Get both" },
     "att+detox": { product: "study-prompts-att-detox", name: "AI Study Prompts + Attendance & CGPA Tracker + Digital Detox", label: "Get all 3", short: "Get all 3" },
+  },
+});
+
+// Gym Progress Tracker page: Budget Meal Planner ₹39 and 2027 Year Reset ₹48, only with the gym tracker.
+setupAddons({
+  source: "gym-tracker",
+  basePrice: plannerPriceLive() ? 134 : 84,
+  addons: [
+    { id: "gym-meal-addon", key: "meal", price: 39, event: "AddMealAddon", imgs: ["images/meal-cover.jpg", "images/meal-p-grocery.jpg", "images/meal-p-kerala.jpg", "images/meal-p-roommates.jpg", "images/meal-p-laptop.jpg"] },
+    { id: "gym-yr-addon", key: "yr", price: 48, event: "AddYearResetAddon", imgs: ["images/yr-cover.jpg", "images/yr-phone-dashboard.jpg", "images/yr-app-goals.jpg", "images/yr-vision-phone.jpg", "images/yr-habits-phone.jpg", "images/yr-malayalam-phone.jpg"] },
+  ],
+  combos: {
+    "":        { product: "gym-tracker", name: "Gym Progress Tracker", label: "Get the tracker", short: "Get the tracker" },
+    "meal":    { product: "gym-tracker-meal", name: "Gym Progress Tracker + Budget Meal Planner", label: "Get Gym + Meal Planner", short: "Get both" },
+    "yr":      { product: "gym-tracker-yr", name: "Gym Progress Tracker + 2027 Year Reset", label: "Get Gym + Year Reset", short: "Get both" },
+    "meal+yr": { product: "gym-tracker-meal-yr", name: "Gym Progress Tracker + Budget Meal Planner + 2027 Year Reset", label: "Get all 3", short: "Get all 3" },
   },
 });
 

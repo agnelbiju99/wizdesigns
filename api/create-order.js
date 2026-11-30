@@ -70,6 +70,10 @@ const PRODUCTS = {
   "study-prompts-att": { name: "AI Study Prompts + Attendance & CGPA Tracker", amount: 11700 },
   "study-prompts-detox": { name: "AI Study Prompts + Digital Detox", amount: 11700 },
   "study-prompts-att-detox": { name: "AI Study Prompts + Attendance & CGPA Tracker + Digital Detox", amount: 15600 },
+  "gym-tracker": { name: "Gym Progress Tracker", amount: 8400 },
+  "gym-tracker-meal": { name: "Gym Progress Tracker + Budget Meal Planner", amount: 12300 },
+  "gym-tracker-yr": { name: "Gym Progress Tracker + 2027 Year Reset", amount: 13200 },
+  "gym-tracker-meal-yr": { name: "Gym Progress Tracker + Budget Meal Planner + 2027 Year Reset", amount: 17100 },
   // Thank-you offer for planner buyers: only valid with a recent planner payment (checked below).
   "combo-all-4-offer": { name: "Complete Bundle (Planner buyer offer)", amount: 97400 },
 };
@@ -103,13 +107,14 @@ const PLANNER_NEW_AMOUNTS = {
 };
 
 // Apps: each product (and every add-on combination that starts with it) goes up by the main product's
-// increase in rupees; add-on prices stay the same. +60%: ₹44→70, ₹46→74, ₹78→125, ₹88→141, ₹89→142, ₹134→214.
+// increase in rupees; add-on prices stay the same. +60%: ₹44→70, ₹46→74, ₹78→125, ₹84→134, ₹88→141, ₹89→142, ₹134→214.
 const APP_INCREASE = {
   "job-tracker": 2600, "offer-check": 2600, "meal-planner": 2600, "digital-detox": 2600, "college-survival": 2600,
   "board-exam": 2800,
   "debt-tracker": 4700, "family-docs": 4700, "study-prompts": 4700,
   "affirmation-cards": 5300, "year-reset": 5300,
   "wedding-planner": 8000,
+  "gym-tracker": 5000,
 };
 function appIncrease(id) {
   for (const k in APP_INCREASE) if (id === k || id.startsWith(k + "-")) return APP_INCREASE[k];

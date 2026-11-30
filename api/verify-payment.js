@@ -39,6 +39,8 @@ const COLLEGE_SURVIVAL = "/college-survival-app-31f0de15aa0e.html";
 const FAMILY_DOCS = "/family-docs-app-630307c5d2f9.html";
 // AI Study Prompts: the app itself, hosted on this site at a hard-to-guess address (not linked anywhere, not indexed).
 const STUDY_PROMPTS = "/study-prompts-app-c5f051d6d18b.html";
+// Gym Progress Tracker: the app itself, hosted on this site at a hard-to-guess address (not linked anywhere, not indexed).
+const GYM_TRACKER = "/gym-tracker-app-1a868913f449.html";
 const MONEY_PLANNER = "https://drive.google.com/drive/folders/1ZWEOXSbZQ6lVgjLlLZ_xgkUHIBJY1Mh5?usp=sharing";
 // Online versions hosted on this site at hard-to-guess addresses (not linked anywhere).
 // Buyers get "Open … online" first, plus the Drive folder to download a copy.
@@ -122,6 +124,10 @@ export const PRODUCT_NAMES = {
   "study-prompts-att": "AI Study Prompts + Attendance & CGPA Tracker",
   "study-prompts-detox": "AI Study Prompts + Digital Detox",
   "study-prompts-att-detox": "AI Study Prompts + Attendance & CGPA Tracker + Digital Detox",
+  "gym-tracker": "Gym Progress Tracker",
+  "gym-tracker-meal": "Gym Progress Tracker + Budget Meal Planner",
+  "gym-tracker-yr": "Gym Progress Tracker + 2027 Year Reset",
+  "gym-tracker-meal-yr": "Gym Progress Tracker + Budget Meal Planner + 2027 Year Reset",
 };
 
 const BUNDLE_FILES = [
@@ -360,6 +366,20 @@ export const PRODUCT_FILES = {
     { label: "Open AI Study Prompts", url: STUDY_PROMPTS },
     { label: "Open Attendance & CGPA Tracker", url: COLLEGE_SURVIVAL },
     { label: "Open Digital Detox", url: DIGITAL_DETOX },
+  ],
+  "gym-tracker": [{ label: "Open Gym Progress Tracker", url: GYM_TRACKER }],
+  "gym-tracker-meal": [
+    { label: "Open Gym Progress Tracker", url: GYM_TRACKER },
+    { label: "Open Budget Meal Planner", url: MEAL_PLANNER },
+  ],
+  "gym-tracker-yr": [
+    { label: "Open Gym Progress Tracker", url: GYM_TRACKER },
+    ...YEAR_RESET_FILES,
+  ],
+  "gym-tracker-meal-yr": [
+    { label: "Open Gym Progress Tracker", url: GYM_TRACKER },
+    { label: "Open Budget Meal Planner", url: MEAL_PLANNER },
+    ...YEAR_RESET_FILES,
   ],
 };
 
