@@ -62,6 +62,12 @@ const PRODUCTS = {
   "college-survival-detox-money": { name: "Attendance & CGPA Tracker + Digital Detox + AI Money Coach Planner", amount: 14100 },
   "college-survival-job-money": { name: "Attendance & CGPA Tracker + Job Hunt Tracker + AI Money Coach Planner", amount: 14100 },
   "college-survival-detox-job-money": { name: "Attendance & CGPA Tracker + Digital Detox + Job Hunt Tracker + AI Money Coach Planner", amount: 18000 },
+  // College Pack (from 1 Dec): Attendance & CGPA + Digital Detox + Job Hunt + Student Budget Planner
+  "college-survival-detox-job-budget": { name: "College Pack: Attendance & CGPA Tracker + Digital Detox + Job Hunt Tracker + Student Budget Planner", amount: 15900 },
+  "student-budget": { name: "Student Budget Planner", amount: 4400 },
+  "student-budget-att": { name: "Student Budget Planner + Attendance & CGPA Tracker", amount: 8300 },
+  "student-budget-meal": { name: "Student Budget Planner + Budget Meal Planner", amount: 8300 },
+  "student-budget-att-meal": { name: "Student Budget Planner + Attendance & CGPA Tracker + Budget Meal Planner", amount: 12200 },
   "family-docs": { name: "Family Docs Tracker", amount: 7800 },
   "family-docs-money": { name: "Family Docs Tracker + AI Money Coach Planner", amount: 13600 },
   "family-docs-yr": { name: "Family Docs Tracker + 2027 Year Reset", amount: 12600 },
@@ -110,6 +116,7 @@ const PLANNER_NEW_AMOUNTS = {
 // increase in rupees; add-on prices stay the same. +60%: ₹44→70, ₹46→74, ₹78→125, ₹84→134, ₹88→141, ₹89→142, ₹134→214.
 const APP_INCREASE = {
   "job-tracker": 2600, "offer-check": 2600, "meal-planner": 2600, "digital-detox": 2600, "college-survival": 2600,
+  "student-budget": 2600,
   "board-exam": 2800,
   "debt-tracker": 4700, "family-docs": 4700, "study-prompts": 4700,
   "affirmation-cards": 5300, "year-reset": 5300,

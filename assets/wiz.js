@@ -37,7 +37,7 @@ if (newPricesLive()) {
 const PLANNER_CHANGE_AT = Date.parse("2026-12-04T18:30:00Z");
 const plannerPriceLive = () => Date.now() >= PLANNER_CHANGE_AT;
 // shown prices of the apps after the change (for prices built in this script)
-const APP_LATER = { "₹84": "₹134", "₹44": "₹70", "₹46": "₹74", "₹78": "₹125", "₹88": "₹141", "₹89": "₹142", "₹134": "₹214", "₹133": "₹161", "₹122": "₹148" };
+const APP_LATER = { "₹84": "₹134", "₹44": "₹70", "₹46": "₹74", "₹78": "₹125", "₹88": "₹141", "₹89": "₹142", "₹134": "₹214", "₹133": "₹161", "₹122": "₹148", "₹159": "₹185" };
 const appPrice = (t) => (plannerPriceLive() && APP_LATER[t] ? APP_LATER[t] : t);
 if (plannerPriceLive()) {
   document.querySelectorAll(".offer-countdown, .pre-strike").forEach((el) => el.remove());
@@ -731,6 +731,7 @@ function makeSwipeable(el, onDismiss) {
 // Shows one newly launched product (never the page you're on) once you've scrolled a bit, when no other
 // pop-up is open. Stays 12 seconds; close with × or a swipe. Once per visit.
 const NEW_RELEASES = [
+  { id: "student-budget", url: "/student-budget.html", name: "Student Budget Planner", desc: "What you can spend today and still last till money day.", price: "₹44", img: "images/card/sbp-hero.jpg" },
   { id: "gym-tracker", url: "/gym-tracker.html", name: "Gym Progress Tracker", desc: "Know what to lift today, log it in seconds, watch your strength grow.", price: "₹84", img: "images/card/gym2-today.jpg" },
   { id: "study-prompts", url: "/study-prompts.html", name: "AI Study Prompts", desc: "Ready prompts that make ChatGPT and Gemini teach and quiz you.", price: "₹78", img: "images/card/asp-cover.jpg" },
   { id: "college-survival", url: "/college-survival.html", name: "Attendance & CGPA Tracker", desc: "How many classes you can still miss, and the SGPA you need.", price: "₹44", img: "images/csd-cover.jpg" },
@@ -792,7 +793,8 @@ const NEW_RELEASES = [
     exam: ["/?product=board-exam-detox-yr#packs", "images/card/board-cover.jpg", "Exam Pack", "Exam Tracker + Digital Detox + Year Reset", "₹133"],
     detox: ["/digital-detox.html", "images/card/detox-cover-v2.jpg", "Digital Detox Challenge", "Less phone, more focus, one small step a day", "₹44"],
     att: ["/college-survival.html", "images/card/csd-cover.jpg", "Attendance & CGPA Tracker", "Classes you can still miss, and the SGPA you need", "₹44"],
-    college: ["/?product=college-survival-detox-job#packs", "images/card/csd-cover.jpg", "College Pack", "Attendance & CGPA + Detox + Job Hunt Tracker", "₹122"],
+    college: ["/?product=college-survival-detox-job-budget#packs", "images/card/csd-cover.jpg", "College Pack", "Attendance & CGPA + Detox + Job Hunt + Student Budget", "₹159"],
+    budget: ["/student-budget.html", "images/card/sbp-hero.jpg", "Student Budget Planner", "What you can spend today and still last till money day", "₹44"],
     job: ["/job-hunt-tracker.html", "images/card/jht-cover-v2.jpg", "Job Hunt Tracker", "Every application, follow-up and interview", "₹44"],
     offer: ["/offer-check.html", "images/card/oc-cover-v3.jpg", "Offer Check", "Your real in-hand salary from the CTC", "₹44"],
     planner: ["/money-planner.html", "images/card/planner-cover.jpg", "AI Money Coach Planner", "Our top seller: budget, savings and a Money Coach", null],
@@ -803,7 +805,7 @@ const NEW_RELEASES = [
     gym: ["/gym-tracker.html", "images/card/gym2-today.jpg", "Gym Progress Tracker", "What to lift today, every set logged, strength charts", "₹84"],
     meal: ["/meal-planner.html", "images/card/meal-cover.jpg", "Budget Meal Planner", "A week of cheap home meals inside your budget", "₹44"],
   };
-  const PICKS = { school: ["board", "prompts", "exam", "detox"], college: ["att", "prompts", "college", "gym", "detox"], work: ["planner", "gym", "job", "offer", "debt"], family: ["docs", "planner", "debt", "wedding", "meal"] };
+  const PICKS = { school: ["board", "prompts", "exam", "detox"], college: ["budget", "att", "prompts", "college", "gym", "detox"], work: ["planner", "gym", "job", "offer", "debt"], family: ["docs", "planner", "debt", "wedding", "meal"] };
   const planner = () => (typeof plannerPriceLive === "function" && plannerPriceLive() ? "₹278" : "₹88");
   function step1() {
     picker.hidden = false; out.hidden = true; out.innerHTML = ""; back.hidden = true; title.textContent = "Who is it for?";
@@ -1322,6 +1324,22 @@ setupAddons({
     "detox+money": { product: "college-survival-detox-money", name: "Attendance & CGPA Tracker + Digital Detox + AI Money Coach Planner", label: "Get all 3", short: "Get all 3" },
     "job+money": { product: "college-survival-job-money", name: "Attendance & CGPA Tracker + Job Hunt Tracker + AI Money Coach Planner", label: "Get all 3", short: "Get all 3" },
     "detox+job+money": { product: "college-survival-detox-job-money", name: "Attendance & CGPA Tracker + Digital Detox + Job Hunt Tracker + AI Money Coach Planner", label: "Get all 4", short: "Get all 4" },
+  },
+});
+
+// Student Budget Planner page: Attendance & CGPA Tracker ₹39 and Budget Meal Planner ₹39, only with the planner.
+setupAddons({
+  source: "student-budget",
+  basePrice: plannerPriceLive() ? 70 : 44,
+  addons: [
+    { id: "sbp-att-addon", key: "att", price: 39, event: "AddAttendanceAddon", imgs: ["images/csd-cover.jpg", "images/csd-p-subjects.jpg", "images/csd-p-cgpa.jpg", "images/csd-p-malayalam.jpg", "images/csd-p-laptop.jpg"] },
+    { id: "sbp-meal-addon", key: "meal", price: 39, event: "AddMealAddon", imgs: ["images/meal-cover.jpg", "images/meal-p-grocery.jpg", "images/meal-p-kerala.jpg", "images/meal-p-roommates.jpg", "images/meal-p-laptop.jpg"] },
+  ],
+  combos: {
+    "": { product: "student-budget", name: "Student Budget Planner", label: "Get the planner", short: "Get the planner" },
+    "att": { product: "student-budget-att", name: "Student Budget Planner + Attendance & CGPA Tracker", label: "Get Planner + Attendance", short: "Get both" },
+    "meal": { product: "student-budget-meal", name: "Student Budget Planner + Budget Meal Planner", label: "Get Planner + Meal Planner", short: "Get both" },
+    "att+meal": { product: "student-budget-att-meal", name: "Student Budget Planner + Attendance & CGPA Tracker + Budget Meal Planner", label: "Get all 3", short: "Get all 3" },
   },
 });
 

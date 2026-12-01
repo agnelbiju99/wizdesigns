@@ -6,7 +6,7 @@ const PAGE = {
   "money-planner": "/money-planner.html", "debt-tracker": "/debt-free-tracker.html", "year-reset": "/year-reset-2027.html",
   "wedding-planner": "/wedding-planner.html", "job-tracker": "/job-hunt-tracker.html", "offer-check": "/offer-check.html",
   "meal-planner": "/meal-planner.html", "digital-detox": "/digital-detox.html", "board-exam": "/board-exam-tracker.html",
-  "college-survival": "/college-survival.html", "family-docs": "/family-docs.html", "study-prompts": "/study-prompts.html", "gym-tracker": "/gym-tracker.html",
+  "college-survival": "/college-survival.html", "family-docs": "/family-docs.html", "study-prompts": "/study-prompts.html", "gym-tracker": "/gym-tracker.html", "student-budget": "/student-budget.html",
   "affirmation-cards": "/affirmation-cards.html", "combo-all-4": "/combo-all-4.html", "zero-to-trader": "/zero-to-trader.html",
   "screener-guide": "/screener-guide.html", "chart-setups-bible": "/chart-setups-bible.html", "price-action-strategies": "/price-action-strategies.html",
 };
