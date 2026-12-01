@@ -1,6 +1,6 @@
 import Razorpay from "razorpay";
 import { PRODUCT_NAMES, PRODUCT_FILES, deliverByEmail } from "./verify-payment.js";
-import { sendRetryEmail, validEmail, mailReady } from "./_mail.js";
+import { sendRetryEmail, validEmail, mailReady, mainResting } from "./_mail.js";
 import { pageFor, tip, digits, EXCLUDE_PHONES, EXCLUDE_EMAILS } from "./_failed.js";
 
 // Emails buyers whose payment failed: "it didn't go through, here's the link to try again".
@@ -47,7 +47,8 @@ export default async function handler(req, res) {
   });
   let sent = 0;
   const done = [];
-  for (const [email, p] of Object.entries(todo).slice(0, MAX_PER_RUN)) {
+  // While the main Gmail rests (1–2 Dec), skip these so the second account's allowance goes to buyers' files.
+  for (const [email, p] of Object.entries(todo).slice(0, mainResting() ? 0 : MAX_PER_RUN)) {
     try {
       const order = await instance.orders.fetch(p.order_id);
       if (order.status === "paid" || (order.notes && order.notes.failed_emailed)) continue;
@@ -75,5 +76,22 @@ export default async function handler(req, res) {
     catch (e) { console.error("Sweep: files email failed", p.id, e && (e.error || e.message || e)); }
   }
   console.log(`Files backup: ${unsent.length} waiting, ${files} sent`);
-  return res.status(200).json({ ok: true, sent, files, filesWaiting: Math.max(0, unsent.length - files) });
+
+  // One-off (1 Dec 2026): the main Gmail passed its daily limit at 4:11 PM IST, so emails it "sent" between
+  // about 4:00 PM and 6:15 PM IST were never delivered. Send those again once from the second account,
+  // a batch per run so the new account isn't flagged. Each payment is marked resent_at so it's never repeated.
+  const WIN_FROM = Date.parse("2026-12-01T10:30:00Z"), WIN_TO = Date.parse("2026-12-01T12:45:00Z");
+  const sentAt = (p) => { const v = p.notes && p.notes.emailed_at; return v ? Date.parse(v.replace(" UTC", ":00Z").replace(" ", "T")) : 0; };
+  const redo = items.filter((p) => p.status === "captured" && p.notes && !p.notes.resent_at && PRODUCT_FILES[p.notes.product]
+    && sentAt(p) >= WIN_FROM && sentAt(p) <= WIN_TO && validEmail(emailOf(p))
+    && !EXCLUDE_EMAILS.includes(emailOf(p)) && !EXCLUDE_PHONES.includes(digits(p.contact).slice(-10)));
+  let resent = 0;
+  if (mainResting()) {
+    for (const p of redo.slice(0, 20)) {
+      try { const r = await deliverByEmail(instance, p.id, { force: true, mark: { resent_at: new Date().toISOString().slice(0, 16).replace("T", " ") + " UTC" } }); if (r.sent) resent++; }
+      catch (e) { console.error("Sweep: re-send failed", p.id, e && (e.error || e.message || e)); }
+    }
+  }
+  console.log(`Re-send: ${redo.length} waiting, ${resent} sent`);
+  return res.status(200).json({ ok: true, sent, files, filesWaiting: Math.max(0, unsent.length - files), resent, resendWaiting: Math.max(0, redo.length - resent), retryPaused: mainResting() });
 }

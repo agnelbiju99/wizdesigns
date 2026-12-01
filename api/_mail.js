@@ -19,6 +19,8 @@ function accounts() {
   return list;
 }
 export const mailReady = () => accounts().length > 0;
+// true while the main Gmail rests and a second one carries all the email
+export const mainResting = () => accounts().length > 1 && Date.now() < MAIN_REST_UNTIL;
 
 export function validEmail(e) {
   return typeof e === "string" && e.length <= 120 && /^[^\s@<>"',;]+@[^\s@<>"',;]+\.[a-z]{2,}$/i.test(e) && !/@razorpay\.com$/i.test(e);

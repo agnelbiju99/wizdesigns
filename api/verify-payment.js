@@ -396,7 +396,7 @@ export const filesFor = (productId) => (PRODUCT_FILES[productId] || []).map((f) 
 
 // Email the buyer their files and note it on the Razorpay payment (emailed_at / emailed_to), so the webhook
 // backup and "Email me again" know what happened. force = send even if it was sent before.
-export async function deliverByEmail(instance, paymentId, { force = false, to = null } = {}) {
+export async function deliverByEmail(instance, paymentId, { force = false, to = null, mark = null } = {}) {
   if (!mailReady()) return { sent: false, reason: "not-configured" };
   const p = await instance.payments.fetch(paymentId);
   if (!["captured", "authorized"].includes(p.status)) return { sent: false, reason: "not-paid" };
@@ -409,6 +409,7 @@ export async function deliverByEmail(instance, paymentId, { force = false, to = 
   await sendFilesEmail({ to: email, productName: PRODUCT_NAMES[productId], files: filesFor(productId), paymentId });
   notes.emailed_at = new Date().toISOString().slice(0, 16).replace("T", " ") + " UTC";
   notes.emailed_to = email.slice(0, 120);
+  if (mark) Object.assign(notes, mark);
   try { await instance.payments.edit(paymentId, { notes }); } catch (e) { console.error("Could not note the email on the payment:", e && (e.error || e.message)); }
   return { sent: true, to: email };
 }
