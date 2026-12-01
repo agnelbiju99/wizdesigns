@@ -1,5 +1,5 @@
 import Razorpay from "razorpay";
-import { PRODUCT_NAMES } from "./verify-payment.js";
+import { PRODUCT_NAMES, PRODUCT_FILES, deliverByEmail } from "./verify-payment.js";
 import { sendRetryEmail, validEmail, mailReady } from "./_mail.js";
 import { pageFor, tip, digits, EXCLUDE_PHONES, EXCLUDE_EMAILS } from "./_failed.js";
 
@@ -63,5 +63,17 @@ export default async function handler(req, res) {
     }
   }
   console.log(`Failed-payment sweep: ${Object.keys(todo).length} to email, ${sent} sent`, done.join(" "));
-  return res.status(200).json({ ok: true, sent });
+
+  // Backup for the files email: paid at least 3 minutes ago, has an email, and the thank-you page didn't
+  // manage to email them (closed too early, or Gmail was slow). Once per payment (noted on the payment).
+  const unsent = items.filter((p) => p.status === "captured" && now - p.created_at >= 180 && now - p.created_at <= 24 * 3600
+    && !(p.notes && p.notes.emailed_at) && p.notes && PRODUCT_FILES[p.notes.product] && validEmail(emailOf(p))
+    && !EXCLUDE_EMAILS.includes(emailOf(p)) && !EXCLUDE_PHONES.includes(digits(p.contact).slice(-10)));
+  let files = 0;
+  for (const p of unsent.slice(0, 15)) {
+    try { const r = await deliverByEmail(instance, p.id); if (r.sent) files++; }
+    catch (e) { console.error("Sweep: files email failed", p.id, e && (e.error || e.message || e)); }
+  }
+  console.log(`Files backup: ${unsent.length} waiting, ${files} sent`);
+  return res.status(200).json({ ok: true, sent, files, filesWaiting: Math.max(0, unsent.length - files) });
 }
