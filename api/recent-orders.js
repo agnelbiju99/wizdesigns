@@ -55,12 +55,15 @@ async function paymentsSince(instance, since, maxPages) {
   const fresh = shared && Date.now() - shared.at < SHARED_MS && shared.since <= since;
   if (fresh) return shared.pending ? shared.pending : shared.items;
   const pending = (async () => {
+    // Pages are fetched 6 at a time (one by one took longer than Vercel's 60 seconds at 400+ orders a day).
     const items = [];
-    for (let page = 0; page < maxPages; page++) {
-      const result = await instance.payments.all({ from: since, count: 100, skip: page * 100 });
-      const batch = result.items || [];
-      items.push(...batch);
-      if (batch.length < 100) break;
+    for (let start = 0; start < maxPages; start += 6) {
+      const pages = [];
+      for (let page = start; page < Math.min(start + 6, maxPages); page++) pages.push(page);
+      const batches = await Promise.all(pages.map((page) => instance.payments.all({ from: since, count: 100, skip: page * 100 }).then((r) => r.items || [])));
+      let done = false;
+      for (const b of batches) { items.push(...b); if (b.length < 100) { done = true; break; } }
+      if (done) break;
     }
     return items;
   })();
