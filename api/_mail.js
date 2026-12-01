@@ -40,6 +40,17 @@ function mailer(acc) {
   }
   return transports[acc.user];
 }
+// For /api/mail-status: which accounts are set up and whether each can log in to Gmail (sends nothing).
+export async function checkAccounts() {
+  const out = [];
+  for (const acc of accounts()) {
+    let login = "ok";
+    try { await mailer(acc).verify(); } catch (e) { login = String((e && (e.response || e.message)) || e).slice(0, 160); }
+    out.push({ account: acc.main ? "main" : "second", address: maskEmail(acc.user), login, resting: !!acc.main && accounts().length > 1 && Date.now() < MAIN_REST_UNTIL });
+  }
+  return out;
+}
+
 const replyAddr = () => process.env.GMAIL_USER || process.env.GMAIL_USER_2;
 async function send(msg) {
   const acc = pickAccount();
