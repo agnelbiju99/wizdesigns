@@ -47,6 +47,31 @@ function isOwnPayment(p) {
   return EXCLUDE_PHONES.some((n) => phone.endsWith(n)) || EXCLUDE_EMAILS.includes(email);
 }
 
+// Razorpay payments, fetched once and shared by every request this server handles for 10 minutes
+// (each product page asks for its own counts; without this, every visitor started up to 60 Razorpay calls).
+const SHARED_MS = 10 * 60 * 1000;
+let shared = null;   // { at, since, items, pending }
+async function paymentsSince(instance, since, maxPages) {
+  const fresh = shared && Date.now() - shared.at < SHARED_MS && shared.since <= since;
+  if (fresh) return shared.pending ? shared.pending : shared.items;
+  const pending = (async () => {
+    const items = [];
+    for (let page = 0; page < maxPages; page++) {
+      const result = await instance.payments.all({ from: since, count: 100, skip: page * 100 });
+      const batch = result.items || [];
+      items.push(...batch);
+      if (batch.length < 100) break;
+    }
+    return items;
+  })();
+  shared = { at: Date.now(), since, items: null, pending };
+  try {
+    const items = await pending;
+    shared = { at: Date.now(), since, items, pending: null };
+    return items;
+  } catch (e) { shared = null; throw e; }
+}
+
 export default async function handler(req, res) {
   if (req.method !== "GET") {
     return res.status(405).json({ error: "Method not allowed" });
@@ -73,14 +98,9 @@ export default async function handler(req, res) {
     const since = now - days * 24 * 60 * 60;
     const maxPages = days > MAX_AGE_DAYS ? 60 : MAX_PAGES;
 
-    // Razorpay returns at most 100 payments per call, newest first, so page through them.
-    const items = [];
-    for (let page = 0; page < maxPages; page++) {
-      const result = await instance.payments.all({ from: since, count: 100, skip: page * 100 });
-      const batch = result.items || [];
-      items.push(...batch);
-      if (batch.length < 100) break;
-    }
+    // Razorpay returns at most 100 payments per call, newest first, so page through them (shared, see above).
+    const all = await paymentsSince(instance, since, maxPages);
+    const items = all.filter((p) => p.created_at >= since);
 
     const matched = items
       .filter((p) => p.status === "captured" && !isOwnPayment(p))
@@ -106,11 +126,15 @@ export default async function handler(req, res) {
     const last48h = times.filter((t) => t >= now - 48 * 60 * 60).length;
     const last7d = times.filter((t) => t >= now - 7 * 24 * 60 * 60).length;
 
-    // Let Vercel cache this for 5 minutes so visitors don't each call Razorpay.
-    res.setHeader("Cache-Control", "s-maxage=300, stale-while-revalidate=600");
+    // Let Vercel cache this (5 minutes for pop-ups, 1 hour for the long sales counts), and keep showing the
+    // last good numbers for up to a day while it refreshes, so visitors never each call Razorpay.
+    res.setHeader("Cache-Control", `s-maxage=${days > MAX_AGE_DAYS ? 3600 : 300}, stale-while-revalidate=86400`);
     return res.status(200).json({ purchases: times.slice(0, MAX_RESULTS), last24h, last48h, last7d, last30d: times.filter((t) => t >= now - 30 * 24 * 60 * 60).length, total: times.length, days, byProduct, byDay });
   } catch (err) {
     console.error("Recent orders fetch failed:", err);
-    return res.status(500).json({ purchases: [], last24h: 0, last48h: 0, last7d: 0 });
+    // Cache the failure for 2 minutes too, so a Razorpay hiccup isn't retried by every visitor at once.
+    res.setHeader("Cache-Control", "s-maxage=120");
+    const why = err && (err.statusCode || (err.error && err.error.code)) || "error";
+    return res.status(500).json({ purchases: [], last24h: 0, last48h: 0, last7d: 0, error: String(why).slice(0, 40) });
   }
 }

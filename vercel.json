@@ -6,6 +6,9 @@
     },
     "api/failed-sweep.js": {
       "maxDuration": 60
+    },
+    "api/recent-orders.js": {
+      "maxDuration": 60
     }
   },
   "ignoreCommand": "[ \"$VERCEL_GIT_COMMIT_REF\" != \"main\" ]"
