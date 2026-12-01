@@ -1510,3 +1510,37 @@ document.querySelectorAll(".offer-countdown[data-deadline]").forEach((box) => {
   if ("requestIdleCallback" in window) requestIdleCallback(() => setTimeout(go, 4000));
   else setTimeout(go, 6000);
 })();
+
+// ---------- "Most picked combo" box under the add-ons ----------
+// <div class="combo-pick" data-combo-sales="money-planner-debt-yr" data-addons="debt-addon,pl-yr-addon">
+// Shows how many real orders of that exact combo came in the last 24 hours (hidden if fewer than 3),
+// and its button ticks every add-on in the combo.
+(function () {
+  document.querySelectorAll(".combo-pick[data-combo-sales]").forEach((box) => {
+    const ids = (box.dataset.addons || "").split(",").filter(Boolean);
+    const btn = box.querySelector(".cp-btn");
+    const checks = () => ids.map((id) => document.getElementById(id + "-check")).filter(Boolean);
+    const sync = () => {
+      const all = checks().length && checks().every((c) => c.checked);
+      box.classList.toggle("is-added", !!all);
+      btn.textContent = all ? "✓ Both added · tap Buy below" : "Add both to my order";
+    };
+    btn.addEventListener("click", () => {
+      ids.forEach((id) => { const c = document.getElementById(id + "-check"); const t = document.querySelector("#" + id + " .tick"); if (c && !c.checked && t) t.click(); });
+      sync();
+      const buy = document.getElementById("buy-btn");
+      if (buy) buy.scrollIntoView({ behavior: "smooth", block: "center" });
+    });
+    checks().forEach((c) => c.addEventListener("change", sync));
+    document.addEventListener("click", () => setTimeout(sync, 0));
+    fetch("/api/recent-orders?product=" + encodeURIComponent(box.dataset.comboSales) + "&days=2")
+      .then((r) => (r.ok ? r.json() : null))
+      .then((d) => {
+        if (!d || !(d.last24h >= 3)) return;
+        box.querySelector(".cp-n").textContent = d.last24h;
+        sync();
+        box.hidden = false;
+      })
+      .catch(() => {});
+  });
+})();
