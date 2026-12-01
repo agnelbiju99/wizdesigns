@@ -632,12 +632,12 @@ if (peekTrack) {
     .then((r) => (r.ok ? r.json() : { purchases: [] }))
     .then((data) => {
       // Real order counts, each shown once there are enough to mean something.
-      // Planner page: the 7-day count only. Other pages: the 24-hour count.
+      // Planner page: the 48-hour count. Other pages: the 24-hour count.
       const count = document.getElementById("bt-count");
       if (count) {
         const lines = [];
         if (product === "planner") {
-          if (data.last7d >= 3) lines.push("" + data.last7d + " orders in the last 7 days");
+          if (data.last48h >= 3) lines.push("" + data.last48h + " orders in the last 48 hours");
         } else if (data.last24h >= 3) {
           lines.push("" + data.last24h + " orders in the last 24 hours");
         }
