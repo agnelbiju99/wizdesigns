@@ -25,6 +25,9 @@ const PRODUCT_NOTES = {
   // Every order that includes the Debt-Free Tracker: bought on its page (debt-tracker, debt-tracker-money, …)
   // or as an add-on on another page (money-planner-debt, money-planner-debt-yr, year-reset-debt, year-reset-money-debt).
   debt: /(^|-)debt(-|$)/,
+  // Every order that includes the Attendance & CGPA Tracker: on its own page (college-survival, …, College Pack)
+  // or as an add-on on another page (student-budget-att, study-prompts-att, …).
+  attendance: /^college-survival(-|$)|(^|-)att(-|$)/,
   // Every Board Exam Tracker order (on its own or with the Digital Detox / Year Reset add-ons).
   board: /^board-exam(-|$)/,
   // Every order that includes the AI Money Coach Planner: on its own page, as an add-on on any other page
