@@ -1533,14 +1533,22 @@ document.querySelectorAll(".offer-countdown[data-deadline]").forEach((box) => {
     });
     checks().forEach((c) => c.addEventListener("change", sync));
     document.addEventListener("click", () => setTimeout(sync, 0));
-    fetch("/api/recent-orders?product=" + encodeURIComponent(box.dataset.comboSales) + "&days=2")
+    // Load the count now, then refresh it every 2 minutes while the page is open (and when the buyer
+    // comes back to the tab); a new number pops briefly so people notice others are buying.
+    const n = box.querySelector(".cp-n");
+    const load = () => fetch("/api/recent-orders?product=" + encodeURIComponent(box.dataset.comboSales) + "&days=2&t=" + Math.floor(Date.now() / 120000))
       .then((r) => (r.ok ? r.json() : null))
       .then((d) => {
         if (!d || !(d.last24h >= 3)) return;
-        box.querySelector(".cp-n").textContent = d.last24h;
+        const changed = !box.hidden && n.textContent !== String(d.last24h);
+        n.textContent = d.last24h;
         sync();
         box.hidden = false;
+        if (changed) { n.classList.remove("cp-pop"); void n.offsetWidth; n.classList.add("cp-pop"); }
       })
       .catch(() => {});
+    load();
+    setInterval(() => { if (!document.hidden) load(); }, 120000);
+    document.addEventListener("visibilitychange", () => { if (!document.hidden) load(); });
   });
 })();
