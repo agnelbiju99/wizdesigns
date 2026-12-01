@@ -8,7 +8,17 @@ import nodemailer from "nodemailer";
 const SITE = "https://wizdesigns.vercel.app";
 const WHATSAPP = "918301070364";
 
-export const mailReady = () => !!(process.env.GMAIL_USER && process.env.GMAIL_APP_PASSWORD);
+// Optional second Gmail (GMAIL_USER_2 / GMAIL_APP_PASSWORD_2): emails are split between the two accounts so
+// neither passes Gmail's ~500 a day limit. Replies always go to the main address (GMAIL_USER).
+// The main account hit its daily limit at 4:11 PM IST on 1 Dec 2026, so it rests until 4:30 PM IST on 2 Dec.
+const MAIN_REST_UNTIL = Date.parse("2026-12-02T11:00:00Z");
+function accounts() {
+  const list = [];
+  if (process.env.GMAIL_USER && process.env.GMAIL_APP_PASSWORD) list.push({ user: process.env.GMAIL_USER, pass: process.env.GMAIL_APP_PASSWORD, main: true });
+  if (process.env.GMAIL_USER_2 && process.env.GMAIL_APP_PASSWORD_2) list.push({ user: process.env.GMAIL_USER_2, pass: process.env.GMAIL_APP_PASSWORD_2 });
+  return list;
+}
+export const mailReady = () => accounts().length > 0;
 
 export function validEmail(e) {
   return typeof e === "string" && e.length <= 120 && /^[^\s@<>"',;]+@[^\s@<>"',;]+\.[a-z]{2,}$/i.test(e) && !/@razorpay\.com$/i.test(e);
@@ -17,15 +27,23 @@ export function validEmail(e) {
 const esc = (s) => String(s || "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
 const abs = (u) => (u.startsWith("/") ? SITE + u : u);
 
-let transport = null;
-function mailer() {
-  if (!transport) {
-    transport = nodemailer.createTransport({
-      service: "gmail",
-      auth: { user: process.env.GMAIL_USER, pass: String(process.env.GMAIL_APP_PASSWORD).replace(/\s+/g, "") },
-    });
+const transports = {};
+// Picks an account for each email: half and half when there are two (only the second while the main one rests).
+function pickAccount() {
+  let list = accounts();
+  if (list.length > 1 && Date.now() < MAIN_REST_UNTIL) list = list.filter((a) => !a.main);
+  return list[Math.floor(Math.random() * list.length)];
+}
+function mailer(acc) {
+  if (!transports[acc.user]) {
+    transports[acc.user] = nodemailer.createTransport({ service: "gmail", auth: { user: acc.user, pass: String(acc.pass).replace(/\s+/g, "") } });
   }
-  return transport;
+  return transports[acc.user];
+}
+const replyAddr = () => process.env.GMAIL_USER || process.env.GMAIL_USER_2;
+async function send(msg) {
+  const acc = pickAccount();
+  await mailer(acc).sendMail({ ...msg, from: `"Wiz Designs" <${acc.user}>`, replyTo: replyAddr() });
 }
 
 export async function sendFilesEmail({ to, productName, files, paymentId }) {
@@ -46,10 +64,8 @@ ${buttons}
 <tr><td style="font-size:13px;line-height:1.6;color:#7a857f;padding-top:18px;border-top:1px solid #eee;margin-top:18px">Order ID: ${esc(paymentId)}<br/>Need help? <a href="${help}" style="color:#00A88C">Message us on WhatsApp</a> or reply to this email.<br/><a href="${SITE}" style="color:#00A88C">wizdesigns.vercel.app</a></td></tr>
 </table></td></tr></table></body></html>`;
   const text = `Your ${productName} is ready.\n\nOpen your files:\n${list}\n\nTip: open the app link in Chrome or Safari, then tap Add to Home screen.\n\nOrder ID: ${paymentId}\nNeed help? WhatsApp: ${help}\n${SITE}`;
-  await mailer().sendMail({
-    from: `"Wiz Designs" <${process.env.GMAIL_USER}>`,
+  await send({
     to,
-    replyTo: process.env.GMAIL_USER,
     subject: `Your ${productName}: download links`,
     text,
     html,
@@ -73,7 +89,7 @@ export async function sendRetryEmail({ to, productName, url, tip }) {
 <tr><td style="font-size:13px;line-height:1.6;color:#7a857f;padding-top:18px">Already bought it? Then you can ignore this email.<br/>Need help? <a href="${help}" style="color:#00A88C">Message us on WhatsApp</a> or reply to this email.</td></tr>
 </table></td></tr></table></body></html>`;
   const text = `Your payment for ${productName} didn't go through, so no money was taken.\n\nTry again: ${url}\n\nTip: ${tip}\n\nAlready bought it? Ignore this email.\nNeed help? WhatsApp: ${help}`;
-  await mailer().sendMail({ from: `"Wiz Designs" <${process.env.GMAIL_USER}>`, to, replyTo: process.env.GMAIL_USER, subject: `Your ${productName} payment didn't go through`, text, html });
+  await send({ to, subject: `Your ${productName} payment didn't go through`, text, html });
   return { sent: true };
 }
 
