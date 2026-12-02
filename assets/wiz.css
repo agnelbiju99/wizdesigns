@@ -854,3 +854,11 @@ body.modal-open { overflow: hidden; }
 .combo-pick .cp-n.cp-pop { animation: cpPop .9s ease; }
 @keyframes cpPop { 0% { transform: scale(1); } 30% { transform: scale(1.45); text-shadow: 0 0 14px var(--gold); } 100% { transform: scale(1); } }
 @media (prefers-reduced-motion: reduce) { .combo-pick .cp-n.cp-pop { animation: none; } }
+
+/* One featured buyer review (planner and debt tracker pages): full width, whole text shown */
+.review.review-feature { width: auto; }
+.review.review-feature .quote { -webkit-line-clamp: unset; display: block; font-size: 15.5px; line-height: 1.75; }
+.review-feature .rv-en summary { cursor: pointer; color: var(--green); font-size: 13.5px; font-weight: 600; list-style: none; }
+.review-feature .rv-en summary::-webkit-details-marker { display: none; }
+.review-feature .rv-en p { margin: 8px 0 0; font-size: 14px; line-height: 1.6; color: var(--text-2); }
+.review.review-feature[lang="ml"] .quote { font-family: var(--font-body, "Noto Sans Malayalam", system-ui, sans-serif); font-style: normal; }
