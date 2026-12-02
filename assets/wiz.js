@@ -734,7 +734,7 @@ function makeSwipeable(el, onDismiss) {
 // Shows one newly launched product (never the page you're on) once you've scrolled a bit, when no other
 // pop-up is open. Stays 12 seconds; close with × or a swipe. Once per visit.
 const NEW_RELEASES = [
-  { id: "order-book", url: "/order-book.html", name: "Business Order Book", desc: "Every order, due date and balance in one place, with WhatsApp messages.", price: "₹84", img: "images/card/obk2-today.jpg" },
+  { id: "order-book", url: "/order-book.html", name: "Business Order Book", desc: "Every order, due date and balance in one place, with WhatsApp messages.", price: "₹84", img: "images/card/obk3-today.jpg" },
   { id: "neet-tracker", url: "/neet-tracker.html", name: "NEET Study Tracker", desc: "Countdown, daily plan, all 82 chapters, mocks and revision.", price: "₹64", img: "images/card/neet-hero.jpg" },
   { id: "student-budget", url: "/student-budget.html", name: "Student Budget Planner", desc: "What you can spend today and still last till money day.", price: "₹44", img: "images/card/sbp-hero.jpg" },
   { id: "gym-tracker", url: "/gym-tracker.html", name: "Gym Progress Tracker", desc: "Know what to lift today, log it in seconds, watch your strength grow.", price: "₹84", img: "images/card/gym2-today.jpg" },
@@ -808,7 +808,7 @@ const NEW_RELEASES = [
     docs: ["/family-docs.html", "images/card/fd2-cover.jpg", "Family Docs Tracker", "Every document and renewal date for the family", "₹78"],
     wedding: ["/wedding-planner.html", "images/card/wedding-cover.jpg", "Wedding Planning Dashboard", "Budget, guests, vendors and sadya in one place", "₹134"],
     prompts: ["/study-prompts.html", "images/card/asp-cover.jpg", "AI Study Prompts", "Make ChatGPT and Gemini teach you, quiz you and prep you", "₹78"],
-    orders: ["/order-book.html", "images/card/obk2-today.jpg", "Business Order Book", "Orders, due dates, balances and WhatsApp messages for your home business", "₹84"],
+    orders: ["/order-book.html", "images/card/obk3-today.jpg", "Business Order Book", "Orders, due dates, balances and WhatsApp messages for your home business", "₹84"],
     gym: ["/gym-tracker.html", "images/card/gym2-today.jpg", "Gym Progress Tracker", "What to lift today, every set logged, strength charts", "₹84"],
     meal: ["/meal-planner.html", "images/card/meal-cover.jpg", "Budget Meal Planner", "A week of cheap home meals inside your budget", "₹44"],
   };
