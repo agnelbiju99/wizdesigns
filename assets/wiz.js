@@ -677,7 +677,7 @@ if (peekTrack) {
         if (el.dataset.kind === "trending" && d.last48h >= 5) {
           el.innerHTML = '<span class="sb-tag">Trending</span><span class="sb-text"><b>' + d.last48h + "</b> sold in the last 48 hours · <b>" + total + "</b> " + name + " since launch</span>";
         } else {
-          el.innerHTML = '<span class="sb-tag">Top-selling product</span><span class="sb-text"><b>' + total + "</b> " + name + " so far" + (d.last24h >= 3 ? " · <b>" + d.last24h + "</b> in the last 24 hours" : "") + "</span>";
+          el.innerHTML = '<span class="sb-tag">Top-selling product</span><span class="sb-text"><b>' + total + "</b> " + name + " so far" + (el.dataset.window === "3d" ? (d.last72h >= 3 ? " · <b>" + d.last72h + "</b> in the last 3 days" : "") : (d.last24h >= 3 ? " · <b>" + d.last24h + "</b> in the last 24 hours" : "")) + "</span>";
         }
         el.hidden = false;
       })
