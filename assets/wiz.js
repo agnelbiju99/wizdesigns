@@ -628,16 +628,19 @@ if (peekTrack) {
   // Fetch right away so the first pop-up can appear exactly FIRST_DELAY after the page opens.
   const pageStart = Date.now();
   const product = toast.dataset.product || "bundle";
-  fetch("/api/recent-orders" + (product === "bundle" ? "" : "?product=" + encodeURIComponent(product)))
+  // AI Money Coach Planner pop-up: counted since launch, so it can show the total planners sold.
+  const isPlanner = product === "planner" || product === "planner-all";
+  fetch("/api/recent-orders" + (product === "bundle" ? "" : "?product=" + encodeURIComponent(product) + (isPlanner ? "&days=365" : "")))
     .then((r) => (r.ok ? r.json() : { purchases: [] }))
     .then((data) => {
       // Real order counts, each shown once there are enough to mean something.
-      // Planner page: the 48-hour count. Other pages: the 24-hour count.
+      // AI Money Coach Planner: total planners sold and the 48-hour count. Other pages: the 24-hour count.
       const count = document.getElementById("bt-count");
       if (count) {
         const lines = [];
-        if (product === "planner") {
-          if (data.last48h >= 3) lines.push("" + data.last48h + " orders in the last 48 hours");
+        if (isPlanner) {
+          if (data.total >= 10) lines.push(data.total.toLocaleString("en-IN") + " planners sold so far");
+          if (data.last48h >= 3) lines.push(data.last48h.toLocaleString("en-IN") + " sold in the last 48 hours");
         } else if (data.last24h >= 3) {
           lines.push("" + data.last24h + " orders in the last 24 hours");
         }
