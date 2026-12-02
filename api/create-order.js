@@ -72,6 +72,10 @@ const PRODUCTS = {
   "student-budget-att": { name: "Student Budget Planner + Attendance & CGPA Tracker", amount: 8300 },
   "student-budget-meal": { name: "Student Budget Planner + Budget Meal Planner", amount: 8300 },
   "student-budget-att-meal": { name: "Student Budget Planner + Attendance & CGPA Tracker + Budget Meal Planner", amount: 12200 },
+  "order-book": { name: "Business Order Book", amount: 8400 },
+  "order-book-money": { name: "Business Order Book + AI Money Coach Planner", amount: 17200 },
+  "order-book-debt": { name: "Business Order Book + Debt-Free Tracker", amount: 13200 },
+  "order-book-money-debt": { name: "Business Order Book + AI Money Coach Planner + Debt-Free Tracker", amount: 22000 },
   "family-docs": { name: "Family Docs Tracker", amount: 7800 },
   "family-docs-money": { name: "Family Docs Tracker + AI Money Coach Planner", amount: 16600 },
   "family-docs-yr": { name: "Family Docs Tracker + 2027 Year Reset", amount: 12600 },
@@ -126,7 +130,7 @@ const APP_INCREASE = {
   "debt-tracker": 4700, "family-docs": 4700, "study-prompts": 4700,
   "affirmation-cards": 5300, "year-reset": 5300,
   "wedding-planner": 8000,
-  "gym-tracker": 5000,
+  "gym-tracker": 5000, "order-book": 5000,
 };
 function appIncrease(id) {
   for (const k in APP_INCREASE) if (id === k || id.startsWith(k + "-")) return APP_INCREASE[k];

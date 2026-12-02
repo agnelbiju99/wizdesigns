@@ -22,6 +22,7 @@ const YEAR_RESET_FILES = [
   { label: "2027 Year Reset (Drive)", url: YEAR_RESET },
 ];
 // Debt-Free Tracker: the app itself, hosted on this site at a hard-to-guess address (not linked anywhere, not indexed).
+const ORDER_BOOK = "/order-book-app-74f842ac4aa5.html";
 const DEBT_TRACKER = "/debt-free-tracker-app-6c0b6ccc4898.html";
 // Job Hunt Tracker: the app itself, hosted on this site at a hard-to-guess address (not linked anywhere, not indexed).
 const JOB_TRACKER = "/job-hunt-tracker-app-d058450e2f9d.html";
@@ -129,6 +130,10 @@ export const PRODUCT_NAMES = {
   "student-budget-att": "Student Budget Planner + Attendance & CGPA Tracker",
   "student-budget-meal": "Student Budget Planner + Budget Meal Planner",
   "student-budget-att-meal": "Student Budget Planner + Attendance & CGPA Tracker + Budget Meal Planner",
+  "order-book": "Business Order Book",
+  "order-book-money": "Business Order Book + AI Money Coach Planner",
+  "order-book-debt": "Business Order Book + Debt-Free Tracker",
+  "order-book-money-debt": "Business Order Book + AI Money Coach Planner + Debt-Free Tracker",
   "family-docs": "Family Docs Tracker",
   "family-docs-money": "Family Docs Tracker + AI Money Coach Planner",
   "family-docs-yr": "Family Docs Tracker + 2027 Year Reset",
@@ -385,6 +390,20 @@ export const PRODUCT_FILES = {
     { label: "Open Digital Detox", url: DIGITAL_DETOX },
     { label: "Open Job Hunt Tracker", url: JOB_TRACKER },
     ...PLANNER_FILES,
+  ],
+  "order-book": [{ label: "Open Business Order Book", url: ORDER_BOOK }],
+  "order-book-money": [
+    { label: "Open Business Order Book", url: ORDER_BOOK },
+    ...PLANNER_FILES,
+  ],
+  "order-book-debt": [
+    { label: "Open Business Order Book", url: ORDER_BOOK },
+    { label: "Open Debt-Free Tracker", url: DEBT_TRACKER },
+  ],
+  "order-book-money-debt": [
+    { label: "Open Business Order Book", url: ORDER_BOOK },
+    ...PLANNER_FILES,
+    { label: "Open Debt-Free Tracker", url: DEBT_TRACKER },
   ],
   "family-docs": [{ label: "Open Family Docs Tracker", url: FAMILY_DOCS }],
   "family-docs-money": [
