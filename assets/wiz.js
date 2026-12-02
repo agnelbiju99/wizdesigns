@@ -694,7 +694,7 @@ if (peekTrack) {
     .then((d) => {
       if (!d || !(d.total >= 50)) return;
       const n = Math.floor(d.total / 10) * 10;   // rounded down: "320+"
-      document.getElementById("orders-pill-text").textContent = n.toLocaleString("en-IN") + "+ real orders · " + d.last24h + " in the last 24 hours";
+      document.getElementById("orders-pill-text").textContent = n.toLocaleString("en-IN") + "+ real orders · " + (d.last72h != null ? d.last72h + " in the last 3 days" : d.last24h + " in the last 24 hours");
       pill.hidden = false;
     })
     .catch(() => {});
