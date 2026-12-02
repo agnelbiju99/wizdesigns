@@ -883,3 +883,5 @@ body.modal-open { overflow: hidden; }
 .wa-chat .rv-en summary::-webkit-details-marker { display: none; }
 .wa-chat .rv-en p { margin: 8px 0 0; font-size: 14px; line-height: 1.6; color: var(--text-2); }
 .wa-note { margin: 0; padding: 10px 14px 14px; font-size: 12px; color: var(--muted); }
+.wa-shots { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; padding: 12px; background: #0B141A; }
+.wa-shots img { width: 100%; height: auto; border-radius: 12px; border: 1px solid rgba(255,255,255,0.08); cursor: zoom-in; display: block; }
