@@ -1414,12 +1414,12 @@ setupAddons({
   },
 });
 
-// Business Order Book page: AI Money Coach Planner ₹88 and Debt-Free Tracker ₹48, only with the order book.
+// Business Order Book page: AI Money Coach Planner ₹58 and Debt-Free Tracker ₹48, only with the order book.
 setupAddons({
   source: "order-book",
   basePrice: plannerPriceLive() ? 134 : 84,
   addons: [
-    { id: "obk-money-addon", key: "money", price: 88, event: "AddPlannerAddon", imgs: ["images/planner-cover.jpg", "images/planner-daily.jpg", "images/planner-payday.jpg", "images/planner-goals.jpg", "images/planner-ai-coach.jpg"] },
+    { id: "obk-money-addon", key: "money", price: 58, event: "AddPlannerAddon", imgs: ["images/planner-cover.jpg", "images/planner-daily.jpg", "images/planner-payday.jpg", "images/planner-goals.jpg", "images/planner-ai-coach.jpg"] },
     { id: "obk-debt-addon", key: "debt", price: 48, event: "AddDebtTrackerAddon", imgs: ["images/dft-cover.jpg", "images/dft-m-laptop.jpg", "images/dft-m-plan.jpg", "images/dft-m-cards.jpg", "images/dft-m-malayalam.jpg", "images/dft-m-dark.jpg"] },
   ],
   combos: {
