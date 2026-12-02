@@ -37,7 +37,7 @@ if (newPricesLive()) {
 const PLANNER_CHANGE_AT = Date.parse("2026-12-04T18:30:00Z");
 const plannerPriceLive = () => Date.now() >= PLANNER_CHANGE_AT;
 // shown prices of the apps after the change (for prices built in this script)
-const APP_LATER = { "₹84": "₹134", "₹44": "₹70", "₹46": "₹74", "₹78": "₹125", "₹88": "₹141", "₹89": "₹142", "₹134": "₹214", "₹133": "₹161", "₹122": "₹148", "₹159": "₹185" };
+const APP_LATER = { "₹64": "₹102", "₹84": "₹134", "₹44": "₹70", "₹46": "₹74", "₹78": "₹125", "₹88": "₹141", "₹89": "₹142", "₹134": "₹214", "₹133": "₹161", "₹122": "₹148", "₹159": "₹185" };
 const appPrice = (t) => (plannerPriceLive() && APP_LATER[t] ? APP_LATER[t] : t);
 if (plannerPriceLive()) {
   document.querySelectorAll(".offer-countdown, .pre-strike").forEach((el) => el.remove());
@@ -734,6 +734,7 @@ function makeSwipeable(el, onDismiss) {
 // Shows one newly launched product (never the page you're on) once you've scrolled a bit, when no other
 // pop-up is open. Stays 12 seconds; close with × or a swipe. Once per visit.
 const NEW_RELEASES = [
+  { id: "neet-tracker", url: "/neet-tracker.html", name: "NEET Study Tracker", desc: "Countdown, daily plan, all 82 chapters, mocks and revision.", price: "₹64", img: "images/card/neet-hero.jpg" },
   { id: "student-budget", url: "/student-budget.html", name: "Student Budget Planner", desc: "What you can spend today and still last till money day.", price: "₹44", img: "images/card/sbp-hero.jpg" },
   { id: "gym-tracker", url: "/gym-tracker.html", name: "Gym Progress Tracker", desc: "Know what to lift today, log it in seconds, watch your strength grow.", price: "₹84", img: "images/card/gym2-today.jpg" },
   { id: "study-prompts", url: "/study-prompts.html", name: "AI Study Prompts", desc: "Ready prompts that make ChatGPT and Gemini teach and quiz you.", price: "₹78", img: "images/card/asp-cover.jpg" },
@@ -792,6 +793,7 @@ const NEW_RELEASES = [
   const out = document.getElementById("pick-out"), picker = document.getElementById("picker");
   const back = document.getElementById("choose-back"), title = document.getElementById("choose-title");
   const P = {
+    neet: ["/neet-tracker.html", "images/card/neet-hero.jpg", "NEET Study Tracker", "Countdown, daily plan, chapters, mocks and revision", "₹64"],
     board: ["/board-exam-tracker.html", "images/card/board-cover.jpg", "Board Exam Tracker 2027", "Countdown + daily study plan for SSLC, Plus Two & CBSE", "₹46"],
     exam: ["/?product=board-exam-detox-yr#packs", "images/card/board-cover.jpg", "Exam Pack", "Exam Tracker + Digital Detox + Year Reset", "₹133"],
     detox: ["/digital-detox.html", "images/card/detox-cover-v2.jpg", "Digital Detox Challenge", "Less phone, more focus, one small step a day", "₹44"],
@@ -808,7 +810,7 @@ const NEW_RELEASES = [
     gym: ["/gym-tracker.html", "images/card/gym2-today.jpg", "Gym Progress Tracker", "What to lift today, every set logged, strength charts", "₹84"],
     meal: ["/meal-planner.html", "images/card/meal-cover.jpg", "Budget Meal Planner", "A week of cheap home meals inside your budget", "₹44"],
   };
-  const PICKS = { school: ["board", "prompts", "exam", "detox"], college: ["budget", "att", "prompts", "college", "gym", "detox"], work: ["planner", "gym", "job", "offer", "debt"], family: ["docs", "planner", "debt", "wedding", "meal"] };
+  const PICKS = { school: ["neet", "board", "prompts", "exam", "detox"], college: ["budget", "att", "prompts", "college", "gym", "detox"], work: ["planner", "gym", "job", "offer", "debt"], family: ["docs", "planner", "debt", "wedding", "meal"] };
   const planner = () => (typeof plannerPriceLive === "function" && plannerPriceLive() ? "₹278" : "₹88");
   function step1() {
     picker.hidden = false; out.hidden = true; out.innerHTML = ""; back.hidden = true; title.textContent = "Who is it for?";
@@ -1327,6 +1329,22 @@ setupAddons({
     "detox+money": { product: "college-survival-detox-money", name: "Attendance & CGPA Tracker + Digital Detox + AI Money Coach Planner", label: "Get all 3", short: "Get all 3" },
     "job+money": { product: "college-survival-job-money", name: "Attendance & CGPA Tracker + Job Hunt Tracker + AI Money Coach Planner", label: "Get all 3", short: "Get all 3" },
     "detox+job+money": { product: "college-survival-detox-job-money", name: "Attendance & CGPA Tracker + Digital Detox + Job Hunt Tracker + AI Money Coach Planner", label: "Get all 4", short: "Get all 4" },
+  },
+});
+
+// NEET Study Tracker page: AI Study Prompts ₹39 and Digital Detox ₹39, only with the tracker.
+setupAddons({
+  source: "neet-tracker",
+  basePrice: plannerPriceLive() ? 102 : 64,
+  addons: [
+    { id: "neet-prompts-addon", key: "prompts", price: 39, event: "AddStudyPromptsAddon", imgs: ["images/asp-cover.jpg", "images/asp-p-prompt.jpg", "images/asp-p-routine.jpg", "images/asp-p-malayalam.jpg", "images/asp-p-three.jpg"] },
+    { id: "neet-detox-addon", key: "detox", price: 39, event: "AddDetoxAddon", imgs: ["images/detox-cover-v2.jpg", "images/detox-p-urge.jpg", "images/detox-p-plan.jpg", "images/detox-p-kerala.jpg", "images/detox-p-wallchart.jpg"] },
+  ],
+  combos: {
+    "": { product: "neet-tracker", name: "NEET Study Tracker", label: "Get the tracker", short: "Get the tracker" },
+    "prompts": { product: "neet-tracker-prompts", name: "NEET Study Tracker + AI Study Prompts", label: "Get Tracker + Prompts", short: "Get both" },
+    "detox": { product: "neet-tracker-detox", name: "NEET Study Tracker + Digital Detox", label: "Get Tracker + Detox", short: "Get both" },
+    "prompts+detox": { product: "neet-tracker-prompts-detox", name: "NEET Study Tracker + AI Study Prompts + Digital Detox", label: "Get all 3", short: "Get all 3" },
   },
 });
 

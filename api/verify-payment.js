@@ -37,6 +37,8 @@ const BOARD_EXAM = "/board-exam-app-3ed203953c75.html";
 const COLLEGE_SURVIVAL = "/college-survival-app-31f0de15aa0e.html";
 // Student Budget Planner: the app itself, hosted on this site at a hard-to-guess address (not linked anywhere, not indexed).
 const STUDENT_BUDGET = "/student-budget-app-c1504581743c.html";
+// NEET Study Tracker: the app itself, hosted on this site at a hard-to-guess address (not linked anywhere, not indexed).
+const NEET_TRACKER = "/neet-tracker-app-0e0fcf3de540.html";
 // Family Docs Tracker: the app itself, hosted on this site at a hard-to-guess address (not linked anywhere, not indexed).
 const FAMILY_DOCS = "/family-docs-app-630307c5d2f9.html";
 // AI Study Prompts: the app itself, hosted on this site at a hard-to-guess address (not linked anywhere, not indexed).
@@ -120,6 +122,10 @@ export const PRODUCT_NAMES = {
   "college-survival-detox-job-money": "Attendance & CGPA Tracker + Digital Detox + Job Hunt Tracker + AI Money Coach Planner",
   "college-survival-detox-job-budget": "College Pack: Attendance & CGPA Tracker + Digital Detox + Job Hunt Tracker + Student Budget Planner",
   "student-budget": "Student Budget Planner",
+  "neet-tracker": "NEET Study Tracker",
+  "neet-tracker-prompts": "NEET Study Tracker + AI Study Prompts",
+  "neet-tracker-detox": "NEET Study Tracker + Digital Detox",
+  "neet-tracker-prompts-detox": "NEET Study Tracker + AI Study Prompts + Digital Detox",
   "student-budget-att": "Student Budget Planner + Attendance & CGPA Tracker",
   "student-budget-meal": "Student Budget Planner + Budget Meal Planner",
   "student-budget-att-meal": "Student Budget Planner + Attendance & CGPA Tracker + Budget Meal Planner",
@@ -337,6 +343,20 @@ export const PRODUCT_FILES = {
     { label: "Open Student Budget Planner", url: STUDENT_BUDGET },
   ],
   "student-budget": [{ label: "Open Student Budget Planner", url: STUDENT_BUDGET }],
+  "neet-tracker": [{ label: "Open NEET Study Tracker", url: NEET_TRACKER }],
+  "neet-tracker-prompts": [
+    { label: "Open NEET Study Tracker", url: NEET_TRACKER },
+    { label: "Open AI Study Prompts", url: STUDY_PROMPTS },
+  ],
+  "neet-tracker-detox": [
+    { label: "Open NEET Study Tracker", url: NEET_TRACKER },
+    { label: "Open Digital Detox", url: DIGITAL_DETOX },
+  ],
+  "neet-tracker-prompts-detox": [
+    { label: "Open NEET Study Tracker", url: NEET_TRACKER },
+    { label: "Open AI Study Prompts", url: STUDY_PROMPTS },
+    { label: "Open Digital Detox", url: DIGITAL_DETOX },
+  ],
   "student-budget-att": [
     { label: "Open Student Budget Planner", url: STUDENT_BUDGET },
     { label: "Open Attendance & CGPA Tracker", url: COLLEGE_SURVIVAL },

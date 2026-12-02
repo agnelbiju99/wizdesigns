@@ -65,6 +65,10 @@ const PRODUCTS = {
   // College Pack (from 1 Dec): Attendance & CGPA + Digital Detox + Job Hunt + Student Budget Planner
   "college-survival-detox-job-budget": { name: "College Pack: Attendance & CGPA Tracker + Digital Detox + Job Hunt Tracker + Student Budget Planner", amount: 15900 },
   "student-budget": { name: "Student Budget Planner", amount: 4400 },
+  "neet-tracker": { name: "NEET Study Tracker", amount: 6400 },
+  "neet-tracker-prompts": { name: "NEET Study Tracker + AI Study Prompts", amount: 10300 },
+  "neet-tracker-detox": { name: "NEET Study Tracker + Digital Detox", amount: 10300 },
+  "neet-tracker-prompts-detox": { name: "NEET Study Tracker + AI Study Prompts + Digital Detox", amount: 14200 },
   "student-budget-att": { name: "Student Budget Planner + Attendance & CGPA Tracker", amount: 8300 },
   "student-budget-meal": { name: "Student Budget Planner + Budget Meal Planner", amount: 8300 },
   "student-budget-att-meal": { name: "Student Budget Planner + Attendance & CGPA Tracker + Budget Meal Planner", amount: 12200 },
@@ -117,6 +121,7 @@ const PLANNER_NEW_AMOUNTS = {
 const APP_INCREASE = {
   "job-tracker": 2600, "offer-check": 2600, "meal-planner": 2600, "digital-detox": 2600, "college-survival": 2600,
   "student-budget": 2600,
+  "neet-tracker": 3800,
   "board-exam": 2800,
   "debt-tracker": 4700, "family-docs": 4700, "study-prompts": 4700,
   "affirmation-cards": 5300, "year-reset": 5300,
