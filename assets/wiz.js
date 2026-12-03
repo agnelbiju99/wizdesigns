@@ -736,6 +736,7 @@ function makeSwipeable(el, onDismiss) {
 // Shows one newly launched product (never the page you're on) once you've scrolled a bit, when no other
 // pop-up is open. Stays 12 seconds; close with × or a swipe. Once per visit.
 const NEW_RELEASES = [
+  { id: "house-tracker", url: "/house-tracker.html", name: "House Construction Tracker", desc: "Every rupee of your house build, by stage, person and material.", price: "₹87", img: "images/card/hct-dashboard.jpg" },
   { id: "ats-kit", url: "/ats-kit.html", name: "ATS Resume Kit", desc: "A clean, ATS-friendly resume, matched to every job post.", price: "₹37", img: "images/card/ats2-today.jpg" },
   { id: "psc-exam", url: "/psc-exam.html", name: "PSC Exam Prep Tracker", desc: "Your syllabus and exam date, turned into a daily study plan.", price: "₹66", img: "images/card/psc2-today.jpg" },
   { id: "interview-guide", url: "/interview-guide.html", name: "Interview Guide", desc: "Practise your interview out loud, with questions built for your role and resume.", price: "₹269", img: "images/card/ig-today.jpg" },
@@ -816,11 +817,12 @@ const NEW_RELEASES = [
     psc: ["/psc-exam.html", "images/card/psc2-today.jpg", "PSC Exam Prep Tracker", "Kerala PSC, SSC or IBPS: a daily plan with revision built in", "₹66"],
     ats: ["/ats-kit.html", "images/card/ats2-today.jpg", "ATS Resume Kit", "An ATS-friendly resume, matched to each job and saved as PDF", "₹37"],
     interview: ["/interview-guide.html", "images/card/ig-today.jpg", "Interview Guide", "Practise real interviews out loud, round by round, for your job role", "₹269"],
+    house: ["/house-tracker.html", "images/card/hct-dashboard.jpg", "House Construction Tracker", "Every rupee of your house build: stages, workers, materials and loan money", "₹87"],
     orders: ["/order-book.html", "images/card/obk3-today.jpg", "Business Order Book", "Orders, due dates, balances and WhatsApp messages for your home business", "₹84"],
     gym: ["/gym-tracker.html", "images/card/gym2-today.jpg", "Gym Progress Tracker", "What to lift today, every set logged, strength charts", "₹84"],
     meal: ["/meal-planner.html", "images/card/meal-cover.jpg", "Budget Meal Planner", "A week of cheap home meals inside your budget", "₹44"],
   };
-  const PICKS = { school: ["neet", "board", "prompts", "exam", "detox"], college: ["budget", "att", "ats", "psc", "interview", "prompts", "college", "gym", "detox"], work: ["ats", "interview", "psc", "planner", "orders", "job", "offer", "gym", "debt"], family: ["docs", "planner", "orders", "debt", "wedding", "meal"] };
+  const PICKS = { school: ["neet", "board", "prompts", "exam", "detox"], college: ["budget", "att", "ats", "psc", "interview", "prompts", "college", "gym", "detox"], work: ["ats", "interview", "psc", "planner", "orders", "job", "offer", "gym", "debt"], family: ["house", "docs", "planner", "orders", "debt", "wedding", "meal"] };
   const planner = () => (typeof plannerPriceLive === "function" && plannerPriceLive() ? "₹278" : "₹88");
   function step1() {
     picker.hidden = false; out.hidden = true; out.innerHTML = ""; back.hidden = true; title.textContent = "Who is it for?";
@@ -1421,6 +1423,22 @@ setupAddons({
     "meal":    { product: "gym-tracker-meal", name: "Gym Progress Tracker + Budget Meal Planner", label: "Get Gym + Meal Planner", short: "Get both" },
     "yr":      { product: "gym-tracker-yr", name: "Gym Progress Tracker + 2027 Year Reset", label: "Get Gym + Year Reset", short: "Get both" },
     "meal+yr": { product: "gym-tracker-meal-yr", name: "Gym Progress Tracker + Budget Meal Planner + 2027 Year Reset", label: "Get all 3", short: "Get all 3" },
+  },
+});
+
+// House Construction Tracker page (₹87): AI Money Coach Planner ₹58 and Debt-Free Tracker ₹48, only with the tracker.
+setupAddons({
+  source: "house-tracker",
+  basePrice: 87,
+  addons: [
+    { id: "hct-money-addon", key: "money", price: 58, event: "AddPlannerAddon", imgs: ["images/planner-cover.jpg", "images/planner-daily.jpg", "images/planner-payday.jpg", "images/planner-goals.jpg", "images/planner-ai-coach.jpg"] },
+    { id: "hct-debt-addon", key: "debt", price: 48, event: "AddDebtTrackerAddon", imgs: ["images/dft3-hero.jpg", "images/dft3-laptop.jpg", "images/dft3-plan.jpg", "images/dft3-stand.jpg", "images/dft3-malayalam.jpg", "images/dft3-phones.jpg"] },
+  ],
+  combos: {
+    "":           { product: "house-tracker", name: "House Construction Tracker", label: "Get the tracker", short: "Get the tracker" },
+    "money":      { product: "house-tracker-money", name: "House Construction Tracker + AI Money Coach Planner", label: "Get Tracker + Planner", short: "Get both" },
+    "debt":       { product: "house-tracker-debt", name: "House Construction Tracker + Debt-Free Tracker", label: "Get Tracker + Debt Tracker", short: "Get both" },
+    "money+debt": { product: "house-tracker-money-debt", name: "House Construction Tracker + AI Money Coach Planner + Debt-Free Tracker", label: "Get all 3", short: "Get all 3" },
   },
 });
 

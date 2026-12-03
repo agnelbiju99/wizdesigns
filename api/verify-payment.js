@@ -26,6 +26,7 @@ const PSC_EXAM = "/psc-exam-app-90978abfa963.html";
 const ATS_KIT = "/ats-kit-app-5d4fce749fa3.html";
 const INTERVIEW_GUIDE = "/interview-guide-app-f0c4cb81bdec.html";
 const ORDER_BOOK = "/order-book-app-74f842ac4aa5.html";
+const HOUSE_TRACKER = "/house-tracker-app-b6cafae89245.html";
 // New buyers get the redesigned app. Earlier buyers keep the classic one at /debt-free-tracker-app-6c0b6ccc4898.html
 // (same saved data, so either link shows the same loans and payments).
 const DEBT_TRACKER = "/debt-free-tracker-v2-app-647029c07ad3.html";
@@ -147,6 +148,10 @@ export const PRODUCT_NAMES = {
   "interview-guide-job": "Interview Guide + Job Hunt Tracker",
   "interview-guide-money": "Interview Guide + AI Money Coach Planner",
   "interview-guide-job-money": "Interview Guide + Job Hunt Tracker + AI Money Coach Planner",
+  "house-tracker": "House Construction Tracker",
+  "house-tracker-money": "House Construction Tracker + AI Money Coach Planner",
+  "house-tracker-debt": "House Construction Tracker + Debt-Free Tracker",
+  "house-tracker-money-debt": "House Construction Tracker + AI Money Coach Planner + Debt-Free Tracker",
   "order-book": "Business Order Book",
   "order-book-money": "Business Order Book + AI Money Coach Planner",
   "order-book-debt": "Business Order Book + Debt-Free Tracker",
@@ -453,6 +458,20 @@ export const PRODUCT_FILES = {
     { label: "Open Interview Guide", url: INTERVIEW_GUIDE },
     { label: "Open Job Hunt Tracker", url: JOB_TRACKER },
     ...PLANNER_FILES,
+  ],
+  "house-tracker": [{ label: "Open House Construction Tracker", url: HOUSE_TRACKER }],
+  "house-tracker-money": [
+    { label: "Open House Construction Tracker", url: HOUSE_TRACKER },
+    ...PLANNER_FILES,
+  ],
+  "house-tracker-debt": [
+    { label: "Open House Construction Tracker", url: HOUSE_TRACKER },
+    { label: "Open Debt-Free Tracker", url: DEBT_TRACKER },
+  ],
+  "house-tracker-money-debt": [
+    { label: "Open House Construction Tracker", url: HOUSE_TRACKER },
+    ...PLANNER_FILES,
+    { label: "Open Debt-Free Tracker", url: DEBT_TRACKER },
   ],
   "order-book": [{ label: "Open Business Order Book", url: ORDER_BOOK }],
   "order-book-money": [
