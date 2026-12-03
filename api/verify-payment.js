@@ -26,7 +26,9 @@ const PSC_EXAM = "/psc-exam-app-90978abfa963.html";
 const ATS_KIT = "/ats-kit-app-5d4fce749fa3.html";
 const INTERVIEW_GUIDE = "/interview-guide-app-f0c4cb81bdec.html";
 const ORDER_BOOK = "/order-book-app-74f842ac4aa5.html";
-const DEBT_TRACKER = "/debt-free-tracker-app-6c0b6ccc4898.html";
+// New buyers get the redesigned app. Earlier buyers keep the classic one at /debt-free-tracker-app-6c0b6ccc4898.html
+// (same saved data, so either link shows the same loans and payments).
+const DEBT_TRACKER = "/debt-free-tracker-v2-app-647029c07ad3.html";
 // Job Hunt Tracker: the app itself, hosted on this site at a hard-to-guess address (not linked anywhere, not indexed).
 const JOB_TRACKER = "/job-hunt-tracker-app-d058450e2f9d.html";
 // Offer Check: the app itself, hosted on this site at a hard-to-guess address (not linked anywhere, not indexed).

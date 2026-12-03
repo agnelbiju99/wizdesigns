@@ -12,6 +12,7 @@ APPS = {  # key: (name, short name, accent colour for the Install button)
     "board-exam": ("Board Exam Tracker", "Board Exam", "#14254A"),
     "college-survival": ("Attendance & CGPA Tracker", "Attendance", "#1F6F5C"),
     "debt-free-tracker": ("Debt-Free Tracker", "Debt-Free", "#1E9E58"),
+    "debt-free-tracker-v2": ("Debt-Free Tracker", "Debt-Free", "#1E9E58"),
     "digital-detox": ("Digital Detox 30-Day Challenge", "Detox", "#0F1420"),
     "family-docs": ("Family Docs Tracker", "Family Docs", "#0E5A43"),
     "gym-tracker": ("Gym Progress Tracker", "Gym Tracker", "#E0571B"),
