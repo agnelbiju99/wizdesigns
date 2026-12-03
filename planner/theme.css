@@ -38,6 +38,7 @@ html.dark .logo-text .brand{font-weight:600;font-size:18px}
 html.dark .logo-text .brand .accent{color:var(--accent)}
 html.dark .logo-text .tag{color:var(--muted)}
 html.dark .dk-toggle{display:none!important}
+.kebab-item.kebab-dk{display:none!important}
 html.dark .tabs{background:transparent;border-bottom:0;padding:10px 0 4px;
   -webkit-backdrop-filter:blur(18px); backdrop-filter:blur(18px)}
 html.dark .tabs-inner{gap:4px;padding:5px;margin:0 16px;max-width:1068px;border-radius:999px;
@@ -95,4 +96,12 @@ html.dark .save-toast{background:#E8F5E8;color:#0F1A0F;border-radius:999px}
   #wzSync .t{display:none} #wzSync{padding:0 11px}
   html.dark .page-title{font-size:26px}
   html.dark .tabs-inner{margin:0 12px}
+  html.dark .logo-text .brand{font-size:16px}
+  html.dark .header-inner{gap:8px}
+}
+@media (max-width:400px){
+  html.dark .logo-text .brand{font-size:14px}
+  html.dark .logo-icon{width:34px;height:34px}
+  html.dark .curr-trigger .curr-caret{display:none}
+  #wzSync{padding:0 10px;height:32px}
 }
