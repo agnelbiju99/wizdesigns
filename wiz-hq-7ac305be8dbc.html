@@ -67,6 +67,9 @@ header .sp{flex:1}
 .tabs button.on{background:var(--accent);color:var(--on-accent)}
 .chips{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px;margin-bottom:14px;scrollbar-width:none}
 .chips::-webkit-scrollbar{display:none}
+.custom-row{display:flex;gap:10px;margin:0 0 12px}
+.custom-row label{flex:1;display:flex;flex-direction:column;gap:5px;font-size:11.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.custom-row input{font-size:15px;letter-spacing:0;text-transform:none;color-scheme:light dark}
 .chip{flex:none;border:1px solid var(--border);background:var(--surface);border-radius:999px;padding:7px 13px;font-size:13.5px;font-weight:600;color:var(--muted);cursor:pointer}
 .chip.on{border-color:var(--accent);color:var(--accent);background:var(--accent-soft)}
 .kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:14px}
@@ -97,7 +100,7 @@ header .sp{flex:1}
 .ch .b:hover i,.ch .b.on i{filter:brightness(1.12)}
 .ch .b.dim i{opacity:.45}
 @keyframes grow{from{transform:scaleY(0)}to{transform:scaleY(1)}}
-.ch .avg{position:absolute;left:0;right:0;border-top:1.5px dashed var(--gold);pointer-events:none}
+.ch .avg{position:absolute;left:0;right:0;border-top:1.5px dashed var(--gold);pointer-events:none;z-index:2}
 .ch .avg span{position:absolute;right:0;top:-11px;transform:translateY(-50%);background:var(--surface);color:var(--gold);border:1px solid var(--gold-line);font-size:10.5px;font-weight:700;padding:1px 7px;border-radius:999px;white-space:nowrap}
 .ch .tip{position:absolute;bottom:calc(100% + 8px);transform:translateX(-50%);background:var(--text);color:var(--surface);border-radius:10px;padding:7px 10px;font-size:12px;line-height:1.35;white-space:nowrap;pointer-events:none;box-shadow:0 8px 20px var(--tip-shadow);z-index:3}
 .ch .tip b{display:block;font-size:14px}
@@ -221,10 +224,30 @@ function partsOf(data, id){
 /* ---------- periods ---------- */
 const PERIODS = [
   { id: "today", label: "Today" }, { id: "yesterday", label: "Yesterday" }, { id: "7", label: "7 days" },
-  { id: "30", label: "30 days" }, { id: "month", label: "This month" }, { id: "lastmonth", label: "Last month" }, { id: "90", label: "90 days" },
+  { id: "30", label: "30 days" }, { id: "month", label: "This month" }, { id: "lastmonth", label: "Last month" }, { id: "90", label: "90 days" }, { id: "custom", label: "Custom" },
 ];
+/* custom dates: any range within the last 120 days (what the dashboard reads from Razorpay) */
+const EARLIEST = () => addDays(todayStr(), -119);
+let custom = ls.get("wizhq_custom", null) || { from: addDays(todayStr(), -13), to: todayStr() };
+function setCustom(which, v){
+  if (!v) return;
+  const lo = EARLIEST(), hi = todayStr();
+  v = v < lo ? lo : v > hi ? hi : v;
+  custom[which] = v;
+  if (custom.from > custom.to){ if (which === "from") custom.to = custom.from; else custom.from = custom.to; }
+  ls.set("wizhq_custom", custom); render();
+}
 function range(id){
   const t = todayStr();
+  if (id === "custom"){
+    const lo = EARLIEST();
+    const from = custom.from < lo ? lo : custom.from > t ? t : custom.from;
+    const to = custom.to > t ? t : custom.to < from ? from : custom.to;
+    const n = Math.round((Date.parse(to) - Date.parse(from)) / 864e5) + 1;
+    const prevFrom = addDays(from, -n), prevTo = addDays(from, -1);
+    // compare with the same number of days just before, when those are within the 120 days too
+    return prevFrom >= lo ? { from, to, prevFrom, prevTo, days: 120 } : { from, to, prevFrom: "0", prevTo: "0", days: 120 };
+  }
   if (id === "today") return { from: t, to: t, prevFrom: addDays(t, -1), prevTo: addDays(t, -1), days: 2 };
   if (id === "yesterday") return { from: addDays(t, -1), to: addDays(t, -1), prevFrom: addDays(t, -2), prevTo: addDays(t, -2), days: 3 };
   if (id === "month"){ const f = monthOf(t) + "-01"; const n = (Date.parse(t) - Date.parse(f)) / 864e5; return { from: f, to: t, prevFrom: addMonths(monthOf(t), -1) + "-01", prevTo: addDays(addMonths(monthOf(t), -1) + "-01", n), days: 63 }; }
@@ -338,7 +361,9 @@ async function renderSales(){
   const withAdd = cur.filter((r) => r.paid && partsOf(data, r.product).length > 1).length;
 
   app.innerHTML = shell(`
-    <div class="chips">${PERIODS.map((p) => `<button class="chip ${period === p.id ? "on" : ""}" onclick="setPeriod('${p.id}')">${p.label}</button>`).join("")}</div>
+    <div class="chips">${PERIODS.map((p) => `<button class="chip ${period === p.id ? "on" : ""}" onclick="setPeriod('${p.id}')">${p.id === "custom" && period === "custom" ? shortDay(R.from) + (R.from !== R.to ? " – " + shortDay(R.to) : "") : p.label}</button>`).join("")}</div>
+    ${period === "custom" ? `<div class="custom-row"><label>From<input type="date" value="${R.from}" min="${EARLIEST()}" max="${todayStr()}" onchange="setCustom('from',this.value)" /></label><label>To<input type="date" value="${R.to}" min="${EARLIEST()}" max="${todayStr()}" onchange="setCustom('to',this.value)" /></label></div>
+    <div class="small muted" style="margin:-6px 0 14px">${Math.round((Date.parse(R.to) - Date.parse(R.from)) / 864e5) + 1} day${R.from === R.to ? "" : "s"} · any dates in the last 120 days${R.prevFrom === "0" ? "" : " · compared with the " + (Math.round((Date.parse(R.to) - Date.parse(R.from)) / 864e5) + 1) + " days before"}</div>` : ""}
     <div class="kpis">
       <div class="kpi"><div class="l">Revenue</div><div class="v">${inr(S.gross - S.refunds)}</div><div class="s">${change(S.gross - S.refunds, P.gross - P.refunds) || "&nbsp;"}</div></div>
       <div class="kpi"><div class="l">Orders</div><div class="v">${S.orders}</div><div class="s">${change(S.orders, P.orders) || "&nbsp;"}</div></div>
