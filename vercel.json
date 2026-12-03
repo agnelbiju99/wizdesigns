@@ -9,6 +9,9 @@
     },
     "api/recent-orders.js": {
       "maxDuration": 60
+    },
+    "api/biz.js": {
+      "maxDuration": 60
     }
   },
   "ignoreCommand": "[ \"$VERCEL_GIT_COMMIT_REF\" != \"main\" ]"
