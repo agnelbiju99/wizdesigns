@@ -31,6 +31,9 @@ const PRODUCT_NOTES = {
   attendance: /^college-survival(-|$)|(^|-)att(-|$)/,
   // Every Board Exam Tracker order (on its own or with the Digital Detox / Year Reset add-ons).
   board: /^board-exam(-|$)/,
+  // Every order that includes the 2027 Year Reset: on its own page (year-reset, …) or as the "yr" add-on
+  // anywhere else (money-planner-yr, money-planner-debt-yr, debt-tracker-money-yr, gym-tracker-meal-yr, board-exam-yr, …).
+  yr: /^year-reset(-|$)|(^|-)yr(-|$)/,
   // Every order that includes the AI Money Coach Planner: on its own page, as an add-on on any other page
   // (…-money, …-money-yr) or with the bundle (combo-all-4-planner).
   "planner-all": /(^|-)money(-|$)|^combo-all-4-planner$/,
