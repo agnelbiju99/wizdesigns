@@ -159,6 +159,12 @@ src="https://www.facebook.com/tr?id=3457495557772098&ev=PageView&noscript=1"
       </span>
     </label>
     <div class="addon-links"><a href="#" id="ig-money-addon-preview">See the planner</a><a href="/money-planner.html">Details</a></div>
+    <!-- Coupon codes are checked on the server (api/_coupons.js) -->
+    <details class="coupon" id="coupon-box" data-product="interview-guide" data-base="269">
+      <summary>Have a coupon code?</summary>
+      <div class="coupon-row"><label class="sr-only" for="coupon-input">Coupon code</label><input id="coupon-input" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="Enter code" /><button type="button" id="coupon-apply">Apply</button></div>
+      <p class="coupon-msg" id="coupon-msg" aria-live="polite"></p>
+    </details>
     <button class="buy" id="buy-btn" data-product="interview-guide" data-name="Interview Guide" data-amount="26900">Get the Interview Guide — ₹269</button>
     <p class="pay-methods"><span><svg class="icon"><use href="#i-lock"/></svg> Secure payment by Razorpay</span><span>UPI · GPay · PhonePe · Paytm · Cards</span><span>Your private app link appears right after payment</span></p>
     <a class="wa-btn js-wa" href="#" data-msg="Hi! I'm on the Interview Guide page and have a question before buying."><svg class="icon"><use href="#i-chat"/></svg>Have a question? Ask on WhatsApp</a>

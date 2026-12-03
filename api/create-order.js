@@ -164,7 +164,7 @@ export default async function handler(req, res) {
   });
 
   // Coupon codes (api/_coupons.js): checked here, so the price can't be changed in the browser.
-  const cp = findCoupon(coupon, productId);
+  const cp = findCoupon(coupon, productId, amount);
   if (cp && amount - cp.off >= 100) amount -= cp.off;
 
   const notes = { product: productId };

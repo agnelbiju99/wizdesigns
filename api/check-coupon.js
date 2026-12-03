@@ -4,7 +4,7 @@ import { findCoupon } from "./_coupons.js";
 
 export default function handler(req, res) {
   if (req.method !== "POST") return res.status(405).json({ ok: false });
-  const { code, productId } = req.body || {};
-  const c = findCoupon(code, productId);
-  return res.status(200).json(c ? { ok: true, code: c.code, off: c.off } : { ok: false });
+  const { code, productId, amount } = req.body || {};
+  const c = findCoupon(code, productId, +amount || 0);
+  return res.status(200).json(c ? { ok: true, code: c.code, off: c.off, pct: c.pct } : { ok: false });
 }

@@ -1137,7 +1137,9 @@ function setupAddons(cfg) {
     const key = on.map((a) => a.key).join("+");
     const c = cfg.combos[key];
     const cp = window.WIZ_COUPON;   // set by the coupon box (checked by the server)
-    const total = cfg.basePrice + on.reduce((s, a) => s + a.price, 0) - (cp ? cp.off / 100 : 0);
+    const full = cfg.basePrice + on.reduce((s, a) => s + a.price, 0);
+    // pct codes take a percent off the whole order (rounded to the rupee, same as the server)
+    const total = full - (cp ? (cp.pct ? Math.round((full * cp.pct) / 100) : cp.off / 100) : 0);
     if (cp) btn.dataset.coupon = cp.code; else delete btn.dataset.coupon;
     cfg.addons.forEach((a, i) => document.getElementById(a.id).classList.toggle("on", checks[i].checked));
     btn.dataset.product = c.product;
@@ -1494,7 +1496,7 @@ setupAddons({
   });
 })();
 
-// ---------- Coupon box (Board Exam Tracker page) ----------
+// ---------- Coupon box (any page with #coupon-box) ----------
 // The server says whether a code works (api/check-coupon); the checkout checks it again.
 // A link like page.html?coupon=RSRV fills in and applies the code automatically.
 (function () {
@@ -1506,14 +1508,14 @@ setupAddons({
     code = String(code || "").trim(); if (!code) return;
     msg.textContent = "Checking…";
     try {
-      const r = await fetch("/api/check-coupon", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ code, productId: product }) });
+      const r = await fetch("/api/check-coupon", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ code, productId: product, amount: parseInt(base, 10) * 100 }) });
       const d = await r.json();
       if (!d.ok) { window.WIZ_COUPON = null; msg.textContent = "That code isn't valid for this product."; box.classList.remove("ok"); }
       else {
-        window.WIZ_COUPON = { code: d.code, off: d.off };
-        const now = parseInt(base, 10) - d.off / 100;
+        window.WIZ_COUPON = { code: d.code, off: d.off, pct: d.pct || 0 };
+        const b = parseInt(base, 10), now = b - (d.pct ? Math.round((b * d.pct) / 100) : d.off / 100);
         priceEls.forEach((el) => { el.innerHTML = '<s class="coupon-was">₹' + base + "</s> ₹" + now; });
-        msg.textContent = "Code " + d.code + " applied: ₹" + now + " instead of ₹" + base + ".";
+        msg.textContent = "Code " + d.code + " applied: " + (d.pct ? d.pct + "% off, " : "") + "₹" + now + " instead of ₹" + base + "." + (d.pct ? " Add-ons are " + d.pct + "% off too." : "");
         box.classList.add("ok"); input.value = d.code;
         if (typeof fbq === "function") fbq("trackCustom", "CouponApplied", { code: d.code, product });
       }
