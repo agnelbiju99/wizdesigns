@@ -44,6 +44,32 @@
   --accent:#111111;--accent-soft:rgba(17,17,17,.06);--gold:#4F46E5;--coral:#DC2626;--coral-soft:rgba(220,38,38,.07);
   --on-accent:#FFFFFF;--b1:#3F3F46;--b2:#111111;--g1:#818CF8;--g2:#4F46E5;--gold-line:rgba(79,70,229,.35);--gold-soft:rgba(79,70,229,.07);
   --accent-line:rgba(17,17,17,.25);--coral-line:rgba(220,38,38,.3);--tip-shadow:rgba(0,0,0,.2);--shadow:0 1px 2px rgba(0,0,0,.04),0 6px 18px rgba(0,0,0,.05)}
+[data-theme="emerald"]{ /* the Debt-Free Tracker's dark theme */
+  --bg:#0F1A0F;--surface:#162016;--surface2:#1A261A;--border:#1E3A1E;--text:#E8F5E8;--muted:#7FA67F;
+  --accent:#2DBD6E;--accent-soft:rgba(45,189,110,.13);--gold:#C9A15A;--coral:#F4645F;--coral-soft:rgba(244,100,95,.12);
+  --on-accent:#0F1A0F;--b1:#3DD880;--b2:#1E8C4E;--g1:#E6C786;--g2:#C9A15A;--gold-line:rgba(201,161,90,.45);--gold-soft:rgba(201,161,90,.1);
+  --accent-line:rgba(45,189,110,.4);--coral-line:rgba(244,100,95,.35);--tip-shadow:rgba(0,0,0,.55);--shadow:0 2px 16px rgba(0,0,0,.35);
+  --bgimg:radial-gradient(900px 500px at 85% -10%,rgba(45,189,110,.16),transparent 60%),radial-gradient(700px 500px at -10% 110%,rgba(201,161,90,.08),transparent 60%),#0F1A0F}
+[data-theme="forestgold"]{ /* deep forest with gold bars */
+  --bg:#0A120D;--surface:#101A14;--surface2:#15211A;--border:#1F3127;--text:#F1EEE4;--muted:#8C9A8F;
+  --accent:#C9A15A;--accent-soft:rgba(201,161,90,.12);--gold:#3DD880;--coral:#EB6E5E;--coral-soft:rgba(235,110,94,.12);
+  --on-accent:#17120A;--b1:#E3C27E;--b2:#A9823D;--g1:#5FE39A;--g2:#1E9E58;--gold-line:rgba(61,216,128,.4);--gold-soft:rgba(61,216,128,.08);
+  --accent-line:rgba(201,161,90,.4);--coral-line:rgba(235,110,94,.35);--tip-shadow:rgba(0,0,0,.55);--shadow:0 2px 16px rgba(0,0,0,.4);
+  --bgimg:radial-gradient(800px 480px at 100% 0%,rgba(15,92,50,.35),transparent 60%),#0A120D}
+[data-theme="wine"]{ /* dark wine with rose gold */
+  --bg:#140D11;--surface:#1D1419;--surface2:#251A20;--border:#33242C;--text:#F5ECEF;--muted:#A08A93;
+  --accent:#E8A68E;--accent-soft:rgba(232,166,142,.12);--gold:#E8A68E;--coral:#F06A6A;--coral-soft:rgba(240,106,106,.12);
+  --on-accent:#1D1419;--b1:#C4587A;--b2:#7E2848;--g1:#F6C9B5;--g2:#E09A80;--gold-line:rgba(232,166,142,.45);--gold-soft:rgba(232,166,142,.1);
+  --accent-line:rgba(232,166,142,.4);--coral-line:rgba(240,106,106,.35);--tip-shadow:rgba(0,0,0,.55);--shadow:0 2px 16px rgba(0,0,0,.4);
+  --bgimg:radial-gradient(800px 480px at 90% -10%,rgba(196,88,122,.18),transparent 60%),#140D11}
+[data-theme="graphite"]{ /* graphite with lime */
+  --bg:#0E0F10;--surface:#16181A;--surface2:#1C1F22;--border:#26292D;--text:#EDEFF0;--muted:#8B9196;
+  --accent:#C6F35E;--accent-soft:rgba(198,243,94,.1);--gold:#C6F35E;--coral:#FF6B5E;--coral-soft:rgba(255,107,94,.12);
+  --on-accent:#121405;--b1:#5A6066;--b2:#353A3F;--g1:#DDFB8F;--g2:#A6D63C;--gold-line:rgba(198,243,94,.45);--gold-soft:rgba(198,243,94,.08);
+  --accent-line:rgba(198,243,94,.35);--coral-line:rgba(255,107,94,.35);--tip-shadow:rgba(0,0,0,.6);--shadow:none}
+[data-theme="emerald"] .ch .b i,[data-theme="forestgold"] .ch .b i,[data-theme="wine"] .ch .b i,[data-theme="graphite"] .ch .b i{box-shadow:inset 0 1px 0 rgba(255,255,255,.18)}
+[data-theme="emerald"] .ch .tip,[data-theme="forestgold"] .ch .tip,[data-theme="wine"] .ch .tip,[data-theme="graphite"] .ch .tip,[data-theme="midnight"] .ch .tip{background:#F4F1EA;color:#121212}
+[data-theme="emerald"] .ch .tip:after,[data-theme="forestgold"] .ch .tip:after,[data-theme="wine"] .ch .tip:after,[data-theme="graphite"] .ch .tip:after,[data-theme="midnight"] .ch .tip:after{border-top-color:#F4F1EA}
 .themes{position:relative}
 .theme-btn{border:1px solid var(--border);background:var(--surface);border-radius:999px;width:36px;height:36px;cursor:pointer;display:grid;place-items:center;padding:0}
 .theme-btn span{width:18px;height:18px;border-radius:50%;background:conic-gradient(var(--accent) 0 50%,var(--gold) 50% 100%)}
@@ -52,7 +78,9 @@
 .theme-menu button:hover,.theme-menu button.on{background:var(--surface2)}
 .theme-menu i{width:22px;height:22px;border-radius:50%;flex:none;border:1px solid rgba(0,0,0,.08)}
 *{box-sizing:border-box}
-html,body{margin:0;background:var(--bg);color:var(--text);font:15px/1.5 "Plus Jakarta Sans",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;font-feature-settings:"tnum" 1;-webkit-text-size-adjust:100%}
+html,body{margin:0;background:var(--bg);}
+body{background:var(--bgimg,var(--bg));background-attachment:fixed;min-height:100vh;}
+html,body{color:var(--text);font:15px/1.5 "Plus Jakarta Sans",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;font-feature-settings:"tnum" 1;-webkit-text-size-adjust:100%}
 button,input,select,textarea{font:inherit;color:inherit}
 .wrap{max-width:1040px;margin:0 auto;padding:16px 16px 96px}
 header{display:flex;align-items:center;gap:12px;margin:4px 0 14px}
@@ -248,7 +276,7 @@ const STAGES = ["Idea", "Building", "Mockups", "Listed", "Promoting"];
 const DEFAULT_TASKS = { Idea: ["Check demand", "Decide price"], Building: ["Build the app / file", "Test on phone", "Malayalam toggle"], Mockups: ["Screenshots", "Mockups (7)", "Link preview image"], Listed: ["Product page", "Add-ons & combos", "Test payment"], Promoting: ["Reel", "Story covers", "WhatsApp groups", "Pinterest pins"] };
 
 /* ---------- themes ---------- */
-const THEMES = [["forest", "Ivory & forest", "#1F5C43", "#A87B22"], ["midnight", "Midnight gold", "#17171A", "#D9B46A"], ["plum", "Plum & peach", "#5B2E7E", "#F4AE85"], ["terracotta", "Terracotta & olive", "#B4532A", "#6B7A2E"], ["mono", "Black & indigo", "#111111", "#4F46E5"]];
+const THEMES = [["forest", "Ivory & forest", "#1F5C43", "#A87B22"], ["emerald", "Emerald night", "#0F1A0F", "#2DBD6E"], ["forestgold", "Forest & gold", "#0A120D", "#C9A15A"], ["midnight", "Midnight gold", "#17171A", "#D9B46A"], ["wine", "Wine & rose gold", "#1D1419", "#E8A68E"], ["graphite", "Graphite & lime", "#16181A", "#C6F35E"], ["plum", "Plum & peach", "#5B2E7E", "#F4AE85"], ["terracotta", "Terracotta & olive", "#B4532A", "#6B7A2E"], ["mono", "Black & indigo", "#111111", "#4F46E5"]];
 let theme = ls.get("wizhq_theme", "forest");
 function applyTheme(){ document.documentElement.dataset.theme = theme; const m = document.querySelector('meta[name="theme-color"]'); if (m) m.content = getComputedStyle(document.documentElement).getPropertyValue("--bg").trim(); }
 function setTheme(k){ theme = k; ls.set("wizhq_theme", k); applyTheme(); render(); }
