@@ -675,7 +675,7 @@ if (peekTrack) {
         const total = d.total.toLocaleString("en-IN");
         const name = el.dataset.noun || "sold";
         if (el.dataset.kind === "sold") {
-          el.innerHTML = '<span class="sb-tag">Trending</span><span class="sb-text"><b>' + total + "</b> " + name + (d.last72h >= 3 ? " · <b>" + d.last72h + "</b> in the last 3 days" : "") + "</span>";
+          el.innerHTML = '<span class="sb-tag">Trending</span><span class="sb-text"><b>' + total + "</b> " + name + (d.last10d >= 3 ? " · <b>" + d.last10d + "</b> in the last 10 days" : "") + "</span>";
         } else if (el.dataset.kind === "trending" && d.last48h >= 5) {
           el.innerHTML = '<span class="sb-tag">Trending</span><span class="sb-text"><b>' + d.last48h + "</b> sold in the last 48 hours · <b>" + total + "</b> " + name + " since launch</span>";
         } else {
