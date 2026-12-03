@@ -252,6 +252,16 @@ label.f{display:block;font-size:11.5px;font-weight:700;letter-spacing:.8px;text-
 @media print{section{display:none!important}#printout{display:block!important}}
 footer{color:var(--muted);text-align:center;font-size:12px;margin-top:34px}
 </style>
+<style id="fit-fixes">
+/* phones: nothing may be wider than the screen (cards in grids shrink, long text wraps, list rows wrap) */
+.wz-grid > *, .wz-card, .due .w { min-width: 0; }
+.wz-card { max-width: 100%; }
+.due { flex-wrap: wrap; row-gap: 6px; }
+.due .w { flex: 1 1 140px; }
+.due .t { overflow-wrap: anywhere; }
+.due .chip { white-space: normal; text-align: center; }
+#plan .wz-seg { flex-wrap: wrap; max-width: 100%; }
+</style>
 </head>
 <body>
 <header class="wz-header"><div class="in">
@@ -714,9 +724,26 @@ ml: {
   pv_other: "മറ്റുള്ളവ"
 }};
 
+
+/* ---- bug fixes: Malayalam action buttons + texts for the fixes ---- */
+Object.assign(I18N.en, {
+  lg_late: "Late", missed_from: "from {x}",
+  left_calc: "About {n} EMIs left", ends_calc: "Ends about {x}",
+  end_mismatch: "You entered {x} as the last EMI month, but this balance and EMI need about {n} more EMIs. Check the balance with your bank.",
+  never_ends: "This EMI doesn't cover the monthly interest, so the loan won't close. Check the EMI and rate.",
+});
+Object.assign(I18N.ml, {
+  b_pay: "അടച്ചതായി മാർക്ക്", b_settle: "തീർന്നതായി മാർക്ക്",
+  lg_late: "വൈകി", missed_from: "{x}-ലെ",
+  left_calc: "ഏകദേശം {n} EMI കൂടി", ends_calc: "ഏകദേശം {x}-ൽ തീരും",
+  end_mismatch: "അവസാന EMI മാസമായി {x} ആണ് നൽകിയത്, പക്ഷേ ഈ ബാക്കിയും EMI-യും വെച്ച് ഏകദേശം {n} EMI കൂടി വേണം. ബാക്കി തുക ബാങ്കിൽ ഒന്ന് ഉറപ്പാക്കുക.",
+  never_ends: "ഈ EMI മാസപ്പലിശ പോലും തികയുന്നില്ല, അതിനാൽ loan തീരില്ല. EMI-യും പലിശ നിരക്കും ഒന്ന് നോക്കുക.",
+});
+
 const KEY = "debtFreeTracker_v1";
-const blank = () => ({ lang: "en", loans: [], cards: [], chitty: [], bnpl: [], people: [], paid: {}, plan: { extra: "", method: "ava" }, calc: {}, lastBackup: null });
+const blank = () => ({ lang: "en", loans: [], cards: [], chitty: [], bnpl: [], people: [], paid: {}, plan: { extra: "", method: "ava" }, calc: {}, lastBackup: null, since: ymOf(new Date()) });
 let S = load();
+if (!S.since) { S.since = ymOf(new Date()); save(); }   /* missed payments are counted from this month on */
 let calMonth = ymOf(new Date()), calSel = null;
 
 function load() { try { const s = JSON.parse(localStorage.getItem(KEY)); if (s && typeof s === "object") return Object.assign(blank(), s); } catch (e) {} return blank(); }
@@ -883,6 +910,22 @@ function isPaid(d, ym) {
 }
 function isOver(d, ym) { const now = ymOf(new Date()); if (isPaid(d, ym) || d.info) return false; return ym < now || (ym === now && d.day < new Date().getDate()); }
 
+/* Payments from earlier months never marked paid (up to 12 months back; never before S.since or before
+   the item was added) stay on the dashboard as overdue until they are paid. */
+function missedDues() {
+  const now = ymOf(new Date()), out = [];
+  for (let i = 12; i >= 1; i--) {
+    const ym = ymAdd(now, -i); if (ym < (S.since || now)) continue;
+    duesFor(ym).forEach((d) => {
+      if (d.info || isPaid(d, ym) || !isOver(d, ym)) return;
+      const it = (S[d.col] || []).find((x) => x.id === d.id);
+      if (it && it.created && ym < String(it.created).slice(0, 7)) return;
+      out.push({ d, ym });
+    });
+  }
+  return out;
+}
+
 /* ---------- mark paid / unpaid ---------- */
 function togglePaid(d, ym) {
   if (d.col === "bnpl") { const b = S.bnpl.find((x) => x.id === d.id); b.paid = !b.paid; save(); renderAll(); toast(t(b.paid ? "marked" : "unmarked")); return; }
@@ -959,11 +1002,12 @@ function applyLang() {
   document.getElementById("wList").innerHTML = L().w_list.map((x) => { const sp = x.indexOf(" "); return `<li><span>${esc(x.slice(0, sp))}</span><div>${esc(x.slice(sp + 1))}</div></li>`; }).join("");
   document.getElementById("wEN").classList.toggle("on", S.lang !== "ml"); document.getElementById("wML").classList.toggle("on", S.lang === "ml");
 }
+function lateLent(d, ym) { if (d.col !== "people" || d.kind !== "lent" || isPaid(d, ym)) return false; const now = ymOf(new Date()); return ym < now || (ym === now && d.day < new Date().getDate()); }
 function dueRow(d, ym) {
-  const paid = isPaid(d, ym), over = isOver(d, ym);
+  const paid = isPaid(d, ym), over = isOver(d, ym) || lateLent(d, ym);
   const [yy, mm] = ym.split("-").map(Number); const m = new Date(yy, mm - 1, 1).toLocaleDateString(S.lang === "ml" ? "ml-IN" : "en-IN", { month: "short" });
   const tag = { loan: ["", t("emi")], gold: ["gold", "Gold"], card: ["sky", "Card"], chitty: ["gold", S.lang === "ml" ? "ചിട്ടി" : "Chitty"], bnpl: ["", "Pay Later"], lent: ["sky", t("lent")], borrowed: ["rose", t("borrowed")] }[d.kind] || ["sky", ""];
-  return `<div class="due"><div class="d">${d.day}<small>${esc(m)}</small></div><div class="w"><div class="t">${esc(d.name)}</div><div class="m">${tag[1] ? `<span class="tag ${tag[0]}">${esc(tag[1])}</span>` : ""}${d.full && d.full !== d.amt ? `${esc(t("min_due"))} · ${esc(t("outstanding"))} ${inr(d.full)}` : ""}</div></div><div class="a">${inr(d.amt)}</div>${d.info && d.col === "renew" ? "" : `<button class="chip ${paid ? "paid" : over ? "over" : ""}" data-pay='${esc(JSON.stringify({ col: d.col, id: d.id, ym }))}'>${d.col === "people" ? esc(t(paid ? "b_settled" : "b_settle")) : paid ? esc(t("b_paid")) : over ? "! " + esc(t("lg_over")) : esc(t("b_pay"))}</button>`}</div>`;
+  return `<div class="due"><div class="d">${d.day}<small>${esc(m)}</small></div><div class="w"><div class="t">${esc(d.name)}</div><div class="m">${tag[1] ? `<span class="tag ${tag[0]}">${esc(tag[1])}</span>` : ""}${d.full && d.full !== d.amt ? `${esc(t("min_due"))} · ${esc(t("outstanding"))} ${inr(d.full)}` : ""}</div></div><div class="a">${inr(d.amt)}</div>${d.info && d.col === "renew" ? "" : `<button class="chip ${paid ? "paid" : over ? "over" : ""}" data-pay='${esc(JSON.stringify({ col: d.col, id: d.id, ym }))}'>${d.col === "people" ? (over ? "! " + esc(t("lg_late")) : esc(t(paid ? "b_settled" : "b_settle"))) : paid ? esc(t("b_paid")) : over ? "! " + esc(t("lg_over")) : esc(t("b_pay"))}</button>`}</div>`;
 }
 function renderHome() {
   const ym = ymOf(new Date());
@@ -976,9 +1020,10 @@ function renderHome() {
   const sim = simulate(num(S.plan.extra), S.plan.method);
   document.getElementById("sFree").textContent = sim && !sim.stuck ? shortMonth(ymAdd(ym, sim.months)) : "—";
   document.getElementById("upMonth").textContent = monthLabel(ym);
-  document.getElementById("upList").innerHTML = ds.length ? ds.map((d) => dueRow(d, ym)).join("") : `<div class="empty">${esc(t("nothing_due"))}</div>`;
-  const over = pays.filter((d) => isOver(d, ym));
-  document.getElementById("overdue").innerHTML = !ds.length ? "" : over.length ? `<div class="alert rose"><b>${esc(t("overdue_h", { n: over.length }))}</b> · ${esc(t("overdue_b"))}<div style="margin-top:6px">${over.map((d) => `• ${esc(d.name)} (${inr(d.amt)})`).join("<br>")}</div></div>` : `<div class="alert teal">${esc(t("all_clear"))}</div>`;
+  const missed = missedDues();
+  document.getElementById("upList").innerHTML = ds.length || missed.length ? missed.map((x) => dueRow(x.d, x.ym)).join("") + ds.map((d) => dueRow(d, ym)).join("") : `<div class="empty">${esc(t("nothing_due"))}</div>`;
+  const over = missed.map((x) => Object.assign({}, x.d, { name: x.d.name + " · " + t("missed_from", { x: shortMonth(x.ym) }) })).concat(pays.filter((d) => isOver(d, ym)));
+  document.getElementById("overdue").innerHTML = !ds.length && !over.length ? "" : over.length ? `<div class="alert rose"><b>${esc(t("overdue_h", { n: over.length }))}</b> · ${esc(t("overdue_b"))}<div style="margin-top:6px">${over.map((d) => `• ${esc(d.name)} (${inr(d.amt)})`).join("<br>")}</div></div>` : `<div class="alert teal">${esc(t("all_clear"))}</div>`;
   // utilisation gauges
   const ub = document.getElementById("utilBox");
   if (S.cards.length) {
@@ -1025,16 +1070,32 @@ function renderHome() {
   document.getElementById("nudge").innerHTML = hasData && !S.sample && (days === null || days > 14) ? `<div class="alert gold row" style="margin-top:14px"><span style="flex:1;min-width:180px">${esc(t("nudge_bk"))}</span><button class="wz-btn sm" id="bkGo">${esc(t("b_bk"))}</button></div>` : "";
   const bg = document.getElementById("bkGo"); if (bg) bg.onclick = exportData;
 }
+/* months needed to clear a balance with this EMI (null = the EMI doesn't cover the interest) */
+function amortMonths(bal, rateY, emi) {
+  if (bal <= 0) return 0; if (emi <= 0) return null;
+  const r = rateY / 1200; if (!r) return Math.ceil(bal / emi - 1e-9);
+  if (emi <= bal * r + 0.01) return null;
+  return Math.ceil(-Math.log(1 - (r * bal) / emi) / Math.log(1 + r) - 1e-9);
+}
 function itemShell(col, x, head, body) { return `<div class="item"><div class="row"><div style="flex:1;min-width:0">${head}</div><button class="wz-btn ghost sm" data-edit='${col}|${x.id}'>${esc(t("b_edit"))}</button></div>${body}</div>`; }
 function renderLists() {
   const ym = ymOf(new Date());
   document.getElementById("list-loans").innerHTML = S.loans.length ? S.loans.map((l) => {
-    let left = "";
-    if (l.endMonth) { const [y1, m1] = ym.split("-").map(Number), [y2, m2] = l.endMonth.split("-").map(Number); const n = (y2 - y1) * 12 + (m2 - m1) + 1; if (n > 0) left = t("months_left", { n }); }
+    let left = "", endTxt = "", warn = "";
     const pay = l.interestOnly ? num(l.outstanding) * num(l.rate) / 1200 : num(l.emi);
+    if (!l.interestOnly && num(l.emi) > 0 && num(l.outstanding) > 0) {
+      const n = amortMonths(num(l.outstanding), num(l.rate), num(l.emi));
+      const start = l.firstMonth && ym < l.firstMonth ? l.firstMonth : S.paid["loans:" + l.id + ":" + ym] ? ymAdd(ym, 1) : ym;
+      if (n === null) warn = t("never_ends");
+      else {
+        const end = ymAdd(start, n - 1);
+        left = t("left_calc", { n }); endTxt = t("ends_calc", { x: shortMonth(end) });
+        if (l.endMonth) { const [a, b] = end.split("-").map(Number), [c, e] = l.endMonth.split("-").map(Number); if (Math.abs((a - c) * 12 + (b - e)) > 1) warn = t("end_mismatch", { x: shortMonth(l.endMonth), n }); }
+      }
+    } else if (l.endMonth) { const [y1, m1] = ym.split("-").map(Number), [y2, m2] = l.endMonth.split("-").map(Number); const n = (y2 - y1) * 12 + (m2 - m1) + 1; if (n > 0) left = t("months_left", { n }); endTxt = t("ends", { x: shortMonth(l.endMonth) }); }
     if (l.firstMonth && ym < l.firstMonth) left = t("first_emi", { x: shortMonth(l.firstMonth) }) + (left ? " · " + left : "");
     return itemShell("loans", l, `<div class="t">${esc(l.name)}</div><div class="m"><span class="tag ${l.kind === "gold" ? "gold" : ""}">${esc(t("k_" + (l.kind || "other")))}</span>${esc(l.lender || "")}</div>`,
-      `<div class="nums"><div>${esc(t("outstanding"))}<b>${inr(l.outstanding)}</b></div><div>${esc(l.interestOnly ? t("interest_only") : t("emi"))}<b>${inr(pay)}</b></div><div>${esc(t("rate"))}<b>${num(l.rate)}%</b></div>${l.dueDay ? `<div>${esc(t("due_date"))}<b>${esc(t("due_on", { n: l.dueDay }))}</b></div>` : ""}</div><div class="m" style="margin-top:6px">${[left, l.endMonth ? t("ends", { x: shortMonth(l.endMonth) }) : "", l.renewDate ? t("renew_on", { x: dateLabel(l.renewDate) }) : "", l.note || ""].filter(Boolean).map(esc).join(" · ")}</div>`);
+      `<div class="nums"><div>${esc(t("outstanding"))}<b>${inr(l.outstanding)}</b></div><div>${esc(l.interestOnly ? t("interest_only") : t("emi"))}<b>${inr(pay)}</b></div><div>${esc(t("rate"))}<b>${num(l.rate)}%</b></div>${l.dueDay ? `<div>${esc(t("due_date"))}<b>${esc(t("due_on", { n: l.dueDay }))}</b></div>` : ""}</div>${warn ? `<div class="alert gold" style="margin:8px 0 0;font-size:13px">${esc(warn)}</div>` : ""}<div class="m" style="margin-top:6px">${[left, endTxt, l.renewDate ? t("renew_on", { x: dateLabel(l.renewDate) }) : "", l.note || ""].filter(Boolean).map(esc).join(" · ")}</div>`);
   }).join("") : `<div class="empty">${esc(t("nothing_due"))}</div>`;
   document.getElementById("list-cards").innerHTML = S.cards.length ? S.cards.map((c) => {
     const u = num(c.limit) ? Math.round(num(c.outstanding) / num(c.limit) * 100) : 0;
@@ -1053,8 +1114,8 @@ function renderLists() {
       `<div class="nums"><div>${esc(t("f_amt").replace(" (₹)", ""))}<b>${inr(b.amount)}</b></div>${b.dueDate ? `<div>${esc(t("due_date"))}<b>${esc(dateLabel(b.dueDate))}</b></div>` : ""}</div><div class="row" style="margin-top:8px"><button class="chip ${b.paid ? "paid" : over ? "over" : ""}" data-pay='${esc(JSON.stringify({ col: "bnpl", id: b.id, ym }))}'>${esc(b.paid ? t("b_paid") : t("b_pay"))}</button></div>`);
   }).join("") : `<div class="empty">${esc(t("no_people"))}</div>`;
   document.getElementById("list-people").innerHTML = S.people.length ? S.people.map((p) => {
-    const bal = Math.max(0, num(p.amount) - num(p.returned)); const done = p.settled || bal <= 0;
-    return itemShell("people", p, `<div class="t">${esc(p.person)}</div><div class="m"><span class="tag ${p.dir === "lent" ? "sky" : "rose"}">${esc(t(p.dir === "lent" ? "lent" : "borrowed"))}</span>${p.date ? esc(dateLabel(p.date)) : ""}</div>`,
+    const bal = Math.max(0, num(p.amount) - num(p.returned)); const done = p.settled || bal <= 0; const late = !done && p.dueDate && p.dueDate < todayISO();
+    return itemShell("people", p, `<div class="t">${esc(p.person)}</div><div class="m"><span class="tag ${p.dir === "lent" ? "sky" : "rose"}">${esc(t(p.dir === "lent" ? "lent" : "borrowed"))}</span>${late ? `<span class="tag rose">${esc(t(p.dir === "lent" ? "lg_late" : "lg_over"))}</span>` : ""}${p.date ? esc(dateLabel(p.date)) : ""}</div>`,
       `<div class="nums"><div>${esc(t("f_amt").replace(" (₹)", ""))}<b>${inr(p.amount)}</b></div><div>${esc(t("balance"))}<b>${inr(bal)}</b></div>${p.dueDate ? `<div>${esc(t("due_date"))}<b>${esc(dateLabel(p.dueDate))}</b></div>` : ""}</div><div class="row" style="margin-top:8px"><button class="chip ${done ? "paid" : ""}" data-pay='${esc(JSON.stringify({ col: "people", id: p.id, ym }))}'>${esc(done ? t("b_settled") : t("b_settle"))}</button>${p.note ? `<span class="m">${esc(p.note)}</span>` : ""}</div>`);
   }).join("") : `<div class="empty">${esc(t("no_people"))}</div>`;
 }
@@ -1161,7 +1222,7 @@ document.getElementById("exp").onclick = exportData;
 document.getElementById("imp").addEventListener("change", (e) => {
   const f = e.target.files[0]; if (!f) return;
   const rd = new FileReader();
-  rd.onload = () => { try { const d = JSON.parse(rd.result); if (!d || !Array.isArray(d.loans) || !Array.isArray(d.cards)) throw 0; S = Object.assign(blank(), d); save(); renderAll(); toast(t("imported")); } catch (er) { alert(t("bad_file")); } e.target.value = ""; };
+  rd.onload = () => { try { const d = JSON.parse(rd.result); if (!d || !Array.isArray(d.loans) || !Array.isArray(d.cards)) throw 0; S = Object.assign(blank(), d); if (!S.since) S.since = ymOf(new Date()); save(); renderAll(); toast(t("imported")); } catch (er) { alert(t("bad_file")); } e.target.value = ""; };
   rd.readAsText(f);
 });
 document.getElementById("prn").onclick = () => { renderPrint(); window.print(); };
