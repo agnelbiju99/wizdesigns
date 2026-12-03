@@ -55,7 +55,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231F5C43'/%3E%3Cpath d='M12 18l8 28 8-20 8 20 8-28' fill='none' stroke='%23F1D58A' stroke-width='6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
 <!-- Private business dashboard for Wiz Designs: sales (live from Razorpay), expenses & profit, product pipeline.
-     Sales come from /api/failed-payments?biz=1 with your ADMIN_KEY. Expenses and the pipeline are saved in this browser (use Backup). -->
+     Sales come from /api/failed-payments?biz=1 with your ADMIN_KEY. Expenses and the pipeline sync across your devices through /api/failed-payments?sync=hq (encrypted with your key). -->
 <style>
 :root{
   /* Wiz DesignStore: ivory, forest green, gold */
@@ -202,6 +202,13 @@ details > summary{cursor:pointer;color:var(--muted);font-size:13px;margin-top:8p
 details > summary::-webkit-details-marker{display:none}
 .loading{color:var(--muted);text-align:center;padding:30px}
 .foot{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
+.sync-pill{display:inline-flex;align-items:center;gap:7px;height:36px;padding:0 12px;border-radius:999px;border:1px solid var(--border);background:var(--surface);color:var(--muted);font:600 12px/1 inherit;font-family:inherit;cursor:pointer;white-space:nowrap}
+.sync-pill i{width:8px;height:8px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
+.sync-pill[data-s=syncing] i{background:var(--gold);animation:spulse 1s infinite}
+.sync-pill:is([data-s=offline],[data-s=nostore]) i{background:var(--muted);box-shadow:none}
+.sync-pill:is([data-s=error],[data-s=badkey]) i{background:var(--coral);box-shadow:0 0 0 3px var(--coral-soft)}
+@keyframes spulse{50%{opacity:.35}}
+@media (max-width:520px){.sync-pill span{display:none}.sync-pill{width:36px;padding:0;justify-content:center}}
 @media (max-width:760px){
   .kpis{grid-template-columns:repeat(2,minmax(0,1fr))}
   .grid2{grid-template-columns:1fr}
@@ -225,7 +232,7 @@ const ls = {
 };
 let DB = ls.get(STORE, null) || { expenses: [], pipeline: [] };
 DB.expenses = DB.expenses || []; DB.pipeline = DB.pipeline || [];
-const save = () => ls.set(STORE, DB);
+const save = () => { ls.set(STORE, DB); syncLater(); };
 const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
 
 /* ---------- helpers ---------- */
@@ -337,7 +344,7 @@ let tab = ls.get("wizhq_tab", "sales"), period = ls.get("wizhq_period", "today")
 const app = document.getElementById("app");
 
 function shell(inner, updated){
-  return `<header><h1>Wiz <b>HQ</b></h1><div class="sp"></div><div class="updated">${updated || ""}</div>
+  return `<header><h1>Wiz <b>HQ</b></h1><div class="sp"></div><div class="updated">${updated || ""}</div>${syncPill()}
     <div class="themes"><button class="theme-btn" onclick="toggleThemes(event)" title="Switch theme" aria-label="Switch theme"><span></span></button></div></header>
   <nav class="tabs">${[["sales","Sales"],["profit","Expenses & profit"],["pipeline","Pipeline"]].map(([k, l]) => `<button class="${tab === k ? "on" : ""}" onclick="go('${k}')">${l}</button>`).join("")}</nav>
   ${inner}`;
@@ -353,7 +360,7 @@ function loginView(msg){
     <p class="small" style="margin-top:16px">The key stays on this device. Sales come live from Razorpay; nobody else can see them.</p></div>`;
   setTimeout(() => { const k = document.getElementById("k"); k && k.focus(); }, 50);
 }
-function login(){ const v = document.getElementById("k").value.trim(); if (!v) return; ls.set(KEYSTORE, v); render(); }
+function login(){ const v = document.getElementById("k").value.trim(); if (!v) return; ls.set(KEYSTORE, v); render(); syncNow(); }
 function logout(){ ls.del(KEYSTORE); Object.keys(salesCache).forEach((k) => delete salesCache[k]); loginView(); }
 
 async function render(){
@@ -602,7 +609,7 @@ function setOpen(id, o){ const p = P(id); if (p && p.open !== o){ p.open = o; sa
 /* ================= backup ================= */
 function backupBar(){
   return `<div class="foot"><button class="btn ghost sm" onclick="backup()">Backup expenses & pipeline</button><button class="btn ghost sm" onclick="document.getElementById('rf').click()">Restore</button><input id="rf" type="file" accept=".json" style="display:none" onchange="restore(this.files[0])" /><button class="btn ghost sm" onclick="logout()">Lock</button></div>
-  <div class="small muted" style="margin-top:8px">Expenses and the pipeline are saved on this device. Use Backup to move them to your phone or laptop.</div>`;
+  <div class="small muted" style="margin-top:8px"><span id="syncLine">${esc(syncLine())}</span> <a href="#" style="color:var(--accent)" onclick="syncNow();return false">Sync now</a></div>`;
 }
 function download(name, text, type){ const a = document.createElement("a"); const u = URL.createObjectURL(new Blob([text], { type })); a.href = u; a.download = name; a.click(); setTimeout(() => URL.revokeObjectURL(u), 1000); }
 function backup(){ download("wiz-hq-backup-" + todayStr() + ".json", JSON.stringify(DB, null, 1), "application/json"); }
@@ -614,7 +621,169 @@ function restore(f){
   r.readAsText(f);
 }
 
+/* ---------- sync across devices (expenses & pipeline) ----------
+   Same as My Planner: locked on this device with your key (AES-GCM, PBKDF2) before it's sent to
+   /api/failed-payments?sync=hq, so the storage only holds scrambled text. Changes go up a moment after you
+   make them; other devices pick them up within a minute, or when you come back to the app.
+   Two devices changing things at once: both kept (expenses and products are matched by their id). */
+const SYNC_URL = "/api/failed-payments?sync=hq", SYNC_BASE = "wizhq_sync_base", SYNC_DIRTY = "wizhq_sync_dirty";
+let syncState = "idle", syncMsg = "", syncAt = ls.get("wizhq_sync_at", 0), syncBusy = null, syncAgain = false, syncTimer = null, syncEdits = 0;
+function syncLater(){ syncEdits++; ls.set(SYNC_DIRTY, 1); clearTimeout(syncTimer); syncTimer = setTimeout(syncNow, 1200); }
+
+const b64 = (buf) => { let s = ""; const a = new Uint8Array(buf); for (let i = 0; i < a.length; i += 0x8000) s += String.fromCharCode.apply(null, a.subarray(i, i + 0x8000)); return btoa(s); };
+const unb64 = (s) => Uint8Array.from(atob(s), (c) => c.charCodeAt(0));
+let syncKeyFor = null, syncKey = null;
+async function syncCryptoKey(pass){
+  if (syncKey && syncKeyFor === pass) return syncKey;
+  const enc = new TextEncoder();
+  const base = await crypto.subtle.importKey("raw", enc.encode(pass), "PBKDF2", false, ["deriveKey"]);
+  syncKey = await crypto.subtle.deriveKey({ name: "PBKDF2", salt: enc.encode("wiz-hq-v1"), iterations: 210000, hash: "SHA-256" },
+    base, { name: "AES-GCM", length: 256 }, false, ["encrypt", "decrypt"]);
+  syncKeyFor = pass; return syncKey;
+}
+const gz = async (bytes, S) => new Uint8Array(await new Response(new Blob([bytes]).stream().pipeThrough(new S("gzip"))).arrayBuffer());
+async function lockData(obj, pass){
+  let bytes = new TextEncoder().encode(JSON.stringify(obj)), z = 0;
+  if (window.CompressionStream){ bytes = await gz(bytes, CompressionStream); z = 1; }
+  const iv = crypto.getRandomValues(new Uint8Array(12));
+  const ct = await crypto.subtle.encrypt({ name: "AES-GCM", iv }, await syncCryptoKey(pass), bytes);
+  return "v1." + z + "." + b64(iv) + "." + b64(ct);
+}
+async function unlockData(blob, pass){
+  const p = String(blob).split(".");
+  if (p[0] !== "v1" || p.length !== 4) throw new Error("Unknown format");
+  let bytes = new Uint8Array(await crypto.subtle.decrypt({ name: "AES-GCM", iv: unb64(p[2]) }, await syncCryptoKey(pass), unb64(p[3])));
+  if (p[1] === "1") bytes = await gz(bytes, DecompressionStream);
+  return JSON.parse(new TextDecoder().decode(bytes));
+}
+
+/* three-way merge: b = last synced copy, l = this device, r = the other device */
+const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
+const isObj = (x) => x && typeof x === "object" && !Array.isArray(x);
+function merge3(b, l, r){
+  if (same(l, r) || same(l, b)) return r;
+  if (same(r, b)) return l;
+  if (Array.isArray(l) && Array.isArray(r)){
+    const B = Array.isArray(b) ? b : [];
+    const withIds = (a) => a.every((x) => isObj(x) && x.id);
+    if (withIds(l) && withIds(r) && withIds(B)){        // expenses, products: match by id
+      const bm = new Map(B.map((x) => [x.id, x])), lm = new Map(l.map((x) => [x.id, x])), rm = new Map(r.map((x) => [x.id, x]));
+      const out = [];
+      r.forEach((x) => {
+        if (lm.has(x.id)) out.push(merge3(bm.get(x.id), lm.get(x.id), x));
+        else if (!bm.has(x.id) || !same(bm.get(x.id), x)) out.push(x);   // new there, or deleted here but changed there
+      });
+      l.forEach((x) => { if (!rm.has(x.id) && (!bm.has(x.id) || !same(bm.get(x.id), x))) out.push(x); });   // new here
+      return out;
+    }
+    // plain lists (a product's tasks): their list, minus what was removed here, plus what was added here
+    const bb = B.map((x) => JSON.stringify(x)), ll = l.map((x) => JSON.stringify(x)), out = r.map((x) => JSON.stringify(x));
+    const take = (a, x) => { const i = a.indexOf(x); if (i < 0) return false; a.splice(i, 1); return true; };
+    const removed = bb.slice(), added = [];
+    ll.forEach((x) => { if (!take(removed, x)) added.push(x); });
+    removed.forEach((x) => take(out, x));
+    const have = out.slice(); added.forEach((x) => { if (!take(have, x)) out.push(x); });
+    return out.map((x) => JSON.parse(x));
+  }
+  if (isObj(l) && isObj(r)){
+    const o = {}, bo = isObj(b) ? b : {};
+    Object.keys(Object.assign({}, r, l)).forEach((k) => {
+      if (!(k in l)){ if (k in bo && same(bo[k], r[k])) return; o[k] = r[k]; return; }
+      if (!(k in r)){ if (k in bo && same(bo[k], l[k])) return; o[k] = l[k]; return; }
+      o[k] = merge3(bo[k], l[k], r[k]);
+    });
+    return o;
+  }
+  return l;   // the very same value changed on both: this device wins
+}
+
+async function syncCall(method, body){
+  const opt = { method, cache: "no-store", headers: { "x-admin-key": ls.get(KEYSTORE, "") } };
+  if (body){ opt.headers["Content-Type"] = "application/json"; opt.body = JSON.stringify(body); }
+  const r = await fetch(SYNC_URL, opt);
+  const j = await r.json().catch(() => ({})); j.status = r.status; return j;
+}
+function setSync(s, msg){ syncState = s; syncMsg = msg || ""; paintSync(); }
+function syncNow(){
+  if (!ls.get(KEYSTORE, "")) return Promise.resolve(false);
+  if (syncBusy){ syncAgain = true; return syncBusy; }
+  if (!navigator.onLine){ setSync("offline"); return Promise.resolve(false); }
+  setSync("syncing");
+  syncBusy = (async () => {
+    const pass = ls.get(KEYSTORE, "");
+    for (let round = 0; round < 4; round++){
+      const got = await syncCall("GET");
+      if (got.status === 401) return setSync("badkey", "Key not accepted"), false;
+      if (got.status === 503) return setSync("nostore", got.error), false;
+      if (got.status !== 200) throw new Error(got.error || "Sync failed");
+      const base = ls.get(SYNC_BASE, null);
+      const dirty = !!ls.get(SYNC_DIRTY, 0) || !base;   // never synced here: what's on this device gets merged in, not replaced
+      if (got.rev && base && got.rev === base.rev && !dirty){ setSync("ok"); return false; }
+      const remote = got.blob ? (await unlockData(got.blob, pass)).data : null;
+      const edits = syncEdits, mine = JSON.parse(JSON.stringify(DB));
+      let next = remote ? (dirty ? merge3(base && base.data, mine, remote) : remote) : mine;
+      next = { ...next, expenses: next.expenses || [], pipeline: next.pipeline || [] };
+      const changed = !same(next, mine);
+      if (changed){ if (syncEdits !== edits) { syncAgain = true; return false; } DB = next; ls.set(STORE, DB); }
+      if (remote && same(next, remote)){
+        ls.set(SYNC_BASE, { rev: got.rev, data: next }); if (syncEdits === edits) ls.del(SYNC_DIRTY);
+        syncAt = Date.now(); ls.set("wizhq_sync_at", syncAt); setSync("ok"); return changed;
+      }
+      const put = await syncCall("POST", { base: got.rev || "", blob: await lockData({ v: 1, at: Date.now(), data: next }, pass) });
+      if (put.status === 409) continue;
+      if (put.status === 401) return setSync("badkey", "Key not accepted"), false;
+      if (put.status !== 200) throw new Error(put.error || "Sync failed");
+      ls.set(SYNC_BASE, { rev: put.rev, data: next }); if (syncEdits === edits) ls.del(SYNC_DIRTY);
+      syncAt = Date.now(); ls.set("wizhq_sync_at", syncAt); setSync("ok"); return changed;
+    }
+    throw new Error("Another device kept changing it; will retry");
+  })().catch((e) => {
+    setSync(navigator.onLine ? "error" : "offline", e && e.name === "OperationError" ? "This key can't open the synced data" : (e && e.message) || "Sync failed");
+    return false;
+  }).then((changed) => {
+    syncBusy = null;
+    if (changed) redrawSynced();
+    if (syncAgain){ syncAgain = false; clearTimeout(syncTimer); syncTimer = setTimeout(syncNow, 300); }
+    return changed;
+  });
+  return syncBusy;
+}
+// A change came in from another device: redraw, but not while you're typing (it would wipe what you typed).
+let redrawWaiting = false;
+const typing = () => { const a = document.activeElement; return a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName) && a.id !== "k"; };
+function redrawSynced(){
+  if (!ls.get(KEYSTORE, "")) return;
+  if (!typing()) return render();
+  if (redrawWaiting) return; redrawWaiting = true;
+  document.addEventListener("focusout", function f(){
+    setTimeout(() => { if (typing()) return; document.removeEventListener("focusout", f); redrawWaiting = false; render(); }, 50);
+  });
+}
+const SYNC_LABEL = { ok: "Synced", idle: "Synced", syncing: "Syncing…", offline: "Offline", nostore: "This device only", error: "Not synced", badkey: "Not synced" };
+function agoTxt(t){ if (!t) return ""; const s = Math.round((Date.now() - t) / 1000); return s < 60 ? "just now" : s < 3600 ? Math.round(s / 60) + " min ago" : s < 86400 ? Math.round(s / 3600) + " h ago" : new Date(t).toLocaleDateString("en-IN"); }
+function syncLine(){
+  switch (syncState){
+    case "ok": case "idle": return "Expenses and the pipeline sync across your devices" + (syncAt ? " · last synced " + agoTxt(syncAt) : "") + ".";
+    case "syncing": return "Syncing your expenses and pipeline…";
+    case "offline": return "You're offline. Changes are saved here and sync when you're back online.";
+    case "nostore": return "Sync storage isn't connected, so expenses and the pipeline are saved on this device only.";
+    case "badkey": return "Your key wasn't accepted for syncing. Log out and type the new key.";
+    default: return "Couldn't sync: " + syncMsg + ". Changes are safe on this device; it will try again.";
+  }
+}
+function syncPill(){ return `<button class="sync-pill" id="syncPill" data-s="${syncState}" onclick="syncNow()" title="${esc(syncLine())}"><i></i><span>${SYNC_LABEL[syncState] || "Sync"}</span></button>`; }
+function paintSync(){
+  const p = document.getElementById("syncPill"); if (p){ p.dataset.s = syncState; p.title = syncLine(); p.querySelector("span").textContent = SYNC_LABEL[syncState] || "Sync"; }
+  const l = document.getElementById("syncLine"); if (l) l.textContent = syncLine();
+}
+window.addEventListener("online", () => syncNow());
+window.addEventListener("focus", () => syncNow());
+document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") syncNow(); else if (ls.get(SYNC_DIRTY, 0)) syncNow(); });
+setInterval(() => { if (document.visibilityState === "visible") syncNow(); }, 45000);
+setInterval(paintSync, 30000);
+
 render();
+syncNow();
 </script>
 <!-- wiz-install --><script>/* Install pop-up for the web apps. Copied inline into each app page by pwa/build.py (the apps'
    security rules allow inline scripts only), with C = { key, name, start, icon, accent, manifest, appleIcon }.

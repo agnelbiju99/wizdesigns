@@ -1,6 +1,7 @@
 import crypto from "crypto";
 
-// Sync for your private planner (/my-planner-app-*.html), so the same data shows on every phone and laptop.
+// Sync for your private planner (/my-planner-app-*.html) and Wiz HQ's expenses & pipeline (/wiz-hq-*.html),
+// so the same data shows on every phone and laptop. ?sync=1 is the planner, ?sync=hq is Wiz HQ.
 // Needs ADMIN_KEY in Vercel, sent in the "x-admin-key" header, and a free Upstash Redis store connected
 // to the project in Vercel (Storage). Vercel then sets KV_REST_API_URL / KV_REST_API_TOKEN
 // (or UPSTASH_REDIS_REST_URL / UPSTASH_REDIS_REST_TOKEN) by itself.
@@ -11,7 +12,7 @@ import crypto from "crypto";
 //        otherwise 409 { rev, blob } with the newer copy, so the planner can merge and try again.
 // Served through failed-payments.js: the free Vercel plan allows 12 functions.
 
-const REV = "myplanner:rev", DATA = "myplanner:data";
+const SPACES = { "1": "myplanner", hq: "wizhq" };
 const MAX = 3 * 1024 * 1024; // encrypted, compressed text
 
 const clean = (v) => String(v || "").trim().replace(/^["']|["']$/g, "").trim();
@@ -55,6 +56,9 @@ export default async function sync(req, res) {
   const h = (s) => crypto.createHash("sha256").update(String(s)).digest();
   if (!crypto.timingSafeEqual(h(req.headers["x-admin-key"] || ""), h(key))) return res.status(401).json({ error: "Wrong key" });
 
+  const ns = SPACES[String((req.query && req.query.sync) || "")];
+  if (!ns) return res.status(400).json({ error: "Unknown sync space" });
+  const REV = ns + ":rev", DATA = ns + ":data";
   const db = store();
   if (!db) return res.status(503).json({ error: "Sync storage isn't connected yet.", code: "nostore" });
 
