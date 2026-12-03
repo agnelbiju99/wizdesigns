@@ -7,7 +7,8 @@
 <title>Wiz HQ</title>
 <meta name="theme-color" content="#F6F1E7" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,700;1,9..144,700&display=swap" rel="stylesheet" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231F5C43'/%3E%3Cpath d='M12 18l8 28 8-20 8 20 8-28' fill='none' stroke='%23F1D58A' stroke-width='6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
 <!-- Private business dashboard for Wiz Designs: sales (live from Razorpay), expenses & profit, product pipeline.
      Sales come from /api/biz with your ADMIN_KEY. Expenses and the pipeline are saved in this browser (use Backup). -->
@@ -20,12 +21,12 @@
   --radius:16px;
 }
 *{box-sizing:border-box}
-html,body{margin:0;background:var(--bg);color:var(--text);font:15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Inter,sans-serif;-webkit-text-size-adjust:100%}
+html,body{margin:0;background:var(--bg);color:var(--text);font:15px/1.5 "Plus Jakarta Sans",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;font-feature-settings:"tnum" 1;-webkit-text-size-adjust:100%}
 button,input,select,textarea{font:inherit;color:inherit}
 .wrap{max-width:1040px;margin:0 auto;padding:16px 16px 96px}
 header{display:flex;align-items:center;gap:12px;margin:4px 0 14px}
-header h1{font-family:"Fraunces",Georgia,serif;font-size:24px;margin:0;letter-spacing:-.01em;font-weight:700}
-header h1 b{color:var(--gold);font-style:italic}
+header h1{font-size:22px;margin:0;letter-spacing:-.03em;font-weight:800}
+header h1 b{color:var(--gold)}
 header .sp{flex:1}
 .updated{color:var(--muted);font-size:12px;text-align:right}
 .tabs{display:flex;gap:6px;box-shadow:var(--shadow);background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:5px;margin-bottom:16px;position:sticky;top:8px;z-index:5}
@@ -38,17 +39,41 @@ header .sp{flex:1}
 .kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:14px}
 .kpi{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:13px 14px;min-width:0;box-shadow:var(--shadow)}
 .kpi .l{font-size:11.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
-.kpi .v{font-family:"Fraunces",Georgia,serif;font-size:26px;font-weight:700;margin-top:4px;letter-spacing:-.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.kpi .v{font-size:25px;font-weight:800;font-variant-numeric:tabular-nums;margin-top:4px;letter-spacing:-.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .kpi .s{font-size:12.5px;color:var(--muted);margin-top:2px}
 .up{color:var(--accent)} .down{color:var(--coral)}
 .card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:16px;margin-bottom:14px;box-shadow:var(--shadow)}
 .card h2{font-size:13px;font-weight:750;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);margin:0 0 12px}
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-.chart{display:flex;align-items:flex-end;gap:3px;height:150px;padding-top:8px}
-.bar{flex:1;min-width:2px;background:var(--bar);border-radius:4px 4px 0 0;position:relative;opacity:.85}
-.bar.zero{background:var(--border);opacity:1;height:2px!important}
-.bar:hover{opacity:1}
-.axis{display:flex;justify-content:space-between;color:var(--muted);font-size:11.5px;margin-top:6px}
+.ch-head{display:flex;align-items:flex-end;justify-content:space-between;gap:10px;margin-bottom:14px}
+.ch-head h2{margin:0}
+.ch-total{text-align:right}
+.ch-total .big{font-size:22px;font-weight:800;letter-spacing:-.02em;line-height:1.1}
+.ch-total .small{font-size:12px}
+.ch{position:relative;height:190px;margin-left:40px}
+.ch .grid{position:absolute;left:0;right:0;border-top:1px dashed var(--border)}
+.ch .grid.base{border-top:1px solid var(--border)}
+.ch .yl{position:absolute;left:-40px;width:34px;text-align:right;transform:translateY(-50%);font-size:10.5px;color:var(--muted);font-weight:600}
+.ch .bars{position:absolute;inset:0;display:flex;align-items:flex-end;gap:var(--gap,4px)}
+.ch .b{flex:1;min-width:0;height:100%;display:flex;align-items:flex-end;cursor:pointer;position:relative}
+.ch .b i{display:block;width:100%;border-radius:7px 7px 3px 3px;background:linear-gradient(180deg,#3D8C66 0%,#1F5C43 100%);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.25);transform-origin:bottom;animation:grow .7s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--i) * 18ms)}
+.ch .b.best i{background:linear-gradient(180deg,#E2B655 0%,#A87B22 100%)}
+.ch .b.today i{background:repeating-linear-gradient(135deg,#3D8C66 0 6px,#2E7A58 6px 12px)}
+.ch .b.zero i{height:3px!important;background:var(--border);box-shadow:none}
+.ch .b:hover i,.ch .b.on i{filter:brightness(1.12)}
+.ch .b.dim i{opacity:.45}
+@keyframes grow{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+.ch .avg{position:absolute;left:0;right:0;border-top:1.5px dashed var(--gold);pointer-events:none}
+.ch .avg span{position:absolute;right:0;top:-11px;transform:translateY(-50%);background:var(--surface);color:var(--gold);border:1px solid rgba(168,123,34,.35);font-size:10.5px;font-weight:700;padding:1px 7px;border-radius:999px;white-space:nowrap}
+.ch .tip{position:absolute;bottom:calc(100% + 8px);transform:translateX(-50%);background:var(--text);color:var(--surface);border-radius:10px;padding:7px 10px;font-size:12px;line-height:1.35;white-space:nowrap;pointer-events:none;box-shadow:0 8px 20px rgba(28,43,34,.25);z-index:3}
+.ch .tip b{display:block;font-size:14px}
+.ch .tip:after{content:"";position:absolute;left:50%;top:100%;margin-left:-5px;border:5px solid transparent;border-top-color:var(--text)}
+.axis{display:flex;justify-content:space-between;color:var(--muted);font-size:11px;font-weight:600;margin:9px 0 0 40px}
+.ch.tipping .avg span{opacity:0}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:var(--muted);margin-top:12px}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+@media (prefers-reduced-motion:reduce){.ch .b i{animation:none}}
 table{width:100%;border-collapse:collapse;font-size:14px}
 th{text-align:left;font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:700;padding:6px 6px;border-bottom:1px solid var(--border)}
 td{padding:9px 6px;border-bottom:1px solid var(--border);vertical-align:top}
@@ -75,13 +100,13 @@ label.ck input{width:auto}
 .note{background:var(--surface2);border:1px solid var(--border);border-radius:12px;padding:10px 12px;color:var(--muted);font-size:13px;margin-bottom:14px}
 .err{background:var(--coral-soft);border:1px solid rgba(181,67,47,.3);color:var(--coral);border-radius:12px;padding:12px;margin-bottom:14px}
 .login{max-width:380px;margin:12vh auto 0;text-align:center}
-.login h1{font-family:"Fraunces",Georgia,serif;font-size:34px;margin:0 0 6px}
+.login h1{font-size:32px;font-weight:800;letter-spacing:-.03em;margin:0 0 6px}
 .login p{color:var(--muted);margin:0 0 18px}
 .login .row{flex-direction:column}
 .stages{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin-bottom:14px}
 .stage{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:10px 3px;text-align:center;cursor:pointer;min-width:0}
 .stage.on{border-color:var(--accent);background:var(--accent-soft)}
-.stage .n{font-family:"Fraunces",Georgia,serif;font-size:24px;font-weight:700}
+.stage .n{font-size:23px;font-weight:800;letter-spacing:-.02em}
 .stage .t{font-size:11.5px;color:var(--muted);font-weight:650;letter-spacing:-.01em}
 .pcard{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:13px 14px;margin-bottom:10px}
 .pcard .top{display:flex;align-items:flex-start;gap:10px}
@@ -204,7 +229,7 @@ function go(t){ tab = t; ls.set("wizhq_tab", t); render(); }
 function setPeriod(p){ period = p; ls.set("wizhq_period", p); render(); }
 
 function loginView(msg){
-  app.innerHTML = `<div class="login"><h1>Wiz <b style="color:var(--gold);font-style:italic">HQ</b></h1><p>Your private business dashboard.</p>
+  app.innerHTML = `<div class="login"><h1>Wiz <b style="color:var(--gold)">HQ</b></h1><p>Your private business dashboard.</p>
     ${msg ? `<div class="err">${esc(msg)}</div>` : ""}
     <form class="row" onsubmit="event.preventDefault();login()"><input id="k" type="password" placeholder="Admin key (ADMIN_KEY in Vercel)" autocomplete="current-password" />
     <button class="btn" type="submit">Open dashboard</button></form>
@@ -249,7 +274,6 @@ async function renderSales(){
     cur.filter((r) => r.paid).forEach((r) => { const b = buckets[idx[r.day]]; if (b){ b.v += r.amt; b.o++; } });
     labels = [shortDay(R.from), shortDay(buckets[Math.floor(buckets.length / 2)].k), shortDay(R.to)];
   }
-  const max = Math.max(1, ...buckets.map((b) => b.v));
   const best = buckets.reduce((a, b) => b.v > a.v ? b : a, buckets[0]);
 
   // products: main product of each order, and add-ons
@@ -272,9 +296,8 @@ async function renderSales(){
       <div class="kpi"><div class="l">You receive</div><div class="v">${inr(S.net)}</div><div class="s">after ${inr(S.fees)} Razorpay fees</div></div>
     </div>
     <div class="card">
-      <h2>${single ? "Revenue by hour" : "Revenue by day"}</h2>
-      <div class="chart">${buckets.map((b) => `<div class="bar ${b.v ? "" : "zero"}" style="height:${Math.max(2, b.v / max * 100)}%" title="${single ? b.k + ":00" : shortDay(b.k)} · ${inr(b.v)} · ${b.o} order${b.o === 1 ? "" : "s"}"></div>`).join("")}</div>
-      <div class="axis">${labels.map((l) => `<span>${l}</span>`).join("")}</div>
+      <div class="ch-head"><div><h2>${single ? "Revenue by hour" : "Revenue by day"}</h2></div><div class="ch-total"><div class="big">${inr(S.gross - S.refunds)}</div><div class="small muted">${S.orders} order${S.orders === 1 ? "" : "s"}</div></div></div>
+      ${chartHTML(buckets, single).replace("<!--axis-->", `<div class="axis">${labels.map((l) => `<span>${l}</span>`).join("")}</div>`)}
       <div class="small muted" style="margin-top:10px">${S.orders ? `Best ${single ? "hour" : "day"}: <b style="color:var(--text)">${single ? (best.k % 12 || 12) + (best.k < 12 ? "am" : "pm") : shortDay(best.k)}</b> · ${inr(best.v)} from ${best.o} order${best.o === 1 ? "" : "s"}` : "No orders in this period yet."}${S.failed ? ` · ${S.failed} failed payment${S.failed === 1 ? "" : "s"}` : ""}${S.refunds ? ` · ${inr(S.refunds)} refunded` : ""}</div>
     </div>
     <div class="grid2">
@@ -290,6 +313,47 @@ async function renderSales(){
     <div class="foot"><button class="btn ghost sm" onclick="exportSales()">Download sales (CSV)</button><button class="btn ghost sm" onclick="logout()">Lock</button></div>
   `, updatedTxt(data));
   window.__cur = { rows: cur, data };
+}
+/* premium bar chart: rounded gradient bars, ₹ gridlines, dashed average, best bar in gold, tap for details */
+/* top of the scale: 4 even steps of a round amount (₹500, ₹1k, ₹1.5k, ₹2k, ₹2.5k, ₹3k, ₹4k, ₹5k …) */
+function niceMax(v){
+  if (v <= 0) return 400;
+  const step = v / 4, p = Math.pow(10, Math.floor(Math.log10(step))), n = step / p;
+  return 4 * p * ([1, 1.5, 2, 2.5, 3, 4, 5, 6, 8, 10].find((x) => n <= x));
+}
+const kfmt = (n) => n >= 1e5 ? "₹" + (n / 1e5).toFixed(n % 1e5 ? 1 : 0) + "L" : n >= 1000 ? "₹" + (n / 1000).toFixed(n % 1000 ? 1 : 0) + "k" : "₹" + Math.round(n);
+function chartHTML(buckets, single){
+  const top = niceMax(Math.max(...buckets.map((b) => b.v)) * 1.05);
+  const withSales = buckets.filter((b) => b.v > 0);
+  const avg = withSales.length ? buckets.reduce((s, b) => s + b.v, 0) / buckets.length : 0;
+  const best = withSales.length ? buckets.reduce((a, b) => b.v > a.v ? b : a) : null;
+  const t = todayStr(), nowH = hourOf(Math.floor(Date.now() / 1000));
+  window.__bk = buckets.map((b) => ({ ...b, label: single ? `${b.k % 12 || 12}${b.k < 12 ? "am" : "pm"}` : new Date(b.k + "T00:00:00Z").toLocaleDateString("en-IN", { weekday: "short", day: "numeric", month: "short", timeZone: "UTC" }) }));
+  const gap = buckets.length > 60 ? 1 : buckets.length > 31 ? 2 : buckets.length > 14 ? 3 : 6;
+  return `<div class="ch" style="--gap:${gap}px" onmouseleave="tip(-1)">
+    ${[0, .25, .5, .75, 1].map((f) => `<div class="grid ${f === 0 ? "base" : ""}" style="bottom:${f * 100}%"></div><div class="yl" style="bottom:${f * 100}%;transform:translateY(50%)">${f === 0 ? "0" : kfmt(top * f)}</div>`).join("")}
+    ${avg > 0 && buckets.length > 1 ? `<div class="avg" style="bottom:${avg / top * 100}%"><span>avg ${kfmt(avg)}</span></div>` : ""}
+    <div class="bars">${buckets.map((b, i) => {
+      const cls = [b.v ? "" : "zero", best && b === best && withSales.length > 1 ? "best" : "", (single ? b.k === nowH : b.k === t) && b !== best ? "today" : ""].join(" ");
+      return `<div class="b ${cls}" style="--i:${i}" onmouseenter="tip(${i})" onclick="tip(${i},true)"><i style="height:${Math.max(3, b.v / top * 100)}%"></i></div>`;
+    }).join("")}</div>
+    <div class="tip" id="ctip" hidden></div>
+  </div>
+  <!--axis-->
+  <div class="legend"><span><i style="background:linear-gradient(180deg,#3D8C66,#1F5C43)"></i>Revenue</span>${best && withSales.length > 1 ? `<span><i style="background:linear-gradient(180deg,#E2B655,#A87B22)"></i>Best ${single ? "hour" : "day"}</span>` : ""}${avg > 0 && buckets.length > 1 ? `<span><i style="background:none;border-top:2px dashed var(--gold);height:0;width:14px;border-radius:0"></i>Average</span>` : ""}</div>`;
+}
+function tip(i, sticky){
+  const el = document.getElementById("ctip"); if (!el) return;
+  const bars = el.parentNode.querySelectorAll(".b");
+  bars.forEach((b, k) => { b.classList.toggle("on", k === i); b.classList.toggle("dim", i >= 0 && k !== i); });
+  el.parentNode.classList.toggle("tipping", i >= 0);
+  if (i < 0){ el.hidden = true; return; }
+  const b = window.__bk[i], bar = bars[i], wrap = el.parentNode;
+  el.innerHTML = `<b>${inr(b.v)}</b>${b.label} · ${b.o} order${b.o === 1 ? "" : "s"}`;
+  el.hidden = false;
+  const x = bar.offsetLeft + bar.offsetWidth / 2, w = el.offsetWidth;
+  el.style.left = Math.min(wrap.offsetWidth - w / 2, Math.max(w / 2 - 40, x)) + "px";
+  el.style.bottom = (bar.firstChild.offsetHeight + 10) + "px";
 }
 function exportSales(){
   const { rows, data } = window.__cur || {}; if (!rows) return;
