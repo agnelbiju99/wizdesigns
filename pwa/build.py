@@ -91,8 +91,14 @@ for path in sorted(glob.glob("*-app-*.html")):
         head.append('<meta name="theme-color" content="%s">' % theme)
     vp = re.search(r'<head[^>]*>', s, re.I)
     assert vp and vp.start() < 2000, path
+    # Go after the page's charset, link-preview tags and <title>, so link previews (WhatsApp) and the
+    # browser find them first; still before any of the app's own scripts, so the storage guard runs first.
+    at = vp.end()
+    t = s.find("</title>", at)
+    if t != -1 and "<script" not in s[at:t].lower():
+        at = t + len("</title>")
     head.insert(0, "<script>" + GUARD + "</script>")
-    s = s[:vp.end()] + "\n" + START + "\n" + "\n".join(head) + "\n" + END + s[vp.end():]
+    s = s[:at] + "\n" + START + "\n" + "\n".join(head) + "\n" + END + s[at:]
     cfg = {"key": key, "name": name, "start": start, "icon": meta["sheetIcon"], "accent": accent,
            "manifest": "/pwa/%s.webmanifest" % key, "appleIcon": "/pwa/%s-180.png" % key}
     script = START + "<script>" + SNIPPET.replace("__CONFIG__", json.dumps(cfg, ensure_ascii=False)) + "</script>" + END
