@@ -18,8 +18,39 @@
   --bg:#F6F1E7;--surface:#FFFDF8;--surface2:#F1EBDD;--border:#E3DAC6;--text:#1C2B22;--muted:#6E7A70;
   --accent:#1F5C43;--accent-soft:rgba(31,92,67,.10);--gold:#A87B22;--coral:#B5432F;--coral-soft:rgba(181,67,47,.08);
   --bar:#2E7A58;--shadow:0 1px 2px rgba(60,45,20,.05),0 6px 18px rgba(60,45,20,.05);
+  --on-accent:#FFFDF8;--b1:#3D8C66;--b2:#1F5C43;--g1:#E2B655;--g2:#A87B22;--gold-line:rgba(168,123,34,.35);--gold-soft:rgba(168,123,34,.07);
+  --accent-line:rgba(31,92,67,.3);--coral-line:rgba(181,67,47,.3);--tip-shadow:rgba(28,43,34,.25);
   --radius:16px;
 }
+/* other themes (picked with the palette button, saved on this device) */
+[data-theme="midnight"]{ /* charcoal + champagne gold */
+  --bg:#0E0E10;--surface:#17171A;--surface2:#1F1F23;--border:#2A2A30;--text:#F2EFE8;--muted:#8E8A80;
+  --accent:#D9B46A;--accent-soft:rgba(217,180,106,.12);--gold:#D9B46A;--coral:#E0705F;--coral-soft:rgba(224,112,95,.12);
+  --on-accent:#17140C;--b1:#E9CF95;--b2:#B48B3E;--g1:#F6E3B4;--g2:#D9B46A;--gold-line:rgba(217,180,106,.4);--gold-soft:rgba(217,180,106,.08);
+  --accent-line:rgba(217,180,106,.35);--coral-line:rgba(224,112,95,.35);--tip-shadow:rgba(0,0,0,.5);--shadow:none}
+[data-theme="midnight"] .ch .b i{box-shadow:none}
+[data-theme="plum"]{ /* soft white + deep plum + peach */
+  --bg:#F7F4FA;--surface:#FFFFFF;--surface2:#F1ECF6;--border:#E6DEEF;--text:#24182F;--muted:#7A6E86;
+  --accent:#5B2E7E;--accent-soft:rgba(91,46,126,.09);--gold:#D9774B;--coral:#C2405A;--coral-soft:rgba(194,64,90,.08);
+  --on-accent:#FFFFFF;--b1:#8B5CB8;--b2:#5B2E7E;--g1:#F4AE85;--g2:#D9774B;--gold-line:rgba(217,119,75,.4);--gold-soft:rgba(217,119,75,.08);
+  --accent-line:rgba(91,46,126,.3);--coral-line:rgba(194,64,90,.3);--tip-shadow:rgba(36,24,47,.25);--shadow:0 1px 2px rgba(60,30,90,.05),0 8px 22px rgba(60,30,90,.06)}
+[data-theme="terracotta"]{ /* sand + terracotta + olive */
+  --bg:#F4ECE2;--surface:#FFFBF6;--surface2:#EFE4D6;--border:#E2D3C1;--text:#2B1D14;--muted:#86725F;
+  --accent:#B4532A;--accent-soft:rgba(180,83,42,.09);--gold:#6B7A2E;--coral:#A8332A;--coral-soft:rgba(168,51,42,.08);
+  --on-accent:#FFFBF6;--b1:#D9784A;--b2:#B4532A;--g1:#A3B25A;--g2:#6B7A2E;--gold-line:rgba(107,122,46,.4);--gold-soft:rgba(107,122,46,.08);
+  --accent-line:rgba(180,83,42,.3);--coral-line:rgba(168,51,42,.3);--tip-shadow:rgba(43,29,20,.25);--shadow:0 1px 2px rgba(80,50,20,.05),0 6px 18px rgba(80,50,20,.06)}
+[data-theme="mono"]{ /* clean white + black + electric indigo */
+  --bg:#F5F5F4;--surface:#FFFFFF;--surface2:#F4F4F5;--border:#E7E5E4;--text:#111111;--muted:#71717A;
+  --accent:#111111;--accent-soft:rgba(17,17,17,.06);--gold:#4F46E5;--coral:#DC2626;--coral-soft:rgba(220,38,38,.07);
+  --on-accent:#FFFFFF;--b1:#3F3F46;--b2:#111111;--g1:#818CF8;--g2:#4F46E5;--gold-line:rgba(79,70,229,.35);--gold-soft:rgba(79,70,229,.07);
+  --accent-line:rgba(17,17,17,.25);--coral-line:rgba(220,38,38,.3);--tip-shadow:rgba(0,0,0,.2);--shadow:0 1px 2px rgba(0,0,0,.04),0 6px 18px rgba(0,0,0,.05)}
+.themes{position:relative}
+.theme-btn{border:1px solid var(--border);background:var(--surface);border-radius:999px;width:36px;height:36px;cursor:pointer;display:grid;place-items:center;padding:0}
+.theme-btn span{width:18px;height:18px;border-radius:50%;background:conic-gradient(var(--accent) 0 50%,var(--gold) 50% 100%)}
+.theme-menu{position:absolute;right:0;top:44px;background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:6px;box-shadow:0 12px 30px var(--tip-shadow);z-index:20;min-width:190px}
+.theme-menu button{display:flex;align-items:center;gap:10px;width:100%;border:0;background:none;padding:9px 10px;border-radius:9px;cursor:pointer;font-weight:600;text-align:left}
+.theme-menu button:hover,.theme-menu button.on{background:var(--surface2)}
+.theme-menu i{width:22px;height:22px;border-radius:50%;flex:none;border:1px solid rgba(0,0,0,.08)}
 *{box-sizing:border-box}
 html,body{margin:0;background:var(--bg);color:var(--text);font:15px/1.5 "Plus Jakarta Sans",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;font-feature-settings:"tnum" 1;-webkit-text-size-adjust:100%}
 button,input,select,textarea{font:inherit;color:inherit}
@@ -31,7 +62,7 @@ header .sp{flex:1}
 .updated{color:var(--muted);font-size:12px;text-align:right}
 .tabs{display:flex;gap:6px;box-shadow:var(--shadow);background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:5px;margin-bottom:16px;position:sticky;top:8px;z-index:5}
 .tabs button{flex:1;border:0;background:none;border-radius:10px;padding:10px 6px;font-weight:650;color:var(--muted);cursor:pointer;white-space:nowrap}
-.tabs button.on{background:var(--accent);color:#FFFDF8}
+.tabs button.on{background:var(--accent);color:var(--on-accent)}
 .chips{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px;margin-bottom:14px;scrollbar-width:none}
 .chips::-webkit-scrollbar{display:none}
 .chip{flex:none;border:1px solid var(--border);background:var(--surface);border-radius:999px;padding:7px 13px;font-size:13.5px;font-weight:600;color:var(--muted);cursor:pointer}
@@ -56,17 +87,17 @@ header .sp{flex:1}
 .ch .yl{position:absolute;left:-40px;width:34px;text-align:right;transform:translateY(-50%);font-size:10.5px;color:var(--muted);font-weight:600}
 .ch .bars{position:absolute;inset:0;display:flex;align-items:flex-end;gap:var(--gap,4px)}
 .ch .b{flex:1;min-width:0;height:100%;display:flex;align-items:flex-end;cursor:pointer;position:relative}
-.ch .b i{display:block;width:100%;border-radius:7px 7px 3px 3px;background:linear-gradient(180deg,#3D8C66 0%,#1F5C43 100%);
+.ch .b i{display:block;width:100%;border-radius:7px 7px 3px 3px;background:linear-gradient(180deg,var(--b1) 0%,var(--b2) 100%);
   box-shadow:inset 0 1px 0 rgba(255,255,255,.25);transform-origin:bottom;animation:grow .7s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--i) * 18ms)}
-.ch .b.best i{background:linear-gradient(180deg,#E2B655 0%,#A87B22 100%)}
-.ch .b.today i{background:repeating-linear-gradient(135deg,#3D8C66 0 6px,#2E7A58 6px 12px)}
+.ch .b.best i{background:linear-gradient(180deg,var(--g1) 0%,var(--g2) 100%)}
+.ch .b.today i{background:repeating-linear-gradient(135deg,var(--b1) 0 6px,var(--b2) 6px 12px)}
 .ch .b.zero i{height:3px!important;background:var(--border);box-shadow:none}
 .ch .b:hover i,.ch .b.on i{filter:brightness(1.12)}
 .ch .b.dim i{opacity:.45}
 @keyframes grow{from{transform:scaleY(0)}to{transform:scaleY(1)}}
 .ch .avg{position:absolute;left:0;right:0;border-top:1.5px dashed var(--gold);pointer-events:none}
-.ch .avg span{position:absolute;right:0;top:-11px;transform:translateY(-50%);background:var(--surface);color:var(--gold);border:1px solid rgba(168,123,34,.35);font-size:10.5px;font-weight:700;padding:1px 7px;border-radius:999px;white-space:nowrap}
-.ch .tip{position:absolute;bottom:calc(100% + 8px);transform:translateX(-50%);background:var(--text);color:var(--surface);border-radius:10px;padding:7px 10px;font-size:12px;line-height:1.35;white-space:nowrap;pointer-events:none;box-shadow:0 8px 20px rgba(28,43,34,.25);z-index:3}
+.ch .avg span{position:absolute;right:0;top:-11px;transform:translateY(-50%);background:var(--surface);color:var(--gold);border:1px solid var(--gold-line);font-size:10.5px;font-weight:700;padding:1px 7px;border-radius:999px;white-space:nowrap}
+.ch .tip{position:absolute;bottom:calc(100% + 8px);transform:translateX(-50%);background:var(--text);color:var(--surface);border-radius:10px;padding:7px 10px;font-size:12px;line-height:1.35;white-space:nowrap;pointer-events:none;box-shadow:0 8px 20px var(--tip-shadow);z-index:3}
 .ch .tip b{display:block;font-size:14px}
 .ch .tip:after{content:"";position:absolute;left:50%;top:100%;margin-left:-5px;border:5px solid transparent;border-top-color:var(--text)}
 .axis{display:flex;justify-content:space-between;color:var(--muted);font-size:11px;font-weight:600;margin:9px 0 0 40px}
@@ -89,16 +120,16 @@ input,select,textarea{background:var(--surface2);border:1px solid var(--border);
 input:focus,select:focus,textarea:focus{border-color:var(--accent)}
 label.ck{display:flex;align-items:center;gap:8px;color:var(--muted);font-size:14px;flex:none;min-width:0}
 label.ck input{width:auto}
-.btn{border:0;border-radius:10px;padding:10px 16px;font-weight:700;cursor:pointer;background:var(--accent);color:#FFFDF8}
+.btn{border:0;border-radius:10px;padding:10px 16px;font-weight:700;cursor:pointer;background:var(--accent);color:var(--on-accent)}
 .btn.ghost{background:var(--surface2);color:var(--text);border:1px solid var(--border)}
 .btn.sm{padding:6px 11px;font-size:13px}
 .x{border:0;background:none;color:var(--muted);cursor:pointer;font-size:16px;padding:2px 6px}
 .x:hover{color:var(--coral)}
 .tag{display:inline-block;font-size:11.5px;font-weight:700;border-radius:999px;padding:2px 8px;background:var(--surface2);color:var(--muted);border:1px solid var(--border)}
-.tag.gold{color:var(--gold);border-color:rgba(168,123,34,.35);background:rgba(168,123,34,.07)}
-.tag.teal{color:var(--accent);border-color:rgba(31,92,67,.3);background:var(--accent-soft)}
+.tag.gold{color:var(--gold);border-color:var(--gold-line);background:var(--gold-soft)}
+.tag.teal{color:var(--accent);border-color:var(--accent-line);background:var(--accent-soft)}
 .note{background:var(--surface2);border:1px solid var(--border);border-radius:12px;padding:10px 12px;color:var(--muted);font-size:13px;margin-bottom:14px}
-.err{background:var(--coral-soft);border:1px solid rgba(181,67,47,.3);color:var(--coral);border-radius:12px;padding:12px;margin-bottom:14px}
+.err{background:var(--coral-soft);border:1px solid var(--coral-line);color:var(--coral);border-radius:12px;padding:12px;margin-bottom:14px}
 .login{max-width:380px;margin:12vh auto 0;text-align:center}
 .login h1{font-size:32px;font-weight:800;letter-spacing:-.03em;margin:0 0 6px}
 .login p{color:var(--muted);margin:0 0 18px}
@@ -216,12 +247,23 @@ function expensesFor(m){
 const STAGES = ["Idea", "Building", "Mockups", "Listed", "Promoting"];
 const DEFAULT_TASKS = { Idea: ["Check demand", "Decide price"], Building: ["Build the app / file", "Test on phone", "Malayalam toggle"], Mockups: ["Screenshots", "Mockups (7)", "Link preview image"], Listed: ["Product page", "Add-ons & combos", "Test payment"], Promoting: ["Reel", "Story covers", "WhatsApp groups", "Pinterest pins"] };
 
+/* ---------- themes ---------- */
+const THEMES = [["forest", "Ivory & forest", "#1F5C43", "#A87B22"], ["midnight", "Midnight gold", "#17171A", "#D9B46A"], ["plum", "Plum & peach", "#5B2E7E", "#F4AE85"], ["terracotta", "Terracotta & olive", "#B4532A", "#6B7A2E"], ["mono", "Black & indigo", "#111111", "#4F46E5"]];
+let theme = ls.get("wizhq_theme", "forest");
+function applyTheme(){ document.documentElement.dataset.theme = theme; const m = document.querySelector('meta[name="theme-color"]'); if (m) m.content = getComputedStyle(document.documentElement).getPropertyValue("--bg").trim(); }
+function setTheme(k){ theme = k; ls.set("wizhq_theme", k); applyTheme(); render(); }
+function toggleThemes(e){ e.stopPropagation(); const m = document.getElementById("themeMenu"); m.hidden = !m.hidden; }
+document.addEventListener("click", () => { const m = document.getElementById("themeMenu"); if (m) m.hidden = true; });
+applyTheme();
+
 /* ---------- UI state ---------- */
 let tab = ls.get("wizhq_tab", "sales"), period = ls.get("wizhq_period", "today"), stageFilter = "all";
 const app = document.getElementById("app");
 
 function shell(inner, updated){
-  return `<header><h1>Wiz <b>HQ</b></h1><div class="sp"></div><div class="updated">${updated || ""}</div></header>
+  return `<header><h1>Wiz <b>HQ</b></h1><div class="sp"></div><div class="updated">${updated || ""}</div>
+    <div class="themes"><button class="theme-btn" onclick="toggleThemes(event)" title="Change theme" aria-label="Change theme"><span></span></button>
+    <div class="theme-menu" id="themeMenu" hidden>${THEMES.map(([k, n, a, b]) => `<button class="${theme === k ? "on" : ""}" onclick="setTheme('${k}')"><i style="background:conic-gradient(${a} 0 50%,${b} 50% 100%)"></i>${n}</button>`).join("")}</div></div></header>
   <nav class="tabs">${[["sales","Sales"],["profit","Expenses & profit"],["pipeline","Pipeline"]].map(([k, l]) => `<button class="${tab === k ? "on" : ""}" onclick="go('${k}')">${l}</button>`).join("")}</nav>
   ${inner}`;
 }
@@ -340,7 +382,7 @@ function chartHTML(buckets, single){
     <div class="tip" id="ctip" hidden></div>
   </div>
   <!--axis-->
-  <div class="legend"><span><i style="background:linear-gradient(180deg,#3D8C66,#1F5C43)"></i>Revenue</span>${best && withSales.length > 1 ? `<span><i style="background:linear-gradient(180deg,#E2B655,#A87B22)"></i>Best ${single ? "hour" : "day"}</span>` : ""}${avg > 0 && buckets.length > 1 ? `<span><i style="background:none;border-top:2px dashed var(--gold);height:0;width:14px;border-radius:0"></i>Average</span>` : ""}</div>`;
+  <div class="legend"><span><i style="background:linear-gradient(180deg,var(--b1),var(--b2))"></i>Revenue</span>${best && withSales.length > 1 ? `<span><i style="background:linear-gradient(180deg,var(--g1),var(--g2))"></i>Best ${single ? "hour" : "day"}</span>` : ""}${avg > 0 && buckets.length > 1 ? `<span><i style="background:none;border-top:2px dashed var(--gold);height:0;width:14px;border-radius:0"></i>Average</span>` : ""}</div>`;
 }
 function tip(i, sticky){
   const el = document.getElementById("ctip"); if (!el) return;
