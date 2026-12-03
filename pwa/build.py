@@ -2,7 +2,8 @@
 # For each *-app-*.html it writes pwa/<key>.webmanifest and patches the page:
 #   - links the manifest (replacing any old data: manifest), iPhone home-screen tags and icon,
 #   - lets the page's security rules load its own manifest, icons and service worker,
-#   - adds the install pop-up (pwa/install-snippet.js, inline) between <!-- wiz-install --> markers.
+#   - adds the install pop-up (pwa/install-snippet.js, inline) between <!-- wiz-install --> markers,
+#   - and, first thing in <head>, pwa/storage-guard.js, so an app opens even where the browser blocks saving.
 # Safe to run again: it replaces what it added before. Icons: pwa/<key>-192/512/maskable/180.png.
 import base64, glob, json, os, re
 
@@ -30,6 +31,7 @@ APPS = {  # key: (name, short name, accent colour for the Install button)
 }
 META = json.load(open(os.environ.get("PWA_META", "pwa/meta.json"), encoding="utf8"))
 SNIPPET = open("pwa/install-snippet.js", encoding="utf8").read()
+GUARD = open("pwa/storage-guard.js", encoding="utf8").read()   # runs first: apps open even where saving is blocked
 START, END = "<!-- wiz-install -->", "<!-- /wiz-install -->"
 
 def rgb_to_hex(c):
@@ -88,6 +90,7 @@ for path in sorted(glob.glob("*-app-*.html")):
         head.append('<meta name="theme-color" content="%s">' % theme)
     vp = re.search(r'<head[^>]*>', s, re.I)
     assert vp and vp.start() < 2000, path
+    head.insert(0, "<script>" + GUARD + "</script>")
     s = s[:vp.end()] + "\n" + START + "\n" + "\n".join(head) + "\n" + END + s[vp.end():]
     cfg = {"key": key, "name": name, "start": start, "icon": meta["sheetIcon"], "accent": accent,
            "manifest": "/pwa/%s.webmanifest" % key, "appleIcon": "/pwa/%s-180.png" % key}
