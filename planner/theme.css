@@ -1,0 +1,98 @@
+/* My Planner: the Finance Planner in the Debt-Free Tracker's dark look (Poppins, forest glow, frosted glass).
+   Added inside the planner's page by planner/build.py, after the planner's own styles. */
+html.dark{
+  --bg:#0F1A0F; --surface:rgba(255,255,255,.045); --border:rgba(255,255,255,.09);
+  --accent:#2DBD6E; --accent2:#3DD880; --accent-light:rgba(45,189,110,.16); --accent-ultra:rgba(45,189,110,.08);
+  --text:#E8F5E8; --text2:#A8CCA8; --muted:#8BB78A;
+  --amber:#F5A524; --amber-light:rgba(245,165,36,.12); --coral:#FF8A83; --coral-light:rgba(244,100,95,.13);
+  --violet:#B89DFF; --violet-light:rgba(155,126,224,.14);
+  --radius:22px; --radius-sm:14px;
+  --shadow:0 14px 28px -18px rgba(2,8,4,.7),inset 0 1px 0 rgba(255,255,255,.10),inset 0 -1px 0 rgba(0,0,0,.25);
+  --glass:rgba(255,255,255,.045); --glass-up:rgba(255,255,255,.075); --ctl:rgba(255,255,255,.06); --line:rgba(255,255,255,.12);
+  color-scheme:dark;
+}
+html.dark body{
+  font-family:'Poppins',system-ui,-apple-system,sans-serif;
+  background:
+    radial-gradient(120% 55% at 0% 0%,rgba(15,92,50,.80),transparent 62%),
+    radial-gradient(80% 40% at 100% 0%,rgba(201,161,90,.14),transparent 60%),
+    radial-gradient(90% 50% at 100% 100%,rgba(45,189,110,.10),transparent 60%),
+    linear-gradient(165deg,#0F1A0F,#080F09);
+  background-attachment:fixed; background-color:#0B140B;
+  letter-spacing:-.003em;
+}
+html.dark :is(h1,h2,h3,h4,.page-title,.brand,.date-main,.stat .val,.val,.amt,.sg-name,.streak-big,.modal h3){
+  font-family:'Poppins',system-ui,sans-serif!important; letter-spacing:-.02em;
+}
+html.dark .page-title{font-size:30px;font-weight:500;line-height:1.15}
+html.dark :is(h2,h3){font-weight:600}
+html.dark :is(input,select,textarea,button){font-family:'Poppins',system-ui,sans-serif!important}
+
+/* header + tabs: frosted bar and a pill switcher, like the tracker */
+html.dark header{
+  background:rgba(11,20,11,.55); border-bottom:1px solid rgba(255,255,255,.06);
+  -webkit-backdrop-filter:blur(22px) saturate(1.1); backdrop-filter:blur(22px) saturate(1.1);
+}
+html.dark .logo-icon{background:linear-gradient(145deg,#2DBD6E,#0F5C32);box-shadow:0 10px 24px -12px rgba(45,189,110,.65),inset 0 1px 0 rgba(255,255,255,.3)}
+html.dark .logo-text .brand{font-weight:600;font-size:18px}
+html.dark .logo-text .brand .accent{color:var(--accent)}
+html.dark .logo-text .tag{color:var(--muted)}
+html.dark .dk-toggle{display:none!important}
+html.dark .tabs{background:transparent;border-bottom:0;padding:10px 0 4px;
+  -webkit-backdrop-filter:blur(18px); backdrop-filter:blur(18px)}
+html.dark .tabs-inner{gap:4px;padding:5px;margin:0 16px;max-width:1068px;border-radius:999px;
+  background:rgba(255,255,255,.06);box-shadow:0 0 0 1px rgba(255,255,255,.08),inset 0 1px 0 rgba(255,255,255,.06)}
+html.dark .tab{border:0;border-radius:999px;padding:10px 16px;font-size:13.5px;font-weight:500;color:var(--text2)}
+html.dark .tab:hover{background:rgba(255,255,255,.07);color:var(--text)}
+html.dark .tab.active{background:var(--accent);color:#0F1A0F;font-weight:600;
+  box-shadow:0 8px 22px -12px var(--accent),inset 0 1px 0 rgba(255,255,255,.35)}
+
+/* cards: frosted glass */
+html.dark :is(.card,.stat,.sg-card,.streak-panel,.nw-box,.insight){
+  background:var(--glass); border:1px solid var(--border); box-shadow:var(--shadow);
+  -webkit-backdrop-filter:blur(20px) saturate(1.05); backdrop-filter:blur(20px) saturate(1.05);
+}
+html.dark .stat-clickable:hover{background:var(--glass-up)}
+html.dark .card-title,html.dark .stat .label{color:var(--muted);letter-spacing:.07em}
+html.dark :is(.list-item,.detail-row,.alloc-row,.bc-row,.week-day,.streak-cell,.msg){border-color:rgba(255,255,255,.07)}
+
+/* controls */
+html.dark :is(input,select,textarea){background:var(--ctl)!important;border:1px solid var(--line)!important;color:var(--text)!important;border-radius:var(--radius-sm)}
+html.dark :is(input,select,textarea):focus{border-color:var(--accent)!important;box-shadow:0 0 0 4px rgba(45,189,110,.16);outline:none}
+html.dark input::placeholder,html.dark textarea::placeholder{color:rgba(168,204,168,.55)}
+html.dark .btn{border-radius:12px;font-weight:500;background:var(--ctl);border:1px solid var(--line);color:var(--text)}
+html.dark .btn:hover{background:rgba(255,255,255,.1)}
+html.dark .btn.primary{background:var(--accent);border-color:transparent;color:#0F1A0F;font-weight:600;box-shadow:0 10px 24px -14px var(--accent),inset 0 1px 0 rgba(255,255,255,.3)}
+html.dark .btn.primary:hover{background:var(--accent2)}
+html.dark .btn.amber{background:rgba(245,165,36,.14);border:1px solid rgba(245,165,36,.45);color:#F5C56B}
+html.dark :is(.curr-trigger,.kebab-btn){background:var(--ctl);border:1px solid var(--line);color:var(--text);border-radius:999px}
+html.dark :is(.curr-menu,.kebab-menu,.esel-menu){background:rgba(20,32,20,.92);border:1px solid var(--line);
+  -webkit-backdrop-filter:blur(24px); backdrop-filter:blur(24px); box-shadow:0 24px 60px -20px rgba(0,0,0,.8)}
+html.dark .modal-bg{background:rgba(0,0,0,.55);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+html.dark .modal{background:linear-gradient(165deg,#15241A,#0D170E);border:1px solid var(--line);border-radius:26px;box-shadow:0 40px 90px -40px rgba(0,0,0,.9)}
+html.dark .save-toast{background:#E8F5E8;color:#0F1A0F;border-radius:999px}
+
+/* sync button in the header */
+#wzSync{display:inline-flex;align-items:center;gap:7px;height:36px;padding:0 13px;border-radius:999px;cursor:pointer;
+  background:var(--ctl);border:1px solid var(--line);color:var(--text2);font:500 12.5px 'Poppins',system-ui,sans-serif;white-space:nowrap}
+#wzSync .d{width:8px;height:8px;border-radius:50%;background:#2DBD6E;box-shadow:0 0 0 3px rgba(45,189,110,.18)}
+#wzSync[data-s=syncing] .d{background:#F5A524;box-shadow:0 0 0 3px rgba(245,165,36,.2);animation:wzp 1s infinite}
+#wzSync:is([data-s=offline],[data-s=nostore]) .d{background:#8BB78A;box-shadow:0 0 0 3px rgba(139,183,138,.18)}
+#wzSync:is([data-s=error],[data-s=badkey]) .d{background:#FF8A83;box-shadow:0 0 0 3px rgba(244,100,95,.2)}
+@keyframes wzp{50%{opacity:.35}}
+#wzSheet{position:fixed;inset:0;z-index:2000;display:none;align-items:flex-end;justify-content:center;background:rgba(0,0,0,.5);
+  -webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+#wzSheet.on{display:flex}
+#wzSheet .in{width:100%;max-width:440px;margin:12px;padding:22px;border-radius:26px;background:linear-gradient(165deg,#15241A,#0D170E);
+  border:1px solid rgba(255,255,255,.12);color:#E8F5E8;font-family:'Poppins',system-ui,sans-serif;box-shadow:0 40px 90px -30px rgba(0,0,0,.9)}
+#wzSheet h3{margin:0 0 4px;font-size:20px;font-weight:600}
+#wzSheet p{margin:0 0 16px;color:#A8CCA8;font-size:13.5px;line-height:1.5}
+#wzSheet button{width:100%;padding:13px;border-radius:14px;font:600 15px 'Poppins',system-ui,sans-serif;cursor:pointer;margin-top:8px;
+  background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);color:#E8F5E8}
+#wzSheet button.p{background:#2DBD6E;border-color:transparent;color:#0F1A0F}
+#wzSheet button.x{background:transparent;border-color:transparent;color:#8BB78A;font-weight:500}
+@media (max-width:640px){
+  #wzSync .t{display:none} #wzSync{padding:0 11px}
+  html.dark .page-title{font-size:26px}
+  html.dark .tabs-inner{margin:0 12px}
+}

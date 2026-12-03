@@ -29,7 +29,8 @@ APPS = {  # key: (name, short name, accent colour for the Install button)
     "study-prompts": ("AI Study Prompts", "Study Prompts", "#0F6B5C"),
     "wedding-planner": ("Wedding Planning Dashboard", "Wedding", "#8B4A5C"),
     "year-reset": ("2027 Year Reset", "Year Reset", "#0F1412"),
-    "wiz-hq": ("Wiz HQ", "Wiz HQ", "#1F9E57"),   # private business dashboard, not sold
+    "wiz-hq": ("Wiz HQ", "Wiz HQ", "#1F9E57"),
+    "my-planner": ("My Planner", "My Planner", "#1F9E57"),   # private synced planner (planner/build.py)   # private business dashboard, not sold
 }
 META = json.load(open(os.environ.get("PWA_META", "pwa/meta.json"), encoding="utf8"))
 SNIPPET = open("pwa/install-snippet.js", encoding="utf8").read()

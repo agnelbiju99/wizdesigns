@@ -1,0 +1,37 @@
+{
+ "id": "/my-planner-app-5f2c9e81d4a7.html",
+ "name": "My Planner",
+ "short_name": "My Planner",
+ "description": "My Planner by Wiz Designs. Your data stays on your device.",
+ "start_url": "/my-planner-app-5f2c9e81d4a7.html",
+ "scope": "/my-planner-app-5f2c9e81d4a7.html",
+ "display": "standalone",
+ "background_color": "#0F1A0F",
+ "theme_color": "#0F1A0F",
+ "icons": [
+  {
+   "src": "/pwa/my-planner-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "/pwa/my-planner-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "/pwa/my-planner-maskable.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ],
+ "related_applications": [
+  {
+   "platform": "webapp",
+   "url": "https://wizdesigns.vercel.app/pwa/my-planner.webmanifest"
+  }
+ ]
+}

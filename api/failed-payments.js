@@ -3,6 +3,7 @@ import Razorpay from "razorpay";
 import { PRODUCT_NAMES } from "./verify-payment.js";
 import { pageFor, tip, digits, EXCLUDE_PHONES } from "./_failed.js";
 import biz from "./_biz.js";
+import sync from "./_sync.js";
 
 // Your private follow-up list of failed payments, with one-tap WhatsApp messages.
 // Open: https://wizdesigns.vercel.app/api/failed-payments?key=YOUR_KEY            (last 48 hours)
@@ -27,6 +28,8 @@ function message(name, amount, reason, url, phone) {
 export default async function handler(req, res) {
   // Wiz HQ dashboard data (sent with the x-admin-key header): /api/failed-payments?biz=1&days=30
   if (req.query && req.query.biz) return biz(req, res);
+  // Private planner sync (x-admin-key header): /api/failed-payments?sync=1
+  if (req.query && req.query.sync) return sync(req, res);
   const key = process.env.ADMIN_KEY || process.env.REVIEWS_KEY;
   if (!key) return res.status(503).send("Set ADMIN_KEY in Vercel to use this page.");
   const given = String((req.query && req.query.key) || "");
