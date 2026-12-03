@@ -1,0 +1,37 @@
+{
+ "id": "/psc-exam-app-90978abfa963.html",
+ "name": "PSC Exam Prep Tracker",
+ "short_name": "Exam Prep",
+ "description": "PSC Exam Prep Tracker by Wiz Designs. Your data stays on your device.",
+ "start_url": "/psc-exam-app-90978abfa963.html",
+ "scope": "/psc-exam-app-90978abfa963.html",
+ "display": "standalone",
+ "background_color": "#EFF0F8",
+ "theme_color": "#EFF0F8",
+ "icons": [
+  {
+   "src": "/pwa/psc-exam-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "/pwa/psc-exam-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "/pwa/psc-exam-maskable.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ],
+ "related_applications": [
+  {
+   "platform": "webapp",
+   "url": "https://wizdesigns.vercel.app/pwa/psc-exam.webmanifest"
+  }
+ ]
+}

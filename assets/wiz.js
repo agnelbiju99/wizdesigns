@@ -736,6 +736,8 @@ function makeSwipeable(el, onDismiss) {
 // Shows one newly launched product (never the page you're on) once you've scrolled a bit, when no other
 // pop-up is open. Stays 12 seconds; close with × or a swipe. Once per visit.
 const NEW_RELEASES = [
+  { id: "ats-kit", url: "/ats-kit.html", name: "ATS Resume Kit", desc: "A clean, ATS-friendly resume, matched to every job post.", price: "₹37", img: "images/card/ats-cover.jpg" },
+  { id: "psc-exam", url: "/psc-exam.html", name: "PSC Exam Prep Tracker", desc: "Your syllabus and exam date, turned into a daily study plan.", price: "₹66", img: "images/card/psc-cover.jpg" },
   { id: "interview-guide", url: "/interview-guide.html", name: "Interview Guide", desc: "Practise your interview out loud, with questions built for your role and resume.", price: "₹269", img: "images/card/ig-today.jpg" },
   { id: "order-book", url: "/order-book.html", name: "Business Order Book", desc: "Every order, due date and balance in one place, with WhatsApp messages.", price: "₹84", img: "images/card/obk3-today.jpg" },
   { id: "neet-tracker", url: "/neet-tracker.html", name: "NEET Study Tracker", desc: "Countdown, daily plan, all 82 chapters, mocks and revision.", price: "₹64", img: "images/card/neet-hero.jpg" },
@@ -811,12 +813,14 @@ const NEW_RELEASES = [
     docs: ["/family-docs.html", "images/card/fd2-cover.jpg", "Family Docs Tracker", "Every document and renewal date for the family", "₹78"],
     wedding: ["/wedding-planner.html", "images/card/wedding-cover.jpg", "Wedding Planning Dashboard", "Budget, guests, vendors and sadya in one place", "₹134"],
     prompts: ["/study-prompts.html", "images/card/asp-cover.jpg", "AI Study Prompts", "Make ChatGPT and Gemini teach you, quiz you and prep you", "₹78"],
+    psc: ["/psc-exam.html", "images/card/psc-cover.jpg", "PSC Exam Prep Tracker", "Kerala PSC, SSC or IBPS: a daily plan with revision built in", "₹66"],
+    ats: ["/ats-kit.html", "images/card/ats-cover.jpg", "ATS Resume Kit", "An ATS-friendly resume, matched to each job and saved as PDF", "₹37"],
     interview: ["/interview-guide.html", "images/card/ig-today.jpg", "Interview Guide", "Practise real interviews out loud, round by round, for your job role", "₹269"],
     orders: ["/order-book.html", "images/card/obk3-today.jpg", "Business Order Book", "Orders, due dates, balances and WhatsApp messages for your home business", "₹84"],
     gym: ["/gym-tracker.html", "images/card/gym2-today.jpg", "Gym Progress Tracker", "What to lift today, every set logged, strength charts", "₹84"],
     meal: ["/meal-planner.html", "images/card/meal-cover.jpg", "Budget Meal Planner", "A week of cheap home meals inside your budget", "₹44"],
   };
-  const PICKS = { school: ["neet", "board", "prompts", "exam", "detox"], college: ["budget", "att", "interview", "prompts", "college", "gym", "detox"], work: ["interview", "planner", "orders", "job", "offer", "gym", "debt"], family: ["docs", "planner", "orders", "debt", "wedding", "meal"] };
+  const PICKS = { school: ["neet", "board", "prompts", "exam", "detox"], college: ["budget", "att", "ats", "psc", "interview", "prompts", "college", "gym", "detox"], work: ["ats", "interview", "psc", "planner", "orders", "job", "offer", "gym", "debt"], family: ["docs", "planner", "orders", "debt", "wedding", "meal"] };
   const planner = () => (typeof plannerPriceLive === "function" && plannerPriceLive() ? "₹278" : "₹88");
   function step1() {
     picker.hidden = false; out.hidden = true; out.innerHTML = ""; back.hidden = true; title.textContent = "Who is it for?";
@@ -1449,6 +1453,38 @@ setupAddons({
     "job":       { product: "interview-guide-job", name: "Interview Guide + Job Hunt Tracker", label: "Get Guide + Job Hunt Tracker", short: "Get both" },
     "money":     { product: "interview-guide-money", name: "Interview Guide + AI Money Coach Planner", label: "Get Guide + Money Planner", short: "Get both" },
     "job+money": { product: "interview-guide-job-money", name: "Interview Guide + Job Hunt Tracker + AI Money Coach Planner", label: "Get all 3", short: "Get all 3" },
+  },
+});
+
+// PSC Exam Prep Tracker page (₹66): AI Study Prompts ₹39 and Student Budget Planner ₹39, only with it.
+setupAddons({
+  source: "psc-exam",
+  basePrice: 66,
+  addons: [
+    { id: "psc-prompts-addon", key: "prompts", price: 39, event: "AddStudyPromptsAddon", imgs: ["images/asp-cover.jpg", "images/asp-p-prompt.jpg", "images/asp-p-routine.jpg", "images/asp-p-malayalam.jpg", "images/asp-p-three.jpg"] },
+    { id: "psc-budget-addon", key: "budget", price: 39, event: "AddStudentBudgetAddon", imgs: ["images/sbp-hero.jpg", "images/sbp-afford.jpg", "images/sbp-forecast.jpg", "images/sbp-malayalam.jpg", "images/sbp-phones.jpg"] },
+  ],
+  combos: {
+    "": { product: "psc-exam", name: "PSC Exam Prep Tracker", label: "Get the tracker", short: "Get the tracker" },
+    "prompts": { product: "psc-exam-prompts", name: "PSC Exam Prep Tracker + AI Study Prompts", label: "Get PSC + Prompts", short: "Get both" },
+    "budget": { product: "psc-exam-budget", name: "PSC Exam Prep Tracker + Student Budget Planner", label: "Get PSC + Budget", short: "Get both" },
+    "prompts+budget": { product: "psc-exam-prompts-budget", name: "PSC Exam Prep Tracker + AI Study Prompts + Student Budget Planner", label: "Get all 3", short: "Get all 3" },
+  },
+});
+
+// ATS Resume Kit page (₹37): Interview Guide ₹149 and Job Hunt Tracker ₹39, only with it.
+setupAddons({
+  source: "ats-kit",
+  basePrice: 37,
+  addons: [
+    { id: "ats-interview-addon", key: "interview", price: 149, event: "AddInterviewGuideAddon", imgs: ["images/ig-today.jpg", "images/ig-mock.jpg", "images/ig-journey.jpg", "images/ig-questions.jpg", "images/ig-malayalam.jpg"] },
+    { id: "ats-job-addon", key: "job", price: 39, event: "AddJobTrackerAddon", imgs: ["images/jht-cover-v2.jpg", "images/jht-p-interviews.jpg", "images/jht-m-message.jpg", "images/jht-p-flatlay.jpg", "images/jht-p-laptop.jpg"] },
+  ],
+  combos: {
+    "": { product: "ats-kit", name: "ATS Resume Kit", label: "Get the kit", short: "Get the kit" },
+    "interview": { product: "ats-kit-interview", name: "ATS Resume Kit + Interview Guide", label: "Get ATS + Interview", short: "Get both" },
+    "job": { product: "ats-kit-job", name: "ATS Resume Kit + Job Hunt Tracker", label: "Get ATS + Job Hunt", short: "Get both" },
+    "interview+job": { product: "ats-kit-interview-job", name: "ATS Resume Kit + Interview Guide + Job Hunt Tracker", label: "Get all 3", short: "Get all 3" },
   },
 });
 

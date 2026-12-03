@@ -1,0 +1,37 @@
+{
+ "id": "/ats-kit-app-5d4fce749fa3.html",
+ "name": "ATS Resume Kit",
+ "short_name": "ATS Resume",
+ "description": "ATS Resume Kit by Wiz Designs. Your data stays on your device.",
+ "start_url": "/ats-kit-app-5d4fce749fa3.html",
+ "scope": "/ats-kit-app-5d4fce749fa3.html",
+ "display": "standalone",
+ "background_color": "#EEF2F8",
+ "theme_color": "#EEF2F8",
+ "icons": [
+  {
+   "src": "/pwa/ats-kit-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "/pwa/ats-kit-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "/pwa/ats-kit-maskable.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ],
+ "related_applications": [
+  {
+   "platform": "webapp",
+   "url": "https://wizdesigns.vercel.app/pwa/ats-kit.webmanifest"
+  }
+ ]
+}

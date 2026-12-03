@@ -22,6 +22,8 @@ const YEAR_RESET_FILES = [
   { label: "2027 Year Reset (Drive)", url: YEAR_RESET },
 ];
 // Debt-Free Tracker: the app itself, hosted on this site at a hard-to-guess address (not linked anywhere, not indexed).
+const PSC_EXAM = "/psc-exam-app-90978abfa963.html";
+const ATS_KIT = "/ats-kit-app-5d4fce749fa3.html";
 const INTERVIEW_GUIDE = "/interview-guide-app-f0c4cb81bdec.html";
 const ORDER_BOOK = "/order-book-app-74f842ac4aa5.html";
 const DEBT_TRACKER = "/debt-free-tracker-app-6c0b6ccc4898.html";
@@ -131,6 +133,14 @@ export const PRODUCT_NAMES = {
   "student-budget-att": "Student Budget Planner + Attendance & CGPA Tracker",
   "student-budget-meal": "Student Budget Planner + Budget Meal Planner",
   "student-budget-att-meal": "Student Budget Planner + Attendance & CGPA Tracker + Budget Meal Planner",
+  "psc-exam": "PSC Exam Prep Tracker",
+  "psc-exam-prompts": "PSC Exam Prep Tracker + AI Study Prompts",
+  "psc-exam-budget": "PSC Exam Prep Tracker + Student Budget Planner",
+  "psc-exam-prompts-budget": "PSC Exam Prep Tracker + AI Study Prompts + Student Budget Planner",
+  "ats-kit": "ATS Resume Kit",
+  "ats-kit-interview": "ATS Resume Kit + Interview Guide",
+  "ats-kit-job": "ATS Resume Kit + Job Hunt Tracker",
+  "ats-kit-interview-job": "ATS Resume Kit + Interview Guide + Job Hunt Tracker",
   "interview-guide": "Interview Guide",
   "interview-guide-job": "Interview Guide + Job Hunt Tracker",
   "interview-guide-money": "Interview Guide + AI Money Coach Planner",
@@ -395,6 +405,38 @@ export const PRODUCT_FILES = {
     { label: "Open Digital Detox", url: DIGITAL_DETOX },
     { label: "Open Job Hunt Tracker", url: JOB_TRACKER },
     ...PLANNER_FILES,
+  ],
+  "psc-exam": [
+    { label: "Open PSC Exam Prep Tracker", url: PSC_EXAM },
+  ],
+  "psc-exam-prompts": [
+    { label: "Open PSC Exam Prep Tracker", url: PSC_EXAM },
+    { label: "Open AI Study Prompts", url: STUDY_PROMPTS },
+  ],
+  "psc-exam-budget": [
+    { label: "Open PSC Exam Prep Tracker", url: PSC_EXAM },
+    { label: "Open Student Budget Planner", url: STUDENT_BUDGET },
+  ],
+  "psc-exam-prompts-budget": [
+    { label: "Open PSC Exam Prep Tracker", url: PSC_EXAM },
+    { label: "Open AI Study Prompts", url: STUDY_PROMPTS },
+    { label: "Open Student Budget Planner", url: STUDENT_BUDGET },
+  ],
+  "ats-kit": [
+    { label: "Open ATS Resume Kit", url: ATS_KIT },
+  ],
+  "ats-kit-interview": [
+    { label: "Open ATS Resume Kit", url: ATS_KIT },
+    { label: "Open Interview Guide", url: INTERVIEW_GUIDE },
+  ],
+  "ats-kit-job": [
+    { label: "Open ATS Resume Kit", url: ATS_KIT },
+    { label: "Open Job Hunt Tracker", url: JOB_TRACKER },
+  ],
+  "ats-kit-interview-job": [
+    { label: "Open ATS Resume Kit", url: ATS_KIT },
+    { label: "Open Interview Guide", url: INTERVIEW_GUIDE },
+    { label: "Open Job Hunt Tracker", url: JOB_TRACKER },
   ],
   "interview-guide": [{ label: "Open Interview Guide", url: INTERVIEW_GUIDE }],
   "interview-guide-job": [
