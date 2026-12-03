@@ -1,0 +1,95 @@
+# Makes every web app installable. Run from the repo root:  python3 pwa/build.py
+# For each *-app-*.html it writes pwa/<key>.webmanifest and patches the page:
+#   - links the manifest (replacing any old data: manifest), iPhone home-screen tags and icon,
+#   - lets the page's security rules load its own manifest, icons and service worker,
+#   - adds the install pop-up (pwa/install-snippet.js, inline) between <!-- wiz-install --> markers.
+# Safe to run again: it replaces what it added before. Icons: pwa/<key>-192/512/maskable/180.png.
+import base64, glob, json, os, re
+
+SITE = "https://wizdesigns.vercel.app"
+APPS = {  # key: (name, short name, accent colour for the Install button)
+    "board-exam": ("Board Exam Tracker", "Board Exam", "#14254A"),
+    "college-survival": ("Attendance & CGPA Tracker", "Attendance", "#1F6F5C"),
+    "debt-free-tracker": ("Debt-Free Tracker", "Debt-Free", "#1E9E58"),
+    "digital-detox": ("Digital Detox 30-Day Challenge", "Detox", "#0F1420"),
+    "family-docs": ("Family Docs Tracker", "Family Docs", "#0E5A43"),
+    "gym-tracker": ("Gym Progress Tracker", "Gym Tracker", "#E0571B"),
+    "job-hunt-tracker": ("Job Hunt Tracker", "Job Hunt", "#1E9E58"),
+    "meal-planner": ("Budget Meal Planner", "Meal Planner", "#9A6A1E"),
+    "money-planner": ("AI Money Coach Planner", "Money Planner", "#1E9E58"),
+    "neet-tracker": ("NEET Study Tracker", "NEET Tracker", "#B8661B"),
+    "offer-check": ("Offer Check", "Offer Check", "#1E9E58"),
+    "order-book": ("Business Order Book", "Order Book", "#0F6B5C"),
+    "student-budget": ("Student Budget Planner", "Student Budget", "#0F3D2E"),
+    "study-prompts": ("AI Study Prompts", "Study Prompts", "#0F6B5C"),
+    "wedding-planner": ("Wedding Planning Dashboard", "Wedding", "#8B4A5C"),
+    "year-reset": ("2027 Year Reset", "Year Reset", "#0F1412"),
+}
+META = json.load(open(os.environ.get("PWA_META", "pwa/meta.json"), encoding="utf8"))
+SNIPPET = open("pwa/install-snippet.js", encoding="utf8").read()
+START, END = "<!-- wiz-install -->", "<!-- /wiz-install -->"
+
+def rgb_to_hex(c):
+    m = re.match(r"rgba?\((\d+),\s*(\d+),\s*(\d+)", c or "")
+    return "#%02X%02X%02X" % tuple(int(x) for x in m.groups()) if m else c
+
+def fix_csp(s):
+    def edit(m):
+        p = m.group(1)
+        if re.search(r"manifest-src[^;]*", p): p = re.sub(r"manifest-src[^;]*", "manifest-src 'self' data:", p)
+        else: p += "; manifest-src 'self' data:"
+        if "worker-src" not in p: p += "; worker-src 'self'"
+        if re.search(r"img-src[^;]*", p) and not re.search(r"img-src[^;]*'self'", p):
+            p = re.sub(r"img-src", "img-src 'self'", p, count=1)
+        return '<meta http-equiv="Content-Security-Policy" content="%s"' % p
+    return re.sub(r'<meta http-equiv="Content-Security-Policy" content="([^"]*)"', edit, s, count=1)
+
+for path in sorted(glob.glob("*-app-*.html")):
+    key = re.sub(r"-app-[0-9a-f]+\.html$", "", path)
+    name, short, accent = APPS[key]
+    meta = META[key]
+    start = "/" + path
+    bg = rgb_to_hex(meta["bg"])
+    theme = meta["tc"] or bg
+    man = {
+        "id": start, "name": name, "short_name": short,
+        "description": name + " by Wiz Designs. Your data stays on your device.",
+        "start_url": start, "scope": start, "display": "standalone",
+        "background_color": bg, "theme_color": theme,
+        "icons": [
+            {"src": "/pwa/%s-192.png" % key, "sizes": "192x192", "type": "image/png", "purpose": "any"},
+            {"src": "/pwa/%s-512.png" % key, "sizes": "512x512", "type": "image/png", "purpose": "any"},
+            {"src": "/pwa/%s-maskable.png" % key, "sizes": "512x512", "type": "image/png", "purpose": "maskable"},
+        ],
+        "related_applications": [{"platform": "webapp", "url": SITE + "/pwa/%s.webmanifest" % key}],
+    }
+    json.dump(man, open("pwa/%s.webmanifest" % key, "w", encoding="utf8"), ensure_ascii=False, indent=1)
+
+    s = open(path, encoding="utf8").read()
+    s = re.sub(r'\n?' + re.escape(START) + r'.*?' + re.escape(END), "", s, flags=re.S)   # remove an earlier build
+    s = re.sub(r'<link rel="manifest" href="data:[^"]*"\s*/?>\n?', "", s)                # old data: manifests
+    s = fix_csp(s)
+    # student-budget builds its own data: manifest in script; keep ours
+    s = s.replace('set("manifest", "data:application/manifest+json," + encodeURIComponent(JSON.stringify(man)));',
+                  '/* manifest: /pwa/student-budget.webmanifest (pwa/build.py) */')
+    head = ['<link rel="manifest" href="/pwa/%s.webmanifest">' % key]
+    if 'rel="apple-touch-icon"' not in s:
+        head.append('<link rel="apple-touch-icon" href="/pwa/%s-180.png">' % key)
+    if 'apple-mobile-web-app-capable' not in s:
+        head.append('<meta name="apple-mobile-web-app-capable" content="yes">')
+    if 'name="mobile-web-app-capable"' not in s:
+        head.append('<meta name="mobile-web-app-capable" content="yes">')
+    if 'apple-mobile-web-app-title' not in s:
+        head.append('<meta name="apple-mobile-web-app-title" content="%s">' % short)
+    if 'name="theme-color"' not in s:
+        head.append('<meta name="theme-color" content="%s">' % theme)
+    vp = re.search(r'<head[^>]*>', s, re.I)
+    assert vp and vp.start() < 2000, path
+    s = s[:vp.end()] + "\n" + START + "\n" + "\n".join(head) + "\n" + END + s[vp.end():]
+    cfg = {"key": key, "name": name, "start": start, "icon": meta["sheetIcon"], "accent": accent,
+           "manifest": "/pwa/%s.webmanifest" % key, "appleIcon": "/pwa/%s-180.png" % key}
+    script = START + "<script>" + SNIPPET.replace("__CONFIG__", json.dumps(cfg, ensure_ascii=False)) + "</script>" + END
+    i = s.lower().rfind("</body>")
+    s = (s[:i] + script + "\n" + s[i:]) if i != -1 else (s + "\n" + script + "\n")
+    open(path, "w", encoding="utf8").write(s)
+    print("ok", key)

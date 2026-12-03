@@ -1,0 +1,37 @@
+{
+ "id": "/offer-check-app-661c4fb86337.html",
+ "name": "Offer Check",
+ "short_name": "Offer Check",
+ "description": "Offer Check by Wiz Designs. Your data stays on your device.",
+ "start_url": "/offer-check-app-661c4fb86337.html",
+ "scope": "/offer-check-app-661c4fb86337.html",
+ "display": "standalone",
+ "background_color": "#F4F9F4",
+ "theme_color": "#2DBD6E",
+ "icons": [
+  {
+   "src": "/pwa/offer-check-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "/pwa/offer-check-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "/pwa/offer-check-maskable.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ],
+ "related_applications": [
+  {
+   "platform": "webapp",
+   "url": "https://wizdesigns.vercel.app/pwa/offer-check.webmanifest"
+  }
+ ]
+}

@@ -1,0 +1,37 @@
+{
+ "id": "/board-exam-app-3ed203953c75.html",
+ "name": "Board Exam Tracker",
+ "short_name": "Board Exam",
+ "description": "Board Exam Tracker by Wiz Designs. Your data stays on your device.",
+ "start_url": "/board-exam-app-3ed203953c75.html",
+ "scope": "/board-exam-app-3ed203953c75.html",
+ "display": "standalone",
+ "background_color": "#E8ECF5",
+ "theme_color": "#F6F7FB",
+ "icons": [
+  {
+   "src": "/pwa/board-exam-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "/pwa/board-exam-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "/pwa/board-exam-maskable.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ],
+ "related_applications": [
+  {
+   "platform": "webapp",
+   "url": "https://wizdesigns.vercel.app/pwa/board-exam.webmanifest"
+  }
+ ]
+}

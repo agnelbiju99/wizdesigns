@@ -1,6 +1,14 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<!-- wiz-install -->
+<link rel="manifest" href="/pwa/wedding-planner.webmanifest">
+<link rel="apple-touch-icon" href="/pwa/wedding-planner-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Wedding">
+<meta name="theme-color" content="#FBF3EF">
+<!-- /wiz-install -->
 <meta name="robots" content="noindex, nofollow" />
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -2283,5 +2291,136 @@ function renderAll(){
 applyTheme();
 renderAll();
 </script>
+<!-- wiz-install --><script>/* Install pop-up for the web apps. Copied inline into each app page by pwa/build.py (the apps'
+   security rules allow inline scripts only), with C = { key, name, start, icon, accent, manifest, appleIcon }.
+   - Registers /app-sw.js for this app only (works offline, makes Chrome offer "Install").
+   - Every time the app is opened in a browser (not from the home screen), a sheet asks to install it:
+     Chrome/Edge/Samsung: one tap "Install" (the browser's own prompt).
+     iPhone/iPad: the 3 Share → "Add to Home Screen" steps.
+     Instagram/WhatsApp/Facebook browsers: "Open in Chrome/Safari" (they can't install apps).
+     Android browsers without a prompt: where to find "Install app" in the menu.
+   - "Not now" hides it until the app is opened again. Never shown inside the installed app. */
+(function () {
+  var C = {"key": "wedding-planner", "name": "Wedding Planning Dashboard", "start": "/wedding-planner-app-51204f2737cf.html", "icon": "data:image/png;base64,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", "accent": "#8B4A5C", "manifest": "/pwa/wedding-planner.webmanifest", "appleIcon": "/pwa/wedding-planner-180.png"};
+  var doc = document, win = window, nav = navigator;
+  // Keep this app's manifest linked, even if the app rebuilds its page or adds its own manifest.
+  function ensureManifest() {
+    try {
+      var h = doc.head; if (!h) return;
+      var l = h.querySelector('link[rel="manifest"]');
+      if (!l) { l = doc.createElement("link"); l.rel = "manifest"; h.appendChild(l); }
+      if (l.getAttribute("href") !== C.manifest) l.setAttribute("href", C.manifest);
+      if (!h.querySelector('link[rel="apple-touch-icon"]')) { var a = doc.createElement("link"); a.rel = "apple-touch-icon"; a.href = C.appleIcon; h.appendChild(a); }
+    } catch (e) {}
+  }
+  ensureManifest();
+  var mTries = 0, mTimer = setInterval(function () { ensureManifest(); if (++mTries > 20) clearInterval(mTimer); }, 500);
+  try {
+    if ("serviceWorker" in nav && location.protocol === "https:") {
+      nav.serviceWorker.register("/app-sw.js", { scope: C.start }).catch(function () {});
+    }
+  } catch (e) {}
+  var mq = function (q) { try { return win.matchMedia && win.matchMedia(q).matches; } catch (e) { return false; } };
+  if (mq("(display-mode: standalone)") || mq("(display-mode: fullscreen)") || mq("(display-mode: minimal-ui)") || nav.standalone === true) return;
+  var ua = nav.userAgent || "";
+  var ios = /iPhone|iPad|iPod/.test(ua) || (nav.platform === "MacIntel" && nav.maxTouchPoints > 1);
+  var android = /Android/.test(ua);
+  var inApp = /Instagram|FBAN|FBAV|FB_IAB|FBIOS|WhatsApp|Snapchat|LinkedInApp|Line\//.test(ua);
+  var store = function (s, k, v) { try { if (v === undefined) return s.getItem(k); s.setItem(k, v); } catch (e) { return null; } };
+  var LATER = "wizInstallLater:" + C.key, DONE = "wizInstallDone:" + C.key;
+  if (store(win.sessionStorage, LATER)) return;
+  if (ios && store(win.localStorage, DONE)) return;
+
+  var deferred = null, sheet = null;
+  var ML = "ഹോം സ്ക്രീനിൽ ചേർത്ത് ആപ്പ് പോലെ ഉപയോഗിക്കാം.";
+  var shareIcon = '<svg viewBox="0 0 24 24" width="18" height="18" style="vertical-align:-3px" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3M8 7l4-4 4 4M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg>';
+  var dots = '<b style="font-size:18px;line-height:1">⋮</b>';
+  var esc = function (s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); };
+
+  function hasData() { try { return win.localStorage && win.localStorage.length > 0; } catch (e) { return false; } }
+
+  function build(kind) {
+    var title, body, btns;
+    if (kind === "prompt") {
+      title = "Install " + esc(C.name);
+      body = "<p>Add it to your home screen. It opens full screen like an app and works without internet.</p><p class='wz-ml'>" + ML + "</p>";
+      btns = "<button type='button' class='wz-go' data-act='install'>Install</button><button type='button' class='wz-no' data-act='later'>Not now</button>";
+    } else if (kind === "ios") {
+      title = "Add " + esc(C.name) + " to your Home Screen";
+      body = "<ol><li>Tap the <b>Share</b> button " + shareIcon + " in your browser.</li><li>Scroll down and tap <b>Add to Home Screen</b>.</li><li>Tap <b>Add</b>. Then open it from your home screen.</li></ol><p class='wz-ml'>" + ML + "</p>" +
+        (hasData() ? "<p class='wz-warn'><b>Already using it here?</b> Make a backup in the app first, then restore it in the home-screen app. Safari and the home-screen app keep their data separately.</p>" : "");
+      btns = "<button type='button' class='wz-go' data-act='done'>I've added it</button><button type='button' class='wz-no' data-act='later'>Not now</button>";
+    } else if (kind === "inapp") {
+      title = "Open in " + (ios ? "Safari" : "Chrome") + " to install";
+      body = "<p>This browser (inside Instagram, WhatsApp or Facebook) can't install apps and can lose your data. Open this link in " + (ios ? "Safari" : "Chrome") + ", then install " + esc(C.name) + " to your home screen.</p>" +
+        (ios ? "<p>Tap <b>⋯</b> or the Share button, then <b>Open in Safari</b>. Or copy the link and paste it into Safari.</p>" : "");
+      btns = (android ? "<a class='wz-go' href='intent://" + location.host + location.pathname + location.search + "#Intent;scheme=https;package=com.android.chrome;end'>Open in Chrome</a>" : "") +
+        "<button type='button' class='" + (android ? "wz-no" : "wz-go") + "' data-act='copy'>Copy link</button><button type='button' class='wz-no' data-act='later'>Not now</button>";
+    } else {
+      title = "Install " + esc(C.name);
+      body = "<p>Tap " + dots + " (the menu) in your browser, then <b>Install app</b> or <b>Add to Home screen</b>. It will open like an app, full screen.</p><p class='wz-ml'>" + ML + "</p>";
+      btns = "<button type='button' class='wz-no' data-act='later'>Not now</button>";
+    }
+    var el = doc.createElement("div");
+    el.id = "wiz-install";
+    el.setAttribute("role", "dialog");
+    el.setAttribute("aria-label", title.replace(/<[^>]+>/g, ""));
+    el.innerHTML = "<style>" +
+      "#wiz-install{position:fixed;inset:0;z-index:2147483000;display:flex;align-items:flex-end;justify-content:center;background:rgba(0,0,0,.45);font:15px/1.5 -apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;opacity:0;transition:opacity .2s}" +
+      "#wiz-install.on{opacity:1}#wiz-install .wz-card{width:100%;max-width:440px;margin:0 10px calc(10px + env(safe-area-inset-bottom));background:#fff;color:#1B2420;border-radius:20px;padding:20px 18px 16px;box-shadow:0 20px 60px rgba(0,0,0,.35);transform:translateY(24px);transition:transform .25s}" +
+      "#wiz-install.on .wz-card{transform:none}#wiz-install .wz-top{display:flex;gap:14px;align-items:center;margin-bottom:10px}" +
+      "#wiz-install .wz-top img{width:56px;height:56px;border-radius:14px;flex-shrink:0;box-shadow:0 4px 12px rgba(0,0,0,.15)}" +
+      "#wiz-install h2{margin:0;font-size:18px;line-height:1.3;font-weight:700;color:#1B2420}#wiz-install p,#wiz-install ol{margin:0 0 10px;color:#3D4A44}#wiz-install ol{padding-left:20px}#wiz-install li{margin:4px 0}" +
+      "#wiz-install .wz-ml{font-size:13.5px;color:#66736D}#wiz-install .wz-warn{font-size:13px;background:#FFF6E0;border-radius:10px;padding:8px 10px;color:#6B4E00}" +
+      "#wiz-install .wz-btns{display:flex;flex-direction:column;gap:8px;margin-top:6px}" +
+      "#wiz-install .wz-go,#wiz-install .wz-no{display:block;width:100%;box-sizing:border-box;text-align:center;text-decoration:none;border-radius:12px;padding:13px;font:inherit;font-weight:700;cursor:pointer;border:0}" +
+      "#wiz-install .wz-go{background:" + C.accent + ";color:#fff}#wiz-install .wz-no{background:#EEF1EF;color:#1B2420}" +
+      "</style><div class='wz-card'><div class='wz-top'><img alt='' src='" + C.icon + "'><h2>" + title + "</h2></div>" + body + "<div class='wz-btns'>" + btns + "</div></div>";
+    el.addEventListener("click", function (e) {
+      if (e.target === el) return later();
+      var a = e.target.closest && e.target.closest("[data-act]");
+      if (!a) return;
+      var act = a.getAttribute("data-act");
+      if (act === "later") later();
+      else if (act === "done") { store(win.localStorage, DONE, "1"); hide(); }
+      else if (act === "copy") {
+        var done = function () { a.textContent = "Link copied ✓"; };
+        try { nav.clipboard.writeText(location.href).then(done, function () { win.prompt("Copy this link:", location.href); }); }
+        catch (err) { win.prompt("Copy this link:", location.href); }
+      } else if (act === "install" && deferred) {
+        var d = deferred; deferred = null;
+        d.prompt();
+        (d.userChoice || Promise.resolve({})).then(function (r) { if (r && r.outcome === "accepted") hide(); else later(); });
+      }
+    });
+    return el;
+  }
+  function show(kind) {
+    if (sheet || !doc.body) return;
+    sheet = build(kind);
+    doc.body.appendChild(sheet);
+    requestAnimationFrame(function () { requestAnimationFrame(function () { sheet && sheet.classList.add("on"); }); });
+  }
+  function hide() { if (!sheet) return; var s = sheet; sheet = null; s.classList.remove("on"); setTimeout(function () { s.remove(); }, 250); }
+  function later() { store(win.sessionStorage, LATER, "1"); hide(); }
+
+  win.addEventListener("beforeinstallprompt", function (e) {
+    e.preventDefault();
+    deferred = e;
+    if (sheet) { hide(); setTimeout(function () { show("prompt"); }, 260); } else show("prompt");
+  });
+  win.addEventListener("appinstalled", function () { deferred = null; hide(); });
+
+  // No browser prompt yet: on iPhone/iPad, in-app browsers and other Android browsers, show the steps.
+  setTimeout(function () {
+    if (sheet || deferred) return;
+    if (inApp) return show("inapp");
+    if (ios) return show("ios");
+    if (!android) return;   // desktop: only when the browser can install it (prompt above)
+    var check = nav.getInstalledRelatedApps ? nav.getInstalledRelatedApps().catch(function () { return []; }) : Promise.resolve([]);
+    check.then(function (list) { if (!sheet && !deferred && !(list && list.length)) show("menu"); });
+  }, 4000);
+})();
+</script><!-- /wiz-install -->
 </body>
 </html>

@@ -1,6 +1,13 @@
 <!DOCTYPE html>
 <html lang="en" data-theme="light">
 <head>
+<!-- wiz-install -->
+<link rel="manifest" href="/pwa/debt-free-tracker.webmanifest">
+<link rel="apple-touch-icon" href="/pwa/debt-free-tracker-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Debt-Free">
+<!-- /wiz-install -->
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
 <title>Debt-Free Tracker — by Wiz Designs</title>
@@ -1200,5 +1207,136 @@ renderAll(); showTab(document.getElementById(startTab) ? startTab : "home");
 if (!S.welcomed && !(S.loans.length + S.cards.length + S.chitty.length + S.bnpl.length + S.people.length)) document.getElementById("welcome").classList.add("on");
 
 </script>
+<!-- wiz-install --><script>/* Install pop-up for the web apps. Copied inline into each app page by pwa/build.py (the apps'
+   security rules allow inline scripts only), with C = { key, name, start, icon, accent, manifest, appleIcon }.
+   - Registers /app-sw.js for this app only (works offline, makes Chrome offer "Install").
+   - Every time the app is opened in a browser (not from the home screen), a sheet asks to install it:
+     Chrome/Edge/Samsung: one tap "Install" (the browser's own prompt).
+     iPhone/iPad: the 3 Share → "Add to Home Screen" steps.
+     Instagram/WhatsApp/Facebook browsers: "Open in Chrome/Safari" (they can't install apps).
+     Android browsers without a prompt: where to find "Install app" in the menu.
+   - "Not now" hides it until the app is opened again. Never shown inside the installed app. */
+(function () {
+  var C = {"key": "debt-free-tracker", "name": "Debt-Free Tracker", "start": "/debt-free-tracker-app-6c0b6ccc4898.html", "icon": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAGAAAABgCAIAAABt+uBvAAAFOklEQVR4AeycWW8bVRSA7euNNAmOmyY2UERiqGhVpZBQXkAgAVLTAv+AVxbBAz+FH1EkaEDipUJKkSpoWkClbeiWVE3btIntNE4cx7GTeB1Pj9vIS3M9HtvnHudIYx2NT+5ylm/u4pmJRugd+lxZvzdy/nsUmYxOq0tC2Dr0ORO+iOLZaXe8t/8wiimpkc4ACqfX/li5Lg2o2cIPDxztdXY128t8+84A+iVyyXyIxi0/HhgxbtBmbQcApQrpCSRAdpv9g/6jbSIw7t4BQGeXr6S1nHFYJmth9fG5uk02bq0ZNSBNL55e/LO1WHf3er//yO5C3BJqQBdit5cycawcjnmHsEzVs0MNCHH4uIXzcM8r9RLDKicFNJNanN6Yxwr93b5DwAjLWj07pIAmwmi7O+Qz1heEo2qhAxTLJWH/QsznLe8worV6pugA/Rr5B7awenG0UD7ifa2FXs12IQKULebPhKeaDc6g/ag32CXcBg2wqpoH1JJnuOBez2+11FXe6bjvDXkFdikFIN2m/xj6CzfyN3texjVYzxoFoMvxubnNpXoRtFZ+sOtAax2b7bUD6FZyQZ2cDqFdW5TTG+72l3WlSgnQo+2VL67+oE4urd3BzSHg8dGs0BB2CdC1xAPQGMmhnpfIoi0Burw+R+YPxRHZ/IJoRV7X4AobNEYytG+QLFoBTxewbl+RBU22hUFG4uzj/+CLl7xKtccDFjG58j988RK/p48sYIF7AUkQ9353r9Ne2lsIfIELOk/gDEX8Hi+KHZNG+AHqd79oMjeUZhSAUAItG+l395Z1AoUjoB4CLmUX/AD5XBag8umTKX0WIBmWSpnPrfZZc8XTU43fFOt2vPA0cqIDP0AEDwur2fMD5BLO6gRU6wwB2R2qoVTb5wfImmLV50+iu4Q1giRYKkVuu7UGVWhINKe1SEuoVBVZU8xms1Xx2KVaU2wXktoCB+HtRPDMb5vPFQsQN5nwAwQP8sjogCN+gAq6BnGTCT9AeWuKGY+OfNEaQYaE8rq1SBsCKuhFw3rkSmsNagCUIyBrDTI8qVtaxrAeuZLfCEqg/r91Q5z8AMVzmw2zQmzAD5B8BCEiqTXFD1A8l6pNQe1fFqAGfPkBWs0lG+SEWs0PUCxrATIcApFMXLfphk0wK/mNIKCTKqQxGRja4gcI0olmEnCkEZaAQukYDR3wwhLQQnoVQqcRloAebkVp6IAXloDmt5YhdBphCWg2Fdao7iuyBFTQteUs0UbGEhBMrvY3MjBiRrgCWtheMZNe+224ArqbirSfvBkLXAFdXJs1k177bbgCimYTjzPr7eff0AJXQJDYreQCHFULY0A3Nh6ppgP2RXAf0UswwBmuXEvcxzUotSa+C34qrdj7hbOpUFL9jSFxYvDtI70H9z4OaYQ31c8yAY6/HhqHI0cheOtICdBHAyMEb2xUcQImo9Oa4qvWEiBhs385dEJFAqptwq+hmdSiUi/imfVPBo4x3c4uxGaepaDouAPIYRffBk8p8qHULMwyeM6hzsUOIHAwPjj6encAFF4C9z3upMLqYq4AAh9f8VyJlM6yGkDjg6OUr+aBU4Ii56LTKHakRmoAlVai4ZPSdnu5cH47emPjoaIIawCBj5P+MY6DaCLyNwSvQp4H5LQ7OP6w/n35qqLbQ88DgpPwWeAddoMIdvrflv6F4NFFAggGEcft7Ofw1LaWpQAEPk75xwIeHyiMBG59nFPwwjrJCAIoHuH6ZngcFF7yU2gK5hpuzHJA4OPzwHF2g+juZuT86k0IHlGeAAAA///bD7bBAAAABklEQVQDAEwjt61eSJN4AAAAAElFTkSuQmCC", "accent": "#1E9E58", "manifest": "/pwa/debt-free-tracker.webmanifest", "appleIcon": "/pwa/debt-free-tracker-180.png"};
+  var doc = document, win = window, nav = navigator;
+  // Keep this app's manifest linked, even if the app rebuilds its page or adds its own manifest.
+  function ensureManifest() {
+    try {
+      var h = doc.head; if (!h) return;
+      var l = h.querySelector('link[rel="manifest"]');
+      if (!l) { l = doc.createElement("link"); l.rel = "manifest"; h.appendChild(l); }
+      if (l.getAttribute("href") !== C.manifest) l.setAttribute("href", C.manifest);
+      if (!h.querySelector('link[rel="apple-touch-icon"]')) { var a = doc.createElement("link"); a.rel = "apple-touch-icon"; a.href = C.appleIcon; h.appendChild(a); }
+    } catch (e) {}
+  }
+  ensureManifest();
+  var mTries = 0, mTimer = setInterval(function () { ensureManifest(); if (++mTries > 20) clearInterval(mTimer); }, 500);
+  try {
+    if ("serviceWorker" in nav && location.protocol === "https:") {
+      nav.serviceWorker.register("/app-sw.js", { scope: C.start }).catch(function () {});
+    }
+  } catch (e) {}
+  var mq = function (q) { try { return win.matchMedia && win.matchMedia(q).matches; } catch (e) { return false; } };
+  if (mq("(display-mode: standalone)") || mq("(display-mode: fullscreen)") || mq("(display-mode: minimal-ui)") || nav.standalone === true) return;
+  var ua = nav.userAgent || "";
+  var ios = /iPhone|iPad|iPod/.test(ua) || (nav.platform === "MacIntel" && nav.maxTouchPoints > 1);
+  var android = /Android/.test(ua);
+  var inApp = /Instagram|FBAN|FBAV|FB_IAB|FBIOS|WhatsApp|Snapchat|LinkedInApp|Line\//.test(ua);
+  var store = function (s, k, v) { try { if (v === undefined) return s.getItem(k); s.setItem(k, v); } catch (e) { return null; } };
+  var LATER = "wizInstallLater:" + C.key, DONE = "wizInstallDone:" + C.key;
+  if (store(win.sessionStorage, LATER)) return;
+  if (ios && store(win.localStorage, DONE)) return;
+
+  var deferred = null, sheet = null;
+  var ML = "ഹോം സ്ക്രീനിൽ ചേർത്ത് ആപ്പ് പോലെ ഉപയോഗിക്കാം.";
+  var shareIcon = '<svg viewBox="0 0 24 24" width="18" height="18" style="vertical-align:-3px" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3M8 7l4-4 4 4M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg>';
+  var dots = '<b style="font-size:18px;line-height:1">⋮</b>';
+  var esc = function (s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); };
+
+  function hasData() { try { return win.localStorage && win.localStorage.length > 0; } catch (e) { return false; } }
+
+  function build(kind) {
+    var title, body, btns;
+    if (kind === "prompt") {
+      title = "Install " + esc(C.name);
+      body = "<p>Add it to your home screen. It opens full screen like an app and works without internet.</p><p class='wz-ml'>" + ML + "</p>";
+      btns = "<button type='button' class='wz-go' data-act='install'>Install</button><button type='button' class='wz-no' data-act='later'>Not now</button>";
+    } else if (kind === "ios") {
+      title = "Add " + esc(C.name) + " to your Home Screen";
+      body = "<ol><li>Tap the <b>Share</b> button " + shareIcon + " in your browser.</li><li>Scroll down and tap <b>Add to Home Screen</b>.</li><li>Tap <b>Add</b>. Then open it from your home screen.</li></ol><p class='wz-ml'>" + ML + "</p>" +
+        (hasData() ? "<p class='wz-warn'><b>Already using it here?</b> Make a backup in the app first, then restore it in the home-screen app. Safari and the home-screen app keep their data separately.</p>" : "");
+      btns = "<button type='button' class='wz-go' data-act='done'>I've added it</button><button type='button' class='wz-no' data-act='later'>Not now</button>";
+    } else if (kind === "inapp") {
+      title = "Open in " + (ios ? "Safari" : "Chrome") + " to install";
+      body = "<p>This browser (inside Instagram, WhatsApp or Facebook) can't install apps and can lose your data. Open this link in " + (ios ? "Safari" : "Chrome") + ", then install " + esc(C.name) + " to your home screen.</p>" +
+        (ios ? "<p>Tap <b>⋯</b> or the Share button, then <b>Open in Safari</b>. Or copy the link and paste it into Safari.</p>" : "");
+      btns = (android ? "<a class='wz-go' href='intent://" + location.host + location.pathname + location.search + "#Intent;scheme=https;package=com.android.chrome;end'>Open in Chrome</a>" : "") +
+        "<button type='button' class='" + (android ? "wz-no" : "wz-go") + "' data-act='copy'>Copy link</button><button type='button' class='wz-no' data-act='later'>Not now</button>";
+    } else {
+      title = "Install " + esc(C.name);
+      body = "<p>Tap " + dots + " (the menu) in your browser, then <b>Install app</b> or <b>Add to Home screen</b>. It will open like an app, full screen.</p><p class='wz-ml'>" + ML + "</p>";
+      btns = "<button type='button' class='wz-no' data-act='later'>Not now</button>";
+    }
+    var el = doc.createElement("div");
+    el.id = "wiz-install";
+    el.setAttribute("role", "dialog");
+    el.setAttribute("aria-label", title.replace(/<[^>]+>/g, ""));
+    el.innerHTML = "<style>" +
+      "#wiz-install{position:fixed;inset:0;z-index:2147483000;display:flex;align-items:flex-end;justify-content:center;background:rgba(0,0,0,.45);font:15px/1.5 -apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;opacity:0;transition:opacity .2s}" +
+      "#wiz-install.on{opacity:1}#wiz-install .wz-card{width:100%;max-width:440px;margin:0 10px calc(10px + env(safe-area-inset-bottom));background:#fff;color:#1B2420;border-radius:20px;padding:20px 18px 16px;box-shadow:0 20px 60px rgba(0,0,0,.35);transform:translateY(24px);transition:transform .25s}" +
+      "#wiz-install.on .wz-card{transform:none}#wiz-install .wz-top{display:flex;gap:14px;align-items:center;margin-bottom:10px}" +
+      "#wiz-install .wz-top img{width:56px;height:56px;border-radius:14px;flex-shrink:0;box-shadow:0 4px 12px rgba(0,0,0,.15)}" +
+      "#wiz-install h2{margin:0;font-size:18px;line-height:1.3;font-weight:700;color:#1B2420}#wiz-install p,#wiz-install ol{margin:0 0 10px;color:#3D4A44}#wiz-install ol{padding-left:20px}#wiz-install li{margin:4px 0}" +
+      "#wiz-install .wz-ml{font-size:13.5px;color:#66736D}#wiz-install .wz-warn{font-size:13px;background:#FFF6E0;border-radius:10px;padding:8px 10px;color:#6B4E00}" +
+      "#wiz-install .wz-btns{display:flex;flex-direction:column;gap:8px;margin-top:6px}" +
+      "#wiz-install .wz-go,#wiz-install .wz-no{display:block;width:100%;box-sizing:border-box;text-align:center;text-decoration:none;border-radius:12px;padding:13px;font:inherit;font-weight:700;cursor:pointer;border:0}" +
+      "#wiz-install .wz-go{background:" + C.accent + ";color:#fff}#wiz-install .wz-no{background:#EEF1EF;color:#1B2420}" +
+      "</style><div class='wz-card'><div class='wz-top'><img alt='' src='" + C.icon + "'><h2>" + title + "</h2></div>" + body + "<div class='wz-btns'>" + btns + "</div></div>";
+    el.addEventListener("click", function (e) {
+      if (e.target === el) return later();
+      var a = e.target.closest && e.target.closest("[data-act]");
+      if (!a) return;
+      var act = a.getAttribute("data-act");
+      if (act === "later") later();
+      else if (act === "done") { store(win.localStorage, DONE, "1"); hide(); }
+      else if (act === "copy") {
+        var done = function () { a.textContent = "Link copied ✓"; };
+        try { nav.clipboard.writeText(location.href).then(done, function () { win.prompt("Copy this link:", location.href); }); }
+        catch (err) { win.prompt("Copy this link:", location.href); }
+      } else if (act === "install" && deferred) {
+        var d = deferred; deferred = null;
+        d.prompt();
+        (d.userChoice || Promise.resolve({})).then(function (r) { if (r && r.outcome === "accepted") hide(); else later(); });
+      }
+    });
+    return el;
+  }
+  function show(kind) {
+    if (sheet || !doc.body) return;
+    sheet = build(kind);
+    doc.body.appendChild(sheet);
+    requestAnimationFrame(function () { requestAnimationFrame(function () { sheet && sheet.classList.add("on"); }); });
+  }
+  function hide() { if (!sheet) return; var s = sheet; sheet = null; s.classList.remove("on"); setTimeout(function () { s.remove(); }, 250); }
+  function later() { store(win.sessionStorage, LATER, "1"); hide(); }
+
+  win.addEventListener("beforeinstallprompt", function (e) {
+    e.preventDefault();
+    deferred = e;
+    if (sheet) { hide(); setTimeout(function () { show("prompt"); }, 260); } else show("prompt");
+  });
+  win.addEventListener("appinstalled", function () { deferred = null; hide(); });
+
+  // No browser prompt yet: on iPhone/iPad, in-app browsers and other Android browsers, show the steps.
+  setTimeout(function () {
+    if (sheet || deferred) return;
+    if (inApp) return show("inapp");
+    if (ios) return show("ios");
+    if (!android) return;   // desktop: only when the browser can install it (prompt above)
+    var check = nav.getInstalledRelatedApps ? nav.getInstalledRelatedApps().catch(function () { return []; }) : Promise.resolve([]);
+    check.then(function (list) { if (!sheet && !deferred && !(list && list.length)) show("menu"); });
+  }, 4000);
+})();
+</script><!-- /wiz-install -->
 </body>
 </html>

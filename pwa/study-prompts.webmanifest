@@ -1,0 +1,37 @@
+{
+ "id": "/study-prompts-app-c5f051d6d18b.html",
+ "name": "AI Study Prompts",
+ "short_name": "Study Prompts",
+ "description": "AI Study Prompts by Wiz Designs. Your data stays on your device.",
+ "start_url": "/study-prompts-app-c5f051d6d18b.html",
+ "scope": "/study-prompts-app-c5f051d6d18b.html",
+ "display": "standalone",
+ "background_color": "#EEF3EA",
+ "theme_color": "#EEF3EA",
+ "icons": [
+  {
+   "src": "/pwa/study-prompts-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "/pwa/study-prompts-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "/pwa/study-prompts-maskable.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ],
+ "related_applications": [
+  {
+   "platform": "webapp",
+   "url": "https://wizdesigns.vercel.app/pwa/study-prompts.webmanifest"
+  }
+ ]
+}

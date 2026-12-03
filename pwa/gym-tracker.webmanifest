@@ -1,0 +1,37 @@
+{
+ "id": "/gym-tracker-app-1a868913f449.html",
+ "name": "Gym Progress Tracker",
+ "short_name": "Gym Tracker",
+ "description": "Gym Progress Tracker by Wiz Designs. Your data stays on your device.",
+ "start_url": "/gym-tracker-app-1a868913f449.html",
+ "scope": "/gym-tracker-app-1a868913f449.html",
+ "display": "standalone",
+ "background_color": "#141110",
+ "theme_color": "#141110",
+ "icons": [
+  {
+   "src": "/pwa/gym-tracker-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "/pwa/gym-tracker-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "/pwa/gym-tracker-maskable.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ],
+ "related_applications": [
+  {
+   "platform": "webapp",
+   "url": "https://wizdesigns.vercel.app/pwa/gym-tracker.webmanifest"
+  }
+ ]
+}

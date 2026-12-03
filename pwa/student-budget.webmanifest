@@ -1,0 +1,37 @@
+{
+ "id": "/student-budget-app-c1504581743c.html",
+ "name": "Student Budget Planner",
+ "short_name": "Student Budget",
+ "description": "Student Budget Planner by Wiz Designs. Your data stays on your device.",
+ "start_url": "/student-budget-app-c1504581743c.html",
+ "scope": "/student-budget-app-c1504581743c.html",
+ "display": "standalone",
+ "background_color": "#F5F1E8",
+ "theme_color": "#0F3D2E",
+ "icons": [
+  {
+   "src": "/pwa/student-budget-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "/pwa/student-budget-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "/pwa/student-budget-maskable.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ],
+ "related_applications": [
+  {
+   "platform": "webapp",
+   "url": "https://wizdesigns.vercel.app/pwa/student-budget.webmanifest"
+  }
+ ]
+}

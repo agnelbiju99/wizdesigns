@@ -1,0 +1,37 @@
+{
+ "id": "/meal-planner-app-11a8f92c6f8b.html",
+ "name": "Budget Meal Planner",
+ "short_name": "Meal Planner",
+ "description": "Budget Meal Planner by Wiz Designs. Your data stays on your device.",
+ "start_url": "/meal-planner-app-11a8f92c6f8b.html",
+ "scope": "/meal-planner-app-11a8f92c6f8b.html",
+ "display": "standalone",
+ "background_color": "#111110",
+ "theme_color": "#111110",
+ "icons": [
+  {
+   "src": "/pwa/meal-planner-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "/pwa/meal-planner-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "/pwa/meal-planner-maskable.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ],
+ "related_applications": [
+  {
+   "platform": "webapp",
+   "url": "https://wizdesigns.vercel.app/pwa/meal-planner.webmanifest"
+  }
+ ]
+}

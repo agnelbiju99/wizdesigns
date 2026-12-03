@@ -1,0 +1,37 @@
+{
+ "id": "/order-book-app-74f842ac4aa5.html",
+ "name": "Business Order Book",
+ "short_name": "Order Book",
+ "description": "Business Order Book by Wiz Designs. Your data stays on your device.",
+ "start_url": "/order-book-app-74f842ac4aa5.html",
+ "scope": "/order-book-app-74f842ac4aa5.html",
+ "display": "standalone",
+ "background_color": "#F3EEE6",
+ "theme_color": "#F3EEE6",
+ "icons": [
+  {
+   "src": "/pwa/order-book-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "/pwa/order-book-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "/pwa/order-book-maskable.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ],
+ "related_applications": [
+  {
+   "platform": "webapp",
+   "url": "https://wizdesigns.vercel.app/pwa/order-book.webmanifest"
+  }
+ ]
+}

@@ -1,0 +1,37 @@
+{
+ "id": "/job-hunt-tracker-app-d058450e2f9d.html",
+ "name": "Job Hunt Tracker",
+ "short_name": "Job Hunt",
+ "description": "Job Hunt Tracker by Wiz Designs. Your data stays on your device.",
+ "start_url": "/job-hunt-tracker-app-d058450e2f9d.html",
+ "scope": "/job-hunt-tracker-app-d058450e2f9d.html",
+ "display": "standalone",
+ "background_color": "#F4F9F4",
+ "theme_color": "#F4F9F4",
+ "icons": [
+  {
+   "src": "/pwa/job-hunt-tracker-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "/pwa/job-hunt-tracker-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "/pwa/job-hunt-tracker-maskable.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ],
+ "related_applications": [
+  {
+   "platform": "webapp",
+   "url": "https://wizdesigns.vercel.app/pwa/job-hunt-tracker.webmanifest"
+  }
+ ]
+}

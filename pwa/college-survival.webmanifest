@@ -1,0 +1,37 @@
+{
+ "id": "/college-survival-app-31f0de15aa0e.html",
+ "name": "Attendance & CGPA Tracker",
+ "short_name": "Attendance",
+ "description": "Attendance & CGPA Tracker by Wiz Designs. Your data stays on your device.",
+ "start_url": "/college-survival-app-31f0de15aa0e.html",
+ "scope": "/college-survival-app-31f0de15aa0e.html",
+ "display": "standalone",
+ "background_color": "#F7F5EF",
+ "theme_color": "#F7F5EF",
+ "icons": [
+  {
+   "src": "/pwa/college-survival-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "/pwa/college-survival-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "/pwa/college-survival-maskable.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ],
+ "related_applications": [
+  {
+   "platform": "webapp",
+   "url": "https://wizdesigns.vercel.app/pwa/college-survival.webmanifest"
+  }
+ ]
+}

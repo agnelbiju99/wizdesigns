@@ -1,0 +1,37 @@
+{
+ "id": "/debt-free-tracker-app-6c0b6ccc4898.html",
+ "name": "Debt-Free Tracker",
+ "short_name": "Debt-Free",
+ "description": "Debt-Free Tracker by Wiz Designs. Your data stays on your device.",
+ "start_url": "/debt-free-tracker-app-6c0b6ccc4898.html",
+ "scope": "/debt-free-tracker-app-6c0b6ccc4898.html",
+ "display": "standalone",
+ "background_color": "#F4F9F4",
+ "theme_color": "#2DBD6E",
+ "icons": [
+  {
+   "src": "/pwa/debt-free-tracker-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "/pwa/debt-free-tracker-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "/pwa/debt-free-tracker-maskable.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ],
+ "related_applications": [
+  {
+   "platform": "webapp",
+   "url": "https://wizdesigns.vercel.app/pwa/debt-free-tracker.webmanifest"
+  }
+ ]
+}
