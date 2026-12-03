@@ -14,10 +14,27 @@ import crypto from "crypto";
 const REV = "myplanner:rev", DATA = "myplanner:data";
 const MAX = 3 * 1024 * 1024; // encrypted, compressed text
 
+const clean = (v) => String(v || "").trim().replace(/^["']|["']$/g, "").trim();
 function store() {
-  const url = process.env.KV_REST_API_URL || process.env.UPSTASH_REDIS_REST_URL;
-  const token = process.env.KV_REST_API_TOKEN || process.env.UPSTASH_REDIS_REST_TOKEN;
-  return url && token ? { url: url.replace(/\/+$/, ""), token } : null;
+  // Use whichever pair is complete: the Vercel Upstash integration's KV_* names, or Upstash's own names.
+  for (const [u, t] of [["KV_REST_API_URL", "KV_REST_API_TOKEN"], ["UPSTASH_REDIS_REST_URL", "UPSTASH_REDIS_REST_TOKEN"]]) {
+    let url = clean(process.env[u]), token = clean(process.env[t]);
+    if (!url || !token) continue;
+    if (!/^[a-z]+:\/\//i.test(url)) url = "https://" + url;
+    return { url: url.replace(/\/+$/, ""), token, names: u + " / " + t };
+  }
+  return null;
+}
+
+// Why the store can't be reached, in words that never include the URL's secret parts or the token.
+function reason(err, db) {
+  const m = String((err && err.message) || err);
+  if (/^rediss?:/i.test(db.url)) return db.names + ": the URL is the redis:// one; use the REST URL (starts with https://)";
+  if (/Store replied (401|403)/.test(m)) return db.names + ": the token was not accepted; copy the REST token (not the read-only one)";
+  if (/Store replied 404/.test(m)) return db.names + ": the URL is not the REST URL (https://…upstash.io)";
+  if (/Store replied/.test(m)) return m;
+  if (/Invalid URL|ENOTFOUND|EAI_AGAIN|getaddrinfo|fetch failed/i.test(m + " " + ((err && err.cause && err.cause.code) || ""))) return db.names + ": the URL can't be reached; check it's the REST URL (https://…upstash.io)";
+  return m.slice(0, 120);
 }
 
 async function redis(db, commands) {
@@ -61,6 +78,6 @@ export default async function sync(req, res) {
     return res.status(200).json({ rev: next });
   } catch (err) {
     console.error("Planner sync failed:", err);
-    return res.status(502).json({ error: "Could not reach the sync storage" });
+    return res.status(502).json({ error: "Could not reach the sync storage (" + reason(err, db) + ")" });
   }
 }
