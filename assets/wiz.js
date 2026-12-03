@@ -809,7 +809,7 @@ const NEW_RELEASES = [
     job: ["/job-hunt-tracker.html", "images/card/jht-cover-v2.jpg", "Job Hunt Tracker", "Every application, follow-up and interview", "₹44"],
     offer: ["/offer-check.html", "images/card/oc-cover-v3.jpg", "Offer Check", "Your real in-hand salary from the CTC", "₹44"],
     planner: ["/money-planner.html", "images/card/planner-cover.jpg", "AI Money Coach Planner", "Our top seller: budget, savings and a Money Coach", null],
-    debt: ["/debt-free-tracker.html", "images/card/dft-cover.jpg", "Debt-Free Tracker", "EMIs, cards, gold loans and chitty in one plan", "₹78"],
+    debt: ["/debt-free-tracker.html", "images/card/dft3-hero.jpg", "Debt-Free Tracker", "EMIs, cards, gold loans and chitty in one plan", "₹78"],
     docs: ["/family-docs.html", "images/card/fd2-cover.jpg", "Family Docs Tracker", "Every document and renewal date for the family", "₹78"],
     wedding: ["/wedding-planner.html", "images/card/wedding-cover.jpg", "Wedding Planning Dashboard", "Budget, guests, vendors and sadya in one place", "₹134"],
     prompts: ["/study-prompts.html", "images/card/asp-cover.jpg", "AI Study Prompts", "Make ChatGPT and Gemini teach you, quiz you and prep you", "₹78"],
@@ -1179,7 +1179,7 @@ setupAddons({
   source: "money-planner",
   basePrice: plannerPriceLive() ? 278 : 88,   // planner price: ₹88 until 4 Dec, then ₹278
   addons: [
-    { id: "debt-addon", key: "debt", price: 48, event: "AddDebtTrackerAddon", imgs: ["images/dft-cover.jpg", "images/dft-m-laptop.jpg", "images/dft-m-plan.jpg", "images/dft-m-cards.jpg", "images/dft-m-malayalam.jpg", "images/dft-m-dark.jpg"] },
+    { id: "debt-addon", key: "debt", price: 48, event: "AddDebtTrackerAddon", imgs: ["images/dft3-hero.jpg", "images/dft3-laptop.jpg", "images/dft3-plan.jpg", "images/dft3-stand.jpg", "images/dft3-malayalam.jpg", "images/dft3-phones.jpg"] },
     { id: "pl-yr-addon", key: "yr", price: 48, event: "AddYearResetAddon", imgs: ["images/yr-cover.jpg", "images/yr-phone-dashboard.jpg", "images/yr-app-goals.jpg", "images/yr-vision-phone.jpg", "images/yr-habits-phone.jpg", "images/yr-malayalam-phone.jpg"] },
   ],
   combos: {
@@ -1196,7 +1196,7 @@ setupAddons({
   basePrice: plannerPriceLive() ? 214 : 134,
   addons: [
     { id: "wedding-addon", key: "money", price: 58, event: "AddPlannerAddon", imgs: ["images/planner-cover.jpg", "images/planner-daily.jpg", "images/planner-payday.jpg", "images/planner-goals.jpg", "images/planner-ai-coach.jpg"] },
-    { id: "wedding-debt-addon", key: "debt", price: 48, event: "AddDebtTrackerAddon", imgs: ["images/dft-cover.jpg", "images/dft-m-laptop.jpg", "images/dft-m-plan.jpg", "images/dft-m-cards.jpg", "images/dft-m-malayalam.jpg", "images/dft-m-dark.jpg"] },
+    { id: "wedding-debt-addon", key: "debt", price: 48, event: "AddDebtTrackerAddon", imgs: ["images/dft3-hero.jpg", "images/dft3-laptop.jpg", "images/dft3-plan.jpg", "images/dft3-stand.jpg", "images/dft3-malayalam.jpg", "images/dft3-phones.jpg"] },
   ],
   combos: {
     "":           { product: "wedding-planner", name: "Wedding Planning Dashboard", label: "Get the wedding planner", short: "Get the wedding planner" },
@@ -1212,7 +1212,7 @@ setupAddons({
   basePrice: plannerPriceLive() ? 142 : 89,
   addons: [
     { id: "yr-addon", key: "money", price: 58, event: "AddPlannerAddon", imgs: ["images/planner-cover.jpg", "images/planner-daily.jpg", "images/planner-payday.jpg", "images/planner-goals.jpg", "images/planner-ai-coach.jpg"] },
-    { id: "yr-debt-addon", key: "debt", price: 48, event: "AddDebtTrackerAddon", imgs: ["images/dft-cover.jpg", "images/dft-m-laptop.jpg", "images/dft-m-plan.jpg", "images/dft-m-cards.jpg", "images/dft-m-malayalam.jpg", "images/dft-m-dark.jpg"] },
+    { id: "yr-debt-addon", key: "debt", price: 48, event: "AddDebtTrackerAddon", imgs: ["images/dft3-hero.jpg", "images/dft3-laptop.jpg", "images/dft3-plan.jpg", "images/dft3-stand.jpg", "images/dft3-malayalam.jpg", "images/dft3-phones.jpg"] },
   ],
   combos: {
     "":           { product: "year-reset", name: "2027 Year Reset", label: "Get the Year Reset", short: "Get the Year Reset" },
@@ -1281,7 +1281,7 @@ setupAddons({
   basePrice: plannerPriceLive() ? 70 : 44,
   addons: [
     { id: "meal-money-addon", key: "money", price: 58, event: "AddPlannerAddon", imgs: ["images/planner-cover.jpg", "images/planner-daily.jpg", "images/planner-payday.jpg", "images/planner-goals.jpg", "images/planner-ai-coach.jpg"] },
-    { id: "meal-debt-addon", key: "debt", price: 48, event: "AddDebtTrackerAddon", imgs: ["images/dft-cover.jpg", "images/dft-m-laptop.jpg", "images/dft-m-plan.jpg", "images/dft-m-cards.jpg", "images/dft-m-malayalam.jpg", "images/dft-m-dark.jpg"] },
+    { id: "meal-debt-addon", key: "debt", price: 48, event: "AddDebtTrackerAddon", imgs: ["images/dft3-hero.jpg", "images/dft3-laptop.jpg", "images/dft3-plan.jpg", "images/dft3-stand.jpg", "images/dft3-malayalam.jpg", "images/dft3-phones.jpg"] },
   ],
   combos: {
     "":           { product: "meal-planner", name: "Budget Meal Planner", label: "Get the meal planner", short: "Get the meal planner" },
@@ -1430,7 +1430,7 @@ setupAddons({
   basePrice: plannerPriceLive() ? 134 : 84,
   addons: [
     { id: "obk-money-addon", key: "money", price: 58, event: "AddPlannerAddon", imgs: ["images/planner-cover.jpg", "images/planner-daily.jpg", "images/planner-payday.jpg", "images/planner-goals.jpg", "images/planner-ai-coach.jpg"] },
-    { id: "obk-debt-addon", key: "debt", price: 48, event: "AddDebtTrackerAddon", imgs: ["images/dft-cover.jpg", "images/dft-m-laptop.jpg", "images/dft-m-plan.jpg", "images/dft-m-cards.jpg", "images/dft-m-malayalam.jpg", "images/dft-m-dark.jpg"] },
+    { id: "obk-debt-addon", key: "debt", price: 48, event: "AddDebtTrackerAddon", imgs: ["images/dft3-hero.jpg", "images/dft3-laptop.jpg", "images/dft3-plan.jpg", "images/dft3-stand.jpg", "images/dft3-malayalam.jpg", "images/dft3-phones.jpg"] },
   ],
   combos: {
     "":           { product: "order-book", name: "Business Order Book", label: "Get the order book", short: "Get the order book" },
