@@ -262,7 +262,7 @@ function sum(rows){
 }
 
 /* ---------- expenses ---------- */
-const EXP_CATS = ["Ads (Meta / Instagram)", "Ads (Google / other)", "Claude", "ChatGPT", "ElevenLabs", "SuperProfile", "Higgsfield", "Tools & subscriptions", "Freelancers & design", "Software & AI", "Domain & hosting", "Other"];
+const EXP_CATS = ["Ads (Meta / Instagram)", "Ads (Google / other)", "Claude", "ChatGPT", "ElevenLabs", "SuperProfile", "Higgsfield", "Meta subscription", "Tools & subscriptions", "Freelancers & design", "Software & AI", "Domain & hosting", "Other"];
 /* expenses that count in month m: one-offs dated in m, plus recurring ones from their start month until stopped */
 function expensesFor(m){
   return DB.expenses.filter((e) => e.recurring ? monthOf(e.date) <= m && (!e.stop || m <= e.stop) : monthOf(e.date) === m);
