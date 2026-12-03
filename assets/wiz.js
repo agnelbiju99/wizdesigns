@@ -736,8 +736,8 @@ function makeSwipeable(el, onDismiss) {
 // Shows one newly launched product (never the page you're on) once you've scrolled a bit, when no other
 // pop-up is open. Stays 12 seconds; close with × or a swipe. Once per visit.
 const NEW_RELEASES = [
-  { id: "ats-kit", url: "/ats-kit.html", name: "ATS Resume Kit", desc: "A clean, ATS-friendly resume, matched to every job post.", price: "₹37", img: "images/card/ats-cover.jpg" },
-  { id: "psc-exam", url: "/psc-exam.html", name: "PSC Exam Prep Tracker", desc: "Your syllabus and exam date, turned into a daily study plan.", price: "₹66", img: "images/card/psc-cover.jpg" },
+  { id: "ats-kit", url: "/ats-kit.html", name: "ATS Resume Kit", desc: "A clean, ATS-friendly resume, matched to every job post.", price: "₹37", img: "images/card/ats2-today.jpg" },
+  { id: "psc-exam", url: "/psc-exam.html", name: "PSC Exam Prep Tracker", desc: "Your syllabus and exam date, turned into a daily study plan.", price: "₹66", img: "images/card/psc2-today.jpg" },
   { id: "interview-guide", url: "/interview-guide.html", name: "Interview Guide", desc: "Practise your interview out loud, with questions built for your role and resume.", price: "₹269", img: "images/card/ig-today.jpg" },
   { id: "order-book", url: "/order-book.html", name: "Business Order Book", desc: "Every order, due date and balance in one place, with WhatsApp messages.", price: "₹84", img: "images/card/obk3-today.jpg" },
   { id: "neet-tracker", url: "/neet-tracker.html", name: "NEET Study Tracker", desc: "Countdown, daily plan, all 82 chapters, mocks and revision.", price: "₹64", img: "images/card/neet-hero.jpg" },
@@ -813,8 +813,8 @@ const NEW_RELEASES = [
     docs: ["/family-docs.html", "images/card/fd2-cover.jpg", "Family Docs Tracker", "Every document and renewal date for the family", "₹78"],
     wedding: ["/wedding-planner.html", "images/card/wedding-cover.jpg", "Wedding Planning Dashboard", "Budget, guests, vendors and sadya in one place", "₹134"],
     prompts: ["/study-prompts.html", "images/card/asp-cover.jpg", "AI Study Prompts", "Make ChatGPT and Gemini teach you, quiz you and prep you", "₹78"],
-    psc: ["/psc-exam.html", "images/card/psc-cover.jpg", "PSC Exam Prep Tracker", "Kerala PSC, SSC or IBPS: a daily plan with revision built in", "₹66"],
-    ats: ["/ats-kit.html", "images/card/ats-cover.jpg", "ATS Resume Kit", "An ATS-friendly resume, matched to each job and saved as PDF", "₹37"],
+    psc: ["/psc-exam.html", "images/card/psc2-today.jpg", "PSC Exam Prep Tracker", "Kerala PSC, SSC or IBPS: a daily plan with revision built in", "₹66"],
+    ats: ["/ats-kit.html", "images/card/ats2-today.jpg", "ATS Resume Kit", "An ATS-friendly resume, matched to each job and saved as PDF", "₹37"],
     interview: ["/interview-guide.html", "images/card/ig-today.jpg", "Interview Guide", "Practise real interviews out loud, round by round, for your job role", "₹269"],
     orders: ["/order-book.html", "images/card/obk3-today.jpg", "Business Order Book", "Orders, due dates, balances and WhatsApp messages for your home business", "₹84"],
     gym: ["/gym-tracker.html", "images/card/gym2-today.jpg", "Gym Progress Tracker", "What to lift today, every set logged, strength charts", "₹84"],
