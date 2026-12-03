@@ -1,5 +1,5 @@
 # Makes every web app installable. Run from the repo root:  python3 pwa/build.py
-# For each *-app-*.html it writes pwa/<key>.webmanifest and patches the page:
+# For each *-app-*.html (and the private wiz-hq-*.html dashboard) it writes pwa/<key>.webmanifest and patches the page:
 #   - links the manifest (replacing any old data: manifest), iPhone home-screen tags and icon,
 #   - lets the page's security rules load its own manifest, icons and service worker,
 #   - adds the install pop-up (pwa/install-snippet.js, inline) between <!-- wiz-install --> markers,
@@ -29,6 +29,7 @@ APPS = {  # key: (name, short name, accent colour for the Install button)
     "study-prompts": ("AI Study Prompts", "Study Prompts", "#0F6B5C"),
     "wedding-planner": ("Wedding Planning Dashboard", "Wedding", "#8B4A5C"),
     "year-reset": ("2027 Year Reset", "Year Reset", "#0F1412"),
+    "wiz-hq": ("Wiz HQ", "Wiz HQ", "#1F9E57"),   # private business dashboard, not sold
 }
 META = json.load(open(os.environ.get("PWA_META", "pwa/meta.json"), encoding="utf8"))
 SNIPPET = open("pwa/install-snippet.js", encoding="utf8").read()
@@ -50,8 +51,8 @@ def fix_csp(s):
         return '<meta http-equiv="Content-Security-Policy" content="%s"' % p
     return re.sub(r'<meta http-equiv="Content-Security-Policy" content="([^"]*)"', edit, s, count=1)
 
-for path in sorted(glob.glob("*-app-*.html")):
-    key = re.sub(r"-app-[0-9a-f]+\.html$", "", path)
+for path in sorted(glob.glob("*-app-*.html")) + glob.glob("wiz-hq-*.html"):
+    key = re.sub(r"-(app-)?[0-9a-f]{12}\.html$", "", path)
     name, short, accent = APPS[key]
     meta = META[key]
     start = "/" + path

@@ -1,0 +1,37 @@
+{
+ "id": "/wiz-hq-7ac305be8dbc.html",
+ "name": "Wiz HQ",
+ "short_name": "Wiz HQ",
+ "description": "Wiz HQ by Wiz Designs. Your data stays on your device.",
+ "start_url": "/wiz-hq-7ac305be8dbc.html",
+ "scope": "/wiz-hq-7ac305be8dbc.html",
+ "display": "standalone",
+ "background_color": "#0F1A0F",
+ "theme_color": "#0F1A0F",
+ "icons": [
+  {
+   "src": "/pwa/wiz-hq-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "/pwa/wiz-hq-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "/pwa/wiz-hq-maskable.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ],
+ "related_applications": [
+  {
+   "platform": "webapp",
+   "url": "https://wizdesigns.vercel.app/pwa/wiz-hq.webmanifest"
+  }
+ ]
+}
