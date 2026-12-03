@@ -8,7 +8,8 @@ import { PRODUCT_NAMES } from "./verify-payment.js";
 //   [paid at (unix seconds), product id, amount ₹, Razorpay fee ₹ (incl. GST), GST on the fee ₹, refunded ₹, status]
 //   status: "c" paid, "f" failed
 // plus the product names for every product id in the rows (an order's name lists its add-ons: "A + B + C").
-//   GET /api/biz?days=30   (1–120 days)
+//   GET /api/failed-payments?biz=1&days=30   (1–120 days). Served through failed-payments.js: the free
+//   Vercel plan allows 12 functions, and files starting with "_" are not functions of their own.
 
 const EXCLUDE_PHONES = ["8301070364"];
 const EXCLUDE_EMAILS = ["agnelbiju99@gmail.com"];

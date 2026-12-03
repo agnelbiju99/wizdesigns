@@ -10,7 +10,7 @@
     "api/recent-orders.js": {
       "maxDuration": 60
     },
-    "api/biz.js": {
+    "api/failed-payments.js": {
       "maxDuration": 60
     }
   },

@@ -11,7 +11,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231F5C43'/%3E%3Cpath d='M12 18l8 28 8-20 8 20 8-28' fill='none' stroke='%23F1D58A' stroke-width='6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
 <!-- Private business dashboard for Wiz Designs: sales (live from Razorpay), expenses & profit, product pipeline.
-     Sales come from /api/biz with your ADMIN_KEY. Expenses and the pipeline are saved in this browser (use Backup). -->
+     Sales come from /api/failed-payments?biz=1 with your ADMIN_KEY. Expenses and the pipeline are saved in this browser (use Backup). -->
 <style>
 :root{
   /* Wiz DesignStore: ivory, forest green, gold */
@@ -202,7 +202,7 @@ async function loadSales(days){
   if (salesCache[days] && Date.now() - salesCache[days].at < 5 * 60 * 1000) return salesCache[days].data;
   // a longer range already loaded covers this one
   for (const d of Object.keys(salesCache)) if (+d >= days && Date.now() - salesCache[d].at < 5 * 60 * 1000) return salesCache[d].data;
-  const r = await fetch("/api/biz?days=" + days, { headers: { "x-admin-key": ls.get(KEYSTORE, "") } });
+  const r = await fetch("/api/failed-payments?biz=1&days=" + days, { headers: { "x-admin-key": ls.get(KEYSTORE, "") } });
   if (r.status === 401) { ls.del(KEYSTORE); throw new Error("WRONG_KEY"); }
   const j = await r.json().catch(() => ({}));
   if (!r.ok) throw new Error(j.error || "Could not load sales (" + r.status + ")");
