@@ -5,14 +5,18 @@
 <meta name="robots" content="noindex, nofollow" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
 <title>Wiz HQ</title>
-<meta name="theme-color" content="#0B0F14" />
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230B0F14'/%3E%3Cpath d='M12 18l8 28 8-20 8 20 8-28' fill='none' stroke='%2300C9A7' stroke-width='6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
+<meta name="theme-color" content="#F6F1E7" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,700;1,9..144,700&display=swap" rel="stylesheet" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231F5C43'/%3E%3Cpath d='M12 18l8 28 8-20 8 20 8-28' fill='none' stroke='%23F1D58A' stroke-width='6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
 <!-- Private business dashboard for Wiz Designs: sales (live from Razorpay), expenses & profit, product pipeline.
      Sales come from /api/biz with your ADMIN_KEY. Expenses and the pipeline are saved in this browser (use Backup). -->
 <style>
 :root{
-  --bg:#0B0F14;--surface:#121821;--surface2:#18202B;--border:#232D3A;--text:#E8EEF5;--muted:#8A97A8;
-  --accent:#00C9A7;--accent-soft:rgba(0,201,167,.12);--gold:#E8C46A;--coral:#F4645F;--coral-soft:rgba(244,100,95,.12);
+  /* Wiz DesignStore: ivory, forest green, gold */
+  --bg:#F6F1E7;--surface:#FFFDF8;--surface2:#F1EBDD;--border:#E3DAC6;--text:#1C2B22;--muted:#6E7A70;
+  --accent:#1F5C43;--accent-soft:rgba(31,92,67,.10);--gold:#A87B22;--coral:#B5432F;--coral-soft:rgba(181,67,47,.08);
+  --bar:#2E7A58;--shadow:0 1px 2px rgba(60,45,20,.05),0 6px 18px rgba(60,45,20,.05);
   --radius:16px;
 }
 *{box-sizing:border-box}
@@ -20,28 +24,28 @@ html,body{margin:0;background:var(--bg);color:var(--text);font:15px/1.5 -apple-s
 button,input,select,textarea{font:inherit;color:inherit}
 .wrap{max-width:1040px;margin:0 auto;padding:16px 16px 96px}
 header{display:flex;align-items:center;gap:12px;margin:4px 0 14px}
-header h1{font-size:20px;margin:0;letter-spacing:-.01em}
-header h1 b{color:var(--accent)}
+header h1{font-family:"Fraunces",Georgia,serif;font-size:24px;margin:0;letter-spacing:-.01em;font-weight:700}
+header h1 b{color:var(--gold);font-style:italic}
 header .sp{flex:1}
 .updated{color:var(--muted);font-size:12px;text-align:right}
-.tabs{display:flex;gap:6px;background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:5px;margin-bottom:16px;position:sticky;top:8px;z-index:5}
+.tabs{display:flex;gap:6px;box-shadow:var(--shadow);background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:5px;margin-bottom:16px;position:sticky;top:8px;z-index:5}
 .tabs button{flex:1;border:0;background:none;border-radius:10px;padding:10px 6px;font-weight:650;color:var(--muted);cursor:pointer;white-space:nowrap}
-.tabs button.on{background:var(--accent-soft);color:var(--accent)}
+.tabs button.on{background:var(--accent);color:#FFFDF8}
 .chips{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px;margin-bottom:14px;scrollbar-width:none}
 .chips::-webkit-scrollbar{display:none}
 .chip{flex:none;border:1px solid var(--border);background:var(--surface);border-radius:999px;padding:7px 13px;font-size:13.5px;font-weight:600;color:var(--muted);cursor:pointer}
 .chip.on{border-color:var(--accent);color:var(--accent);background:var(--accent-soft)}
 .kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:14px}
-.kpi{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:13px 14px;min-width:0}
+.kpi{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:13px 14px;min-width:0;box-shadow:var(--shadow)}
 .kpi .l{font-size:11.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
-.kpi .v{font-size:24px;font-weight:750;margin-top:4px;letter-spacing:-.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.kpi .v{font-family:"Fraunces",Georgia,serif;font-size:26px;font-weight:700;margin-top:4px;letter-spacing:-.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .kpi .s{font-size:12.5px;color:var(--muted);margin-top:2px}
 .up{color:var(--accent)} .down{color:var(--coral)}
-.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:16px;margin-bottom:14px}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:16px;margin-bottom:14px;box-shadow:var(--shadow)}
 .card h2{font-size:13px;font-weight:750;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);margin:0 0 12px}
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
 .chart{display:flex;align-items:flex-end;gap:3px;height:150px;padding-top:8px}
-.bar{flex:1;min-width:2px;background:var(--accent);border-radius:4px 4px 0 0;position:relative;opacity:.85}
+.bar{flex:1;min-width:2px;background:var(--bar);border-radius:4px 4px 0 0;position:relative;opacity:.85}
 .bar.zero{background:var(--border);opacity:1;height:2px!important}
 .bar:hover{opacity:1}
 .axis{display:flex;justify-content:space-between;color:var(--muted);font-size:11.5px;margin-top:6px}
@@ -60,24 +64,24 @@ input,select,textarea{background:var(--surface2);border:1px solid var(--border);
 input:focus,select:focus,textarea:focus{border-color:var(--accent)}
 label.ck{display:flex;align-items:center;gap:8px;color:var(--muted);font-size:14px;flex:none;min-width:0}
 label.ck input{width:auto}
-.btn{border:0;border-radius:10px;padding:10px 16px;font-weight:700;cursor:pointer;background:var(--accent);color:#00241D}
+.btn{border:0;border-radius:10px;padding:10px 16px;font-weight:700;cursor:pointer;background:var(--accent);color:#FFFDF8}
 .btn.ghost{background:var(--surface2);color:var(--text);border:1px solid var(--border)}
 .btn.sm{padding:6px 11px;font-size:13px}
 .x{border:0;background:none;color:var(--muted);cursor:pointer;font-size:16px;padding:2px 6px}
 .x:hover{color:var(--coral)}
 .tag{display:inline-block;font-size:11.5px;font-weight:700;border-radius:999px;padding:2px 8px;background:var(--surface2);color:var(--muted);border:1px solid var(--border)}
-.tag.gold{color:var(--gold);border-color:rgba(232,196,106,.35)}
-.tag.teal{color:var(--accent);border-color:rgba(0,201,167,.35)}
+.tag.gold{color:var(--gold);border-color:rgba(168,123,34,.35);background:rgba(168,123,34,.07)}
+.tag.teal{color:var(--accent);border-color:rgba(31,92,67,.3);background:var(--accent-soft)}
 .note{background:var(--surface2);border:1px solid var(--border);border-radius:12px;padding:10px 12px;color:var(--muted);font-size:13px;margin-bottom:14px}
-.err{background:var(--coral-soft);border:1px solid rgba(244,100,95,.4);color:#FFB4B0;border-radius:12px;padding:12px;margin-bottom:14px}
+.err{background:var(--coral-soft);border:1px solid rgba(181,67,47,.3);color:var(--coral);border-radius:12px;padding:12px;margin-bottom:14px}
 .login{max-width:380px;margin:12vh auto 0;text-align:center}
-.login h1{font-size:26px;margin:0 0 6px}
+.login h1{font-family:"Fraunces",Georgia,serif;font-size:34px;margin:0 0 6px}
 .login p{color:var(--muted);margin:0 0 18px}
 .login .row{flex-direction:column}
 .stages{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin-bottom:14px}
 .stage{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:10px 3px;text-align:center;cursor:pointer;min-width:0}
 .stage.on{border-color:var(--accent);background:var(--accent-soft)}
-.stage .n{font-size:22px;font-weight:750}
+.stage .n{font-family:"Fraunces",Georgia,serif;font-size:24px;font-weight:700}
 .stage .t{font-size:11.5px;color:var(--muted);font-weight:650;letter-spacing:-.01em}
 .pcard{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:13px 14px;margin-bottom:10px}
 .pcard .top{display:flex;align-items:flex-start;gap:10px}
@@ -200,7 +204,7 @@ function go(t){ tab = t; ls.set("wizhq_tab", t); render(); }
 function setPeriod(p){ period = p; ls.set("wizhq_period", p); render(); }
 
 function loginView(msg){
-  app.innerHTML = `<div class="login"><h1>Wiz <b style="color:var(--accent)">HQ</b></h1><p>Your private business dashboard.</p>
+  app.innerHTML = `<div class="login"><h1>Wiz <b style="color:var(--gold);font-style:italic">HQ</b></h1><p>Your private business dashboard.</p>
     ${msg ? `<div class="err">${esc(msg)}</div>` : ""}
     <form class="row" onsubmit="event.preventDefault();login()"><input id="k" type="password" placeholder="Admin key (ADMIN_KEY in Vercel)" autocomplete="current-password" />
     <button class="btn" type="submit">Open dashboard</button></form>
