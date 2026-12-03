@@ -1,0 +1,37 @@
+{
+ "id": "/interview-guide-app-f0c4cb81bdec.html",
+ "name": "Interview Guide",
+ "short_name": "Interview",
+ "description": "Interview Guide by Wiz Designs. Your data stays on your device.",
+ "start_url": "/interview-guide-app-f0c4cb81bdec.html",
+ "scope": "/interview-guide-app-f0c4cb81bdec.html",
+ "display": "standalone",
+ "background_color": "#0B0B0E",
+ "theme_color": "#0B0B0E",
+ "icons": [
+  {
+   "src": "/pwa/interview-guide-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "/pwa/interview-guide-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "/pwa/interview-guide-maskable.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ],
+ "related_applications": [
+  {
+   "platform": "webapp",
+   "url": "https://wizdesigns.vercel.app/pwa/interview-guide.webmanifest"
+  }
+ ]
+}

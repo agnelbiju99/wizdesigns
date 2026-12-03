@@ -22,6 +22,7 @@ const YEAR_RESET_FILES = [
   { label: "2027 Year Reset (Drive)", url: YEAR_RESET },
 ];
 // Debt-Free Tracker: the app itself, hosted on this site at a hard-to-guess address (not linked anywhere, not indexed).
+const INTERVIEW_GUIDE = "/interview-guide-app-f0c4cb81bdec.html";
 const ORDER_BOOK = "/order-book-app-74f842ac4aa5.html";
 const DEBT_TRACKER = "/debt-free-tracker-app-6c0b6ccc4898.html";
 // Job Hunt Tracker: the app itself, hosted on this site at a hard-to-guess address (not linked anywhere, not indexed).
@@ -130,6 +131,10 @@ export const PRODUCT_NAMES = {
   "student-budget-att": "Student Budget Planner + Attendance & CGPA Tracker",
   "student-budget-meal": "Student Budget Planner + Budget Meal Planner",
   "student-budget-att-meal": "Student Budget Planner + Attendance & CGPA Tracker + Budget Meal Planner",
+  "interview-guide": "Interview Guide",
+  "interview-guide-job": "Interview Guide + Job Hunt Tracker",
+  "interview-guide-money": "Interview Guide + AI Money Coach Planner",
+  "interview-guide-job-money": "Interview Guide + Job Hunt Tracker + AI Money Coach Planner",
   "order-book": "Business Order Book",
   "order-book-money": "Business Order Book + AI Money Coach Planner",
   "order-book-debt": "Business Order Book + Debt-Free Tracker",
@@ -388,6 +393,20 @@ export const PRODUCT_FILES = {
   "college-survival-detox-job-money": [
     { label: "Open Attendance & CGPA Tracker", url: COLLEGE_SURVIVAL },
     { label: "Open Digital Detox", url: DIGITAL_DETOX },
+    { label: "Open Job Hunt Tracker", url: JOB_TRACKER },
+    ...PLANNER_FILES,
+  ],
+  "interview-guide": [{ label: "Open Interview Guide", url: INTERVIEW_GUIDE }],
+  "interview-guide-job": [
+    { label: "Open Interview Guide", url: INTERVIEW_GUIDE },
+    { label: "Open Job Hunt Tracker", url: JOB_TRACKER },
+  ],
+  "interview-guide-money": [
+    { label: "Open Interview Guide", url: INTERVIEW_GUIDE },
+    ...PLANNER_FILES,
+  ],
+  "interview-guide-job-money": [
+    { label: "Open Interview Guide", url: INTERVIEW_GUIDE },
     { label: "Open Job Hunt Tracker", url: JOB_TRACKER },
     ...PLANNER_FILES,
   ],

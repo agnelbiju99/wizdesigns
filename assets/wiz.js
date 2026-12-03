@@ -734,6 +734,7 @@ function makeSwipeable(el, onDismiss) {
 // Shows one newly launched product (never the page you're on) once you've scrolled a bit, when no other
 // pop-up is open. Stays 12 seconds; close with × or a swipe. Once per visit.
 const NEW_RELEASES = [
+  { id: "interview-guide", url: "/interview-guide.html", name: "Interview Guide", desc: "Practise your interview out loud, with questions built for your role and resume.", price: "₹269", img: "images/card/ig-today.jpg" },
   { id: "order-book", url: "/order-book.html", name: "Business Order Book", desc: "Every order, due date and balance in one place, with WhatsApp messages.", price: "₹84", img: "images/card/obk3-today.jpg" },
   { id: "neet-tracker", url: "/neet-tracker.html", name: "NEET Study Tracker", desc: "Countdown, daily plan, all 82 chapters, mocks and revision.", price: "₹64", img: "images/card/neet-hero.jpg" },
   { id: "student-budget", url: "/student-budget.html", name: "Student Budget Planner", desc: "What you can spend today and still last till money day.", price: "₹44", img: "images/card/sbp-hero.jpg" },
@@ -808,11 +809,12 @@ const NEW_RELEASES = [
     docs: ["/family-docs.html", "images/card/fd2-cover.jpg", "Family Docs Tracker", "Every document and renewal date for the family", "₹78"],
     wedding: ["/wedding-planner.html", "images/card/wedding-cover.jpg", "Wedding Planning Dashboard", "Budget, guests, vendors and sadya in one place", "₹134"],
     prompts: ["/study-prompts.html", "images/card/asp-cover.jpg", "AI Study Prompts", "Make ChatGPT and Gemini teach you, quiz you and prep you", "₹78"],
+    interview: ["/interview-guide.html", "images/card/ig-today.jpg", "Interview Guide", "Practise real interviews out loud, round by round, for your job role", "₹269"],
     orders: ["/order-book.html", "images/card/obk3-today.jpg", "Business Order Book", "Orders, due dates, balances and WhatsApp messages for your home business", "₹84"],
     gym: ["/gym-tracker.html", "images/card/gym2-today.jpg", "Gym Progress Tracker", "What to lift today, every set logged, strength charts", "₹84"],
     meal: ["/meal-planner.html", "images/card/meal-cover.jpg", "Budget Meal Planner", "A week of cheap home meals inside your budget", "₹44"],
   };
-  const PICKS = { school: ["neet", "board", "prompts", "exam", "detox"], college: ["budget", "att", "prompts", "college", "gym", "detox"], work: ["planner", "orders", "gym", "job", "offer", "debt"], family: ["docs", "planner", "orders", "debt", "wedding", "meal"] };
+  const PICKS = { school: ["neet", "board", "prompts", "exam", "detox"], college: ["budget", "att", "interview", "prompts", "college", "gym", "detox"], work: ["interview", "planner", "orders", "job", "offer", "gym", "debt"], family: ["docs", "planner", "orders", "debt", "wedding", "meal"] };
   const planner = () => (typeof plannerPriceLive === "function" && plannerPriceLive() ? "₹278" : "₹88");
   function step1() {
     picker.hidden = false; out.hidden = true; out.innerHTML = ""; back.hidden = true; title.textContent = "Who is it for?";
@@ -1427,6 +1429,22 @@ setupAddons({
     "money":      { product: "order-book-money", name: "Business Order Book + AI Money Coach Planner", label: "Get Order Book + Planner", short: "Get both" },
     "debt":       { product: "order-book-debt", name: "Business Order Book + Debt-Free Tracker", label: "Get Order Book + Debt Tracker", short: "Get both" },
     "money+debt": { product: "order-book-money-debt", name: "Business Order Book + AI Money Coach Planner + Debt-Free Tracker", label: "Get all 3", short: "Get all 3" },
+  },
+});
+
+// Interview Guide page (₹269): Job Hunt Tracker ₹39 and AI Money Coach Planner ₹58, only with the guide.
+setupAddons({
+  source: "interview-guide",
+  basePrice: 269,
+  addons: [
+    { id: "ig-job-addon", key: "job", price: 39, event: "AddJobTrackerAddon", imgs: ["images/jht-cover-v2.jpg", "images/jht-p-interviews.jpg", "images/jht-m-message.jpg", "images/jht-p-flatlay.jpg", "images/jht-p-laptop.jpg"] },
+    { id: "ig-money-addon", key: "money", price: 58, event: "AddPlannerAddon", imgs: ["images/planner-cover.jpg", "images/planner-daily.jpg", "images/planner-payday.jpg", "images/planner-goals.jpg", "images/planner-ai-coach.jpg"] },
+  ],
+  combos: {
+    "":          { product: "interview-guide", name: "Interview Guide", label: "Get the Interview Guide", short: "Get the guide" },
+    "job":       { product: "interview-guide-job", name: "Interview Guide + Job Hunt Tracker", label: "Get Guide + Job Hunt Tracker", short: "Get both" },
+    "money":     { product: "interview-guide-money", name: "Interview Guide + AI Money Coach Planner", label: "Get Guide + Money Planner", short: "Get both" },
+    "job+money": { product: "interview-guide-job-money", name: "Interview Guide + Job Hunt Tracker + AI Money Coach Planner", label: "Get all 3", short: "Get all 3" },
   },
 });
 

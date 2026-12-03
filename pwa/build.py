@@ -14,6 +14,7 @@ APPS = {  # key: (name, short name, accent colour for the Install button)
     "digital-detox": ("Digital Detox 30-Day Challenge", "Detox", "#0F1420"),
     "family-docs": ("Family Docs Tracker", "Family Docs", "#0E5A43"),
     "gym-tracker": ("Gym Progress Tracker", "Gym Tracker", "#E0571B"),
+    "interview-guide": ("Interview Guide", "Interview", "#B8862F"),
     "job-hunt-tracker": ("Job Hunt Tracker", "Job Hunt", "#1E9E58"),
     "meal-planner": ("Budget Meal Planner", "Meal Planner", "#9A6A1E"),
     "money-planner": ("AI Money Coach Planner", "Money Planner", "#1E9E58"),
