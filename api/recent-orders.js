@@ -139,7 +139,7 @@ export default async function handler(req, res) {
     // Let Vercel cache this (5 minutes for pop-ups, 1 hour for the long sales counts), and keep showing the
     // last good numbers for up to a day while it refreshes, so visitors never each call Razorpay.
     res.setHeader("Cache-Control", `s-maxage=${days > MAX_AGE_DAYS ? 3600 : 300}, stale-while-revalidate=86400`);
-    return res.status(200).json({ purchases: times.slice(0, MAX_RESULTS), last24h, last48h, last72h: times.filter((t) => t >= now - 72 * 60 * 60).length, last10d: times.filter((t) => t >= now - 10 * 24 * 60 * 60).length, last7d, last30d: times.filter((t) => t >= now - 30 * 24 * 60 * 60).length, total: times.length, days, byProduct, byDay });
+    return res.status(200).json({ purchases: times.slice(0, MAX_RESULTS), last24h, last48h, last72h: times.filter((t) => t >= now - 72 * 60 * 60).length, last5d: times.filter((t) => t >= now - 5 * 24 * 60 * 60).length, last10d: times.filter((t) => t >= now - 10 * 24 * 60 * 60).length, last7d, last30d: times.filter((t) => t >= now - 30 * 24 * 60 * 60).length, total: times.length, days, byProduct, byDay });
   } catch (err) {
     console.error("Recent orders fetch failed:", err);
     // Cache the failure for 2 minutes too, so a Razorpay hiccup isn't retried by every visitor at once.

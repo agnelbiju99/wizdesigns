@@ -634,13 +634,13 @@ if (peekTrack) {
     .then((r) => (r.ok ? r.json() : { purchases: [] }))
     .then((data) => {
       // Real order counts, each shown once there are enough to mean something.
-      // AI Money Coach Planner: total planners sold and the 48-hour count. Other pages: the 24-hour count.
+      // AI Money Coach Planner: total planners sold and the 5-day count. Other pages: the 24-hour count.
       const count = document.getElementById("bt-count");
       if (count) {
         const lines = [];
         if (isPlanner) {
           if (data.total >= 10) lines.push(data.total.toLocaleString("en-IN") + " planners sold so far");
-          if (data.last48h >= 3) lines.push(data.last48h.toLocaleString("en-IN") + " sold in the last 48 hours");
+          if (data.last5d >= 3) lines.push(data.last5d.toLocaleString("en-IN") + " sold in the last 5 days");
         } else if (data.last24h >= 3) {
           lines.push("" + data.last24h + " orders in the last 24 hours");
         }
@@ -676,8 +676,8 @@ if (peekTrack) {
         const name = el.dataset.noun || "sold";
         if (el.dataset.kind === "sold") {
           el.innerHTML = '<span class="sb-tag">Trending</span><span class="sb-text"><b>' + total + "</b> " + name + (d.last10d >= 3 ? " · <b>" + d.last10d + "</b> in the last 10 days" : "") + "</span>";
-        } else if (el.dataset.kind === "trending" && d.last48h >= 5) {
-          el.innerHTML = '<span class="sb-tag">Trending</span><span class="sb-text"><b>' + d.last48h + "</b> sold in the last 48 hours · <b>" + total + "</b> " + name + " since launch</span>";
+        } else if (el.dataset.kind === "trending" && d.last5d >= 5) {
+          el.innerHTML = '<span class="sb-tag">Trending</span><span class="sb-text"><b>' + d.last5d + "</b> sold in the last 5 days · <b>" + total + "</b> " + name + " since launch</span>";
         } else {
           el.innerHTML = '<span class="sb-tag">Top-selling product</span><span class="sb-text"><b>' + total + "</b> " + name + " so far" + (el.dataset.window === "3d" ? (d.last72h >= 3 ? " · <b>" + d.last72h + "</b> in the last 3 days" : "") : (d.last24h >= 3 ? " · <b>" + d.last24h + "</b> in the last 24 hours" : "")) + "</span>";
         }
