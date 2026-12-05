@@ -634,13 +634,13 @@ if (peekTrack) {
     .then((r) => (r.ok ? r.json() : { purchases: [] }))
     .then((data) => {
       // Real order counts, each shown once there are enough to mean something.
-      // AI Money Coach Planner: total planners sold and the 5-day count. Other pages: the 24-hour count.
+      // AI Money Coach Planner: total planners sold and the 7-day count. Other pages: the 24-hour count.
       const count = document.getElementById("bt-count");
       if (count) {
         const lines = [];
         if (isPlanner) {
           if (data.total >= 10) lines.push(data.total.toLocaleString("en-IN") + " planners sold so far");
-          if (data.last5d >= 3) lines.push(data.last5d.toLocaleString("en-IN") + " sold in the last 5 days");
+          if (data.last7d >= 3) lines.push(data.last7d.toLocaleString("en-IN") + " sold in the last 7 days");
         } else if (data.last24h >= 3) {
           lines.push("" + data.last24h + " orders in the last 24 hours");
         }
@@ -679,7 +679,7 @@ if (peekTrack) {
         } else if (el.dataset.kind === "trending" && d.last5d >= 5) {
           el.innerHTML = '<span class="sb-tag">Trending</span><span class="sb-text"><b>' + d.last5d + "</b> sold in the last 5 days · <b>" + total + "</b> " + name + " since launch</span>";
         } else {
-          el.innerHTML = '<span class="sb-tag">Top-selling product</span><span class="sb-text"><b>' + total + "</b> " + name + " so far" + (el.dataset.window === "3d" ? (d.last72h >= 3 ? " · <b>" + d.last72h + "</b> in the last 3 days" : "") : (d.last24h >= 3 ? " · <b>" + d.last24h + "</b> in the last 24 hours" : "")) + "</span>";
+          el.innerHTML = '<span class="sb-tag">Top-selling product</span><span class="sb-text"><b>' + total + "</b> " + name + " so far" + (el.dataset.window === "3d" ? (d.last7d >= 3 ? " · <b>" + d.last7d + "</b> in the last 7 days" : "") : (d.last24h >= 3 ? " · <b>" + d.last24h + "</b> in the last 24 hours" : "")) + "</span>";
         }
         el.hidden = false;
       })
@@ -696,7 +696,7 @@ if (peekTrack) {
     .then((d) => {
       if (!d || !(d.total >= 50)) return;
       const n = Math.floor(d.total / 10) * 10;   // rounded down: "320+"
-      document.getElementById("orders-pill-text").textContent = n.toLocaleString("en-IN") + "+ real orders · " + (d.last72h != null ? d.last72h + " in the last 3 days" : d.last24h + " in the last 24 hours");
+      document.getElementById("orders-pill-text").textContent = n.toLocaleString("en-IN") + "+ real orders · " + (d.last7d != null ? d.last7d + " in the last 7 days" : d.last24h + " in the last 24 hours");
       pill.hidden = false;
     })
     .catch(() => {});
