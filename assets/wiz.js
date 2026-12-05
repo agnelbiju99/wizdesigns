@@ -730,6 +730,9 @@ if (peekTrack) {
         const name = el.dataset.noun || "sold";
         if (el.dataset.kind === "sold") {
           el.innerHTML = '<span class="sb-tag">Trending</span><span class="sb-text"><b>' + total + "</b> " + name + (d.last10d >= 3 ? " · <b>" + d.last10d + "</b> in the last 10 days" : "") + "</span>";
+        } else if (el.dataset.kind === "live") {
+          // live orders in the last 48 hours (falls back to the total when there are fewer than 3)
+          el.innerHTML = '<span class="sb-tag">Live orders</span><span class="sb-text">' + (d.last48h >= 3 ? "<b>" + d.last48h + "</b> ordered in the last 48 hours · " : "") + "<b>" + total + "</b> " + name + " so far</span>";
         } else if (el.dataset.kind === "trending" && d.last5d >= 5) {
           el.innerHTML = '<span class="sb-tag">Trending</span><span class="sb-text"><b>' + d.last5d + "</b> sold in the last 5 days · <b>" + total + "</b> " + name + " since launch</span>";
         } else {
