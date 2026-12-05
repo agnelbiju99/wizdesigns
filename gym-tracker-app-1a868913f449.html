@@ -744,6 +744,11 @@ html[lang="ml"] .tabs a { font-size: 11px; }
 .rec-title { font-size: 26px; line-height: 1.25; margin: 8px 0 0; }
 .rec-box > p { margin: 0; }
 .rec-actions { display: flex; flex-direction: column; gap: 10px; margin: 8px 0; }
+/* narrow phones: let the live set row fit (steppers can shrink) */
+.set-row > *, .set-row.current > *{min-width:0}
+.set-head, .set-row, .set-row.current{grid-template-columns:36px minmax(0,1fr) minmax(0,1fr) var(--tap-live)}
+@media (max-width:420px){.set-head, .set-row, .set-row.current{grid-template-columns:30px minmax(0,1fr) minmax(0,1fr) var(--tap-live);gap:4px}
+.stepper > button:not(.val){min-width:30px}.stepper .val{min-width:40px;font-size:22px}}
 </style>
 </head>
 <body>
