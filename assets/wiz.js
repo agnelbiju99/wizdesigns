@@ -135,7 +135,7 @@ function startCheckout(btn) {
   fetch("/api/create-order", {
     method: "POST",
     headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ productId, email, offerPaymentId: btn.dataset.offer || undefined, coupon: btn.dataset.coupon || undefined }),
+    body: JSON.stringify({ productId, email, gift: pendingGift || undefined, offerPaymentId: btn.dataset.offer || undefined, coupon: btn.dataset.coupon || undefined }),
   })
     .then((orderRes) => {
       if (!orderRes.ok) throw new Error("Could not start checkout. Please try again.");
@@ -274,6 +274,14 @@ function showCheckoutHelp(btn) {
 }
 
 const mainBuyBtn = document.getElementById("buy-btn");
+// "Send it as a gift" under the main buy button: same checkout, with the gift part of the email box open.
+if (mainBuyBtn && !mainBuyBtn.dataset.offer) {
+  const g = document.createElement("button");
+  g.type = "button"; g.className = "gift-link";
+  g.textContent = Date.now() < Date.parse("2026-12-31T18:30:00Z") ? "🎁 Send it as a Christmas gift" : "🎁 Send it as a gift";
+  g.addEventListener("click", () => { giftMode = true; mainBuyBtn.click(); if (typeof fbq === "function") fbq("trackCustom", "GiftStart", { content_name: mainBuyBtn.dataset.name }); });
+  mainBuyBtn.after(g);
+}
 document.querySelectorAll(".js-buy-proxy").forEach((b) => {
   b.addEventListener("click", () => mainBuyBtn && mainBuyBtn.click());
 });
@@ -390,6 +398,8 @@ function addReviewBox(productName, payment) {
 // ---------- Ask for the buyer's email before checkout ----------
 // The files are emailed after payment, so we ask once (remembered on this phone) and fill it into Razorpay.
 const EMAIL_RE = /^[^\s@<>"',;]+@[^\s@<>"',;]+\.[a-z]{2,}$/i;
+// Gift: "Send it as a gift" opens the email box with the gift part on; the details go with the order.
+let giftMode = false, pendingGift = null;
 function askEmail() {
   return new Promise((resolve) => {
     let saved = "";
@@ -404,6 +414,13 @@ function askEmail() {
         '<h3 id="es-title">Where should we send your files?</h3>' +
         '<p class="es-sub">We email your download links right after payment, so you never lose them.</p>' +
         '<input type="email" id="es-email" name="email" autocomplete="email" inputmode="email" placeholder="you@gmail.com" required />' +
+        '<label class="es-gift"><input type="checkbox" id="es-gift-on" /> <span>🎁 This is a gift: send it to someone</span></label>' +
+        '<div class="es-giftbox" hidden>' +
+        '<label class="es-l" for="es-g-name">Their name</label><input type="text" id="es-g-name" maxlength="40" autocomplete="off" placeholder="e.g. Amma" />' +
+        '<label class="es-l" for="es-g-to">Their email: we send the app here</label><input type="email" id="es-g-to" maxlength="120" autocomplete="off" inputmode="email" placeholder="them@gmail.com" />' +
+        '<label class="es-l" for="es-g-from">From: your name, shown on the gift</label><input type="text" id="es-g-from" maxlength="40" autocomplete="name" placeholder="Your name" />' +
+        '<label class="es-l" for="es-g-msg">Your message (optional)</label><textarea id="es-g-msg" maxlength="140" rows="2" placeholder="Merry Christmas! 🎄"></textarea>' +
+        "</div>" +
         '<p class="es-err" role="alert"></p>' +
         '<button type="submit" class="es-go">Continue to payment</button>' +
         '<p class="es-note">Only used to send your files. No spam.</p>' +
@@ -412,6 +429,16 @@ function askEmail() {
     }
     const form = ov.querySelector("form"), input = ov.querySelector("#es-email"), err = ov.querySelector(".es-err");
     input.value = saved; err.textContent = "";
+    const gOn = ov.querySelector("#es-gift-on"), gBox = ov.querySelector(".es-giftbox");
+    const setGift = (on) => {
+      gOn.checked = on; gBox.hidden = !on;
+      ov.querySelector("#es-title").textContent = on ? "Send it as a gift 🎁" : "Where should we send your files?";
+      ov.querySelector(".es-sub").textContent = on ? "Your email gets the receipt and your own copy. We email the app to them with your message right after payment." : "We email your download links right after payment, so you never lose them.";
+      input.placeholder = on ? "Your email (for your copy)" : "you@gmail.com";
+    };
+    gOn.onchange = () => { setGift(gOn.checked); if (gOn.checked) setTimeout(() => ov.querySelector(input.value ? "#es-g-name" : "#es-email").focus(), 50); };
+    try { const f = ov.querySelector("#es-g-from"); if (!f.value) f.value = localStorage.getItem("wizGiftFrom") || ""; } catch (x) {}
+    setGift(!!giftMode); giftMode = false; pendingGift = null;
     const done = (val) => {
       ov.classList.remove("open"); document.body.classList.remove("modal-open");
       form.onsubmit = null; ov.onclick = null; ov.querySelector(".es-x").onclick = null;
@@ -421,6 +448,13 @@ function askEmail() {
       e.preventDefault();
       const v = input.value.trim().toLowerCase();
       if (!EMAIL_RE.test(v)) { err.textContent = "Please type a full email, like name@gmail.com"; input.focus(); return; }
+      if (gOn.checked) {
+        const to = ov.querySelector("#es-g-to").value.trim().toLowerCase();
+        if (!EMAIL_RE.test(to)) { err.textContent = "Type their full email, so we can send them the app"; ov.querySelector("#es-g-to").focus(); return; }
+        if (to === v) { err.textContent = "Their email is the same as yours. Type their email for the gift."; ov.querySelector("#es-g-to").focus(); return; }
+        pendingGift = { to, name: ov.querySelector("#es-g-name").value.trim(), from: ov.querySelector("#es-g-from").value.trim(), msg: ov.querySelector("#es-g-msg").value.trim() };
+        try { localStorage.setItem("wizGiftFrom", pendingGift.from); } catch (x) {}
+      }
       try { localStorage.setItem("wizEmail", v); } catch (x) {}
       done(v);
     };
@@ -464,6 +498,11 @@ function addMailBox(payment, result) {
   };
   if (result.emailed && result.emailedTo) render("", result.emailedTo);
   else render("We'll also email your files. Tap below if it hasn't arrived in a minute.", null);
+  if (result.giftedTo) {
+    const g = document.createElement("p"); g.className = "sm-gift";
+    g.textContent = "🎁 Your gift was emailed to " + result.giftedTo + ", with your message.";
+    box.prepend(g);
+  }
 }
 
 function closeSuccessModal() {

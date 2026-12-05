@@ -1,6 +1,6 @@
 import crypto from "crypto";
 import Razorpay from "razorpay";
-import { sendFilesEmail, validEmail, maskEmail, mailReady } from "./_mail.js";
+import { sendFilesEmail, sendGiftEmail, validEmail, maskEmail, mailReady } from "./_mail.js";
 
 const ZERO_TO_TRADER = "https://drive.google.com/file/d/1WUH-JyctTKCeYb7d5OA5NIgyymOKeBHJ/view?usp=sharing";
 const SCREENER_GUIDE = "https://drive.google.com/file/d/1bCGHwBVjoOmcaCyIO5xd6bthgoT_7KH6/view?usp=sharing";
@@ -544,6 +544,16 @@ export const filesFor = (productId) => (PRODUCT_FILES[productId] || []).map((f) 
 
 // Email the buyer their files and note it on the Razorpay payment (emailed_at / emailed_to), so the webhook
 // backup and "Email me again" know what happened. force = send even if it was sent before.
+// A gift's recipient email (once). Returns the address it went to, or null.
+async function deliverGift(paymentId, notes, productId) {
+  if (!notes.gift_to || notes.gift_sent_at || !validEmail(notes.gift_to)) return null;
+  let g = {};
+  try { g = JSON.parse(notes.gift_note || "{}"); } catch (e) {}
+  await sendGiftEmail({ to: notes.gift_to, toName: g.n, fromName: g.f, message: g.m, productName: PRODUCT_NAMES[productId], files: filesFor(productId), paymentId });
+  notes.gift_sent_at = new Date().toISOString().slice(0, 16).replace("T", " ") + " UTC";
+  return notes.gift_to;
+}
+
 export async function deliverByEmail(instance, paymentId, { force = false, to = null, mark = null } = {}) {
   if (!mailReady()) return { sent: false, reason: "not-configured" };
   const p = await instance.payments.fetch(paymentId);
@@ -551,15 +561,24 @@ export async function deliverByEmail(instance, paymentId, { force = false, to = 
   const notes = { ...(p.notes || {}) };
   const productId = notes.product;
   if (!productId || !PRODUCT_FILES[productId]) return { sent: false, reason: "unknown-product" };
-  if (!force && notes.emailed_at) return { sent: false, reason: "already", to: notes.emailed_to };
+  // the gift goes out once, even when the buyer's own email was already sent
+  let gifted = null;
+  try { gifted = await deliverGift(paymentId, notes, productId); } catch (e) { console.error("Gift email failed:", e && (e.message || e)); }
+  if (!force && notes.emailed_at) {
+    if (gifted) { try { await instance.payments.edit(paymentId, { notes }); } catch (e) {} }
+    return { sent: false, reason: "already", to: notes.emailed_to, gift: notes.gift_sent_at ? notes.gift_to : null };
+  }
   const email = [to, notes.email, p.email].find((e) => validEmail(e));
-  if (!email) return { sent: false, reason: "no-email" };
-  await sendFilesEmail({ to: email, productName: PRODUCT_NAMES[productId], files: filesFor(productId), paymentId });
+  if (!email) {
+    if (gifted) { try { await instance.payments.edit(paymentId, { notes }); } catch (e) {} }
+    return { sent: false, reason: "no-email", gift: gifted };
+  }
+  await sendFilesEmail({ to: email, productName: PRODUCT_NAMES[productId], files: filesFor(productId), paymentId, giftTo: notes.gift_to || null });
   notes.emailed_at = new Date().toISOString().slice(0, 16).replace("T", " ") + " UTC";
   notes.emailed_to = email.slice(0, 120);
   if (mark) Object.assign(notes, mark);
   try { await instance.payments.edit(paymentId, { notes }); } catch (e) { console.error("Could not note the email on the payment:", e && (e.error || e.message)); }
-  return { sent: true, to: email };
+  return { sent: true, to: email, gift: notes.gift_sent_at ? notes.gift_to : null };
 }
 
 export default async function handler(req, res) {
@@ -617,6 +636,7 @@ export default async function handler(req, res) {
       files,
       emailed: !!email.sent || email.reason === "already",
       emailedTo: email.to ? maskEmail(email.to) : null,
+      giftedTo: email.gift ? maskEmail(email.gift) : null,
       emailReady: mailReady(),
     });
   } catch (err) {

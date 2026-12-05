@@ -59,7 +59,7 @@ async function send(msg) {
   await mailer(acc).sendMail({ ...msg, from: `"Wiz Designs" <${acc.user}>`, replyTo: replyAddr() });
 }
 
-export async function sendFilesEmail({ to, productName, files, paymentId }) {
+export async function sendFilesEmail({ to, productName, files, paymentId, giftTo = null }) {
   if (!mailReady()) return { sent: false, reason: "not-configured" };
   if (!validEmail(to)) return { sent: false, reason: "bad-email" };
   const buttons = files.map((f) =>
@@ -72,17 +72,46 @@ export async function sendFilesEmail({ to, productName, files, paymentId }) {
 <tr><td style="font-size:14px;font-weight:700;color:#0B1513;letter-spacing:.5px">WIZ DESIGNS</td></tr>
 <tr><td style="padding:14px 0 6px;font-size:22px;font-weight:700">Your ${esc(productName)} is ready</td></tr>
 <tr><td style="font-size:15px;line-height:1.6;color:#44524b;padding-bottom:12px">Thank you for your order. Tap a button below to open your files. Keep this email: the links work any time, on any phone.</td></tr>
+${giftTo ? `<tr><td style="font-size:15px;line-height:1.6;color:#7a1626;background:#fdf0f1;border-radius:10px;padding:12px 14px;margin-bottom:10px">🎁 <b>Your gift is on its way.</b> We've emailed it to ${esc(giftTo)} with your message. These links are your copy, in case they need help opening it.</td></tr><tr><td style="height:10px"></td></tr>` : ""}
 ${buttons}
 <tr><td style="font-size:14px;line-height:1.6;color:#44524b;padding-top:16px"><b>Tip:</b> open the app link in Chrome or Safari, then tap <b>Add to Home screen</b> so it opens like an app.</td></tr>
 <tr><td style="font-size:13px;line-height:1.6;color:#7a857f;padding-top:18px;border-top:1px solid #eee;margin-top:18px">Order ID: ${esc(paymentId)}<br/>Need help? <a href="${help}" style="color:#00A88C">Message us on WhatsApp</a> or reply to this email.<br/><a href="${SITE}" style="color:#00A88C">wizdesigns.vercel.app</a></td></tr>
 </table></td></tr></table></body></html>`;
-  const text = `Your ${productName} is ready.\n\nOpen your files:\n${list}\n\nTip: open the app link in Chrome or Safari, then tap Add to Home screen.\n\nOrder ID: ${paymentId}\nNeed help? WhatsApp: ${help}\n${SITE}`;
+  const text = `Your ${productName} is ready.${giftTo ? `\n\nYour gift is on its way: we've emailed it to ${giftTo} with your message. These links are your copy.` : ""}\n\nOpen your files:\n${list}\n\nTip: open the app link in Chrome or Safari, then tap Add to Home screen.\n\nOrder ID: ${paymentId}\nNeed help? WhatsApp: ${help}\n${SITE}`;
   await send({
     to,
     subject: `Your ${productName}: download links`,
     text,
     html,
   });
+  return { sent: true };
+}
+
+// A gift: the recipient gets the app with the buyer's name and message, in a Christmas card.
+export async function sendGiftEmail({ to, toName, fromName, message, productName, files, paymentId }) {
+  if (!mailReady()) return { sent: false, reason: "not-configured" };
+  if (!validEmail(to)) return { sent: false, reason: "bad-email" };
+  const from = fromName || "Someone who cares about you";
+  const hi = toName ? `Hi ${esc(toName)},` : "Hi,";
+  const buttons = files.map((f) =>
+    `<tr><td style="padding:6px 0"><a href="${esc(abs(f.url))}" style="display:block;background:#C8102E;color:#ffffff;text-decoration:none;font-weight:700;font-size:16px;padding:14px 18px;border-radius:10px;text-align:center">${esc(f.label)}</a></td></tr>`).join("");
+  const list = files.map((f) => `${f.label}: ${abs(f.url)}`).join("\n");
+  const help = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent("Hi! I received " + productName + " as a gift (order " + paymentId + ") and need help opening it.")}`;
+  const html = `<!doctype html><html><body style="margin:0;background:#0f2a1d;font-family:Arial,Helvetica,sans-serif;color:#1b2b24">
+<table width="100%" cellpadding="0" cellspacing="0" style="background:#0f2a1d;padding:24px 12px"><tr><td align="center">
+<table width="100%" cellpadding="0" cellspacing="0" style="max-width:520px;background:#fffdf7;border-radius:16px;padding:28px 24px;border-top:6px solid #C8102E">
+<tr><td style="font-size:30px;text-align:center;padding-bottom:4px">🎄 🎁 ⭐</td></tr>
+<tr><td style="font-size:13px;font-weight:700;color:#1f6b45;letter-spacing:1.5px;text-align:center">A CHRISTMAS GIFT FOR YOU</td></tr>
+<tr><td style="padding:14px 0 6px;font-size:22px;font-weight:700;text-align:center">${esc(from)} sent you the ${esc(productName)}</td></tr>
+<tr><td style="font-size:15px;line-height:1.6;color:#44524b;padding:8px 0 12px">${hi}</td></tr>
+${message ? `<tr><td style="font-size:16px;line-height:1.6;color:#3d2a12;background:#fbf3df;border-left:4px solid #E8C46A;border-radius:8px;padding:14px 16px;font-style:italic">“${esc(message)}”<br/><span style="font-style:normal;font-size:13px;color:#7a6a4f">— ${esc(from)}</span></td></tr><tr><td style="height:14px"></td></tr>` : ""}
+<tr><td style="font-size:15px;line-height:1.6;color:#44524b;padding-bottom:10px">It's already paid for and it's yours to keep. Tap below to open it:</td></tr>
+${buttons}
+<tr><td style="font-size:14px;line-height:1.6;color:#44524b;padding-top:16px"><b>Tip:</b> open the app link in Chrome or Safari, then tap <b>Add to Home screen</b> so it opens like an app. Your data stays on your phone.</td></tr>
+<tr><td style="font-size:13px;line-height:1.6;color:#7a857f;padding-top:18px">Merry Christmas from Wiz Designs 🎄<br/>Need help? <a href="${help}" style="color:#1f6b45">Message us on WhatsApp</a> or reply to this email.<br/><a href="${SITE}" style="color:#1f6b45">wizdesigns.vercel.app</a></td></tr>
+</table></td></tr></table></body></html>`;
+  const text = `A Christmas gift for you!\n\n${toName ? "Hi " + toName + "," : "Hi,"}\n${from} sent you the ${productName}.${message ? `\n\n"${message}"\n— ${from}` : ""}\n\nIt's already paid for and yours to keep. Open it:\n${list}\n\nTip: open the app link in Chrome or Safari, then tap Add to Home screen.\n\nMerry Christmas from Wiz Designs\nNeed help? WhatsApp: ${help}\n${SITE}`;
+  await send({ to, subject: `🎁 ${from} sent you a Christmas gift: ${productName}`, text, html });
   return { sent: true };
 }
 

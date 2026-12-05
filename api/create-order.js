@@ -158,7 +158,7 @@ export default async function handler(req, res) {
     return res.status(405).json({ error: "Method not allowed" });
   }
 
-  const { productId, offerPaymentId, coupon, email } = req.body || {};
+  const { productId, offerPaymentId, coupon, email, gift } = req.body || {};
   const product = PRODUCTS[productId];
 
   if (!product) {
@@ -184,6 +184,19 @@ export default async function handler(req, res) {
   // where to email the files after payment (asked on the site before checkout)
   const em = String(email || "").trim().toLowerCase();
   if (validEmail(em)) notes.email = em;
+  // Bought as a gift: the app link is also emailed to the recipient, with the buyer's message.
+  // Two notes only (Razorpay allows 15 per payment): gift_to, and gift_note = {"n": to-name, "f": from-name, "m": message}.
+  if (gift && typeof gift === "object") {
+    const to = String(gift.to || "").trim().toLowerCase();
+    const clean = (v, n) => String(v || "").replace(/[\u0000-\u001f<>]/g, " ").replace(/\s+/g, " ").trim().slice(0, n);
+    if (validEmail(to)) {
+      notes.gift_to = to;
+      const g = { n: clean(gift.name, 40), f: clean(gift.from, 40), m: clean(gift.msg, 140) };
+      let s = JSON.stringify(g);
+      while (s.length > 250 && g.m) { g.m = g.m.slice(0, -10); s = JSON.stringify(g); }
+      notes.gift_note = s;
+    }
+  }
   if (productId === "combo-all-4-offer") {
     try {
       const p = await instance.payments.fetch(String(offerPaymentId || ""));
