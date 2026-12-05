@@ -577,6 +577,21 @@ document.querySelectorAll("img.zoomable").forEach((img) => {
   img.addEventListener("click", () => openGallery([img.getAttribute("src")], 0));
 });
 
+// ---------- Real app screens: Light / Dark switch, tap to zoom ----------
+document.querySelectorAll(".app-shots").forEach((sec) => {
+  const tracks = sec.querySelectorAll(".shot-track");
+  sec.querySelectorAll(".shot-switch button").forEach((b) => {
+    b.addEventListener("click", () => {
+      sec.querySelectorAll(".shot-switch button").forEach((x) => { x.classList.toggle("on", x === b); x.setAttribute("aria-pressed", x === b); });
+      tracks.forEach((t) => { t.hidden = t.dataset.set !== b.dataset.set; if (!t.hidden) t.scrollLeft = 0; });
+    });
+  });
+  tracks.forEach((t) => {
+    const imgs = Array.from(t.querySelectorAll("img"));
+    imgs.forEach((img, i) => img.addEventListener("click", () => openGallery(imgs.map((x) => x.getAttribute("src")), i)));
+  });
+});
+
 // ---------- Look-inside carousel ----------
 const peekTrack = document.getElementById("peek-track");
 if (peekTrack) {

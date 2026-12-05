@@ -899,3 +899,15 @@ body.modal-open { overflow: hidden; }
 .wa-shots { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; padding: 12px; background: #0B141A; }
 .wa-shots img { width: 100%; height: auto; border-radius: 12px; border: 1px solid rgba(255,255,255,0.08); cursor: zoom-in; display: block; }
 .wa-shots.one { grid-template-columns: minmax(0, 340px); justify-content: center; }
+
+/* ---------- Real app screens, light and dark (#screens, before "Look inside") ---------- */
+.app-shots .shot-switch { display: inline-flex; gap: 4px; padding: 4px; margin: 4px 0 14px; border-radius: 999px; background: rgba(255,255,255,0.05); border: 1px solid var(--line-2); }
+.app-shots .shot-switch button { border: 0; background: transparent; color: var(--text-2); font: inherit; font-weight: 700; font-size: 14px; padding: 8px 16px; border-radius: 999px; cursor: pointer; }
+.app-shots .shot-switch button.on { background: var(--gold-grad, linear-gradient(135deg,#F7DE9A,#C99A3F)); color: #1a1406; }
+.shot-track { display: flex; gap: 14px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 4px 2px 14px; margin: 0 -16px; padding-left: 16px; padding-right: 16px; scrollbar-width: none; }
+.shot-track::-webkit-scrollbar { display: none; }
+.shot-track[hidden] { display: none; }
+.shot { flex: 0 0 min(62%, 250px); margin: 0; scroll-snap-align: center; text-align: center; }
+.shot img { display: block; width: 100%; height: auto; aspect-ratio: 390 / 844; object-fit: cover; object-position: top; border-radius: 24px; border: 1px solid rgba(255,255,255,0.14); box-shadow: 0 18px 40px -22px rgba(0,0,0,0.9); background: #111; cursor: zoom-in; }
+.shot figcaption { margin-top: 9px; font-size: 13px; color: var(--text-2); font-weight: 600; }
+@media (min-width: 900px) { .shot-track { margin: 0; padding-left: 2px; padding-right: 2px; } .shot { flex-basis: 220px; } }
