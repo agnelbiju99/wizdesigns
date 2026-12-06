@@ -114,7 +114,7 @@ const PRODUCTS = {
 
 // Planner-buyer offer: the bundle at ₹974 within 48 hours of a paid planner order.
 const OFFER_WINDOW_SECONDS = 48 * 60 * 60;
-const PLANNER_AMOUNTS = [69900, 79800, 8800, 18700, 27800, 37700, 13600, 32600, 18400, 37400];
+const PLANNER_AMOUNTS = [69900, 79800, 8800, 18700, 27800, 37700, 13600, 32600, 18400, 37400, 16600, 21400, 26200];
 
 // Scheduled price change. The ₹749-bundle prices (the amounts above) are back as a sale until
 // 3 Dec 2026, 11:59 PM IST; from 4 Dec 2026, 12:00 AM IST these amounts are charged instead.
@@ -133,11 +133,12 @@ const NEW_AMOUNTS = {
 // from 5 Dec 2026, 12:00 AM IST the new prices below are charged. (Trading guides and combos are not affected.)
 const PLANNER_CHANGE_AT = Date.parse("2026-12-04T18:30:00Z");
 const PLANNER_NEW_AMOUNTS = {
-  "money-planner": 27800,
-  "money-planner-cards": 32600,
-  "money-planner-debt": 32600,
-  "money-planner-yr": 32600,
-  "money-planner-debt-yr": 37400,
+  // From 6 Dec 2026 the planner is ₹166 (+₹48 for each add-on).
+  "money-planner": 16600,
+  "money-planner-cards": 21400,
+  "money-planner-debt": 21400,
+  "money-planner-yr": 21400,
+  "money-planner-debt-yr": 26200,
 };
 
 // Apps: each product (and every add-on combination that starts with it) goes up by the main product's

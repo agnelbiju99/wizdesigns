@@ -46,7 +46,7 @@ if (plannerPriceLive()) {
 }
 
 // ---------- Sale prices inside fixed-price areas (until 4 Dec 2026, 12:00 AM IST) ----------
-// data-sale-text / data-sale-amount show the sale price; data-sale-text-later is used once the planner is ₹278.
+// data-sale-text / data-sale-amount show the sale price; data-sale-text-later is used once the planner is ₹166.
 if (!newPricesLive()) {
   document.querySelectorAll("[data-sale-text]").forEach((el) => {
     el.textContent = plannerPriceLive() && el.dataset.saleTextLater ? el.dataset.saleTextLater : el.dataset.saleText;
@@ -882,7 +882,7 @@ const NEW_RELEASES = [
     meal: ["/meal-planner.html", "images/card/meal-cover.jpg", "Budget Meal Planner", "A week of cheap home meals inside your budget", "₹44"],
   };
   const PICKS = { school: ["neet", "board", "prompts", "exam", "detox"], college: ["budget", "att", "ats", "psc", "interview", "prompts", "college", "gym", "detox"], work: ["ats", "interview", "psc", "planner", "orders", "job", "offer", "gym", "debt"], family: ["meds", "house", "docs", "planner", "orders", "debt", "wedding", "meal"] };
-  const planner = () => (typeof plannerPriceLive === "function" && plannerPriceLive() ? "₹278" : "₹88");
+  const planner = () => (typeof plannerPriceLive === "function" && plannerPriceLive() ? "₹166" : "₹88");
   function step1() {
     picker.hidden = false; out.hidden = true; out.innerHTML = ""; back.hidden = true; title.textContent = "Who is it for?";
     picker.querySelectorAll("button").forEach((x) => x.setAttribute("aria-pressed", "false"));
@@ -1238,7 +1238,7 @@ function setupAddons(cfg) {
 // Planner page: Debt-Free Tracker ₹48 and 2027 Year Reset ₹48, only with the planner.
 setupAddons({
   source: "money-planner",
-  basePrice: plannerPriceLive() ? 278 : 88,   // planner price: ₹88 until 4 Dec, then ₹278
+  basePrice: plannerPriceLive() ? 166 : 88,   // planner price: ₹88 until 4 Dec, ₹278 from 5 Dec, ₹166 from 6 Dec
   addons: [
     { id: "debt-addon", key: "debt", price: 48, event: "AddDebtTrackerAddon", imgs: ["images/dft3-hero.jpg", "images/dft3-laptop.jpg", "images/dft3-plan.jpg", "images/dft3-stand.jpg", "images/dft3-malayalam.jpg", "images/dft3-phones.jpg"] },
     { id: "pl-yr-addon", key: "yr", price: 48, event: "AddYearResetAddon", imgs: ["images/yr-cover.jpg", "images/yr-phone-dashboard.jpg", "images/yr-app-goals.jpg", "images/yr-vision-phone.jpg", "images/yr-habits-phone.jpg", "images/yr-malayalam-phone.jpg"] },

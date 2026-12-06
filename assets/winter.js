@@ -6,6 +6,7 @@
 (function () {
   const END = Date.parse("2026-12-15T18:30:00Z");
   const OFF = 0.45;
+  const PLANNER_OFF = 0.65;   // the AI Money Coach Planner shows 65% off (₹166 now, ₹474 struck out)
   if (Date.now() >= END) return;
 
   const css = `
@@ -36,24 +37,40 @@
 
   const num = (t) => { const m = /₹\s*([\d,]+)/.exec(t || ""); return m ? Number(m[1].replace(/,/g, "")) : 0; };
   const rs = (n) => "₹" + n.toLocaleString("en-IN");
-  const was = (p) => Math.round(p / (1 - OFF));
+  const was = (p, off) => Math.round(p / (1 - off));
+  const pct = (off) => Math.round(off * 100) + "%";
+  // which "% off" a price box gets: the planner's own boxes get PLANNER_OFF, everything else OFF
+  const onPlannerPage = /^\/money-planner(\.html)?$/.test(location.pathname);
+  function offFor(box) {
+    if (onPlannerPage && box.closest(".title-price, .sticky-bar, .buy-box")) return PLANNER_OFF;
+    for (let el = box, i = 0; el && el !== document.body && i < 5; el = el.parentElement, i++) {
+      const prod = el.querySelector("[data-product]"), name = el.querySelector(".op-name"), link = el.querySelector("a.g-img[href]");
+      if (prod || name || link) {
+        const isPlanner = (prod && /^money-planner/.test(prod.dataset.product)) || (name && /Money Coach Planner/.test(name.textContent)) ||
+          (link && /money-planner/.test(link.getAttribute("href")));
+        return isPlanner ? PLANNER_OFF : OFF;
+      }
+    }
+    return OFF;
+  }
   const make = (tag, cls, text) => { const e = document.createElement(tag); e.className = cls; e.textContent = text; return e; };
 
   function mark(now, box, opts) {
     if (now.dataset.ws) return;
     const p = num(now.textContent); if (!(p > 0)) return;
     now.dataset.ws = "1";
-    const w = was(p);
+    const off = offFor(box);
+    const w = was(p, off);
     const old = box.querySelector(".strike:not(.ws-strike)");
     if (old && num(old.textContent) >= w) return;          // a bigger real "was" price is already there
     if (old) old.remove();
     now.before(make(opts.tag || "span", "ws-strike", rs(w)));
     if (opts.badge) {
       const b = box.querySelector(".save-badge");
-      if (b) { b.dataset.wsWas = b.textContent; b.textContent = "45% OFF"; }
-      else now.after(make("span", "save-badge", "45% OFF"));
+      if (b) { b.dataset.wsWas = b.textContent; b.textContent = pct(off) + " OFF"; }
+      else now.after(make("span", "save-badge", pct(off) + " OFF"));
     } else if (opts.tag_off) {
-      if (!box.querySelector(".g-off, .ws-off")) now.after(make("span", "ws-off", "45% off"));
+      if (!box.querySelector(".g-off, .ws-off")) now.after(make("span", "ws-off", pct(off) + " off"));
     }
   }
   function apply() {
@@ -75,7 +92,7 @@
   document.querySelectorAll(".buy-box").forEach((bb) => {
     if (bb.querySelector(".ws-cd")) return;
     const c = document.createElement("div"); c.className = "ws-cd";
-    c.innerHTML = '<span class="ws-name">❄️ Winter Sale</span><p class="ws-t"><b>45% off</b> until <b>15 Dec, 11:59 PM IST</b>.</p><div class="ws-timer" aria-live="off">' + D + "</div>";
+    c.innerHTML = '<span class="ws-name">❄️ Winter Sale</span><p class="ws-t"><b>' + (bb.querySelector('[data-product^="money-planner"]') ? pct(PLANNER_OFF) : pct(OFF)) + ' off</b> until <b>15 Dec, 11:59 PM IST</b>.</p><div class="ws-timer" aria-live="off">' + D + "</div>";
     const after = bb.querySelector(".sales-badge");
     if (after) after.after(c); else bb.prepend(c);
   });
