@@ -911,3 +911,10 @@ body.modal-open { overflow: hidden; }
 .shot img { display: block; width: 100%; height: auto; aspect-ratio: 390 / 844; object-fit: cover; object-position: top; border-radius: 24px; border: 1px solid rgba(255,255,255,0.14); box-shadow: 0 18px 40px -22px rgba(0,0,0,0.9); background: #111; cursor: zoom-in; }
 .shot figcaption { margin-top: 9px; font-size: 13px; color: var(--text-2); font-weight: 600; }
 @media (min-width: 900px) { .shot-track { margin: 0; padding-left: 2px; padding-right: 2px; } .shot { flex-basis: 220px; } }
+
+/* add-on cards: "N people bought this · M added it to the planner" (filled from real orders) */
+.addon-sold{display:flex;align-items:flex-start;gap:6px;margin-top:8px;padding:6px 10px;border-radius:10px;width:fit-content;max-width:100%;
+  background:rgba(46,204,140,.10);border:1px solid rgba(46,204,140,.35);color:var(--text-2,#cfd6df);font-size:13px;line-height:1.4}
+.addon-sold[hidden]{display:none}
+.addon-sold b{color:var(--text,#fff)}
+.addon-sold .icon{width:14px;height:14px;flex:none;margin-top:2px;color:#2ecc8c}

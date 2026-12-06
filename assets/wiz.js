@@ -744,6 +744,26 @@ if (peekTrack) {
   });
 })();
 
+// ---------- Add-on cards: how many people bought this add-on ----------
+// <span class="addon-sold" data-addon-sales="debt" data-with="money-planner" data-with-name="the planner"> — every real order
+// that includes it (on its own page or as an add-on anywhere), and how many of those added it to data-with.
+(function () {
+  document.querySelectorAll(".addon-sold[data-addon-sales]").forEach((el) => {
+    fetch("/api/recent-orders?product=" + encodeURIComponent(el.dataset.addonSales) + "&days=365")
+      .then((r) => (r.ok ? r.json() : null))
+      .then((d) => {
+        if (!d || !(d.total >= 10)) return;
+        let withN = 0;
+        const pre = el.dataset.with;
+        if (pre && d.byProduct) for (const k in d.byProduct) if (k.startsWith(pre + "-")) withN += d.byProduct[k];
+        el.innerHTML = '<svg class="icon"><use href="#i-check"/></svg><span><b>' + d.total.toLocaleString("en-IN") + "</b> people bought this" +
+          (withN >= 3 ? " · <b>" + withN.toLocaleString("en-IN") + "</b> added it to " + (el.dataset.withName || "this") : "") + "</span>";
+        el.hidden = false;
+      })
+      .catch(() => {});
+  });
+})();
+
 // ---------- Homepage: live count of real orders ----------
 (function () {
   const pill = document.getElementById("orders-pill");
