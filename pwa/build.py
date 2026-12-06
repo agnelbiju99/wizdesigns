@@ -20,6 +20,7 @@ APPS = {  # key: (name, short name, accent colour for the Install button)
     "ats-kit": ("ATS Resume Kit", "ATS Resume", "#1C2B4A"),
     "psc-exam": ("PSC Exam Prep Tracker", "Exam Prep", "#2C2F8F"),
     "house-tracker": ("House Construction Tracker", "House Tracker", "#B4532A"),
+    "medicine-tracker": ("Medicine & Health Tracker", "Medicines", "#12403C"),
     "job-hunt-tracker": ("Job Hunt Tracker", "Job Hunt", "#1E9E58"),
     "meal-planner": ("Budget Meal Planner", "Meal Planner", "#9A6A1E"),
     "money-planner": ("AI Money Coach Planner", "Money Planner", "#1E9E58"),

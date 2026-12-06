@@ -1,0 +1,37 @@
+{
+ "id": "/medicine-tracker-app-4c529c795731.html",
+ "name": "Medicine & Health Tracker",
+ "short_name": "Medicines",
+ "description": "Medicine & Health Tracker by Wiz Designs. Your data stays on your device.",
+ "start_url": "/medicine-tracker-app-4c529c795731.html",
+ "scope": "/medicine-tracker-app-4c529c795731.html",
+ "display": "standalone",
+ "background_color": "#F7F5F0",
+ "theme_color": "#F7F5F0",
+ "icons": [
+  {
+   "src": "/pwa/medicine-tracker-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "/pwa/medicine-tracker-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "/pwa/medicine-tracker-maskable.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ],
+ "related_applications": [
+  {
+   "platform": "webapp",
+   "url": "https://wizdesigns.vercel.app/pwa/medicine-tracker.webmanifest"
+  }
+ ]
+}

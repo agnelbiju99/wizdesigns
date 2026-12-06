@@ -27,6 +27,7 @@ const ATS_KIT = "/ats-kit-app-5d4fce749fa3.html";
 const INTERVIEW_GUIDE = "/interview-guide-app-f0c4cb81bdec.html";
 const ORDER_BOOK = "/order-book-app-74f842ac4aa5.html";
 const HOUSE_TRACKER = "/house-tracker-app-b6cafae89245.html";
+const MEDICINE_TRACKER = "/medicine-tracker-app-4c529c795731.html";
 // New buyers get the redesigned app. Earlier buyers keep the classic one at /debt-free-tracker-app-6c0b6ccc4898.html
 // (same saved data, so either link shows the same loans and payments).
 const DEBT_TRACKER = "/debt-free-tracker-v2-app-647029c07ad3.html";
@@ -152,6 +153,10 @@ export const PRODUCT_NAMES = {
   "house-tracker-money": "House Construction Tracker + AI Money Coach Planner",
   "house-tracker-debt": "House Construction Tracker + Debt-Free Tracker",
   "house-tracker-money-debt": "House Construction Tracker + AI Money Coach Planner + Debt-Free Tracker",
+  "medicine-tracker": "Medicine & Health Tracker",
+  "medicine-tracker-docs": "Medicine & Health Tracker + Family Docs Tracker",
+  "medicine-tracker-money": "Medicine & Health Tracker + AI Money Coach Planner",
+  "medicine-tracker-docs-money": "Medicine & Health Tracker + Family Docs Tracker + AI Money Coach Planner",
   "order-book": "Business Order Book",
   "order-book-money": "Business Order Book + AI Money Coach Planner",
   "order-book-debt": "Business Order Book + Debt-Free Tracker",
@@ -472,6 +477,20 @@ export const PRODUCT_FILES = {
     { label: "Open House Construction Tracker", url: HOUSE_TRACKER },
     ...PLANNER_FILES,
     { label: "Open Debt-Free Tracker", url: DEBT_TRACKER },
+  ],
+  "medicine-tracker": [{ label: "Open Medicine & Health Tracker", url: MEDICINE_TRACKER }],
+  "medicine-tracker-docs": [
+    { label: "Open Medicine & Health Tracker", url: MEDICINE_TRACKER },
+    { label: "Open Family Docs Tracker", url: FAMILY_DOCS },
+  ],
+  "medicine-tracker-money": [
+    { label: "Open Medicine & Health Tracker", url: MEDICINE_TRACKER },
+    ...PLANNER_FILES,
+  ],
+  "medicine-tracker-docs-money": [
+    { label: "Open Medicine & Health Tracker", url: MEDICINE_TRACKER },
+    { label: "Open Family Docs Tracker", url: FAMILY_DOCS },
+    ...PLANNER_FILES,
   ],
   "order-book": [{ label: "Open Business Order Book", url: ORDER_BOOK }],
   "order-book-money": [
