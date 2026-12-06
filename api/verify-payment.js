@@ -56,7 +56,9 @@ const GYM_TRACKER = "/gym-tracker-app-1a868913f449.html";
 const MONEY_PLANNER = "https://drive.google.com/drive/folders/1ZWEOXSbZQ6lVgjLlLZ_xgkUHIBJY1Mh5?usp=sharing";
 // Online versions hosted on this site at hard-to-guess addresses (not linked anywhere).
 // Buyers get "Open … online" first, plus the Drive folder to download a copy.
-const MONEY_PLANNER_APP = "/money-planner-app-ff302d7d542a.html";
+// New buyers get the new Finance Planner design (from 6 Dec 2026). Earlier buyers keep the old planner at
+// /money-planner-app-ff302d7d542a.html, which stays live and unchanged.
+const MONEY_PLANNER_APP = "/finance-planner-app-89a78c6d31fa.html";
 const WEDDING_PLANNER_APP = "/wedding-planner-app-51204f2737cf.html";
 const PLANNER_FILES = [
   { label: "Open AI Money Coach Planner online", url: MONEY_PLANNER_APP },

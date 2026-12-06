@@ -24,6 +24,7 @@ APPS = {  # key: (name, short name, accent colour for the Install button)
     "job-hunt-tracker": ("Job Hunt Tracker", "Job Hunt", "#1E9E58"),
     "meal-planner": ("Budget Meal Planner", "Meal Planner", "#9A6A1E"),
     "money-planner": ("AI Money Coach Planner", "Money Planner", "#1E9E58"),
+    "finance-planner": ("Finance Planner", "Finance Planner", "#1F7A4D"),   # new design, sold to new buyers from 6 Dec 2026
     "neet-tracker": ("NEET Study Tracker", "NEET Tracker", "#B8661B"),
     "offer-check": ("Offer Check", "Offer Check", "#1E9E58"),
     "order-book": ("Business Order Book", "Order Book", "#0F6B5C"),
