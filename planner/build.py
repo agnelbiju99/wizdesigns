@@ -6,7 +6,7 @@
 # Run it again after changing the Finance Planner, and the private one gets the same changes.
 import json, re
 
-SRC = "money-planner-app-ff302d7d542a.html"
+SRC = "planner/money-planner-old-source.html"  # frozen copy of the old customer planner (customers now get the new design)
 OUT = "my-planner-app-5f2c9e81d4a7.html"
 rd = lambda p: open(p, encoding="utf8").read()
 
