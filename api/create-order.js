@@ -27,9 +27,9 @@ const PRODUCTS = {
   "year-reset-debt": { name: "2027 Year Reset + Debt-Free Tracker", amount: 13700 },
   "year-reset-money-debt": { name: "2027 Year Reset + AI Money Coach Planner + Debt-Free Tracker", amount: 19500 },
   "debt-tracker": { name: "Debt-Free Tracker", amount: 7800 },
-  "debt-tracker-money": { name: "Debt-Free Tracker + AI Money Coach Planner", amount: 13600 },
+  "debt-tracker-money": { name: "Debt-Free Tracker + AI Money Coach Planner", amount: 16700 },   // ₹214 with the app increase, same as Planner + Tracker
   "debt-tracker-yr": { name: "Debt-Free Tracker + 2027 Year Reset", amount: 12600 },
-  "debt-tracker-money-yr": { name: "Debt-Free Tracker + AI Money Coach Planner + 2027 Year Reset", amount: 18400 },
+  "debt-tracker-money-yr": { name: "Debt-Free Tracker + AI Money Coach Planner + 2027 Year Reset", amount: 21500 },   // ₹262, same as Planner + Tracker + Year Reset
   "job-tracker": { name: "Job Hunt Tracker", amount: 4400 },
   "job-tracker-money": { name: "Job Hunt Tracker + AI Money Coach Planner", amount: 9200 },
   "job-tracker-yr": { name: "Job Hunt Tracker + 2027 Year Reset", amount: 9200 },

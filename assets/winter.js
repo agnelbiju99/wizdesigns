@@ -74,6 +74,12 @@
     }
   }
   function apply() {
+    // a struck-out price never shows next to a bigger price (e.g. the sticky bar after add-ons are ticked)
+    document.querySelectorAll(".ws-strike").forEach((x) => {
+      const n = x.nextElementSibling; if (!n) return;
+      const hide = num(n.textContent) >= num(x.textContent);
+      if ((x.style.display === "none") !== hide) x.style.display = hide ? "none" : "";
+    });
     document.querySelectorAll(".price-block .now").forEach((n) => mark(n, n.closest(".price-block"), { badge: true }));
     document.querySelectorAll(".g-price .now").forEach((n) => {
       const box = n.closest(".g-price"); box.querySelectorAll(".g-off").forEach((x) => x.remove());

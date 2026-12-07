@@ -1303,12 +1303,12 @@ setupAddons({
   },
 });
 
-// Debt-Free Tracker page: AI Money Coach Planner ₹58 and 2027 Year Reset ₹48, only with the tracker.
+// Debt-Free Tracker page: AI Money Coach Planner ₹89 (so Tracker + Planner = ₹214 and all 3 = ₹262, the same as on the planner page) and 2027 Year Reset ₹48, only with the tracker.
 setupAddons({
   source: "debt-tracker",
   basePrice: plannerPriceLive() ? 125 : 78,
   addons: [
-    { id: "dft-addon", key: "money", price: 58, event: "AddPlannerAddon", imgs: ["images/fp/fp-cover.jpg", "images/fp/fp-daily.jpg", "images/fp/fp-monthly.jpg", "images/fp/fp-savings.jpg", "images/fp/fp-goals.jpg", "images/fp/fp-coach.jpg", "images/fp/fp-devices.jpg"] },
+    { id: "dft-addon", key: "money", price: 89, event: "AddPlannerAddon", imgs: ["images/fp/fp-cover.jpg", "images/fp/fp-daily.jpg", "images/fp/fp-monthly.jpg", "images/fp/fp-savings.jpg", "images/fp/fp-goals.jpg", "images/fp/fp-coach.jpg", "images/fp/fp-devices.jpg"] },
     { id: "dft-yr-addon", key: "yr", price: 48, event: "AddYearResetAddon", imgs: ["images/yr-cover.jpg", "images/yr-phone-dashboard.jpg", "images/yr-app-goals.jpg", "images/yr-vision-phone.jpg", "images/yr-habits-phone.jpg", "images/yr-malayalam-phone.jpg"] },
   ],
   combos: {
