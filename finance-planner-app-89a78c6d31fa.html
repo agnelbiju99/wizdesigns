@@ -2307,6 +2307,25 @@ html{-webkit-font-smoothing:auto;-moz-osx-font-smoothing:auto;text-rendering:opt
 .ms-parts span{display:inline-flex;align-items:center;gap:6px;height:28px;padding:0 10px;border-radius:999px;background:var(--field);font:500 12px var(--font);color:var(--text2)}
 .ms-parts span b{color:var(--text);font-weight:600}
 .ms-sub{margin:18px 0 6px;font:500 var(--fs-label) var(--font);color:var(--text2)}
+/* Monthly > Date range */
+.rg-chips{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin:0 0 14px;padding:2px}
+.rg-chips::-webkit-scrollbar{display:none}
+.rg-chips button{flex:none;height:34px;padding:0 14px;border-radius:999px;background:var(--field);border:1px solid var(--line);font:500 var(--fs-label) var(--font);color:var(--text2);cursor:pointer;transition:background 150ms,color 150ms,scale var(--m-press) ease-out}
+.rg-chips button:active{scale:.97}
+.rg-chips button.on{background:var(--sel);color:var(--on-sel);border-color:transparent}
+.rg-dates{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 0 14px}
+.rg-dates label{display:flex;flex-direction:column;gap:6px;min-width:0;font:500 var(--fs-caption) var(--font);color:var(--muted)}
+.rg-dates input{width:100%;min-width:0;box-sizing:border-box}
+.rg-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:0 0 12px}
+.rg-head>span{display:inline-flex;align-items:center;gap:8px;font:600 var(--fs-body) var(--font);color:var(--text)}
+.rg-head em{font-style:normal;font-weight:400;color:var(--muted)}
+.rg-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.rg-stats>div{padding:14px 16px;border-radius:16px;background:var(--field);min-width:0}
+.rg-stats span{display:block;font:400 var(--fs-caption) var(--font);color:var(--muted)}
+.rg-stats b{display:block;margin-top:6px;font:600 1.25rem/1.15 var(--font-num);letter-spacing:-.02em;overflow-wrap:anywhere}
+.rg-stats b.in{color:var(--accent2)}.rg-stats b.bad{color:var(--coral-ink)}
+[data-theme="dark"] .rg-stats b.in{color:var(--pos)}[data-theme="dark"] .rg-stats b.bad{color:var(--neg)}
+@media(max-width:600px){.rg-stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
 
 .link-in{display:inline;padding:0;border:0;background:none;color:var(--accent2);font:600 inherit var(--font);text-decoration:underline;text-underline-offset:2px;cursor:pointer}
 [data-theme="dark"] .link-in{color:var(--pop)}
@@ -3310,6 +3329,94 @@ function lineChartHTML(series){
     <div class="xl">${series.map((s,i)=>`<span class="${i===series.length-1?'cur':''}">${s.label}</span>`).join("")}</div>
   </div>`;
 }
+/* Date range report (Monthly > Date range): income and spending between two dates, inclusive.
+   Spending follows monthSpending: Daily spends and Weekly expense rows by their own date, plus the "Spent" typed on
+   Monthly budget categories, counted on the 1st of that month. Income follows the Monthly page: a month's typed
+   income counts on the 1st (when no income is typed, or it was copied from Daily, Daily income counts by date),
+   and incentives count on their own date (undated ones on the 1st). */
+const RANGE_PRESETS=[{k:"month",n:"This month"},{k:"last",n:"Last month"},{k:"3m",n:"Last 3 months"},{k:"year",n:"This year"},{k:"custom",n:"Custom"}];
+function rangeState(){ const s=getJSON("ui_range",{})||{}; return {preset:RANGE_PRESETS.some(p=>p.k===s.preset)?s.preset:"month", from:s.from||"", to:s.to||""}; }
+function rangeDates(s){
+  const t=new Date(); t.setHours(0,0,0,0); const y=t.getFullYear(), m=t.getMonth();
+  if(s.preset==="last") return [new Date(y,m-1,1), new Date(y,m,0)];
+  if(s.preset==="3m") return [new Date(y,m-2,1), t];
+  if(s.preset==="year") return [new Date(y,0,1), t];
+  if(s.preset==="custom"){ const ok=v=>/^\d{4}-\d{2}-\d{2}$/.test(v); let a=ok(s.from)?new Date(s.from+"T00:00"):new Date(y,m,1), b=ok(s.to)?new Date(s.to+"T00:00"):t; if(a>b) [a,b]=[b,a]; return [a,b]; }
+  return [new Date(y,m,1), t];
+}
+function rangeReport(from, to){
+  const a=ymd(from), b=ymd(to), inR=v=>v>=a && v<=b;
+  const r={inc:{salary:0, extra:0, daily:0}, exp:{daily:0, weekly:0, typed:0}, cats:{}, months:{}, days:{}};
+  const mo=k=>r.months[k]||(r.months[k]={inc:0,exp:0});
+  const day=k=>r.days[k]||(r.days[k]={inc:0,exp:0,n:0});
+  const addCat=(key,label,icon,amt)=>{ const c=r.cats[key]||(r.cats[key]={n:label,i:icon,amt:0}); c.amt+=amt; };
+  const addInc=(date,amt,part)=>{ if(!amt) return; r.inc[part]+=amt; mo(date.slice(0,7)).inc+=amt; day(date).inc+=amt; };
+  const addExp=(date,amt,part)=>{ if(!amt) return; r.exp[part]+=amt; mo(date.slice(0,7)).exp+=amt; day(date).exp+=amt; };
+  // months the range touches
+  const dailyIncFor={};
+  for(let d=new Date(from.getFullYear(),from.getMonth(),1); d<=to; d=new Date(d.getFullYear(),d.getMonth()+1,1)){
+    const mk=monthKey(d), m=getJSON("monthly_"+mk,{})||{}, first=mk+"-01", base=Number(m.income||0), di=dailyIncomeForMonth(d).sum;
+    const useDaily = !(base>0) || Math.round(base)===Math.round(di);
+    dailyIncFor[mk]=useDaily;
+    if(!useDaily && inR(first)) addInc(first, base, "salary");
+    extrasOf(m).forEach(x=>{ const dt=/^\d{4}-\d{2}-\d{2}$/.test(x.date||"")?x.date:first; if(inR(dt)) addInc(dt, Number(x.amt||0), "extra"); });
+    if(inR(first)) (m.budget||[]).forEach(bg=>{ const amt=Number(bg.spent||0); if(!amt) return; addExp(first, amt, "typed");
+      const nm=String(bg.name||"").trim(), lc=nm.toLowerCase(), v=Object.keys(CAT_ALIASES).find(k=>CAT_ALIASES[k].includes(lc));
+      if(v){ const c=catOf(v); addCat(v,c.n,c.i,amt); } else addCat("b:"+lc, nm||"Budget", "chart", amt); });
+  }
+  // every day in the range
+  for(let d=new Date(from); d<=to; d=addDays(d,1)){
+    const k=ymd(d), dd=getJSON("daily_"+k,{})||{};
+    (dd.spends||[]).forEach(x=>{ const amt=Number(x.amt||0); if(!amt) return; addExp(k, amt, "daily"); day(k).n++; const c=catOf(x.cat); addCat(c.v,c.n,c.i,amt); });
+    if(dailyIncFor[k.slice(0,7)]) dIncOf(dd).forEach(x=>addInc(k, Number(x.amt||0), "daily"));
+  }
+  // Weekly expense rows, by their own date (or their week's Monday)
+  for(let i=0;i<localStorage.length;i++){ const key=localStorage.key(i), wm=/^weekly_(\d{4}-\d{2}-\d{2})$/.exec(key); if(!wm) continue;
+    (getJSON(key,{}).ie||[]).forEach(x=>{ if(x.type!=="expense") return; const dt=weeklyExpenseDate(wm[1],x); if(!inR(dt)) return; const amt=Number(x.amt||0); addExp(dt, amt, "weekly"); addCat("w:weekly","Weekly page","calendar",amt); }); }
+  r.income=r.inc.salary+r.inc.extra+r.inc.daily; r.spent=r.exp.daily+r.exp.weekly+r.exp.typed; r.saved=r.income-r.spent;
+  r.rate=r.income>0?Math.round(r.saved/r.income*100):0;
+  return r;
+}
+function rangeLabel(a,b){
+  const sameY=a.getFullYear()===b.getFullYear(), o={day:"numeric",month:"short"};
+  return `${a.toLocaleDateString("en-IN", sameY?o:{...o,year:"numeric"})} – ${b.toLocaleDateString("en-IN",{...o,year:"numeric"})}`;
+}
+function rangeHTML(){
+  const s=rangeState(), [from,to]=rangeDates(s), r=rangeReport(from,to), nDays=Math.round((to-from)/864e5)+1;
+  const cats=Object.values(r.cats).sort((x,y)=>y.amt-x.amt);
+  const months=Object.keys(r.months).sort(), multi=months.length>1;
+  const days=Object.keys(r.days).filter(k=>r.days[k].inc||r.days[k].exp).sort().reverse();
+  const part=(l,v)=>v?`<span>${l} <b>${fmt(v)}</b></span>`:"";
+  return `
+    <div class="rg-chips" role="group" aria-label="Choose a date range">${RANGE_PRESETS.map(p=>`<button type="button" class="${s.preset===p.k?'on':''}" aria-pressed="${s.preset===p.k}" onclick="setRange('${p.k}')">${p.n}</button>`).join("")}</div>
+    ${s.preset==="custom"?`<div class="rg-dates"><label>From<input type="date" id="rgFrom" value="${ymd(from)}" max="${ymd(to)}" onchange="setRangeDate()"></label><label>To<input type="date" id="rgTo" value="${ymd(to)}" min="${ymd(from)}" onchange="setRangeDate()"></label></div>`:""}
+    <div class="rg-head"><span>${ic("calendar","s")}${rangeLabel(from,to)} <em>· ${nDays} day${nDays>1?"s":""}</em></span>
+      <button type="button" class="btn ghost sm" onclick="doExportCSV('${ymd(from)}','${ymd(to)}')">${ic("sheet","s")}Download CSV</button></div>
+    <div class="rg-stats">
+      <div><span>Income</span><b class="in">${fmt(r.income)}</b></div>
+      <div><span>Spent</span><b>${fmt(r.spent)}</b></div>
+      <div><span>Saved</span><b class="${r.saved<0?'bad':'in'}">${fmt(r.saved)}</b></div>
+      <div><span>Save rate</span><b class="${r.rate>=20?'in':''}">${r.income>0?r.rate+"%":"—"}</b></div>
+    </div>
+    ${r.income||r.spent ? `
+    ${r.income?`<div class="ms-sub">Income from</div><div class="ms-parts">${part("Monthly income",r.inc.salary)}${part("Incentives & bonus",r.inc.extra)}${part("Daily income",r.inc.daily)}</div>`:""}
+    ${r.spent?`<div class="ms-sub">Spending from</div><div class="ms-parts">${part("Daily",r.exp.daily)}${part("Weekly",r.exp.weekly)}${part("Typed in budget",r.exp.typed)}</div>`:""}
+    ${cats.length?`<div class="ms-sub">Spending by category</div>${cats.map((c,i)=>{ const pct=r.spent?Math.round(c.amt/r.spent*100):0;
+      return `<div class="brow"><div class="bh"><span class="bn">${ic(c.i,"s")}${escapeHtml(c.n)}</span><span class="bv">${fmt(c.amt)} · ${pct}%</span></div><div class="pbar ${["","v","a","c"][i%4]}" style="--i:${i}"><i style="width:${pct}%"></i></div></div>`; }).join("")}`:""}
+    ${multi?`<div class="ms-sub">By month</div><div class="list">${months.slice().reverse().map(k=>{ const x=r.months[k], sv=x.inc-x.exp;
+      return `<div class="li ro"><div class="it">${ic("calendar")}</div><div class="gw"><div class="nm">${new Date(k+"-01T00:00").toLocaleDateString("en-IN",{month:"long",year:"numeric"})}</div><div class="mt2">In ${fmt(x.inc)} · Out ${fmt(x.exp)}</div></div><div class="amt ${sv<0?'bad':'in'}">${sv<0?"−":"+"}${fmt(Math.abs(sv))}</div></div>`; }).join("")}</div>`
+    : days.length?`<div class="ms-sub">By day</div><div class="list">${days.map(k=>{ const x=r.days[k], dt=new Date(k+"T00:00");
+      return `<div class="li ro"><div class="it ${x.exp&&!x.inc?'c':''}">${ic(x.inc&&!x.exp?"down":"receipt")}</div><div class="gw"><div class="nm">${dt.toLocaleDateString("en-IN",{weekday:"short",day:"numeric",month:"short"})}</div><div class="mt2">${[x.inc?"In "+fmt(x.inc):"", x.exp?"Out "+fmt(x.exp):""].filter(Boolean).join(" · ")}</div></div><div class="amt ${x.inc-x.exp<0?'out':'in'}">${x.inc-x.exp<0?"−":"+"}${fmt(Math.abs(x.inc-x.exp))}</div>
+        <button class="xb" onclick="openDay(${dt.getTime()})" aria-label="Open this day" title="Open this day">${ic("arrow-up-right","s")}</button></div>`; }).join("")}</div>`:""}
+    <div class="hint" style="margin-top:12px">Monthly income and amounts typed in a budget category count on the 1st of their month. Daily spends, Weekly expenses and incentives count on their own date.</div>`
+    : emptyBox("calendar","Nothing logged in these dates yet. Pick another range, or add income and spends on the Daily page.")}`;
+}
+function setRange(k){ const s=rangeState();
+  if(k==="custom" && s.preset!=="custom"){ const [a,b]=rangeDates(s); s.from=ymd(a); s.to=ymd(b); }
+  s.preset=k; saveRange(s); refreshRange(); }
+function setRangeDate(){ const s=rangeState(), f=document.getElementById("rgFrom").value, t=document.getElementById("rgTo").value; if(f) s.from=f; if(t) s.to=t; s.preset="custom"; saveRange(s); refreshRange(); }
+function refreshRange(){ const p=document.getElementById("pt-month-range"); if(p) p.innerHTML=rangeHTML(); }
+function saveRange(s){ try{ localStorage.setItem("ui_range", JSON.stringify(s)); }catch(e){} }
 function renderMonthly(){
   const d=viewMonthDate, data=monthlyData(d);
   const label=d.toLocaleDateString("en-IN",{month:"long",year:"numeric"});
@@ -3385,6 +3492,7 @@ function renderMonthly(){
             <div class="amt out">−${fmt(x.amt)}</div>
             <button class="xb" onclick="openDay(${x.d.getTime()})" aria-label="Open this day to change it" title="Open this day">${ic("arrow-up-right","s")}</button></div>`).join("")}</div>`:""}
         ${ms.weekly?`<div class="hint" style="margin-top:12px">${ms.weeklyN} expense${ms.weeklyN>1?"s":""} added on the Weekly page count here too (${fmt(ms.weekly)}).</div>`:""}`},
+      {k:"range", label:"Date range", icon:"calendar-days", html:rangeHTML()},
       {k:"extra", label:"Incentives & Bonus", icon:"gift", n:extras.length||"", html:`
         <div class="inc-head"><div class="pt-s">${extras.length?`${extras.length} this month · ${fmt(extraTotal)} added to income`:"Bonuses, overtime, commission or gifts you got this month"}</div>
           <button class="btn lime" onclick="openIncentive(null, '${monthKey(d)}')">${ic("plus","s")}Add incentive</button></div>
@@ -4479,7 +4587,7 @@ function buildExportSheets(){
   return sheets;
 }
 /* every income and spend line as one CSV sheet (customer edition's export), incentives included */
-function doExportCSV(){
+function doExportCSV(from, to){
   const rows=[];
   for(let i=0;i<localStorage.length;i++){
     const k=localStorage.key(i); let m=/^daily_(\d{4}-\d{2}-\d{2})$/.exec(k);
@@ -4493,15 +4601,19 @@ function doExportCSV(){
       (w.bills||[]).forEach(x=>rows.push([x.due||m[1], "Bill", x.paid?"Paid":"Unpaid", x.name||"", -Number(x.amt||0), "Weekly bills"]));
       continue; }
     m=/^monthly_(\d{4}-\d{2})$/.exec(k);
-    if(m) extrasOf(getJSON(k,{})).forEach(x=>rows.push([x.date||m[1]+"-01", "Income", incType(x.type).n, x.note||"", Number(x.amt||0), "Incentive / bonus"]));
+    if(m){ const mm=getJSON(k,{}), base=Number(mm.income||0);
+      extrasOf(mm).forEach(x=>rows.push([x.date||m[1]+"-01", "Income", incType(x.type).n, x.note||"", Number(x.amt||0), "Incentive / bonus"]));
+      if(base>0 && Math.round(base)!==Math.round(dailyIncomeForMonth(new Date(m[1]+"-01T00:00")).sum)) rows.push([m[1]+"-01", "Income", "Monthly income", "", base, "Monthly"]);
+      (mm.budget||[]).forEach(b=>{ if(Number(b.spent||0)) rows.push([m[1]+"-01", "Expense", b.name||"", "Typed in budget", -Number(b.spent), "Monthly budget"]); }); }
   }
-  if(!rows.length){ closeModal("dataModal"); showSave("Nothing to export yet. Log some income or spending first."); return; }
+  if(from && to){ for(let i=rows.length-1;i>=0;i--){ const d=String(rows[i][0]); if(d<from || d>to) rows.splice(i,1); } }
+  if(!rows.length){ closeModal("dataModal"); showSave(from?"Nothing logged in these dates yet.":"Nothing to export yet. Log some income or spending first."); return; }
   rows.sort((a,b)=>a[0]<b[0]?-1:a[0]>b[0]?1:0);
   const cell=v=>{ if(typeof v==="number") return String(v); let t=String(v); if(/^[=+\-@\t\r]/.test(t)) t="'"+t; return /[",\r\n]/.test(t)?'"'+t.replace(/"/g,'""')+'"':t; };
   const head=["Date","Type","Category / Source","Description","Amount ("+currencyCode()+")","Logged in"];
   const csv="﻿"+[head].concat(rows).map(r=>r.map(cell).join(",")).join("\r\n");
   const url=URL.createObjectURL(new Blob([csv],{type:"text/csv;charset=utf-8"}));
-  const a=document.createElement("a"); a.href=url; a.download="finance-planner-"+todayISO()+".csv"; document.body.appendChild(a); a.click(); a.remove();
+  const a=document.createElement("a"); a.href=url; a.download="finance-planner-"+(from&&to?from+"-to-"+to:todayISO())+".csv"; document.body.appendChild(a); a.click(); a.remove();
   setTimeout(()=>URL.revokeObjectURL(url),1500);
   closeModal("dataModal"); showSave("CSV file downloaded");
 }
