@@ -2401,7 +2401,7 @@ html{-webkit-font-smoothing:auto;-moz-osx-font-smoothing:auto;text-rendering:opt
     <p class="sub">Enter your income and see how to split it.</p>
     <div id="paydayMain">
     <label class="fl" for="paydayInput">Payday amount (<span class="curr-lbl">₹</span>)</label>
-    <input type="number" inputmode="decimal" id="paydayInput" placeholder="e.g. 75000" oninput="updatePayday()">
+    <input type="number" step="any" inputmode="decimal" id="paydayInput" placeholder="e.g. 75000" oninput="updatePayday()">
     <div class="split-sw"><label class="sw-l"><input type="checkbox" id="splitOn" role="switch" onchange="toggleSplit(this.checked)"><span class="sw-t" aria-hidden="true"></span><span class="sw-txt">Show my pay split<small id="splitSum"></small></span></label>
       <button type="button" class="link" id="splitEdit" onclick="openSplitEdit()"><svg class="ico xs" aria-hidden="true"><use href="#i-settings"/></svg>Customize</button></div>
     <div id="allocations"></div>
@@ -2424,7 +2424,7 @@ html{-webkit-font-smoothing:auto;-moz-osx-font-smoothing:auto;text-rendering:opt
     <label class="fl">What is it?</label>
     <div class="inc-types" id="incTypes" role="radiogroup" aria-label="Type"></div>
     <label class="fl" for="incAmt">Amount (<span class="curr-lbl">₹</span>)</label>
-    <input type="number" inputmode="decimal" id="incAmt" placeholder="e.g. 10000" oninput="updateIncPreview()" onkeydown="if(event.key==='Enter')saveIncentive()">
+    <input type="number" step="any" inputmode="decimal" id="incAmt" placeholder="e.g. 10000" oninput="updateIncPreview()" onkeydown="if(event.key==='Enter')saveIncentive()">
     <div class="row2"><div><label class="fl" for="incNote">Note (optional)</label><input id="incNote" placeholder="e.g. Q3 target bonus" maxlength="60" autocomplete="off"></div>
       <div><label class="fl" for="incDate">Date</label><input type="date" id="incDate"></div></div>
     <div id="incSplit"></div>
@@ -2559,6 +2559,7 @@ const FLAGS = {
   SGD:`<rect width="30" height="10" fill="#EF3340"/><rect y="10" width="30" height="10" fill="#fff"/><circle cx="7" cy="5" r="3.4" fill="#fff"/><circle cx="8.4" cy="5" r="3.1" fill="#EF3340"/>${[[11,3],[12.6,4.3],[12,6.2],[10,6.2],[9.4,4.3]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r=".55" fill="#fff"/>`).join("")}`,
   SAR:`<rect width="30" height="20" fill="#006C35"/><path d="M8.5 7h13M9.5 9h11M8.5 11h13" stroke="#fff" stroke-width=".8" stroke-linecap="round"/><path d="M8 14.2h13.5l1.5-.9" stroke="#fff" stroke-width=".9" fill="none" stroke-linecap="round"/>`,
   AED:`<rect width="30" height="6.67" fill="#00732F"/><rect y="6.67" width="30" height="6.67" fill="#fff"/><rect y="13.33" width="30" height="6.67" fill="#000"/><rect width="8" height="20" fill="#FF0000"/>`,
+  KWD:`<rect width="30" height="6.67" fill="#007A3D"/><rect y="6.67" width="30" height="6.67" fill="#fff"/><rect y="13.33" width="30" height="6.67" fill="#CE1126"/><path d="M0 0L7.5 6.67V13.33L0 20Z" fill="#000"/>`,
   OMR:`<rect width="30" height="20" fill="#C8102E"/><rect x="8" width="22" height="6.67" fill="#fff"/><rect x="8" y="13.33" width="22" height="6.67" fill="#008000"/><path d="M2.6 2.4l2.8 2.8M5.4 2.4L2.6 5.2" stroke="#fff" stroke-width=".7" stroke-linecap="round"/><circle cx="4" cy="3.8" r=".9" fill="#fff"/>`,
   NZD:`<rect width="30" height="20" fill="#012169"/>${UJ(15,10)}${[[23,4.5,1.3],[20,9.5,1.3],[26,8.5,1.1],[23,15.5,1.4]].map(([x,y,r])=>star(x,y,r+.5,"#fff")+star(x,y,r,"#C8102E")).join("")}`,
   ZAR:`<rect width="30" height="10" fill="#E03C31"/><rect y="10" width="30" height="10" fill="#001489"/><path d="M0 0L12 10L0 20" fill="#FFB81C"/><path d="M0 0H5L14.5 7.6H30V12.4H14.5L5 20H0Z" fill="#fff"/><path d="M0 1.6L12.5 10L0 18.4Z" fill="#FFB81C"/><path d="M0 0H3L13.5 8.6H30V11.4H13.5L3 20H0Z" fill="#007749"/><path d="M0 3.4L9.6 10L0 16.6Z" fill="#000"/>`,
@@ -2578,7 +2579,8 @@ const CURRENCIES = [
   {code:"SGD", sym:"S$",  flag:"🇸🇬", name:"Singapore Dollar", locale:"en-SG"},
   {code:"AED", sym:"AED ",flag:"🇦🇪", name:"UAE Dirham",       locale:"en-AE"},
   {code:"SAR", sym:"SAR ",flag:"🇸🇦", name:"Saudi Riyal",      locale:"en-SA"},
-  {code:"OMR", sym:"OMR ",flag:"🇴🇲", name:"Omani Rial",       locale:"en-OM"},
+  {code:"OMR", sym:"OMR ",flag:"🇴🇲", name:"Omani Rial",       locale:"en-OM", dp:3},
+  {code:"KWD", sym:"KWD ",flag:"🇰🇼", name:"Kuwaiti Dinar",    locale:"en-KW", dp:3},
   {code:"NZD", sym:"NZ$", flag:"🇳🇿", name:"NZ Dollar",        locale:"en-NZ"},
   {code:"ZAR", sym:"R ",  flag:"🇿🇦", name:"South African Rand",locale:"en-ZA"},
   {code:"BRL", sym:"R$",  flag:"🇧🇷", name:"Brazilian Real",   locale:"pt-BR"},
@@ -2598,17 +2600,20 @@ const csym = () => getCurrency().sym;
 const fmt = n => {
   const c = getCurrency();
   const num = Number(n||0);
-  return (num<0?"−":"") + c.sym + Math.abs(num).toLocaleString(c.locale);
+  // 3-decimal currencies (Kuwaiti Dinar, Omani Rial) show fils/baisa as .000 when an amount has them
+  const opt = c.dp && Math.abs(num)%1 ? {minimumFractionDigits:c.dp, maximumFractionDigits:c.dp} : undefined;
+  return (num<0?"−":"") + c.sym + Math.abs(num).toLocaleString(c.locale, opt);
 };
 /* big figures: whole part counts up, decimals sit smaller and quieter */
 function moneyHTML(n){
   const c = getCurrency();
   const v = Number(n||0), neg = v<0;
-  const cents = Math.round(Math.abs(v)*100);
-  const int = Math.floor(cents/100), dec = cents%100;
+  const dp = c.dp || 2, unit = Math.pow(10, dp);
+  const cents = Math.round(Math.abs(v)*unit);
+  const int = Math.floor(cents/unit), dec = cents%unit;
   return (neg?"−":"") + c.sym.trim() + (c.sym.endsWith(" ")?" ":"") +
     `<span class="count" data-v="${int}">${int.toLocaleString(c.locale)}</span>` +
-    (c.code==="JPY" ? "" : `<span class="dec">.${String(dec).padStart(2,"0")}</span>`);
+    (c.code==="JPY" ? "" : `<span class="dec">.${String(dec).padStart(dp,"0")}</span>`);
 }
 function refreshCurrencyUI(){
   const c = getCurrency();
@@ -2906,7 +2911,7 @@ function renderDaily(){
       <div class="hero">
         <div class="hero-row">
           <div class="hl">${ic("wallet","s")}${budget>0?"Left to spend today":"Spent today"}</div>
-          <label class="hero-edit"><span>Budget</span><input type="number" inputmode="decimal" id="budgetInlineInput" value="${budget||''}" placeholder="Set" onchange="setDailyBudget(this.value)" onkeydown="if(event.key==='Enter')this.blur()" aria-label="Daily budget"></label>
+          <label class="hero-edit"><span>Budget</span><input type="number" step="any" inputmode="decimal" id="budgetInlineInput" value="${budget||''}" placeholder="Set" onchange="setDailyBudget(this.value)" onkeydown="if(event.key==='Enter')this.blur()" aria-label="Daily budget"></label>
         </div>
         <div class="big ${budget>0&&left<0?'neg':''}">${moneyHTML(budget>0?left:totalSpent)}</div>
         <div class="hs">${budget>0
@@ -2979,7 +2984,7 @@ function renderDaily(){
           </div>
           <div class="row"><input id="spendName" placeholder="${dMode==='earn'?'e.g. 3 orders on Meesho':'What did you spend on?'}" autocomplete="off" aria-label="${dMode==='earn'?'What came in?':'What did you spend on?'}" onkeydown="if(event.key==='Enter')$('#spendAmt').focus()"></div>
           <div class="row">
-            <input id="spendAmt" type="number" inputmode="decimal" placeholder="Amount (${csym().trim()})" aria-label="Amount" onkeydown="if(event.key==='Enter')addSpend()">
+            <input id="spendAmt" type="number" step="any" inputmode="decimal" placeholder="Amount (${csym().trim()})" aria-label="Amount" onkeydown="if(event.key==='Enter')addSpend()">
             <span id="spendCatWrap" ${dMode==='earn'?'hidden':''}>${iconSelect("spendCat", currentSpendCat, CATEGORIES, true)}</span>
             <span id="earnSrcWrap" ${dMode==='earn'?'':'hidden'}>${iconSelect("earnSrc", currentEarnSrc, INCOME_SRC, true)}</span>
             <button class="btn lime" onclick="addSpend()">${ic("plus","s")}Log</button>
@@ -3220,7 +3225,7 @@ function renderWeekly(){
             <button class="${ieType==='expense'?'on':''}" onclick="setIEType('expense')" role="radio" aria-checked="${ieType==='expense'}">Expense</button>
           </div>
           <input id="ieDesc" placeholder="Description" autocomplete="off" aria-label="Description">
-          <div class="row"><input id="ieAmt" type="number" inputmode="decimal" placeholder="Amount (${csym().trim()})" aria-label="Amount" onkeydown="if(event.key==='Enter')addIE()"><button class="btn" onclick="addIE()">${ic("plus","s")}Add</button></div>
+          <div class="row"><input id="ieAmt" type="number" step="any" inputmode="decimal" placeholder="Amount (${csym().trim()})" aria-label="Amount" onkeydown="if(event.key==='Enter')addIE()"><button class="btn" onclick="addIE()">${ic("plus","s")}Add</button></div>
         </div>`},
       {k:"bills", label:"Bills", icon:"clipboard", n:unpaid.length||"", split:true, html:`
         <div>
@@ -3240,7 +3245,7 @@ function renderWeekly(){
         <div class="pt-form">
           <div class="pt-ft">Add a bill</div>
           <input id="billName" placeholder="Bill name" autocomplete="off" aria-label="Bill name">
-          <div class="row"><input id="billAmt" type="number" inputmode="decimal" placeholder="Amount (${csym().trim()})" aria-label="Amount"><input id="billDue" type="date" aria-label="Due date"></div>
+          <div class="row"><input id="billAmt" type="number" step="any" inputmode="decimal" placeholder="Amount (${csym().trim()})" aria-label="Amount"><input id="billDue" type="date" aria-label="Due date"></div>
           <button class="btn block" onclick="addBill()">${ic("plus","s")}Add bill</button>
         </div>`},
       {k:"goals", label:"Goals", icon:"target", n:goals.length||"", html:`
@@ -3457,7 +3462,7 @@ function renderMonthly(){
     </div>
 
     <div class="stats mt">
-      <div class="stat"><div class="sl2">${ic("down","s")}Monthly income</div><input type="number" inputmode="decimal" value="${baseIncome||""}" placeholder="0" onchange="setMonthlyIncome(this.value)" aria-label="Monthly income">${extraTotal?`<div class="ss">+ ${fmt(extraTotal)} incentives = <b>${fmt(income)}</b></div>`:""}${di.sum>0?`<div class="ss">Daily income ${fmt(di.sum)} (${di.days} day${di.days>1?"s":""})${Math.round(di.sum)!==Math.round(baseIncome)?` · <button type="button" class="link-in" onclick="useDailyIncome()">Use this</button>`:""}</div>`:""}</div>
+      <div class="stat"><div class="sl2">${ic("down","s")}Monthly income</div><input type="number" step="any" inputmode="decimal" value="${baseIncome||""}" placeholder="0" onchange="setMonthlyIncome(this.value)" aria-label="Monthly income">${extraTotal?`<div class="ss">+ ${fmt(extraTotal)} incentives = <b>${fmt(income)}</b></div>`:""}${di.sum>0?`<div class="ss">Daily income ${fmt(di.sum)} (${di.days} day${di.days>1?"s":""})${Math.round(di.sum)!==Math.round(baseIncome)?` · <button type="button" class="link-in" onclick="useDailyIncome()">Use this</button>`:""}</div>`:""}</div>
       <div class="stat"><div class="sl2">${ic("up","s")}Total spent</div><div class="sv">${fmt(totalSpent)}</div>${totalBudget?`<div class="ss">of ${fmt(totalBudget)} budgeted</div>`:""}${ms.daily>0?`<div class="ss">incl. ${fmt(ms.daily)} from Daily</div>`:""}</div>
       <div class="stat"><div class="sl2">${ic("piggy","s")}Saved</div><div class="sv ${saved<0?'bad':'in'}">${fmt(saved)}</div></div>
       <div class="stat"><div class="sl2">${ic("trending","s")}Save rate</div><div class="sv ${saveRate>=20?'in':''}">${saveRate}%</div><div class="ss">${saveRate>=20?"Above the 20% mark":"Aim for 20%"}</div></div>
@@ -3478,7 +3483,7 @@ function renderMonthly(){
         <div class="pt-form">
           <div class="pt-ft">Add a category</div>
           <input id="budName" placeholder="Category (e.g. Groceries)" autocomplete="off" aria-label="Category">
-          <div class="row"><input id="budBudget" type="number" inputmode="decimal" placeholder="Budget (${csym().trim()})" aria-label="Budget"><input id="budSpent" type="number" inputmode="decimal" placeholder="Spent (${csym().trim()})" aria-label="Spent"></div>
+          <div class="row"><input id="budBudget" type="number" step="any" inputmode="decimal" placeholder="Budget (${csym().trim()})" aria-label="Budget"><input id="budSpent" type="number" step="any" inputmode="decimal" placeholder="Spent (${csym().trim()})" aria-label="Spent"></div>
           <button class="btn block" onclick="addBudget()">${ic("plus","s")}Add category</button>
         </div>`},
       {k:"spend", label:"Spending", icon:"receipt", n:ms.days.length||"", html:`
@@ -3513,14 +3518,14 @@ function renderMonthly(){
             <div class="list" id="assetList">
               ${data.assets.map((a,i)=>`<div class="li"><div class="it">${ic("trending")}</div><div class="gw"><div class="nm">${escapeHtml(a.name)}</div></div><div class="amt in">${fmt(a.val)}</div><button class="xb" onclick="delAsset(${i})" aria-label="Delete">${ic("x","s")}</button></div>`).join("") || emptyBox("trending","No assets added")}
             </div>
-            <div class="row"><input id="assetName" placeholder="e.g. Savings account" style="flex:2 1 160px" autocomplete="off" aria-label="Asset"><input id="assetVal" type="number" inputmode="decimal" placeholder="${csym().trim()}" aria-label="Value"><button class="btn" onclick="addAsset()">${ic("plus","s")}Add</button></div>
+            <div class="row"><input id="assetName" placeholder="e.g. Savings account" style="flex:2 1 160px" autocomplete="off" aria-label="Asset"><input id="assetVal" type="number" step="any" inputmode="decimal" placeholder="${csym().trim()}" aria-label="Value"><button class="btn" onclick="addAsset()">${ic("plus","s")}Add</button></div>
           </div>
           <div>
             <div class="pt-ft">Liabilities</div>
             <div class="list" id="liabList">
               ${data.liabilities.map((l,i)=>`<div class="li"><div class="it c">${ic("receipt")}</div><div class="gw"><div class="nm">${escapeHtml(l.name)}</div></div><div class="amt bad">${fmt(l.val)}</div><button class="xb" onclick="delLiab(${i})" aria-label="Delete">${ic("x","s")}</button></div>`).join("") || emptyBox("receipt","No liabilities added")}
             </div>
-            <div class="row"><input id="liabName" placeholder="e.g. Credit card" style="flex:2 1 160px" autocomplete="off" aria-label="Liability"><input id="liabVal" type="number" inputmode="decimal" placeholder="${csym().trim()}" aria-label="Value"><button class="btn" onclick="addLiab()">${ic("plus","s")}Add</button></div>
+            <div class="row"><input id="liabName" placeholder="e.g. Credit card" style="flex:2 1 160px" autocomplete="off" aria-label="Liability"><input id="liabVal" type="number" step="any" inputmode="decimal" placeholder="${csym().trim()}" aria-label="Value"><button class="btn" onclick="addLiab()">${ic("plus","s")}Add</button></div>
           </div>
         </div>`},
       {k:"goals", label:"Goals", icon:"flag", n:data.goals.length||"", split:true, html:`
@@ -3635,16 +3640,16 @@ function openGoalSheet(i, presetCat){
     <p class="sub">${g?`${fmt(g.saved||0)} saved of ${fmt(g.goal)} · ${pct}%`:"Name it, set the amount, and choose how much goes in each month."}</p>
     ${g?`<div class="pbar" style="margin-bottom:18px"><i style="width:${pct}%"></i></div>
       <label class="fl">Add to this goal</label>
-      <div class="row" style="margin-top:0"><input id="gmAdd" type="number" inputmode="decimal" placeholder="How much did you save? (${csym().trim()})" onkeydown="if(event.key==='Enter')addToGoal()"><button class="btn lime" onclick="addToGoal()">${ic("plus","s")}Add savings</button></div>
+      <div class="row" style="margin-top:0"><input id="gmAdd" type="number" step="any" inputmode="decimal" placeholder="How much did you save? (${csym().trim()})" onkeydown="if(event.key==='Enter')addToGoal()"><button class="btn lime" onclick="addToGoal()">${ic("plus","s")}Add savings</button></div>
       <div style="height:1px;background:var(--hair);margin:22px 0 4px"></div>`:""}
     <label class="fl">Goal name</label>
     <input id="gmName" value="${g?escapeAttr(g.name):(presetCat?escapeAttr(preset.n):"")}" placeholder="e.g. Emergency fund" autocomplete="off">
     <div class="row">
-      <div><label class="fl">Goal amount (${csym().trim()})</label><input id="gmGoal" type="number" inputmode="decimal" value="${g?g.goal:""}" placeholder="100000"></div>
-      <div><label class="fl">Already saved</label><input id="gmSaved" type="number" inputmode="decimal" value="${g?(g.saved||0):""}" placeholder="0"></div>
+      <div><label class="fl">Goal amount (${csym().trim()})</label><input id="gmGoal" type="number" step="any" inputmode="decimal" value="${g?g.goal:""}" placeholder="100000"></div>
+      <div><label class="fl">Already saved</label><input id="gmSaved" type="number" step="any" inputmode="decimal" value="${g?(g.saved||0):""}" placeholder="0"></div>
     </div>
     <div class="row">
-      <div><label class="fl">Monthly amount</label><input id="gmMonthly" type="number" inputmode="decimal" value="${g?(g.monthly||""):""}" placeholder="5000"></div>
+      <div><label class="fl">Monthly amount</label><input id="gmMonthly" type="number" step="any" inputmode="decimal" value="${g?(g.monthly||""):""}" placeholder="5000"></div>
       <div><label class="fl">Target date</label><input id="gmTarget" type="date" value="${g?(g.target||""):""}"></div>
     </div>
     <label class="fl">Category</label>
@@ -4297,7 +4302,7 @@ function drawSplitEditor(){
     <div class="split-rows">${splitDraft.map((p,i)=>`<div class="split-row">
       <i class="sw" style="background:${SPLIT_COLORS[i%6]}"></i>
       <input value="${escapeAttr(p.n)}" oninput="splitDraft[${i}].n=this.value" aria-label="Part name" maxlength="24">
-      <div class="pct"><input type="number" inputmode="numeric" min="0" max="100" value="${p.p}" oninput="splitDraft[${i}].p=Math.max(0,Math.round(Number(this.value)||0));splitTotal()" aria-label="Percent for ${escapeAttr(p.n)}"><span>%</span></div>
+      <div class="pct"><input type="number" step="any" inputmode="numeric" min="0" max="100" value="${p.p}" oninput="splitDraft[${i}].p=Math.max(0,Math.round(Number(this.value)||0));splitTotal()" aria-label="Percent for ${escapeAttr(p.n)}"><span>%</span></div>
       <button class="xb" type="button" onclick="splitDraft.splice(${i},1);drawSplitEditor()" aria-label="Remove part" ${splitDraft.length<=1?"disabled":""}>${ic("x","s")}</button></div>`).join("")}</div>
     ${splitDraft.length<6?`<button type="button" class="link add-part" onclick="splitDraft.push({n:'New part',p:0,d:''});drawSplitEditor()">${ic("plus","xs")}Add a part</button>`:""}
     <div class="split-total ${ok?'ok':'bad'}" id="splitTotal">${splitTotalText(tot)}</div>
@@ -4366,19 +4371,19 @@ function openEdit(kind, i){
   const dayField = `<label class="fl" for="edDay">Day</label><input id="edDay" type="date" value="${ymd(viewDate)}"><div class="hint">Pick another day to move it there.</div>`;
   if(kind==="spend"){ const s=dailyData(viewDate).spends[i]; title="Edit spend";
     html=`<label class="fl" for="edName">What was it?</label><input id="edName" value="${escapeAttr(s.name)}" autocomplete="off">
-      <label class="fl" for="edAmt">Amount (${csym().trim()})</label><input id="edAmt" type="number" inputmode="decimal" value="${s.amt}">
+      <label class="fl" for="edAmt">Amount (${csym().trim()})</label><input id="edAmt" type="number" step="any" inputmode="decimal" value="${s.amt}">
       <label class="fl">Category</label>${iconSelect("edCat", s.cat, CATEGORIES)}${dayField}`; }
   if(kind==="dinc"){ const x=dIncOf(dailyData(viewDate))[i]; title="Edit income";
     html=`<label class="fl" for="edName">Description</label><input id="edName" value="${escapeAttr(x.name)}" autocomplete="off">
-      <label class="fl" for="edAmt">Amount (${csym().trim()})</label><input id="edAmt" type="number" inputmode="decimal" value="${x.amt}">
+      <label class="fl" for="edAmt">Amount (${csym().trim()})</label><input id="edAmt" type="number" step="any" inputmode="decimal" value="${x.amt}">
       <label class="fl">Source</label>${iconSelect("edSrc", x.src||"other", INCOME_SRC)}${dayField}`; }
   if(kind==="ie"){ const x=weeklyData(viewWeekDate).ie[i]; title="Edit transaction";
     html=`<div class="seg" id="edType" role="radiogroup" aria-label="Type"><button type="button" class="${x.type==='income'?'on':''}" data-v="income" onclick="edSeg(this)" role="radio" aria-checked="${x.type==='income'}">Income</button><button type="button" class="${x.type==='expense'?'on':''}" data-v="expense" onclick="edSeg(this)" role="radio" aria-checked="${x.type==='expense'}">Expense</button></div>
       <label class="fl" for="edName">Description</label><input id="edName" value="${escapeAttr(x.desc)}" autocomplete="off">
-      <label class="fl" for="edAmt">Amount (${csym().trim()})</label><input id="edAmt" type="number" inputmode="decimal" value="${x.amt}">`; }
+      <label class="fl" for="edAmt">Amount (${csym().trim()})</label><input id="edAmt" type="number" step="any" inputmode="decimal" value="${x.amt}">`; }
   if(kind==="bill"){ const b=weeklyData(viewWeekDate).bills[i]; title="Edit bill";
     html=`<label class="fl" for="edName">Bill name</label><input id="edName" value="${escapeAttr(b.name)}" autocomplete="off">
-      <label class="fl" for="edAmt">Amount (${csym().trim()})</label><input id="edAmt" type="number" inputmode="decimal" value="${b.amt}">
+      <label class="fl" for="edAmt">Amount (${csym().trim()})</label><input id="edAmt" type="number" step="any" inputmode="decimal" value="${b.amt}">
       <label class="fl" for="edDue">Due date</label><input id="edDue" type="date" value="${b.due||""}">`; }
   $("#editTitle").textContent=title; $("#editBody").innerHTML=html; openModal("editModal");
   setTimeout(()=>$("#edName").focus(), 60);
@@ -4503,7 +4508,7 @@ const XL = (()=>{
 <workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><bookViews><workbookView activeTab="0"/></bookViews><sheets>${sheets.map((s,i)=>`<sheet name="${esc(s.name)}" sheetId="${i+1}" r:id="rId${i+1}"/>`).join("")}</sheets><calcPr calcId="191029" fullCalcOnLoad="1"/></workbook>`},
       {name:"xl/_rels/workbook.xml.rels", data:`<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">${sheets.map((s,i)=>`<Relationship Id="rId${i+1}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet${i+1}.xml"/>`).join("")}<Relationship Id="rId${sheets.length+1}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/></Relationships>`},
-      {name:"xl/styles.xml", data:STYLES},
+      {name:"xl/styles.xml", data:STYLES.replace('formatCode="#,##0.00"', getCurrency().dp===3?'formatCode="#,##0.000"':'formatCode="#,##0.00"')},
       ...sheets.map((s,i)=>({name:`xl/worksheets/sheet${i+1}.xml`, data:sheetXML(s)})),
     ];
     return zip(files);
