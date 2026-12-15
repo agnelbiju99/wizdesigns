@@ -89,6 +89,7 @@ const PRODUCTS = {
   "house-tracker-debt": { name: "House Construction Tracker + Debt-Free Tracker", amount: 13500 },
   "house-tracker-money-debt": { name: "House Construction Tracker + AI Money Coach Planner + Debt-Free Tracker", amount: 19300 },
   "medicine-tracker": { name: "Medicine & Health Tracker", amount: 8600 },
+  "solo-travel": { name: "Solo Travel Planner", amount: 7700 },
   "medicine-tracker-docs": { name: "Medicine & Health Tracker + Family Docs Tracker", amount: 13400 },
   "medicine-tracker-money": { name: "Medicine & Health Tracker + AI Money Coach Planner", amount: 14400 },
   "medicine-tracker-docs-money": { name: "Medicine & Health Tracker + Family Docs Tracker + AI Money Coach Planner", amount: 19200 },

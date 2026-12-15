@@ -1,0 +1,37 @@
+{
+ "id": "/solo-travel-app-d4e5ed3d3f40.html",
+ "name": "Solo Travel Planner",
+ "short_name": "Solo Trip",
+ "description": "Solo Travel Planner by Wiz Designs. Your data stays on your device.",
+ "start_url": "/solo-travel-app-d4e5ed3d3f40.html",
+ "scope": "/solo-travel-app-d4e5ed3d3f40.html",
+ "display": "standalone",
+ "background_color": "#F6EFE4",
+ "theme_color": "#F6EFE4",
+ "icons": [
+  {
+   "src": "/pwa/solo-travel-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "/pwa/solo-travel-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "/pwa/solo-travel-maskable.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ],
+ "related_applications": [
+  {
+   "platform": "webapp",
+   "url": "https://wizdesigns.vercel.app/pwa/solo-travel.webmanifest"
+  }
+ ]
+}

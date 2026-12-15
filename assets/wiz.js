@@ -813,6 +813,7 @@ function makeSwipeable(el, onDismiss) {
 // Shows one newly launched product (never the page you're on) once you've scrolled a bit, when no other
 // pop-up is open. Stays 12 seconds; close with × or a swipe. Once per visit.
 const NEW_RELEASES = [
+  { id: "solo-travel", url: "/solo-travel.html", name: "Solo Travel Planner", desc: "Your solo trip in one app: plan, bookings, money and I'm safe messages home.", price: "₹77", img: "images/card/stp-today.jpg" },
   { id: "medicine-tracker", url: "/medicine-tracker.html", name: "Medicine & Health Tracker", desc: "Every medicine, dose, refill and reading for the family in one app.", price: "₹86", img: "images/card/mht-today.jpg" },
   { id: "house-tracker", url: "/house-tracker.html", name: "House Construction Tracker", desc: "Every rupee of your house build, by stage, person and material.", price: "₹87", img: "images/card/hct-dashboard.jpg" },
   { id: "ats-kit", url: "/ats-kit.html", name: "ATS Resume Kit", desc: "A clean, ATS-friendly resume, matched to every job post.", price: "₹37", img: "images/card/ats2-today.jpg" },
@@ -895,13 +896,14 @@ const NEW_RELEASES = [
     psc: ["/psc-exam.html", "images/card/psc2-today.jpg", "PSC Exam Prep Tracker", "Kerala PSC, SSC or IBPS: a daily plan with revision built in", "₹66"],
     ats: ["/ats-kit.html", "images/card/ats2-today.jpg", "ATS Resume Kit", "An ATS-friendly resume, matched to each job and saved as PDF", "₹37"],
     interview: ["/interview-guide.html", "images/card/ig-today.jpg", "Interview Guide", "Practise real interviews out loud, round by round, for your job role", "₹269"],
+    solo: ["/solo-travel.html", "images/card/stp-today.jpg", "Solo Travel Planner", "A day-by-day plan, bookings, trip money and I'm safe messages to family", "₹77"],
     meds: ["/medicine-tracker.html", "images/card/mht-today.jpg", "Medicine & Health Tracker", "Medicines, doses, refills and BP or sugar readings for the whole family", "₹86"],
     house: ["/house-tracker.html", "images/card/hct-dashboard.jpg", "House Construction Tracker", "Every rupee of your house build: stages, workers, materials and loan money", "₹87"],
     orders: ["/order-book.html", "images/card/obk3-today.jpg", "Business Order Book", "Orders, due dates, balances and WhatsApp messages for your home business", "₹84"],
     gym: ["/gym-tracker.html", "images/card/gym2-today.jpg", "Gym Progress Tracker", "What to lift today, every set logged, strength charts", "₹84"],
     meal: ["/meal-planner.html", "images/card/meal-cover.jpg", "Budget Meal Planner", "A week of cheap home meals inside your budget", "₹44"],
   };
-  const PICKS = { school: ["neet", "board", "prompts", "exam", "detox"], college: ["budget", "att", "ats", "psc", "interview", "prompts", "college", "gym", "detox"], work: ["ats", "interview", "psc", "planner", "orders", "job", "offer", "gym", "debt"], family: ["meds", "house", "docs", "planner", "orders", "debt", "wedding", "meal"] };
+  const PICKS = { school: ["neet", "board", "prompts", "exam", "detox"], college: ["budget", "att", "ats", "psc", "interview", "prompts", "solo", "college", "gym", "detox"], work: ["ats", "interview", "psc", "planner", "solo", "orders", "job", "offer", "gym", "debt"], family: ["meds", "house", "docs", "planner", "orders", "debt", "wedding", "meal"] };
   const planner = () => (typeof plannerPriceLive === "function" && plannerPriceLive() ? "₹166" : "₹88");
   function step1() {
     picker.hidden = false; out.hidden = true; out.innerHTML = ""; back.hidden = true; title.textContent = "Who is it for?";
