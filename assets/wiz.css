@@ -918,3 +918,39 @@ body.modal-open { overflow: hidden; }
 .addon-sold[hidden]{display:none}
 .addon-sold b{color:var(--text,#fff)}
 .addon-sold .icon{width:14px;height:14px;flex:none;margin-top:2px;color:#2ecc8c}
+
+/* ---------- Product search (assets/wiz.js) ---------- */
+.srch-hero { display: flex; align-items: center; gap: 10px; width: 100%; max-width: 520px; margin: 0 0 18px; padding: 13px 16px; border-radius: 14px; border: 1px solid var(--line-2); background: var(--surface-2); color: var(--muted); font: 500 15px var(--font-body); text-align: left; cursor: pointer; }
+.srch-hero .icon { width: 18px; height: 18px; color: var(--teal); }
+.srch-hero:hover, .srch-hero:focus-visible { border-color: var(--teal); color: var(--text-2); }
+.cat-nav .srch-chip { flex: 0 0 auto; display: inline-flex; align-items: center; gap: 6px; padding: 8px 14px; border-radius: 999px; border: 1px solid var(--line-2); background: var(--bg-2); color: var(--text); font: 600 14px var(--font-body); cursor: pointer; }
+.cat-nav .srch-chip .icon { color: var(--teal); }
+.cat-nav .srch-chip:hover, .cat-nav .srch-chip:focus-visible { border-color: var(--teal); }
+.tb-right { display: flex; align-items: center; gap: 12px; }
+.srch-icon { display: inline-grid; place-items: center; width: 38px; height: 38px; border-radius: 50%; border: 1px solid var(--line-2); background: var(--surface-2); color: var(--text); cursor: pointer; }
+.srch-icon .icon { width: 17px; height: 17px; }
+.srch-icon:hover, .srch-icon:focus-visible { border-color: var(--teal); color: var(--teal); }
+html.srch-open, html.srch-open body { overflow: hidden; }
+.srch { position: fixed; inset: 0; z-index: 2147482000; background: rgba(0,0,0,.6); backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px); display: flex; justify-content: center; align-items: flex-start; padding: max(12px, env(safe-area-inset-top)) 12px 12px; opacity: 0; transition: opacity .15s ease-out; }
+.srch.on { opacity: 1; }
+.srch[hidden] { display: none; }
+.srch-panel { width: 100%; max-width: 620px; max-height: 100%; display: flex; flex-direction: column; background: #0B1513; border: 1px solid var(--line-2); border-radius: 18px; box-shadow: 0 30px 80px -20px rgba(0,0,0,.9); overflow: hidden; }
+.srch-bar { display: flex; align-items: center; gap: 10px; padding: 10px 10px 10px 16px; border-bottom: 1px solid var(--line); }
+.srch-bar > .icon { width: 19px; height: 19px; color: var(--teal); }
+.srch-bar input { flex: 1; min-width: 0; height: 44px; border: 0; outline: 0; background: none; color: var(--text); font: 500 16px var(--font-body); }
+.srch-bar input::-webkit-search-cancel-button { display: none; }
+.srch-x { width: 40px; height: 40px; border-radius: 50%; border: 0; background: var(--surface-2); color: var(--text); font-size: 24px; line-height: 1; cursor: pointer; }
+.srch-list { overflow-y: auto; overscroll-behavior: contain; padding: 6px 10px 14px; }
+.srch-k { margin: 12px 6px 6px; font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.srch-note { margin: 16px 6px 10px; color: var(--text-2); font-size: 14.5px; line-height: 1.5; }
+.srch-chips { display: flex; flex-wrap: wrap; gap: 8px; padding: 0 6px 4px; }
+.srch-chips button { padding: 7px 13px; border-radius: 999px; border: 1px solid var(--line-2); background: var(--surface-2); color: var(--text); font: 500 13.5px var(--font-body); cursor: pointer; }
+.srch-chips button:hover, .srch-chips button:focus-visible { border-color: var(--teal); }
+.srch-item { display: flex; align-items: center; gap: 12px; padding: 9px 8px; border-radius: 12px; color: var(--text); text-decoration: none; }
+.srch-item:hover, .srch-item:focus-visible { background: var(--surface-2); outline: none; }
+.srch-item img { width: 64px; height: 48px; flex-shrink: 0; object-fit: cover; border-radius: 8px; background: var(--bg-2); }
+.srch-txt { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.srch-txt b { font: 600 15px/1.3 var(--font-body); }
+.srch-txt small { color: var(--muted); font-size: 12.5px; line-height: 1.35; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.srch-price { flex-shrink: 0; font: 700 15px var(--font-display); color: var(--gold); }
+.srch-wa { display: inline-block; margin: 0 6px 14px; padding: 9px 16px; border-radius: 999px; border: 1px solid rgba(37,211,102,.5); color: var(--wa); text-decoration: none; font-weight: 600; font-size: 14px; }

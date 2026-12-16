@@ -1782,3 +1782,182 @@ document.querySelectorAll(".offer-countdown[data-deadline]").forEach((box) => {
     document.addEventListener("visibilitychange", () => { if (!document.hidden) load(); });
   });
 })();
+
+// ---------- Product search ----------
+// A search button on the homepage (hero bar + the sticky category menu) and on every product page (top bar).
+// The product list is read from the homepage cards, so a product added to the homepage is searchable at once.
+(function () {
+  const SVG = '<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>';
+  // Extra words people type that aren't in a product's name or description.
+  const KEYWORDS = {
+    "money-planner": "budget expense expenses spending salary savings save finance planner money coach daily monthly kanakku പണം ബജറ്റ്",
+    "debt-free-tracker": "loan loans emi credit card debt gold loan chitty kuri repay interest കടം വായ്പ",
+    "student-budget": "student pocket money hostel college budget expenses",
+    "college-survival": "attendance cgpa sgpa college bunk 75% marks semester",
+    "board-exam-tracker": "board exam sslc plus two 10th 12th cbse study plan revision",
+    "neet-tracker": "neet medical entrance biology physics chemistry mock test",
+    "psc-exam": "psc kerala psc ssc ibps bank exam government job study plan",
+    "study-prompts": "ai chatgpt prompts study notes exam",
+    "ats-kit": "resume cv ats job apply template",
+    "interview-guide": "interview questions hr job practice",
+    "job-hunt-tracker": "job applications follow up hunt career",
+    "offer-check": "salary ctc in hand offer letter compare tax",
+    "medicine-tracker": "medicine tablets dose health bp sugar diabetes doctor parents amma achan മരുന്ന്",
+    "family-docs": "documents aadhaar pan insurance policy certificates renewal family",
+    "house-tracker": "house home construction build building contractor materials veedu വീട്",
+    "wedding-planner": "wedding marriage kalyanam guests budget vendors kerala wedding കല്യാണം",
+    "meal-planner": "meal food recipes grocery cooking diet menu",
+    "gym-tracker": "gym workout fitness exercise weights strength",
+    "digital-detox": "phone addiction screen time social media detox habit",
+    "year-reset-2027": "new year 2027 goals habits vision board resolution",
+    "order-book": "business orders customers home business baking tailoring small business",
+    "solo-travel": "travel trip tour solo backpacking itinerary packing holiday yathra യാത്ര",
+    "affirmation-cards": "affirmations mindset printable cards",
+    "zero-to-trader": "stock market trading beginner shares nse bse invest",
+    "screener-guide": "stock screener nse stocks swing trading",
+    "chart-setups-bible": "chart patterns technical analysis trading",
+    "price-action-strategies": "price action trading strategies candlestick",
+  };
+  const SUGGEST = ["Budget", "Loan / EMI", "Exam", "Resume", "Medicine", "Travel", "Wedding", "Trading"];
+  const norm = (t) => String(t || "").toLowerCase().normalize("NFKD").replace(/[̀-ͯ]/g, "").replace(/&amp;/g, "&");
+  const esc = (t) => String(t).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+  let index = null, loading = null;
+
+  function readCards(doc) {
+    const seen = {}, out = [];
+    doc.querySelectorAll(".gcard").forEach((card) => {
+      const a = card.querySelector("a.g-img[href]"); if (!a) return;
+      const url = a.getAttribute("href"); if (seen[url]) return; seen[url] = 1;
+      const img = card.querySelector("img"), name = card.querySelector("h3");
+      const now = card.querySelector(".g-price .now"), m = /₹\s*[\d,]+/.exec(now ? now.textContent : "");
+      const slug = url.replace(/^\//, "").replace(/\.html$/, "");
+      const item = {
+        url, slug, name: name ? name.textContent.trim() : slug,
+        desc: (card.querySelector(".g-desc") || {}).textContent || "",
+        meta: (card.querySelector(".g-meta") || {}).textContent || "",
+        img: img ? img.getAttribute("src") : "", price: m ? m[0].replace(/\s/g, "") : "",
+      };
+      item.hay = norm([item.name, item.desc, item.meta, KEYWORDS[slug] || ""].join(" "));
+      item.nameN = norm(item.name);
+      const split = (t) => t.split(/[^\p{L}\p{M}\p{N}%+]+/u).filter(Boolean);
+      item.words = split(item.hay); item.nameW = split(item.nameN);
+      out.push(item);
+    });
+    return out;
+  }
+  function getIndex() {
+    if (index) return Promise.resolve(index);
+    if (document.querySelector(".gcard a.g-img")) { index = readCards(document); return Promise.resolve(index); }
+    if (!loading) loading = fetch("/").then((r) => r.text()).then((html) => {
+      index = readCards(new DOMParser().parseFromString(html, "text/html")); return index;
+    }).catch(() => { loading = null; return []; });
+    return loading;
+  }
+  function find(q) {
+    const words = norm(q).split(/[\s/,]+/).filter(Boolean);
+    if (!words.length) return [];
+    return index.map((it) => {
+      let score = 0;
+      for (const w of words) {
+        // words match from their start ("exam" finds "exams", not "example"); the name counts most
+        const stem = w.length > 3 && /s$/.test(w) ? w.slice(0, -1) : w;   // "loans" → "loan"
+        if (it.nameW.some((x) => x.startsWith(w) || x.startsWith(stem))) score += 5;
+        else if (it.words.some((x) => (x.startsWith(w) && x.length - w.length <= 2) || x === stem)) score += 1;   // "exam" → "exams", not "example"
+        else return null;   // every word has to match somewhere
+      }
+      return { it, score };
+    }).filter(Boolean).sort((a, b) => b.score - a.score).map((x) => x.it);
+  }
+
+  let box, input, list, lastTracked = "";
+  function build() {
+    box = document.createElement("div");
+    box.className = "srch"; box.id = "site-search"; box.hidden = true;
+    box.setAttribute("role", "dialog"); box.setAttribute("aria-modal", "true"); box.setAttribute("aria-label", "Search products");
+    box.innerHTML =
+      '<div class="srch-panel">' +
+        '<div class="srch-bar">' + SVG +
+          '<input type="search" id="srch-input" placeholder="Search products: budget, exam, resume…" autocomplete="off" enterkeyhint="go" aria-label="Search products" aria-controls="srch-list" />' +
+          '<button type="button" class="srch-x" aria-label="Close search">&times;</button>' +
+        "</div>" +
+        '<div class="srch-list" id="srch-list" role="listbox"></div>' +
+      "</div>";
+    document.body.appendChild(box);
+    input = box.querySelector("input"); list = box.querySelector(".srch-list");
+    box.querySelector(".srch-x").addEventListener("click", close);
+    box.addEventListener("click", (e) => { if (e.target === box) close(); });
+    input.addEventListener("input", show);
+    input.addEventListener("keydown", (e) => {
+      if (e.key === "Enter") { const first = list.querySelector("a.srch-item"); if (first) { e.preventDefault(); first.click(); } }
+      if (e.key === "Escape") close();
+    });
+    list.addEventListener("click", (e) => {
+      const chip = e.target.closest("[data-q]");
+      if (chip) { input.value = chip.dataset.q; show(); input.focus(); return; }
+      const a = e.target.closest("a.srch-item");
+      if (a && typeof fbq === "function") fbq("track", "Search", { search_string: input.value.trim(), content_ids: [a.dataset.slug] });
+    });
+  }
+  function row(it) {
+    return '<a class="srch-item" role="option" href="' + esc(it.url) + '" data-slug="' + esc(it.slug) + '">' +
+      (it.img ? '<img src="' + esc(it.img) + '" alt="" width="64" height="48" loading="lazy" />' : "") +
+      '<span class="srch-txt"><b>' + esc(it.name) + "</b><small>" + esc(it.desc) + "</small></span>" +
+      (it.price ? '<span class="srch-price">' + esc(it.price) + "</span>" : "") + "</a>";
+  }
+  function show() {
+    const q = input.value.trim();
+    if (!index) { list.innerHTML = '<p class="srch-note">Loading products…</p>'; getIndex().then(show); return; }
+    if (!q) {
+      list.innerHTML = '<p class="srch-k">Popular searches</p><div class="srch-chips">' +
+        SUGGEST.map((s) => '<button type="button" data-q="' + esc(s) + '">' + esc(s) + "</button>").join("") + "</div>" +
+        '<p class="srch-k">All products (' + index.length + ")</p>" + index.map(row).join("");
+      return;
+    }
+    const hits = find(q);
+    if (hits.length) { list.innerHTML = '<p class="srch-k">' + hits.length + " result" + (hits.length > 1 ? "s" : "") + "</p>" + hits.map(row).join(""); }
+    else {
+      list.innerHTML = '<p class="srch-note">No product matches “' + esc(q) + '”. Try another word, or ask us on WhatsApp.</p>' +
+        '<a class="srch-wa" target="_blank" rel="noopener" href="' + esc(waLink("Hi! I searched your site for \"" + q + "\". Do you have something for this?")) + '">Ask on WhatsApp</a>' +
+        '<div class="srch-chips">' + SUGGEST.map((s) => '<button type="button" data-q="' + esc(s) + '">' + esc(s) + "</button>").join("") + "</div>";
+    }
+    clearTimeout(show.t);
+    show.t = setTimeout(() => { if (q.length > 2 && q !== lastTracked && typeof fbq === "function") { lastTracked = q; fbq("track", "Search", { search_string: q }); } }, 1500);
+  }
+  let opener = null;
+  function open(e) {
+    if (e) e.preventDefault();
+    if (!box) build();
+    opener = document.activeElement;
+    box.hidden = false; document.documentElement.classList.add("srch-open");
+    requestAnimationFrame(() => box.classList.add("on"));
+    input.focus(); input.select(); show();
+  }
+  function close() {
+    if (!box || box.hidden) return;
+    box.classList.remove("on"); box.hidden = true; document.documentElement.classList.remove("srch-open");
+    if (opener && opener.focus) opener.focus();
+  }
+  window.openSiteSearch = open;
+
+  // Buttons: homepage hero + sticky category menu; product pages' top bar.
+  function btn(cls, label, text) {
+    const b = document.createElement("button");
+    b.type = "button"; b.className = cls; b.setAttribute("aria-label", label);
+    b.innerHTML = SVG + (text ? "<span>" + text + "</span>" : "");
+    b.addEventListener("click", open);
+    return b;
+  }
+  const cta = document.querySelector(".h2-cta");
+  if (cta) cta.insertAdjacentElement("afterend", btn("srch-hero", "Search products", "Search products: budget, exam, resume…"));
+  const home = document.querySelector(".cat-nav .nav-home");
+  if (home) home.insertAdjacentElement("afterend", btn("srch-chip", "Search products", "Search"));
+  const brand = document.querySelector(".topbar > .brand");
+  if (brand) {
+    const wrap = document.createElement("div"); wrap.className = "tb-right";
+    brand.parentNode.insertBefore(wrap, brand); wrap.appendChild(btn("srch-icon", "Search products")); wrap.appendChild(brand);
+  }
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "/" && !/^(INPUT|TEXTAREA|SELECT)$/.test((e.target.tagName || "")) && !e.target.isContentEditable) open(e);
+    else if (e.key === "Escape") close();
+  });
+})();
