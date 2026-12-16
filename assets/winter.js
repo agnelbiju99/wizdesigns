@@ -1,10 +1,10 @@
-/* Winter Sale, until 15 Dec 2026, 11:59 PM IST.
+/* Christmas Sale, until 25 Dec 2026, 11:59 PM IST. (Ran as the Winter Sale until 15 Dec.)
    Prices don't change: this only shows a struck-out "was" price next to every price (the price that makes today's
    price 45% off, rounded to the rupee), a "45% off" tag, and a countdown in each buy box and on the homepage.
    Loaded after assets/wiz.js (so it reads the final prices). After the deadline it does nothing, and an open page
    reloads at that moment so the sale look goes away everywhere at once. To end it early, change END. */
 (function () {
-  const END = Date.parse("2026-12-15T18:30:00Z");
+  const END = Date.parse("2026-12-25T18:30:00Z");
   const OFF = 0.45;
   const PLANNER_OFF = 0.65;   // the AI Money Coach Planner shows 65% off (₹166 now, ₹474 struck out)
   if (Date.now() >= END) return;
@@ -98,14 +98,14 @@
   document.querySelectorAll(".buy-box").forEach((bb) => {
     if (bb.querySelector(".ws-cd")) return;
     const c = document.createElement("div"); c.className = "ws-cd";
-    c.innerHTML = '<span class="ws-name">❄️ Winter Sale</span><p class="ws-t"><b>' + (bb.querySelector('[data-product^="money-planner"]') ? pct(PLANNER_OFF) : pct(OFF)) + ' off</b> until <b>15 Dec, 11:59 PM IST</b>.</p><div class="ws-timer" aria-live="off">' + D + "</div>";
+    c.innerHTML = '<span class="ws-name">🎄 Christmas Sale</span><p class="ws-t"><b>' + (bb.querySelector('[data-product^="money-planner"]') ? pct(PLANNER_OFF) : pct(OFF)) + ' off</b> until <b>25 Dec, 11:59 PM IST</b>.</p><div class="ws-timer" aria-live="off">' + D + "</div>";
     const after = bb.querySelector(".sales-badge");
     if (after) after.after(c); else bb.prepend(c);
   });
   const pill = document.getElementById("orders-pill");
   if (pill && !document.querySelector(".ws-bar")) {
     const bar = document.createElement("div"); bar.className = "ws-bar";
-    bar.innerHTML = '❄️ <b>Winter Sale</b> · 45% off <span class="ws-left">· ends in <span class="ws-d">0</span>d <span class="ws-h">00</span>h <span class="ws-m">00</span>m <span class="ws-s">00</span>s</span>';
+    bar.innerHTML = '🎄 <b>Christmas Sale</b> · 45% off <span class="ws-left">· ends in <span class="ws-d">0</span>d <span class="ws-h">00</span>h <span class="ws-m">00</span>m <span class="ws-s">00</span>s</span>';
     pill.after(bar);
     if (getComputedStyle(pill.parentElement).display !== "flex") bar.style.display = "flex", bar.style.width = "fit-content";
   }
