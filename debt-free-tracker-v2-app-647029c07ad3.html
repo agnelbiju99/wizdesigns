@@ -2508,7 +2508,7 @@ html:root .wz-modal,html:root .wz-modal.on,html:root [data-theme="dark"] .wz-mod
 .ask-ov{position:fixed;inset:0;z-index:2147483000;display:none;align-items:center;justify-content:center;padding:16px;background:rgba(0,0,0,.45)}
 .ask-ov.on{display:flex}
 .ask-card{width:100%;max-width:400px;background:var(--surface,#fff);color:var(--text,#111);border-radius:18px;padding:20px 18px 16px;box-shadow:0 20px 60px rgba(0,0,0,.35)}
-.ask-msg{margin:0 0 12px;font-size:15.5px;line-height:1.5}
+.ask-msg{margin:0 0 12px;font-size:15.5px;line-height:1.5;white-space:pre-line}
 .ask-in{width:100%;box-sizing:border-box;min-height:46px;border-radius:12px;border:1px solid var(--line,#ccc);padding:10px 12px;font:inherit;font-size:16px;background:var(--surface,#fff);color:inherit}
 .ask-in[hidden]{display:none}
 .ask-err{color:var(--color-text-danger,#c0392b);font-size:13px;margin:6px 0 0;min-height:0}
@@ -3023,7 +3023,7 @@ en: {
   installment: "Installment", paid_of: "{n} of {x} paid", left_to_pay: "Still to pay", prized: "Prized", prize: "Prize received",
   due_date: "Due date", unpaid: "Unpaid", paidtxt: "Paid",
   lent: "I lent", borrowed: "I borrowed", returned: "Returned so far", balance: "Balance", collect: "Collect from", repay: "Repay to",
-  card_pay_q: "How much did you pay? (₹)", bad_amount: "That isn't an amount. Enter numbers only, like 42000 or 42,000.",
+  b_prepay: "+ Paid extra", prepay_q: "How much extra did you pay on {x}? (₹)\nIt comes off the balance of {b}.", prepay_done: "{a} extra paid on {x}. Balance now {b}", prepay_sum: "Extra paid so far: {a}", prepay_bad: "Enter an amount between 1 and {b}.", card_pay_q: "How much did you pay? (₹)", bad_amount: "That isn't an amount. Enter numbers only, like 42000 or 42,000.",
   // form labels
   f_name: "Name", f_kind: "Type", f_lender: "Bank / lender", f_out: "Balance still to pay (₹)", f_rate_y: "Interest rate (% per year)", f_emi: "Monthly EMI (₹)", f_dueday: "Due day of the month (1–31)", f_end: "Last EMI month", f_first_emi: "First EMI month (for a new loan)", f_io: "Interest-only (pay interest monthly, principal at the end)", f_renew: "Renewal / closing date", f_note: "Note",
   f_bank: "Bank", f_limit: "Credit limit (₹)", f_bill: "Amount you owe now (₹), not the available limit", f_min: "Minimum due (₹)", f_stmt: "Statement day (1–31)", f_first_bill: "First bill due in (for a new card)", f_rate_m: "Interest if not paid in full (% per month, usually 3–3.75)",
@@ -3099,7 +3099,7 @@ ml: {
   installment: "മാസ തവണ", paid_of: "{x}-ൽ {n} അടച്ചു", left_to_pay: "ഇനി അടയ്ക്കാനുള്ളത്", prized: "സല എടുത്തു", prize: "കിട്ടിയ സല",
   due_date: "അടയ്ക്കേണ്ട തീയതി", unpaid: "അടയ്ക്കാനുണ്ട്", paidtxt: "അടച്ചു",
   lent: "ഞാൻ കൊടുത്തു", borrowed: "ഞാൻ വാങ്ങി", returned: "ഇതുവരെ തിരിച്ചു കിട്ടിയത്/കൊടുത്തത്", balance: "ബാക്കി", collect: "വാങ്ങാനുള്ളത്", repay: "തിരിച്ചു കൊടുക്കാനുള്ളത്",
-  card_pay_q: "എത്ര അടച്ചു? (₹)", bad_amount: "ഇത് ശരിയായ തുകയല്ല. 42000 അല്ലെങ്കിൽ 42,000 പോലെ അക്കങ്ങൾ മാത്രം നൽകുക.",
+  b_prepay: "+ അധികം അടച്ചു", prepay_q: "{x}-ൽ എത്ര അധികം അടച്ചു? (₹)\nഇത് ബാക്കിയുള്ള {b}-ൽ നിന്ന് കുറയും.", prepay_done: "{x}-ൽ {a} അധികം അടച്ചു. ഇനി ബാക്കി {b}", prepay_sum: "ഇതുവരെ അധികം അടച്ചത്: {a}", prepay_bad: "1 മുതൽ {b} വരെയുള്ള തുക നൽകുക.", card_pay_q: "എത്ര അടച്ചു? (₹)", bad_amount: "ഇത് ശരിയായ തുകയല്ല. 42000 അല്ലെങ്കിൽ 42,000 പോലെ അക്കങ്ങൾ മാത്രം നൽകുക.",
   f_name: "പേര്", f_kind: "തരം", f_lender: "ബാങ്ക് / സ്ഥാപനം", f_out: "ഇനി അടയ്ക്കാനുള്ള തുക (₹)", f_rate_y: "പലിശ (% വർഷത്തിൽ)", f_emi: "മാസ EMI (₹)", f_dueday: "എല്ലാ മാസവും അടയ്ക്കേണ്ട തീയതി (1–31)", f_end: "അവസാന EMI മാസം", f_first_emi: "ആദ്യ EMI മാസം (പുതിയ loan-ന്)", f_io: "പലിശ മാത്രം (മാസം പലിശ, മുതൽ അവസാനം)", f_renew: "പുതുക്കേണ്ട / തീർക്കേണ്ട തീയതി", f_note: "കുറിപ്പ്",
   f_bank: "ബാങ്ക്", f_limit: "Credit limit (₹)", f_bill: "ഇപ്പോൾ അടയ്ക്കാനുള്ള തുക (₹), available limit അല്ല", f_min: "Minimum due (₹)", f_stmt: "Statement തീയതി (1–31)", f_first_bill: "ആദ്യ bill അടയ്ക്കേണ്ട മാസം (പുതിയ card-ന്)", f_rate_m: "മുഴുവൻ അടച്ചില്ലെങ്കിൽ പലിശ (% മാസത്തിൽ, സാധാരണ 3–3.75)",
   f_org: "കമ്പനി / ഫോർമാൻ", f_inst: "മാസ തവണ (₹)", f_total_m: "ആകെ മാസങ്ങൾ", f_start: "ആദ്യ തവണ അടച്ച മാസം", f_prized: "സല എടുത്തു", f_prize_amt: "കിട്ടിയ സല (₹)",
@@ -3570,6 +3570,28 @@ function amortMonths(bal, rateY, emi) {
   return Math.ceil(-Math.log(1 - (r * bal) / emi) / Math.log(1 + r) - 1e-9);
 }
 function itemShell(col, x, head, body) { return `<div class="item"><div class="row"><div style="flex:1;min-width:0">${head}</div><button class="wz-btn ghost sm" data-edit='${col}|${x.id}'>${esc(t("b_edit"))}</button></div>${body}</div>`; }
+/* extra payment (prepayment / part payment) on a loan: comes straight off the balance */
+function prepayRow(l) {
+  const sum = (l.prepays || []).reduce((s, p) => s + num(p.amt), 0);
+  if (num(l.outstanding) <= 0 && !sum) return "";
+  return `<div class="row" style="margin-top:8px;gap:10px;flex-wrap:wrap">${num(l.outstanding) > 0 ? `<button class="chip" data-prepay="${esc(l.id)}">${esc(t("b_prepay"))}</button>` : ""}${sum ? `<span class="m">${esc(t("prepay_sum", { a: inr(sum) }))}</span>` : ""}</div>`;
+}
+function prepay(id) {
+  const l = S.loans.find((x) => x.id === id); if (!l) return;
+  const bal = num(l.outstanding); if (bal <= 0) return;
+  ask({ msg: t("prepay_q", { x: l.name, b: inr(bal) }), input: true, value: "", error: t("prepay_bad", { b: inr(bal) }),
+    check: (v) => { const typed = String(v).replace(/[₹\s]/g, ""); if (!/^(\d+|\d{1,3}(,\d{2,3})*,\d{3})(\.\d*)?$/.test(typed)) return undefined; const a = num(typed.replace(/,/g, "")); return a > 0 && a <= bal + 0.5 ? a : undefined; } })
+    .then((a) => { if (a) applyPrepay(l, a); });
+}
+function applyPrepay(l, amt) {
+  amt = Math.min(num(l.outstanding), Math.round(amt * 100) / 100);
+  const rec = { on: todayISO(), amt };
+  l.prepays = (l.prepays || []).concat([rec]);
+  l.outstanding = Math.round((num(l.outstanding) - amt) * 100) / 100;
+  save(); renderAll();
+  if (l.outstanding <= 0) { celebrate(l.name); return; }
+  notify(t("prepay_done", { x: l.name, a: inr(amt), b: inr(l.outstanding) }), () => { l.outstanding = Math.round((num(l.outstanding) + amt) * 100) / 100; l.prepays = (l.prepays || []).filter((p) => p !== rec); save(); renderAll(); toast(t("unmarked")); });
+}
 function renderLists() {
   const ym = ymOf(new Date());
   document.getElementById("list-loans").innerHTML = S.loans.length ? S.loans.map((l) => {
@@ -3588,7 +3610,7 @@ function renderLists() {
     } else if (l.endMonth) { const [y1, m1] = ym.split("-").map(Number), [y2, m2] = l.endMonth.split("-").map(Number); const n = (y2 - y1) * 12 + (m2 - m1) + 1; if (n > 0) left = t("months_left", { n }); endTxt = t("ends", { x: shortMonth(l.endMonth) }); }
     if (l.firstMonth && ym < l.firstMonth) left = t("first_emi", { x: shortMonth(l.firstMonth) }) + (left ? " · " + left : "");
     return itemShell("loans", l, `<div class="t">${esc(l.name)}</div><div class="m"><span class="tag ${l.kind === "gold" ? "gold" : ""}">${esc(t("k_" + (l.kind || "other")))}</span>${esc(l.lender || "")}</div>`,
-      `<div class="nums"><div>${esc(t("outstanding"))}<b>${inr(l.outstanding)}</b></div><div>${esc(l.interestOnly ? t("interest_only") : t("emi"))}<b>${inr(pay)}</b></div><div>${esc(t("rate"))}<b>${num(l.rate)}%</b></div>${l.dueDay ? `<div>${esc(t("due_date"))}<b>${esc(t("due_on", { n: l.dueDay }))}</b></div>` : ""}</div>${warn ? `<div class="alert gold" style="margin:8px 0 0;font-size:13px">${esc(warn)}</div>` : ""}<div class="m" style="margin-top:6px">${[left, endTxt, l.renewDate ? t("renew_on", { x: dateLabel(l.renewDate) }) : "", l.note || ""].filter(Boolean).map(esc).join(" · ")}</div>`);
+      `<div class="nums"><div>${esc(t("outstanding"))}<b>${inr(l.outstanding)}</b></div><div>${esc(l.interestOnly ? t("interest_only") : t("emi"))}<b>${inr(pay)}</b></div><div>${esc(t("rate"))}<b>${num(l.rate)}%</b></div>${l.dueDay ? `<div>${esc(t("due_date"))}<b>${esc(t("due_on", { n: l.dueDay }))}</b></div>` : ""}</div>${warn ? `<div class="alert gold" style="margin:8px 0 0;font-size:13px">${esc(warn)}</div>` : ""}<div class="m" style="margin-top:6px">${[left, endTxt, l.renewDate ? t("renew_on", { x: dateLabel(l.renewDate) }) : "", l.note || ""].filter(Boolean).map(esc).join(" · ")}</div>${prepayRow(l)}`);
   }).join("") : `<div class="empty">${esc(t("empty_loans"))}</div>`;
   document.getElementById("list-cards").innerHTML = S.cards.length ? S.cards.map((c) => {
     const u = num(c.limit) ? Math.round(num(c.outstanding) / num(c.limit) * 100) : 0;
@@ -3686,6 +3708,8 @@ function renderAll() { applyLang(); renderHome(); renderLists(); renderCalendar(
 document.addEventListener("click", (e) => {
   const pay = e.target.closest("[data-pay]");
   if (pay) { const o = JSON.parse(pay.dataset.pay); const d = duesFor(o.ym).find((x) => x.col === o.col && x.id === o.id) || { col: o.col, id: o.id }; togglePaid(d, o.ym); return; }
+  const pp = e.target.closest("[data-prepay]");
+  if (pp) { prepay(pp.dataset.prepay); return; }
   const ed = e.target.closest("[data-edit]");
   if (ed) { const [col, id] = ed.dataset.edit.split("|"); openForm(col, id); }
 });
