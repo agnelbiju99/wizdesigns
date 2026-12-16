@@ -578,6 +578,8 @@ document.querySelectorAll("img.zoomable").forEach((img) => {
 });
 
 // ---------- Real app screens: Light / Dark switch, tap to zoom ----------
+// Screens are kept out of the HTML (data-shot) so Pinterest's link preview only offers the mockups.
+document.querySelectorAll("img[data-shot]").forEach((img) => { img.src = img.dataset.shot; });
 document.querySelectorAll(".app-shots").forEach((sec) => {
   const tracks = sec.querySelectorAll(".shot-track");
   sec.querySelectorAll(".shot-switch button").forEach((b) => {
