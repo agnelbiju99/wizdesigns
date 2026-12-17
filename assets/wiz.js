@@ -2,6 +2,11 @@
    (combo-all-4.html keeps its own copy of this logic inline.)
    Any <button class="buy" data-product data-name data-amount> starts a Razorpay checkout. */
 
+// Product pages keep every image except their own mockups out of the HTML (data-shot / data-srcset),
+// so Pinterest's link preview and product tags only offer the mockups. Load them here, first thing.
+document.querySelectorAll("source[data-srcset]").forEach((s) => { s.srcset = s.dataset.srcset; });
+document.querySelectorAll("img[data-shot]").forEach((img) => { img.src = img.dataset.shot; });
+
 // ---------- Scheduled price change: 4 Dec 2026, 12:00 AM IST ----------
 // The ₹749-bundle prices are back as a sale until 3 Dec, 11:59 PM IST (first switch was 4 Nov).
 // Before this moment those prices show; from it, every price on the page switches
@@ -578,8 +583,6 @@ document.querySelectorAll("img.zoomable").forEach((img) => {
 });
 
 // ---------- Real app screens: Light / Dark switch, tap to zoom ----------
-// Screens are kept out of the HTML (data-shot) so Pinterest's link preview only offers the mockups.
-document.querySelectorAll("img[data-shot]").forEach((img) => { img.src = img.dataset.shot; });
 document.querySelectorAll(".app-shots").forEach((sec) => {
   const tracks = sec.querySelectorAll(".shot-track");
   sec.querySelectorAll(".shot-switch button").forEach((b) => {
