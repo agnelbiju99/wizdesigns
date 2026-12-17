@@ -595,6 +595,7 @@ const STRINGS = {
     dailyLimit: 'Daily order limit', limitNote: 'Get a warning when a day has too many orders.', off: 'Off', on: 'On', less: 'Less', moreN: 'More', perDay: 'orders a day',
     msgPreviewNote: 'Each button opens WhatsApp with this text ready. You check it and tap Send yourself.',
     backupData: 'Backup and data', lastBackup: 'Last backup', backupWeekly: 'Download a backup every week and keep it safe, for example in Google Drive or your email.', downloadBackup: 'Download backup', restoreBackup: 'Restore backup',
+    importCsv: 'Import from CSV (Excel or Google Sheets)', importCsvNote: 'Add old orders or customers from a sheet. In Excel or Google Sheets choose File → Download → CSV, then pick the file here. Dates like 25/12/2026 work. Use a template if you are starting a new sheet.', imp_orders: 'Import orders', imp_customers: 'Import customers', tpl_orders: 'Orders template', tpl_customers: 'Customers template', impPreviewOrders: 'Found {n} orders to add{c}.{d}{s}', impPreviewCust: 'Found {n} new customers to add.{d}{s}', impNewCust: ' and {n} new customers', impDup: ' {n} already in the app will be skipped.', impSkip: ' {n} rows can\'t be read (rows {rows}).', impSkip_one: ' 1 row can\'t be read (row {rows}).', impPreviewOrders_one: 'Found 1 order to add{c}.{d}{s}', impPreviewCust_one: 'Found 1 new customer to add.{d}{s}', impNewCust_one: ' and 1 new customer', impDoneOrders_one: '1 order added', impDoneCust_one: '1 customer added', impAdd: 'Add them', impDoneOrders: '{n} orders added', impDoneCust: '{n} customers added', imp_csvEmpty: 'That file has no rows. Save the sheet as CSV and try again.', imp_csvNoName: 'No Customer or Phone column found. Use the template headings.', imp_csvNoDue: 'No Due date column found. Use the template headings.', imp_csvNothing: 'Nothing new to add from that file.', imp_csvAllBad: 'None of the rows could be read. Check the dates and amounts.', 
     exportCsv: 'Export CSV (opens in Google Sheets or Excel)', csv_orders: 'Orders', csv_payments: 'Payments', csv_customers: 'Customers', storage: 'Storage on this phone',
     meterLine: '{o} orders · {c} customers · {p} photos ({mb} MB) · data {kb} KB', meterUsed: '{pct}% of browser storage used',
     imp_notBackup: "That file isn't a backup from this app. Nothing was changed.", imp_newer: 'That backup is from a newer version. Please update the app first. Nothing was changed.', imp_otherEdition: 'This backup is from the other edition.',
@@ -797,6 +798,7 @@ const STRINGS = {
     dailyLimit: 'ഒരു ദിവസത്തെ ഓർഡർ പരിധി', limitNote: 'ഒരു ദിവസം ഓർഡറുകൾ കൂടുതലായാൽ മുന്നറിയിപ്പ് കിട്ടും.', off: 'ഓഫ്', on: 'ഓൺ', less: 'കുറയ്ക്കുക', moreN: 'കൂട്ടുക', perDay: 'ഓർഡർ ഒരു ദിവസം',
     msgPreviewNote: 'ഓരോ ബട്ടണും ഈ വാചകത്തോടെ WhatsApp തുറക്കും. നോക്കിയ ശേഷം നിങ്ങൾ തന്നെ അയയ്ക്കുക തൊടണം.',
     backupData: 'ബാക്കപ്പും വിവരങ്ങളും', lastBackup: 'അവസാന ബാക്കപ്പ്', backupWeekly: 'എല്ലാ ആഴ്ചയും ബാക്കപ്പ് ഡൗൺലോഡ് ചെയ്ത് സൂക്ഷിക്കൂ, ഉദാഹരണത്തിന് ഗൂഗിൾ ഡ്രൈവിലോ ഇമെയിലിലോ.', downloadBackup: 'ബാക്കപ്പ് ഡൗൺലോഡ്', restoreBackup: 'ബാക്കപ്പ് തിരികെ എടുക്കുക',
+    importCsv: 'CSV-ൽ നിന്ന് ചേർക്കുക (Excel / Google Sheets)', importCsvNote: 'ഷീറ്റിലുള്ള പഴയ ഓർഡറുകളോ കസ്റ്റമർമാരെയോ ചേർക്കാം. Excel-ലോ Google Sheets-ലോ File → Download → CSV എടുത്ത് ആ ഫയൽ ഇവിടെ തിരഞ്ഞെടുക്കുക. 25/12/2026 പോലുള്ള തീയതികൾ മതി. പുതിയ ഷീറ്റ് ആണെങ്കിൽ template ഉപയോഗിക്കുക.', imp_orders: 'ഓർഡറുകൾ ചേർക്കുക', imp_customers: 'കസ്റ്റമർമാരെ ചേർക്കുക', tpl_orders: 'ഓർഡർ template', tpl_customers: 'കസ്റ്റമർ template', impPreviewOrders: '{n} ഓർഡറുകൾ ചേർക്കാനുണ്ട്{c}.{d}{s}', impPreviewCust: '{n} പുതിയ കസ്റ്റമർമാരെ ചേർക്കാനുണ്ട്.{d}{s}', impNewCust: ', {n} പുതിയ കസ്റ്റമർമാരും', impDup: ' ആപ്പിൽ ഇതിനകമുള്ള {n} എണ്ണം ഒഴിവാക്കും.', impSkip: ' {n} വരികൾ വായിക്കാനായില്ല (വരി {rows}).', impAdd: 'ചേർക്കുക', impDoneOrders: '{n} ഓർഡറുകൾ ചേർത്തു', impDoneCust: '{n} കസ്റ്റമർമാരെ ചേർത്തു', imp_csvEmpty: 'ഈ ഫയലിൽ വരികളില്ല. ഷീറ്റ് CSV ആയി സേവ് ചെയ്ത് വീണ്ടും നോക്കുക.', imp_csvNoName: 'Customer അല്ലെങ്കിൽ Phone കോളം കണ്ടില്ല. Template-ലെ തലക്കെട്ടുകൾ ഉപയോഗിക്കുക.', imp_csvNoDue: 'Due date കോളം കണ്ടില്ല. Template-ലെ തലക്കെട്ടുകൾ ഉപയോഗിക്കുക.', imp_csvNothing: 'ഈ ഫയലിൽ പുതിയതായി ചേർക്കാനൊന്നുമില്ല.', imp_csvAllBad: 'ഒരു വരിയും വായിക്കാനായില്ല. തീയതിയും തുകയും പരിശോധിക്കുക.', 
     exportCsv: 'CSV (ഗൂഗിൾ ഷീറ്റിലോ എക്സലിലോ തുറക്കാം)', csv_orders: 'ഓർഡറുകൾ', csv_payments: 'പേയ്മെന്റുകൾ', csv_customers: 'കസ്റ്റമർമാർ', storage: 'ഈ ഫോണിലെ സ്ഥലം',
     meterLine: '{o} ഓർഡർ · {c} കസ്റ്റമർ · {p} ഫോട്ടോ ({mb} എം.ബി.) · വിവരങ്ങൾ {kb} കെ.ബി.', meterUsed: 'ബ്രൗസറിലെ സ്ഥലത്തിന്റെ {pct}% ഉപയോഗിച്ചു',
     imp_notBackup: 'ഇത് ഈ ആപ്പിന്റെ ബാക്കപ്പ് ഫയലല്ല. ഒന്നും മാറ്റിയിട്ടില്ല.', imp_newer: 'ഈ ബാക്കപ്പ് പുതിയ പതിപ്പിലേതാണ്. ആദ്യം ആപ്പ് പുതുക്കൂ. ഒന്നും മാറ്റിയിട്ടില്ല.', imp_otherEdition: 'ഈ ബാക്കപ്പ് മറ്റേ എഡിഷനിലേതാണ്.',
@@ -1354,6 +1356,190 @@ const LOGIC = (function () {
     return { orders: csv(orders), payments: csv(pays), customers: csv(custs) };
   }
 
+  // ---------- CSV import (orders or customers from Excel / Google Sheets) ----------
+  function parseCsv(text) {
+    text = String(text == null ? '' : text).replace(/^\uFEFF/, '');
+    const first = text.split(/\r?\n/)[0] || '';
+    const cnt = (re) => (first.match(re) || []).length;
+    const delim = cnt(/\t/g) > cnt(/,/g) && cnt(/\t/g) >= cnt(/;/g) ? '\t' : cnt(/;/g) > cnt(/,/g) ? ';' : ',';
+    const rows = []; let row = [], cell = '', q = false;
+    for (let i = 0; i < text.length; i++) {
+      const ch = text[i];
+      if (q) { if (ch === '"') { if (text[i + 1] === '"') { cell += '"'; i++; } else q = false; } else cell += ch; }
+      else if (ch === '"' && cell.trim() === '') { q = true; cell = ''; }
+      else if (ch === delim) { row.push(cell); cell = ''; }
+      else if (ch === '\n' || ch === '\r') { if (ch === '\r' && text[i + 1] === '\n') i++; row.push(cell); rows.push(row); row = []; cell = ''; }
+      else cell += ch;
+    }
+    if (cell !== '' || row.length) { row.push(cell); rows.push(row); }
+    return rows.map((r) => r.map((c) => c.trim().replace(/^'(?=[=+\-@])/, ''))).filter((r) => r.some((c) => c !== ''));
+  }
+  const IMP_COLS = {
+    no: ['order no', 'order number', 'order #', 'order id', 'no', '#', 'sl no', 's no'],
+    created: ['created', 'created on', 'order date', 'ordered on', 'booking date', 'booked on'],
+    customer: ['customer', 'customer name', 'name', 'client', 'client name', 'buyer'],
+    phone: ['phone', 'mobile', 'phone number', 'mobile number', 'whatsapp', 'whatsapp number', 'contact', 'contact number', 'phone no', 'mobile no', 'number'],
+    type: ['type', 'category', 'business type', 'order type'],
+    items: ['items', 'item', 'product', 'products', 'order items', 'order details', 'details', 'item name', 'product name'],
+    qty: ['qty', 'quantity', 'nos', 'count'],
+    price: ['price', 'rate', 'unit price', 'price per item'],
+    dc: ['delivery charge', 'delivery charges', 'shipping', 'shipping charge', 'courier charge'],
+    total: ['total', 'amount', 'order total', 'total amount', 'order amount', 'value', 'bill', 'bill amount'],
+    paid: ['paid', 'advance', 'amount paid', 'paid amount', 'received', 'advance paid', 'advance amount'],
+    due: ['due date', 'delivery date', 'due', 'date', 'deadline', 'event date', 'pickup date', 'needed on'],
+    time: ['due time', 'time', 'delivery time', 'pickup time'],
+    mode: ['pickup/delivery', 'pickup / delivery', 'mode', 'pickup or delivery', 'delivery type', 'delivery mode'],
+    address: ['address', 'delivery address', 'location', 'place'],
+    courier: ['courier', 'courier name'], tracking: ['tracking', 'tracking no', 'tracking number', 'awb'],
+    status: ['status', 'order status'],
+    notes: ['notes', 'note', 'remarks', 'remark', 'comments', 'comment', 'message', 'instructions'],
+    method: ['method', 'payment method', 'payment mode', 'paid by', 'paid via'],
+  };
+  const MONTHS = ['jan', 'feb', 'mar', 'apr', 'may', 'jun', 'jul', 'aug', 'sep', 'oct', 'nov', 'dec'];
+  function impDate(v) {
+    v = String(v || '').trim(); if (!v) return null;
+    const mk = (y, m, d) => { if (y < 100) y += 2000; if (m > 12 && d <= 12) [m, d] = [d, m]; const r = y + '-' + pad(m) + '-' + pad(d); return isDate(r) ? r : null; };
+    let m = v.match(/^(\d{4})[-/.](\d{1,2})[-/.](\d{1,2})(?:[ T]|$)/); if (m) return mk(+m[1], +m[2], +m[3]);
+    m = v.match(/^(\d{1,2})[-/.](\d{1,2})[-/.](\d{2}|\d{4})(?:\s|,|$)/); if (m) return mk(+m[3], +m[2], +m[1]);
+    m = v.match(/^(\d{1,2})(?:st|nd|rd|th)?[\s\-/.]+([A-Za-z]{3,})\.?[\s,\-/.]+(\d{2}|\d{4})\b/); if (m && MONTHS.indexOf(m[2].slice(0, 3).toLowerCase()) >= 0) return mk(+m[3], MONTHS.indexOf(m[2].slice(0, 3).toLowerCase()) + 1, +m[1]);
+    m = v.match(/^([A-Za-z]{3,})\.?\s+(\d{1,2})(?:st|nd|rd|th)?,?\s+(\d{4})\b/); if (m && MONTHS.indexOf(m[1].slice(0, 3).toLowerCase()) >= 0) return mk(+m[3], MONTHS.indexOf(m[1].slice(0, 3).toLowerCase()) + 1, +m[2]);
+    if (/^\d{5}(\.\d+)?$/.test(v)) { const n = Math.floor(+v); if (n > 20000 && n < 80000) return ds(n - 25569); } // Excel serial number
+    return null;
+  }
+  function impTime(v) {
+    const m = String(v || '').trim().match(/^(\d{1,2})(?:[:.](\d{2}))?\s*([ap])?\.?\s*m?\.?$/i);
+    if (!m) return null;
+    let h = +m[1]; const min = m[2] ? +m[2] : 0, ap = m[3] && m[3].toLowerCase();
+    if (!m[2] && !ap) return null;
+    if (ap === 'p' && h < 12) h += 12; if (ap === 'a' && h === 12) h = 0;
+    const r = pad(h) + ':' + pad(min); return isTime(r) ? r : null;
+  }
+  const impMoney = (v) => { const x = parseMoney(String(v || '').replace(/^(rs\.?|inr|₹|\$|£|€)/i, '').replace(/\/-$/, '').trim()); return isFinite(x) ? x : NaN; };
+  const impStatus = (v) => {
+    const x = String(v || '').toLowerCase();
+    if (!x) return null;
+    if (/cancel/.test(x)) return 'cancelled';
+    if (/deliver|done|complet|finish|closed|picked/.test(x)) return 'delivered';
+    if (/ready|packed/.test(x)) return 'ready';
+    if (/making|progress|prepar|baking|working|stitch/.test(x)) return 'making';
+    if (/confirm|booked|accepted/.test(x)) return 'confirmed';
+    return 'new';
+  };
+  const digits = (p) => String(p || '').replace(/\D/g, '').slice(-10);
+  function impItems(v) {
+    return String(v || '').split(/\s*[;\n]\s*|,\s*(?=\D)/).map((x) => x.trim()).filter(Boolean).map((x) => {
+      let m = x.match(/^(.+?)\s*[×xX*]\s*(\d+(?:\.\d+)?)$/) || x.match(/^(.+?)\s*\((\d+)\)$/);
+      if (m) return { name: m[1].trim(), qty: Math.max(1, Math.round(+m[2])) };
+      m = x.match(/^(\d+)\s*(?:[×xX*]|nos?\.?|pcs?\.?)?\s+(.+)$/);
+      if (m) return { name: m[2].trim(), qty: Math.max(1, Math.round(+m[1])) };
+      return { name: x, qty: 1 };
+    });
+  }
+  // kind: 'orders' | 'customers'. → { ok, kind, orders, customers, dup, skipped:[{line, why}] } | { ok:false, err }
+  function csvImport(text, kind, state, build, today) {
+    const rows = parseCsv(text);
+    if (rows.length < 2) return { ok: false, err: 'csvEmpty' };
+    const norm = (h) => String(h).toLowerCase().replace(/[^a-z0-9#/ ]+/g, ' ').replace(/\s+/g, ' ').trim();
+    const head = rows[0].map(norm), col = {};
+    Object.keys(IMP_COLS).forEach((k) => { const i = head.findIndex((h) => IMP_COLS[k].includes(h)); if (i >= 0) col[k] = i; });
+    const get = (r, k) => (col[k] === undefined ? '' : String(r[col[k]] || '').trim());
+    if (col.customer === undefined && col.phone === undefined) return { ok: false, err: 'csvNoName' };
+    if (kind === 'orders' && col.due === undefined) return { ok: false, err: 'csvNoDue' };
+    let seq = 0; const nid = (p) => p + 'i' + Date.now().toString(36) + (++seq).toString(36) + Math.random().toString(36).slice(2, 5);
+    const customers = state.customers.slice(), newCust = [], skipped = [];
+    const findCust = (name, phone) => {
+      const d = digits(phone);
+      if (d.length >= 6) { const c = customers.find((x) => digits(x.phone) === d); if (c) return c; }
+      const n = name.toLowerCase();
+      return n ? customers.find((x) => String(x.name).trim().toLowerCase() === n && (!d || !digits(x.phone))) : null;
+    };
+    const custFor = (name, phone, address, notes) => {
+      let c = findCust(name, phone);
+      if (c) return { c, isNew: false };
+      c = { id: nid('c'), name: name || phone, phone, address: address || '', notes: notes || '', measurements: {}, created: today };
+      customers.push(c); newCust.push(c); return { c, isNew: true };
+    };
+    if (kind === 'customers') {
+      let dup = 0;
+      rows.slice(1).forEach((r, i) => {
+        const name = get(r, 'customer'), phone = get(r, 'phone');
+        if (!name && !phone) { skipped.push({ line: i + 2, why: 'noCustomer' }); return; }
+        if (findCust(name, phone)) { dup++; return; }
+        custFor(name, phone, get(r, 'address'), get(r, 'notes'));
+      });
+      if (!newCust.length && !dup) return { ok: false, err: 'csvNothing' };
+      return { ok: true, kind, orders: [], customers: newCust, dup, skipped };
+    }
+    const s = state.settings, types = s.types.length ? s.types : ['other'];
+    const typeOf = (v) => {
+      const x = String(v || '').trim().toLowerCase();
+      const p = x && CONFIG.PRESETS.find((q) => types.includes(q.id) && (q.id === x || String(q.name).toLowerCase() === x));
+      return p ? p.id : types[0];
+    };
+    const plist = {}; (state.items || []).forEach((it) => { plist[String(it.name).trim().toLowerCase()] = it.price; });
+    const methods = CONFIG.PAYMENT_METHODS[build] || ['cash'];
+    const methodOf = (v) => { const x = String(v || '').toLowerCase(); if (!x) return methods[0]; const m = methods.find((k) => x.includes(k)); return m || (/gpay|phonepe|paytm|google/.test(x) && methods.includes('upi') ? 'upi' : /neft|imps|transfer|account/.test(x) ? 'bank' : 'other'); };
+    const used = new Set(state.orders.map((o) => o.no));
+    let nextNo = nextOrderNo(s);
+    const key = (o, c) => [digits(c.phone) || String(c.name).toLowerCase(), o.dueDate, o.total, itemsLine(o).toLowerCase()].join('|');
+    const seen = new Set(state.orders.map((o) => { const c = state.customers.find((x) => x.id === o.customerId) || {}; return key(o, c); }));
+    const orders = []; let dup = 0;
+    rows.slice(1).forEach((r, i) => {
+      const line = i + 2, name = get(r, 'customer'), phone = get(r, 'phone');
+      if (!name && !phone) { skipped.push({ line, why: 'noCustomer' }); return; }
+      const due = impDate(get(r, 'due'));
+      if (!due) { skipped.push({ line, why: 'badDate' }); return; }
+      const created = impDate(get(r, 'created')) || (due < today ? due : today);
+      const mRaw = get(r, 'mode').toLowerCase(), address = get(r, 'address');
+      const mode = /deliver|courier|ship|post|home/.test(mRaw) ? 'delivery' : /pick|collect|shop|take/.test(mRaw) ? 'pickup' : address ? 'delivery' : 'pickup';
+      let dc = mode === 'delivery' ? impMoney(get(r, 'dc')) : 0; if (!(dc >= 0)) dc = 0;
+      const T = impMoney(get(r, 'total'));
+      let items = impItems(get(r, 'items'));
+      const q1 = +get(r, 'qty'), p1 = impMoney(get(r, 'price'));
+      if (items.length === 1 && q1 > 0 && col.qty !== undefined) items[0].qty = Math.round(q1);
+      if (!items.length) items = [{ name: get(r, 'type') || 'Order', qty: q1 > 0 ? Math.round(q1) : 1 }];
+      items.forEach((it) => { const p = plist[it.name.toLowerCase()]; it.price = p >= 0 ? p : null; });
+      if (items.length === 1 && p1 >= 0 && col.price !== undefined) items[0].price = p1;
+      const unknown = items.filter((it) => it.price === null);
+      if (T >= 0) {
+        const known = items.reduce((a, it) => a + (it.price === null ? 0 : it.price * it.qty), 0), rest = T - dc - known;
+        if (unknown.length) {
+          const qn = unknown.reduce((a, it) => a + it.qty, 0);
+          unknown.forEach((it) => { it.price = Math.max(0, Math.round(rest / qn)); });
+          const left = T - dc - orderTotal(items, 0), fix = unknown.find((it) => it.qty === 1);
+          if (left && fix && fix.price + left >= 0) fix.price += left;
+        } else if (items.length === 1 && T - dc !== known) items[0].price = Math.max(0, Math.round((T - dc) / items[0].qty));
+      } else if (unknown.length) { skipped.push({ line, why: 'noAmount' }); return; }
+      const total = orderTotal(items, dc);
+      const { c } = custFor(name, phone, mode === 'delivery' ? address : '', '');
+      const pre = { dueDate: due, total, items };
+      const k = key(pre, c);
+      if (seen.has(k)) { dup++; return; }
+      seen.add(k);
+      let no = parseInt(get(r, 'no').replace(/^#/, ''), 10);
+      if (!(no > 0) || used.has(no)) no = nextNo;
+      used.add(no); nextNo = Math.max(nextNo, no + 1);
+      let paidAmt = impMoney(get(r, 'paid')); if (!(paidAmt > 0)) paidAmt = 0; paidAmt = Math.min(paidAmt, total);
+      let status = impStatus(get(r, 'status'));
+      if (!status) status = due < today ? (paidAmt >= total ? 'delivered' : 'ready') : 'new';
+      const time = impTime(get(r, 'time'));
+      const courierName = get(r, 'courier');
+      orders.push({
+        id: nid('o'), no, customerId: c.id, typeId: typeOf(get(r, 'type')), createdOn: created, items, total, deliveryCharge: dc, fields: {}, photos: [],
+        dueDate: due, dueTime: time, mode, address: mode === 'delivery' ? address : '', courier: mode === 'delivery' && courierName ? { name: courierName, tracking: get(r, 'tracking') } : null,
+        status, payments: paidAmt ? [{ id: nid('p'), date: created, amount: paidAmt, method: methodOf(get(r, 'method')), type: 'advance' }] : [],
+        notes: get(r, 'notes'), cancelledOn: status === 'cancelled' ? (due < today ? due : today) : null, imported: true,
+      });
+    });
+    if (!orders.length && !dup) return { ok: false, err: skipped.length ? 'csvAllBad' : 'csvNothing', skipped };
+    return { ok: true, kind, orders, customers: newCust, dup, skipped, nextNo };
+  }
+  const CSV_TEMPLATES = {
+    orders: ['Customer', 'Phone', 'Items', 'Total', 'Paid', 'Due date', 'Due time', 'Pickup/Delivery', 'Address', 'Status', 'Notes'],
+    customers: ['Name', 'Phone', 'Address', 'Notes'],
+  };
+  const csvTemplate = (k) => csv([CSV_TEMPLATES[k]]);
+
   // ---------- example data ----------
   function makeExample(today, build) {
     const gl = build === 'gl', M = (v) => Math.round(v * 100);
@@ -1446,7 +1632,7 @@ const LOGIC = (function () {
     pctChange, periodStats, periodRange, byType, byCustomer, byMethod, byItem, dailySeries, monthlySeries, bestOf,
     todayView, lateOrders, dueOn, dayLoad, wouldExceed, almostFull, mapsUrl, deliveryList, waNumber, waLink, findByPhone, defaultCountryCode, CC_BY_CURRENCY, firstName, telLink, itemsLine,
     msgConfirm, msgPayReminder, msgReady, msgOnTheWay, msgThanks, msgPriceList, plRow, TPL_KEYS, TPL_WORDS, tplDefault, tplCheck, fillTpl, deliveryChargeFor, nextOrderNo, orderValidate, WARNINGS,
-    balanceAsOf, monthReport, defaultSettings, freshState, migrate, validateImport, makeBackup, csvExport, makeExample,
+    balanceAsOf, monthReport, defaultSettings, freshState, migrate, validateImport, makeBackup, csvExport, makeExample, parseCsv, csvImport, impDate, impTime, csvTemplate,
   };
 })();
 
@@ -2132,6 +2318,7 @@ const LOGIC = (function () {
       '<div class="row wrap" style="margin-top:10px"><button type="button" class="btn sm" data-a="backup">' + icon('download') + esc(t('downloadBackup')) + '</button><label class="btn sm ghost">' + icon('upload') + esc(t('restoreBackup')) + '<input type="file" accept=".json,application/json" data-a2="restore" class="sr"></label></div>' +
       (ui.importErr ? '<div class="err" role="alert">' + esc(t('imp_' + ui.importErr)) + '</div>' : '') +
       '<div class="field"><span>' + esc(t('exportCsv')) + '</span><div class="row wrap">' + ['orders', 'payments', 'customers'].map((k) => '<button type="button" class="btn sm ghost" data-a="csv" data-v="' + k + '">' + icon('download') + esc(t('csv_' + k)) + '</button>').join('') + '</div></div>' +
+      '<div class="field"><span>' + esc(t('importCsv')) + '</span><p class="muted small">' + esc(t('importCsvNote')) + '</p><div class="row wrap">' + ['orders', 'customers'].map((k) => '<label class="btn sm ghost">' + icon('upload') + esc(t('imp_' + k)) + '<input type="file" accept=".csv,text/csv,.tsv,.txt" data-a2="csvImp" data-v="' + k + '" class="sr"></label>').join('') + '</div><div class="row wrap" style="margin-top:8px">' + ['orders', 'customers'].map((k) => '<button type="button" class="link inl small" data-a="csvTpl" data-v="' + k + '">' + icon('download') + esc(t('tpl_' + k)) + '</button>').join('') + '</div></div>' +
       '<div class="field"><span>' + esc(t('storage')) + '</span><div id="meter" class="muted small">…</div></div>' +
       '<div class="row wrap" style="margin-top:14px">' + (s.isExample ? '<button type="button" class="btn sm ghost" data-a="removeExample">' + esc(t('removeExample')) + '</button>' : '<button type="button" class="btn sm ghost" data-a="loadExample">' + esc(t('loadExample')) + '</button>') + '</div>';
     const about = '<button type="button" class="mrow" data-a="go" data-r="help">' + icon('help') + '<span class="grow">' + esc(t('howToUse')) + '</span>' + icon('chev') + '</button>' +
@@ -2683,6 +2870,26 @@ const LOGIC = (function () {
     if (ui.recovery || !state.orders.length) return apply();
     dialog(t('restoreConfirm', { n: v.state.orders.length }), [{ label: t('cancel'), cls: 'ghost', fn: closeDialog }, { label: t('restore'), fn: apply }]);
   }
+  async function csvImportFrom(file, kind) {
+    let text = '';
+    try { text = await readFile(file); } catch (e) { toast(t('imp_csvEmpty')); return; }
+    const r = L.csvImport(text, kind, state, B, today());
+    if (!r.ok) { toast(t('imp_' + r.err), null, 6000); return; }
+    const rows = r.skipped.slice(0, 5).map((x) => x.line).join(', ') + (r.skipped.length > 5 ? '…' : '');
+    const d = r.dup ? t('impDup', { n: r.dup }) : '', sk = r.skipped.length ? t('impSkip', { n: r.skipped.length, rows }) : '';
+    const msg = kind === 'orders' ? t('impPreviewOrders', { n: r.orders.length, c: r.customers.length ? t('impNewCust', { n: r.customers.length }) : '', d, s: sk }) : t('impPreviewCust', { n: r.customers.length, d, s: sk });
+    const count = kind === 'orders' ? r.orders.length : r.customers.length;
+    if (!count) { dialog(t('imp_csvNothing') + d + sk, [{ label: t('close'), fn: closeDialog }]); return; }
+    const apply = () => {
+      closeDialog();
+      const snap = JSON.stringify(state);
+      state.customers.push(...r.customers);
+      if (r.orders.length) { state.orders.push(...r.orders); state.settings.nextOrderNo = Math.max(L.nextOrderNo(state.settings), r.nextNo || 1); }
+      save(); render();
+      toast(t(kind === 'orders' ? 'impDoneOrders' : 'impDoneCust', { n: count }), [{ label: t('undo'), undo: true, fn: () => { state = JSON.parse(snap); save(); render(); } }], 9000);
+    };
+    dialog(msg, [{ label: t('cancel'), cls: 'ghost', fn: closeDialog }, { label: t('impAdd'), fn: apply, def: true }]);
+  }
   function csvDownload(k) {
     const c = L.csvExport(state);
     download(FILE_PREFIX + '_' + { orders: 'Orders', payments: 'Payments', customers: 'Customers' }[k] + '_' + stamp() + '.csv', new Blob([c[k]], { type: 'text/csv;charset=utf-8' }));
@@ -2816,6 +3023,7 @@ const LOGIC = (function () {
     period: (el) => { ui.period = el.dataset.v; ui.payShown = 30; render(); },
     moreRows: () => { ui.payShown += 30; render(); },
     csv: (el) => csvDownload(el.dataset.v),
+    csvTpl: (el) => download(FILE_PREFIX + '_' + (el.dataset.v === 'orders' ? 'Orders' : 'Customers') + '_template.csv', new Blob([L.csvTemplate(el.dataset.v)], { type: 'text/csv;charset=utf-8' })),
     // more
     toggleType: (el) => {
       const s = state.settings, id = el.dataset.v, on = s.types.includes(id);
@@ -2979,6 +3187,7 @@ const LOGIC = (function () {
       return;
     }
     if (a2 === 'restore' && el.files && el.files[0]) { await restoreFrom(el.files[0]); el.value = ''; return; }
+    if (a2 === 'csvImp' && el.files && el.files[0]) { const f = el.files[0]; el.value = ''; await csvImportFrom(f, el.dataset.v); return; }
     if (a2 === 'logo' && el.files && el.files[0]) {
       const file = el.files[0]; el.value = '';
       try { const data = await logoFrom(file); commit(t('logoSaved'), () => { state.settings.logo = data; }); }
