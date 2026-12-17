@@ -135,5 +135,26 @@ export async function sendRetryEmail({ to, productName, url, tip }) {
   return { sent: true };
 }
 
+// One reminder to someone who opened checkout and closed it without paying (sent by /api/failed-sweep).
+export async function sendAbandonEmail({ to, productName, url, price }) {
+  if (!mailReady()) return { sent: false, reason: "not-configured" };
+  if (!validEmail(to)) return { sent: false, reason: "bad-email" };
+  const help = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent("Hi! I have a question about the " + productName + " before I buy.")}`;
+  const priceLine = price ? ` for <b>${esc(price)}</b>` : "";
+  const html = `<!doctype html><html><body style="margin:0;background:#f4f2ec;font-family:Arial,Helvetica,sans-serif;color:#1b2b24">
+<table width="100%" cellpadding="0" cellspacing="0" style="background:#f4f2ec;padding:24px 12px"><tr><td align="center">
+<table width="100%" cellpadding="0" cellspacing="0" style="max-width:520px;background:#ffffff;border-radius:16px;padding:28px 24px">
+<tr><td style="font-size:14px;font-weight:700;color:#0B1513;letter-spacing:.5px">WIZ DESIGNS</td></tr>
+<tr><td style="padding:14px 0 6px;font-size:21px;font-weight:700">Your ${esc(productName)} is waiting</td></tr>
+<tr><td style="font-size:15px;line-height:1.6;color:#44524b;padding-bottom:14px">You opened checkout for the <b>${esc(productName)}</b>${priceLine} but didn't finish, so nothing was charged. Pay once by UPI and it opens on your phone straight away, in English and Malayalam.</td></tr>
+<tr><td style="padding:4px 0"><a href="${esc(url)}" style="display:block;background:#00C9A7;color:#04130F;text-decoration:none;font-weight:700;font-size:16px;padding:14px 18px;border-radius:10px;text-align:center">Finish my order</a></td></tr>
+<tr><td style="font-size:14px;line-height:1.6;color:#44524b;padding-top:14px">Not sure it's right for you? <a href="${help}" style="color:#00A88C">Ask us on WhatsApp</a> and we'll answer before you pay.</td></tr>
+<tr><td style="font-size:13px;line-height:1.6;color:#7a857f;padding-top:18px">This is the only reminder we'll send for this order. Already bought it? Then you can ignore this email.</td></tr>
+</table></td></tr></table></body></html>`;
+  const text = `Your ${productName} is waiting.\n\nYou opened checkout${price ? " for " + price : ""} but didn't finish, so nothing was charged.\n\nFinish your order: ${url}\n\nQuestions? WhatsApp: ${help}\n\nThis is the only reminder we'll send for this order.`;
+  await send({ to, subject: `Your ${productName} is waiting`, text, html });
+  return { sent: true };
+}
+
 // "ab***@gmail.com" for showing on screen
 export const maskEmail = (e) => String(e || "").replace(/^(.{2})[^@]*(@.*)$/, (m, a, b) => a + "***" + b);

@@ -954,3 +954,10 @@ html.srch-open, html.srch-open body { overflow: hidden; }
 .srch-txt small { color: var(--muted); font-size: 12.5px; line-height: 1.35; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
 .srch-price { flex-shrink: 0; font: 700 15px var(--font-display); color: var(--gold); }
 .srch-wa { display: inline-block; margin: 0 6px 14px; padding: 9px 16px; border-radius: 999px; border: 1px solid rgba(37,211,102,.5); color: var(--wa); text-decoration: none; font-weight: 600; font-size: 14px; }
+
+/* ---------- "Buy now" under the title price (added by wiz.js) ---------- */
+.hero-buy { display: flex; align-items: center; justify-content: center; gap: 8px; width: min(100%, 360px); margin: 0 auto 18px; min-height: 52px; padding: 13px 20px; border-radius: 14px;
+  background: linear-gradient(135deg, #F7DE9A 0%, #E8C46A 55%, #C9963B 100%); color: #1A1406; font-weight: 800; font-size: 17px; text-decoration: none;
+  box-shadow: 0 12px 30px -12px rgba(232, 196, 106, 0.7), inset 0 1px 0 rgba(255,255,255,0.45); transition: transform .15s ease; }
+.hero-buy:active { transform: translateY(1px); }
+.hero-buy span { font-size: 18px; }

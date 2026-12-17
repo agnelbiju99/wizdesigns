@@ -517,14 +517,32 @@ function closeSuccessModal() {
 // ---------- Sticky buy bar ----------
 const stickyBar = document.getElementById("sticky-bar");
 const buyBox = document.getElementById("buy-box");
+// "Buy now" right under the price at the top, so visitors from a reel don't have to scroll 3 screens
+// to find a button. It scrolls to the buy box, where the add-ons are.
+let heroBuy = null;
+const titlePrice = buyBox && document.querySelector(".title-price");
+if (titlePrice) {
+  heroBuy = document.createElement("a");
+  heroBuy.className = "hero-buy";
+  heroBuy.href = "#buy-box";
+  heroBuy.innerHTML = 'Buy now <span aria-hidden="true">↓</span>';
+  titlePrice.insertAdjacentElement("afterend", heroBuy);
+  heroBuy.addEventListener("click", (ev) => {
+    ev.preventDefault();
+    const r = buyBox.getBoundingClientRect();
+    window.scrollTo({ top: window.scrollY + r.top - Math.max(16, (window.innerHeight - Math.min(r.height, window.innerHeight)) / 3), behavior: "smooth" });
+    if (typeof fbq === "function") try { fbq("trackCustom", "HeroBuyTap"); } catch (e) {}
+  });
+}
 if (stickyBar && buyBox && "IntersectionObserver" in window) {
-  new IntersectionObserver((entries) => {
-    const e = entries[0];
-    // show only after the main buy box has scrolled up past the top
-    const on = !e.isIntersecting && e.boundingClientRect.top < 0;
-    stickyBar.classList.toggle("show", on);
-    document.body.classList.toggle("sticky-on", on);
-  }).observe(buyBox);
+  // The bar shows once the top of the page (the Buy now button, or the title) has scrolled away,
+  // and hides while the buy box itself is on screen.
+  const top = heroBuy || document.querySelector("h1");
+  let pastTop = false, boxOn = false;
+  const update = () => { const on = pastTop && !boxOn; stickyBar.classList.toggle("show", on); document.body.classList.toggle("sticky-on", on); };
+  new IntersectionObserver((entries) => { boxOn = entries[0].isIntersecting; update(); }).observe(buyBox);
+  if (top) new IntersectionObserver((entries) => { const e = entries[0]; pastTop = !e.isIntersecting && e.boundingClientRect.top < 0; update(); }).observe(top);
+  else { pastTop = true; update(); }
 }
 
 // ---------- Scroll reveal + count-up ----------
@@ -1965,4 +1983,36 @@ document.querySelectorAll(".offer-countdown[data-deadline]").forEach((box) => {
     if (e.key === "/" && !/^(INPUT|TEXTAREA|SELECT)$/.test((e.target.tagName || "")) && !e.target.isContentEditable) open(e);
     else if (e.key === "Escape") close();
   });
+})();
+
+// ---------- Google product details (structured data) ----------
+// Tells Google the product's name, pictures and the price shown on the page right now (sale included),
+// so search results can show "₹166 · In stock". Built after the sale script has set the price.
+(function () {
+  const box = document.getElementById("buy-box");
+  const btn = document.getElementById("buy-btn");
+  if (!btn || document.getElementById("ld-product")) return;
+  const build = () => {
+    const nowEl = box.querySelector(".price-block .now") || document.querySelector(".sticky-bar .now");
+    const price = nowEl && (nowEl.textContent.match(/₹\s*([\d,]+)/) || [])[1];
+    if (!price) return;
+    const meta = (sel) => { const m = document.querySelector(sel); return m ? m.getAttribute("content") : ""; };
+    const images = Array.from(document.querySelectorAll('meta[property="og:image"]')).map((m) => m.getAttribute("content")).filter(Boolean).slice(0, 6);
+    const canonical = (document.querySelector('link[rel="canonical"]') || {}).href || location.origin + location.pathname;
+    const h1 = document.querySelector("h1");
+    const data = {
+      "@context": "https://schema.org", "@type": "Product",
+      name: (btn.dataset.name || (h1 ? h1.textContent : document.title)).replace(/\s+/g, " ").trim(),
+      description: meta('meta[name="description"]'),
+      image: images, sku: btn.dataset.product, url: canonical,
+      brand: { "@type": "Brand", name: "Wiz Designs" },
+      offers: { "@type": "Offer", price: price.replace(/,/g, ""), priceCurrency: "INR", availability: "https://schema.org/InStock", url: canonical,
+        seller: { "@type": "Organization", name: "Wiz Designs" } },
+    };
+    const sc = document.createElement("script");
+    sc.type = "application/ld+json"; sc.id = "ld-product"; sc.textContent = JSON.stringify(data);
+    document.head.appendChild(sc);
+  };
+  if (document.readyState === "complete") setTimeout(build, 300);
+  else window.addEventListener("load", () => setTimeout(build, 300));
 })();

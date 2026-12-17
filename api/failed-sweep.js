@@ -1,9 +1,10 @@
 import Razorpay from "razorpay";
 import { PRODUCT_NAMES, PRODUCT_FILES, deliverByEmail } from "./verify-payment.js";
-import { sendRetryEmail, validEmail, mailReady, mainResting } from "./_mail.js";
+import { sendRetryEmail, sendAbandonEmail, validEmail, mailReady, mainResting } from "./_mail.js";
 import { pageFor, tip, digits, EXCLUDE_PHONES, EXCLUDE_EMAILS } from "./_failed.js";
 
 // Emails buyers whose payment failed: "it didn't go through, here's the link to try again".
+// Also sends one reminder to people who opened checkout but never tried to pay (see "Abandoned checkouts").
 // Runs every 30 minutes (GitHub Actions calls this URL; see .github/workflows/failed-sweep.yml).
 // Only buyers who typed their email before paying; only 20 minutes to 24 hours after the failure; never if
 // they paid afterwards; once per order (noted on the Razorpay order) and once per email per run.
@@ -65,6 +66,47 @@ export default async function handler(req, res) {
   }
   console.log(`Failed-payment sweep: ${Object.keys(todo).length} to email, ${sent} sent`, done.join(" "));
 
+  // Abandoned checkouts: the order was made (they typed their email and tapped Buy) but no payment was ever
+  // tried. One reminder, 1 to 24 hours later, never if they bought anything since or already got a
+  // failed-payment email, once per email address (noted on the Razorpay order as abandon_emailed).
+  const ABANDON_MIN = 60 * 60, ABANDON_MAX = 24 * 3600, ABANDON_PER_RUN = 20;
+  const orders = [];
+  try {
+    for (let page = 0; page < 10; page++) {
+      const r = await instance.orders.all({ from: now - ABANDON_MAX - 3600, count: 100, skip: page * 100 });
+      const batch = r.items || [];
+      orders.push(...batch);
+      if (batch.length < 100) break;
+    }
+  } catch (err) { console.error("Sweep: could not list orders", err && (err.error || err.message || err)); }
+  const oEmail = (o) => String((o.notes && o.notes.email) || "").trim().toLowerCase();
+  orders.filter((o) => o.status === "paid").forEach((o) => { const e = oEmail(o); if (e) paidAt[e] = Math.max(paidAt[e] || 0, o.created_at); });
+  const reminded = new Set(orders.filter((o) => o.notes && (o.notes.abandon_emailed || o.notes.failed_emailed)).map(oEmail));
+  Object.keys(todo).forEach((e) => reminded.add(e));
+  const abandon = {};
+  orders.filter((o) => o.status === "created" && !o.attempts).forEach((o) => {
+    const email = oEmail(o), age = now - o.created_at;
+    if (!validEmail(email) || EXCLUDE_EMAILS.includes(email) || reminded.has(email)) return;
+    if (age < ABANDON_MIN || age > ABANDON_MAX) return;
+    if ((paidAt[email] || 0) >= o.created_at) return;
+    if (!abandon[email] || o.created_at > abandon[email].created_at) abandon[email] = o;   // newest checkout per person
+  });
+  let nudged = 0;
+  for (const [email, o] of Object.entries(abandon).slice(0, mainResting() ? 0 : ABANDON_PER_RUN)) {
+    try {
+      const order = await instance.orders.fetch(o.id);
+      if (order.status !== "created" || order.attempts || (order.notes && order.notes.abandon_emailed)) continue;
+      const stamp = new Date().toISOString().slice(0, 16).replace("T", " ") + " UTC";
+      await instance.orders.edit(o.id, { notes: { ...(order.notes || {}), abandon_emailed: stamp } });
+      const product = (order.notes && order.notes.product) || "";
+      await sendAbandonEmail({ to: email, productName: PRODUCT_NAMES[product] || "order", url: pageFor(product), price: "₹" + Math.round(order.amount / 100) });
+      nudged++;
+    } catch (e) {
+      console.error("Sweep: could not send reminder", o.id, e && (e.error || e.message || e));
+    }
+  }
+  console.log(`Abandoned checkouts: ${Object.keys(abandon).length} to remind, ${nudged} sent`);
+
   // Backup for the files email: paid at least 3 minutes ago, has an email, and the thank-you page didn't
   // manage to email them (closed too early, or Gmail was slow). Once per payment (noted on the payment).
   const unsent = items.filter((p) => p.status === "captured" && now - p.created_at >= 180 && now - p.created_at <= 24 * 3600
@@ -93,5 +135,5 @@ export default async function handler(req, res) {
     }
   }
   console.log(`Re-send: ${redo.length} waiting, ${resent} sent`);
-  return res.status(200).json({ ok: true, sent, files, filesWaiting: Math.max(0, unsent.length - files), resent, resendWaiting: Math.max(0, redo.length - resent), retryPaused: mainResting() });
+  return res.status(200).json({ ok: true, sent, abandoned: nudged, abandonedWaiting: Math.max(0, Object.keys(abandon).length - nudged), files, filesWaiting: Math.max(0, unsent.length - files), resent, resendWaiting: Math.max(0, redo.length - resent), retryPaused: mainResting() });
 }
