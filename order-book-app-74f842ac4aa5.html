@@ -1538,7 +1538,8 @@ const LOGIC = (function () {
     orders: ['Customer', 'Phone', 'Items', 'Total', 'Paid', 'Due date', 'Due time', 'Pickup/Delivery', 'Address', 'Status', 'Notes'],
     customers: ['Name', 'Phone', 'Address', 'Notes'],
   };
-  const csvTemplate = (k) => csv([CSV_TEMPLATES[k]]);
+  // no byte-order mark: the headings are plain English, and Google Sheets on phones shows the mark as ï»¿
+  const csvTemplate = (k) => CSV_TEMPLATES[k].join(',') + '\r\n';
 
   // ---------- example data ----------
   function makeExample(today, build) {
