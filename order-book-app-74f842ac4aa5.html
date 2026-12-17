@@ -3128,6 +3128,8 @@ const LOGIC = (function () {
   document.addEventListener('click', (ev) => {
     const el = ev.target.closest('[data-a]');
     if (!el || el.tagName === 'INPUT' || el.tagName === 'SELECT') return;
+    // A tap inside a sheet bubbles up to its backdrop; leave it alone, or phones won't open the date/time pickers
+    if (el.dataset.a === 'scrim' && ev.target !== el) return;
     const fn = A[el.dataset.a]; if (!fn) return;
     if (el.tagName === 'DETAILS') { if (el.dataset.a === 'tomToggle') setTimeout(() => { ui.tomorrowOpen = el.open; }, 0); return; }
     ev.preventDefault(); fn(el, ev);
