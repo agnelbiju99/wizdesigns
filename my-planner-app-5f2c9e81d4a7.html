@@ -3579,11 +3579,12 @@ function setWeeklyField(f,v){ const data=weeklyData(viewWeekDate); data[f]=v; sa
 function monthlyData(d){ return {budget:[],assets:[],liabilities:[],goals:[],win:"",improve:"",priority:"",income:0, ...(getJSON("monthly_"+monthKey(d), {})||{})}; }
 const extrasOf = m => Array.isArray(m.extras)?m.extras:[];
 const monthIncome = m => Number(m.income||0) + sum(extrasOf(m), x=>x.amt);
+const dailyAddFor = (m, d) => { const di=dailyIncomeForMonth(d).sum, base=Number(m.income||0); return base>0 && Math.round(base)===Math.round(di) ? 0 : di; };
 function saveMonthly(d, data){ setJSON("monthly_"+monthKey(d), data); }
 function monthSeries(anchor, n){
   return Array.from({length:n},(_,k)=>{
     const d=new Date(anchor.getFullYear(), anchor.getMonth()-(n-1-k), 1);
-    const m=monthlyData(d), inc=monthIncome(m), sp=monthSpending(d).total;
+    const m=monthlyData(d), inc=monthIncome(m)+dailyAddFor(m,d), sp=monthSpending(d).total;
     return {d, label:d.toLocaleDateString("en-IN",{month:"short"}), saved:inc-sp, spent:sp, has: inc>0||sp>0};
   });
 }
@@ -3713,7 +3714,7 @@ function renderMonthly(){
   const label=d.toLocaleDateString("en-IN",{month:"long",year:"numeric"});
   const now=new Date(), isThis = monthKey(d)===monthKey(now);
   const ms=monthSpending(d); data.budget=ms.budget;   // display copy: spent = typed + matched Daily
-  const baseIncome=Number(data.income||0), extras=extrasOf(data), extraTotal=sum(extras,x=>x.amt), income=baseIncome+extraTotal, totalSpent=ms.total, totalBudget=sum(data.budget,b=>b.budget);
+  const baseIncome=Number(data.income||0), extras=extrasOf(data), extraTotal=sum(extras,x=>x.amt), dAdd=dailyAddFor(data,d), income=baseIncome+extraTotal+dAdd, totalSpent=ms.total, totalBudget=sum(data.budget,b=>b.budget);
   const saved=income-totalSpent, saveRate=income>0?Math.round(saved/income*100):0;
   const totalAssets=sum(data.assets,a=>a.val), totalLiab=sum(data.liabilities,l=>l.val), netWorth=totalAssets-totalLiab;
   const series=monthSeries(d,6);
@@ -3748,7 +3749,7 @@ function renderMonthly(){
     </div>
 
     <div class="stats mt">
-      <div class="stat"><div class="sl2">${ic("down","s")}Monthly income</div><input type="number" step="any" inputmode="decimal" value="${baseIncome||""}" placeholder="0" onchange="setMonthlyIncome(this.value)" aria-label="Monthly income">${extraTotal?`<div class="ss">+ ${fmt(extraTotal)} incentives = <b>${fmt(income)}</b></div>`:""}${di.sum>0?`<div class="ss">Daily income ${fmt(di.sum)} (${di.days} day${di.days>1?"s":""})${Math.round(di.sum)!==Math.round(baseIncome)?` · <button type="button" class="link-in" onclick="useDailyIncome()">Use this</button>`:""}</div>`:""}</div>
+      <div class="stat"><div class="sl2">${ic("down","s")}Monthly income</div><input type="number" step="any" inputmode="decimal" value="${baseIncome||""}" placeholder="0" onchange="setMonthlyIncome(this.value)" aria-label="Monthly income">${(extraTotal||dAdd)?`<div class="ss">${extraTotal?`+ ${fmt(extraTotal)} incentives `:""}${dAdd?`+ ${fmt(dAdd)} daily income (${di.days} day${di.days>1?"s":""}) `:""}= <b>${fmt(income)}</b></div>`:""}</div>
       <div class="stat"><div class="sl2">${ic("up","s")}Total spent</div><div class="sv">${fmt(totalSpent)}</div>${totalBudget?`<div class="ss">of ${fmt(totalBudget)} budgeted</div>`:""}${ms.daily>0?`<div class="ss">incl. ${fmt(ms.daily)} from Daily</div>`:""}</div>
       <div class="stat"><div class="sl2">${ic("piggy","s")}Saved</div><div class="sv ${saved<0?'bad':'in'}">${fmt(saved)}</div></div>
       <div class="stat"><div class="sl2">${ic("trending","s")}Save rate</div><div class="sv ${saveRate>=20?'in':''}">${saveRate}%</div><div class="ss">${saveRate>=20?"Above the 20% mark":"Aim for 20%"}</div></div>
@@ -4309,7 +4310,7 @@ function buildCoachCtx(){
     totalSpent:msp.total, totalBudget:sum(month.budget,b=>b.budget),
     netWorth:sum(month.assets,a=>a.val)-sum(month.liabilities,l=>l.val),
     weeklyIncome:sum(week.ie.filter(x=>x.type==="income"),x=>x.amt)+weekDaily, weeklyExpenses:sum(week.ie.filter(x=>x.type==="expense"),x=>x.amt)+sum(dailySpendForWeek(new Date()),x=>x.amt),
-    goals, budgetCats:msp.budget, monthIncome:monthIncome(month), unpaidBills:week.bills.filter(b=>!b.paid)
+    goals, budgetCats:msp.budget, monthIncome:monthIncome(month)+dailyAddFor(month,new Date()), unpaidBills:week.bills.filter(b=>!b.paid)
   };
 }
 const rrBars = rows => `<div class="rr">${rows.map(r=>`<div class="rr-row"><span>${r.n}</span><b>${r.v}</b><div class="rt"><i class="${r.bad?'c':''}" style="width:${Math.min(100,r.p)}%"></i></div></div>`).join("")}</div>`;
@@ -4823,7 +4824,7 @@ function buildExportSheets(){
   const sheets=[];
 
   // Summary, one row per month: salary + incentives, spent from the budget, saved and save rate as formulas
-  const sm=months.map(mk=>{ const m=getJSON("monthly_"+mk,{}); return {mk, sal:Number(m.income||0), inc:sum(extrasOf(m),x=>x.amt), sp:monthSpending(new Date(mk+"-01T00:00")).total, bud:sum(m.budget||[],b=>b.budget)}; })
+  const sm=months.map(mk=>{ const m=getJSON("monthly_"+mk,{}); return {mk, sal:Number(m.income||0), inc:sum(extrasOf(m),x=>x.amt)+dailyAddFor(m,new Date(mk+"-01T00:00")), sp:monthSpending(new Date(mk+"-01T00:00")).total, bud:sum(m.budget||[],b=>b.budget)}; })
                  .filter(r=>r.sal||r.inc||r.sp||r.bud);
   const top=4, sRows=sm.map((r,i)=>{ const n=top+i;
     return [month(r.mk), money(r.sal), money(r.inc), {f:`B${n}+C${n}`, s:S.money, v:r.sal+r.inc}, money(r.sp), money(r.bud),
