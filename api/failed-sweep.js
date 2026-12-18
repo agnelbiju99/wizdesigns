@@ -2,6 +2,7 @@ import Razorpay from "razorpay";
 import { PRODUCT_NAMES, PRODUCT_FILES, deliverByEmail } from "./verify-payment.js";
 import { sendRetryEmail, sendAbandonEmail, validEmail, mailReady, mainResting } from "./_mail.js";
 import { pageFor, tip, digits, EXCLUDE_PHONES, EXCLUDE_EMAILS } from "./_failed.js";
+import { reviewSweep } from "./_reviewask.js";
 
 // Emails buyers whose payment failed: "it didn't go through, here's the link to try again".
 // Also sends one reminder to people who opened checkout but never tried to pay (see "Abandoned checkouts").
@@ -135,5 +136,10 @@ export default async function handler(req, res) {
     }
   }
   console.log(`Re-send: ${redo.length} waiting, ${resent} sent`);
-  return res.status(200).json({ ok: true, sent, abandoned: nudged, abandonedWaiting: Math.max(0, Object.keys(abandon).length - nudged), files, filesWaiting: Math.max(0, unsent.length - files), resent, resendWaiting: Math.max(0, redo.length - resent), retryPaused: mainResting() });
+
+  // Review requests, 3 days after each order (only while REVIEW_EMAILS is "on" in Vercel; see api/_reviewask.js)
+  let reviews = { reviewAsked: 0 };
+  try { reviews = await reviewSweep(instance, now); }
+  catch (e) { console.error("Sweep: review requests failed", e && (e.error || e.message || e)); }
+  return res.status(200).json({ ...reviews, ok: true, sent, abandoned: nudged, abandonedWaiting: Math.max(0, Object.keys(abandon).length - nudged), files, filesWaiting: Math.max(0, unsent.length - files), resent, resendWaiting: Math.max(0, redo.length - resent), retryPaused: mainResting() });
 }

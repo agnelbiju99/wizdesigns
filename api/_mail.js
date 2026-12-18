@@ -156,5 +156,31 @@ export async function sendAbandonEmail({ to, productName, url, price }) {
   return { sent: true };
 }
 
+// One review request, 3 days after the order (sent by /api/failed-sweep through api/_reviewask.js).
+// English and Malayalam in one email; the button opens /review.html with a signed link for this order.
+export async function sendReviewEmail({ to, products, question, link, paymentId, past = false }) {
+  if (!mailReady()) return { sent: false, reason: "not-configured" };
+  if (!validEmail(to)) return { sent: false, reason: "bad-email" };
+  const first = products[0] || "app";
+  const all = products.join(" + ");
+  const help = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent("Hi! I need help with my order " + paymentId)}`;
+  const many = products.length > 1;
+  const ago = past ? "a few weeks ago" : "a few days ago", agoMl = past ? "കുറച്ച് ആഴ്ചകൾ മുമ്പ്" : "കുറച്ച് ദിവസം മുമ്പ്";
+  const html = `<!doctype html><html><body style="margin:0;background:#f4f2ec;font-family:Arial,Helvetica,sans-serif;color:#1b2b24">
+<table width="100%" cellpadding="0" cellspacing="0" style="background:#f4f2ec;padding:24px 12px"><tr><td align="center">
+<table width="100%" cellpadding="0" cellspacing="0" style="max-width:520px;background:#ffffff;border-radius:16px;padding:28px 24px">
+<tr><td style="font-size:14px;font-weight:700;color:#0B1513;letter-spacing:.5px">WIZ DESIGNS</td></tr>
+<tr><td style="padding:14px 0 6px;font-size:21px;font-weight:700">How is your ${esc(first)} going?</td></tr>
+<tr><td style="font-size:15px;line-height:1.6;color:#44524b;padding-bottom:10px">You got the <b>${esc(all)}</b> ${ago}. ${esc(question[0])} A quick star rating${many ? " for each one" : ""} takes 30 seconds and helps other buyers decide.</td></tr>
+<tr><td style="font-size:15px;line-height:1.7;color:#44524b;padding-bottom:14px">${agoMl} <b>${esc(all)}</b> വാങ്ങിയല്ലോ. ${esc(question[1])} 30 സെക്കൻഡിൽ ഒരു റേറ്റിങ് തരാമോ? മറ്റുള്ളവർക്ക് തീരുമാനിക്കാൻ അത് വലിയ സഹായമാണ്.</td></tr>
+<tr><td style="padding:4px 0"><a href="${esc(link)}" style="display:block;background:#00C9A7;color:#04130F;text-decoration:none;font-weight:700;font-size:16px;padding:14px 18px;border-radius:10px;text-align:center">★ Rate it · റേറ്റ് ചെയ്യൂ</a></td></tr>
+<tr><td style="font-size:14px;line-height:1.6;color:#44524b;padding-top:14px">Something not working? <a href="${help}" style="color:#00A88C">Message us on WhatsApp</a> or reply to this email, and Agnel will sort it out.<br/>എന്തെങ്കിലും പ്രശ്നമുണ്ടെങ്കിൽ WhatsApp ചെയ്യൂ, അല്ലെങ്കിൽ ഈ ഇമെയിലിന് മറുപടി അയക്കൂ.</td></tr>
+<tr><td style="font-size:13px;line-height:1.6;color:#7a857f;padding-top:18px">This is the only review email we'll send for this order. Order ID: ${esc(paymentId)}</td></tr>
+</table></td></tr></table></body></html>`;
+  const text = `How is your ${first} going?\n\nYou got the ${all} ${ago}. ${question[0]} A quick star rating takes 30 seconds and helps other buyers decide.\n\n${question[1]} 30 സെക്കൻഡിൽ ഒരു റേറ്റിങ് തരാമോ?\n\nRate it: ${link}\n\nSomething not working? WhatsApp: ${help} or reply to this email.\n\nThis is the only review email we'll send for this order. Order ID: ${paymentId}`;
+  await send({ to, subject: `How is your ${first} going? (30-second rating)`, text, html });
+  return { sent: true };
+}
+
 // "ab***@gmail.com" for showing on screen
 export const maskEmail = (e) => String(e || "").replace(/^(.{2})[^@]*(@.*)$/, (m, a, b) => a + "***" + b);
