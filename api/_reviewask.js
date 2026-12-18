@@ -114,5 +114,64 @@ export async function reviewSweep(instance, now) {
     }
   }
   console.log(`Review requests: ${Object.keys(todo).length} due, ${sent} sent`);
-  return { reviewAsked: sent, reviewWaiting: Math.max(0, Object.keys(todo).length - sent) };
+  let past = {};
+  try { past = await pastSweep(instance, asked); } catch (e) { console.error("Past review asks failed", e && (e.error || e.message || e)); }
+  return { reviewAsked: sent, reviewWaiting: Math.max(0, Object.keys(todo).length - sent), ...past };
+}
+
+// Past buyers: set REVIEW_PAST in Vercel to a date range in India time, e.g. "2026-11-01..2026-12-10", and
+// buyers from those days get the same review email, a few per run (about 140 a day), so the Gmail limit is
+// never reached and file emails keep going out. Newest orders go first. Each person is asked once, and
+// anyone already asked, or who already reviewed, is skipped. Remove REVIEW_PAST once the sweep's reply
+// (in the GitHub Actions log) shows "pastLeft":0.
+const PAST_PER_RUN = 3;
+// Addresses that bounced before (stored as a short hash, so no email address is in the code).
+const BOUNCED = new Set(["8f681212752cb3db","b49a40df512ff0db","d0176c67a106ff9c","6e1f04c19f8bd489","c2883ac25335c1a2","ba79494dbe11efb3","6f21a6ef6785fb69","4c137184480e59a8","a039cad9c3a0a3c3","03e91fb6647a21db","481091d728c375dd","61769ce160d88252","fa5273e620f3e5eb","014bb45842485674","19e5dc9c241b6ba7","9b138ed6642d73f0","642606a7087933d6","4367aaf8e8181460","3f09971b91c883ba","0595b1ffc3f7e4e2","451ea89da809822d","a87a1b2633a285e9","4dcc1ae31ce56612","db138c44420145a7","85ac22c4c64e902b","47aa71bad21e33dd","5c8ae359966ac843","2dc2e9a797332b74","12fcc8dff2478ef6","19f7b8557b0a8d37","4ac88a5f24cc0faa"]);
+const hash16 = (e) => crypto.createHash("sha256").update(String(e).toLowerCase().replace(/\.+$/, "")).digest("hex").slice(0, 16);
+// Like reviewable, but older orders from before the files email existed count too (they got the files on screen).
+const pastReviewable = (p) => p.status === "captured" && !Number(p.amount_refunded) && p.notes
+  && !p.notes.review_rating && productsOf(p).length > 0 && !ownPayment(p);
+export function pastRange(v = process.env.REVIEW_PAST) {
+  const m = /^\s*(\d{4}-\d{2}-\d{2})\s*\.\.\s*(\d{4}-\d{2}-\d{2})\s*$/.exec(String(v || ""));
+  if (!m) return null;
+  const from = Math.floor(Date.parse(m[1] + "T00:00:00+05:30") / 1000), to = Math.floor(Date.parse(m[2] + "T23:59:59+05:30") / 1000);
+  return from > 0 && to > from ? { from, to } : null;
+}
+export async function pastSweep(instance, alreadyAsked = new Set()) {
+  const range = pastRange();
+  if (!range) return {};
+  const asked = new Set(alreadyAsked);
+  const todo = [];
+  let left = 0, done = true;
+  for (let page = 0; page < 25; page++) {
+    const r = await instance.payments.all({ from: range.from, to: range.to, count: 100, skip: page * 100 });
+    const batch = r.items || [];
+    for (const p of batch) {                             // newest first, so a newer order of the same person is seen first
+      const e = emailOf(p);
+      if (p.notes && (p.notes.review_asked || p.notes.review_rating)) { asked.add(e); continue; }
+      if (!pastReviewable(p) || !validEmail(e) || BOUNCED.has(hash16(e)) || asked.has(e)) continue;
+      asked.add(e);
+      left++;
+      if (todo.length < PAST_PER_RUN) todo.push(p);
+    }
+    if (batch.length < 100) break;
+    if (page === 24 || todo.length >= PAST_PER_RUN) { done = false; break; }  // enough for this run
+  }
+  let sent = 0;
+  for (const p of todo) {
+    try {
+      const order = await instance.orders.fetch(p.order_id);
+      if (order.notes && order.notes.review_asked) continue;
+      const when = stamp();
+      await instance.orders.edit(p.order_id, { notes: { ...(order.notes || {}), review_asked: when } });
+      const products = productsOf(p);
+      await sendReviewEmail({ to: emailOf(p), products, question: questionFor(products[0]), link: reviewLink(p.id), paymentId: p.id });
+      if (Object.keys(p.notes).length < 15) { try { await instance.payments.edit(p.id, { notes: { ...p.notes, review_asked: when } }); } catch (e) { /* fine */ } }
+      sent++;
+    } catch (e) {
+      console.error("Past review ask failed", p.id, e && (e.error || e.message || e));
+    }
+  }
+  console.log(`Past review requests: ${sent} sent, ${done ? Math.max(0, left - sent) : "more"} left`);
+  return { pastAsked: sent, pastLeft: done ? Math.max(0, left - sent) : "more" };
 }
