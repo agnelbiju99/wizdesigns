@@ -2991,11 +2991,15 @@ const CATEGORIES = [
 const INCOME_SRC = [
   {v:"sales",i:"cart",n:"Sales"},
   {v:"orders",i:"package",n:"Orders"},
+  {v:"freelance",i:"briefcase",n:"Freelance"},
   {v:"service",i:"briefcase",n:"Service / Gig"},
   {v:"wage",i:"wallet",n:"Daily wage"},
+  {v:"commission",i:"trending",n:"Commission"},
+  {v:"tips",i:"gift",n:"Tips"},
+  {v:"rent",i:"home",n:"Rent"},
   {v:"other",i:"down",n:"Other"},
 ];
-const srcOf = v => INCOME_SRC.find(s=>s.v===v) || INCOME_SRC[4];
+const srcOf = v => INCOME_SRC.find(s=>s.v===v) || INCOME_SRC.find(s=>s.v==="other");
 let currentEarnSrc = "sales";
 const GOAL_CATS = [
   {v:"emergency",e:"🚨",i:"shield",n:"Emergency Fund"},
@@ -3213,6 +3217,7 @@ function renderDaily(){
         ${budget>0?`<div class="meter ${overBy>0?'over':''}"><i style="width:${Math.min(100,Math.round(totalSpent/budget*100))}%"></i></div>`:""}
         <div class="hero-acts">
           <button class="hb lime" onclick="focusField('spendName')">${ic("plus","s")}Log spend</button>
+          <button class="hb" onclick="addIncomeTap()">${ic("down","s")}Add income</button>
           <button class="hb" onclick="focusField('newTask')">${ic("check","s")}Add task</button>
           <button class="hb" onclick="openPayday()">${ic("banknote","s")}Payday</button>
         </div>
@@ -3314,6 +3319,8 @@ function renderDaily(){
     </div>
   `);
 }
+/* "Add income" on the Daily card: opens Spending in Earned mode, ready to type (freelancers, shops, gig work, daily wages) */
+function addIncomeTap(){ focusField("spendName"); setDMode("earn"); }
 function focusField(id){
   const el=document.getElementById(id); if(!el) return;
   const pp=el.closest(".pt-panel"); if(pp && pp.hidden){ const card=pp.closest(".tabbed"); showSub(card.id.slice(3), pp.dataset.k); }
