@@ -165,7 +165,7 @@ export async function pastSweep(instance, alreadyAsked = new Set()) {
       const when = stamp();
       await instance.orders.edit(p.order_id, { notes: { ...(order.notes || {}), review_asked: when } });
       const products = productsOf(p);
-      await sendReviewEmail({ to: emailOf(p), products, question: questionFor(products[0]), link: reviewLink(p.id), paymentId: p.id });
+      await sendReviewEmail({ to: emailOf(p), products, question: questionFor(products[0]), link: reviewLink(p.id), paymentId: p.id, past: true });
       if (Object.keys(p.notes).length < 15) { try { await instance.payments.edit(p.id, { notes: { ...p.notes, review_asked: when } }); } catch (e) { /* fine */ } }
       sent++;
     } catch (e) {
