@@ -2239,6 +2239,13 @@ html{-webkit-font-smoothing:auto;-moz-osx-font-smoothing:auto;text-rendering:opt
 
 /* Daily: Spent / Earned switch above the add form */
 .seg.dmode{margin:12px 0 8px;max-width:260px}
+.pay-row{display:flex;align-items:center;gap:10px;margin-top:8px}.pay-row[hidden]{display:none}
+.pay-l{font:500 var(--fs-caption,12px) var(--font);color:var(--muted);white-space:nowrap}
+.seg.pay{flex:0 1 200px}.seg.pay button{height:34px;padding:0 12px}
+.pay-sum{margin:-2px 0 8px;font:500 var(--fs-caption,12px) var(--font);color:var(--text2)}.pay-sum b{color:var(--text);font-weight:600}
+#editBody .seg.pay{max-width:220px;margin-bottom:4px}
+/* choices in the Edit window: it opens after the page drew its sliding pills, so the chosen one gets its own fill */
+#editBody .seg:not(:has(.nav-ind)) button.on{background:var(--sel);color:var(--on-sel)}
 #spendCatWrap[hidden]{display:none}
 
 /* =====================================================================
@@ -3245,12 +3252,12 @@ function renderDaily(){
             <button class="btn" onclick="addTask()">${ic("plus","s")}Add</button>
           </div>`},
         {k:"spend", label:"Spending", icon:"receipt", n: (data.spends.length+dIncOf(data).length)||"", html:`
-          <div class="pt-s">${data.spends.length||dIncOf(data).length?`${data.spends.length} item${data.spends.length===1?"":"s"} · ${fmt(totalSpent)}${dIncOf(data).length?` · <span class="amt in">+${fmt(sum(dIncOf(data),x=>x.amt))} earned</span>`:""}`:"Nothing logged yet"}</div>
+          <div class="pt-s">${data.spends.length||dIncOf(data).length?`${data.spends.length} item${data.spends.length===1?"":"s"} · ${fmt(totalSpent)}${dIncOf(data).length?` · <span class="amt in">+${fmt(sum(dIncOf(data),x=>x.amt))} earned</span>`:""}`:"Nothing logged yet"}</div>${payLine(data.spends)?`<div class="pay-sum">${payLine(data.spends)}</div>`:""}
           <div class="list" id="spendList">
             ${data.spends.map((s,i)=>{ const c=catOf(s.cat); return `
               <div class="li">
                 <div class="it ${c.cls}">${ic(c.i)}</div>
-                <div class="gw"><div class="nm">${escapeHtml(s.name)}</div><div class="mt2">${c.n}</div></div>
+                <div class="gw"><div class="nm">${escapeHtml(s.name)}</div><div class="mt2">${c.n}${s.pay?` · ${payName(s.pay)}`:""}</div></div>
                 <div class="amt out">${fmt(s.amt)}</div>
                 <button class="xb" onclick="openEdit('spend',${i})" aria-label="Edit spend">${ic("pencil","s")}</button>
                 <button class="xb" onclick="deleteSpend(${i})" aria-label="Delete spend">${ic("x","s")}</button>
@@ -3274,7 +3281,8 @@ function renderDaily(){
             <span id="spendCatWrap" ${dMode==='earn'?'hidden':''}>${iconSelect("spendCat", currentSpendCat, CATEGORIES, true)}</span>
             <span id="earnSrcWrap" ${dMode==='earn'?'':'hidden'}>${iconSelect("earnSrc", currentEarnSrc, INCOME_SRC, true)}</span>
             <button class="btn lime" onclick="addSpend()">${ic("plus","s")}Log</button>
-          </div>`},
+          </div>
+          <div class="pay-row" id="payWrap" ${dMode==='earn'?'hidden':''}><span class="pay-l">Paid by</span>${paySeg("paySeg", currentPay, "setPay(this.dataset.v)")}</div>`},
         {k:"notes", label:"Notes", icon:"pencil", html:`
           <div class="pt-s">A minute of reflection keeps the habit going</div>
           <label class="fl" for="dWin">One money win today</label>
@@ -3325,7 +3333,7 @@ function addSpend(){
   if(!name && dMode!=="earn"){ $("#spendName").focus(); return; } if(!(amt>0)){ $("#spendAmt").focus(); return; }
   const data=dailyData(viewDate);
   if(dMode==="earn"){ const src=(document.getElementById("earnSrc")||{dataset:{}}).dataset.value||"other"; currentEarnSrc=src; data.income=dIncOf(data); data.income.push({name:name||srcOf(src).n, amt, src}); }
-  else data.spends.push({name, amt, cat});
+  else data.spends.push({name, amt, cat, pay:currentPay});
   saveDaily(viewDate,data);
   flashNew="#spendList .li:last-child"; render();
 }
@@ -3333,10 +3341,19 @@ function addSpend(){
    (The customer edition stored the same list as .earns; migrateLegacy() moves it here.)
    It adds to the week's income, feeds "Safe to spend", and the Monthly page offers it as the month's income. */
 let dMode="spend";
+/* how a Daily spend was paid: spends[].pay = "cash" | "upi" (older spends have none). The last choice is remembered. */
+const PAY_WAYS = [{v:"cash", n:"Cash"}, {v:"upi", n:"UPI"}];
+const payName = v => (PAY_WAYS.find(p=>p.v===v)||{}).n || "";
+let currentPay = (()=>{ try{ const v=localStorage.getItem("spend_pay"); return v==="cash"||v==="upi" ? v : "upi"; }catch(e){ return "upi"; } })();
+function setPay(v){ currentPay=v; try{ localStorage.setItem("spend_pay", v); }catch(e){} $$("#paySeg button").forEach(b=>{ const on=b.dataset.v===v; b.classList.toggle("on",on); b.setAttribute("aria-checked",on); }); }
+function paySeg(id, v, handler){ return `<div class="seg pay" id="${id}" role="radiogroup" aria-label="Paid by">${PAY_WAYS.map(p=>`<button type="button" class="${v===p.v?'on':''}" data-v="${p.v}" onclick="${handler}" role="radio" aria-checked="${v===p.v}">${p.n}</button>`).join("")}</div>`; }
+/* "Cash X · UPI Y" for a list of spends; empty when none of them says how it was paid */
+function payLine(spends){ const by={}; (spends||[]).forEach(x=>{ if(x.pay) by[x.pay]=(by[x.pay]||0)+Number(x.amt||0); }); return PAY_WAYS.filter(p=>by[p.v]).map(p=>`${p.n} <b>${fmt(by[p.v])}</b>`).join(" · "); }
 const dIncOf = d => Array.isArray(d.income)?d.income:[];
 function setDMode(m){ dMode=m; $$("#dSeg button").forEach((b,i)=>{ const on=(i===0)===(m==="spend"); b.classList.toggle("on",on); b.setAttribute("aria-checked",on); });
   const w=$("#spendCatWrap"); if(w) w.hidden=(m==="earn");
   const w2=$("#earnSrcWrap"); if(w2) w2.hidden=(m!=="earn");
+  const w3=$("#payWrap"); if(w3) w3.hidden=(m==="earn");
   const n=$("#spendName"); if(n){ n.placeholder = m==="earn"?"e.g. 3 orders on Meesho":"What did you spend on?"; n.setAttribute("aria-label", m==="earn"?"What came in?":"What did you spend on?"); n.focus(); } }
 function delDInc(i){ const data=dailyData(viewDate); data.income=dIncOf(data); data.income.splice(i,1); saveDaily(viewDate,data); render(); }
 /* income logged on the Daily page for each day of the week that starts on Monday `mon` */
@@ -3373,9 +3390,9 @@ const CAT_ALIASES = {
 function weeklyExpenseDate(weekKeyDate, x){ return /^\d{4}-\d{2}-\d{2}$/.test(x.date||"") ? x.date : weekKeyDate; }
 function monthSpending(d){
   const y=d.getFullYear(), mo=d.getMonth(), mk=monthKey(d), n=new Date(y,mo+1,0).getDate(), m=monthlyData(d);
-  const byCat={}, days=[];
+  const byCat={}, days=[], allSp=[];
   for(let i=1;i<=n;i++){ const dd=new Date(y,mo,i), sp=getJSON("daily_"+ymd(dd),{}).spends||[], t=sum(sp,x=>x.amt);
-    if(t>0){ days.push({d:dd, amt:t, n:sp.length}); sp.forEach(x=>{ const c=catOf(x.cat).v; byCat[c]=(byCat[c]||0)+Number(x.amt||0); }); } }
+    if(t>0){ days.push({d:dd, amt:t, n:sp.length}); sp.forEach(x=>{ const c=catOf(x.cat).v; byCat[c]=(byCat[c]||0)+Number(x.amt||0); allSp.push(x); }); } }
   const daily=sum(days,x=>x.amt);
   let weekly=0, weeklyN=0;
   for(let i=0;i<localStorage.length;i++){ const k=localStorage.key(i), wm=/^weekly_(\d{4}-\d{2}-\d{2})$/.exec(k); if(!wm) continue;
@@ -3387,7 +3404,7 @@ function monthSpending(d){
     const dl=c?byCat[c]:0; return {...b, typed:Number(b.spent||0), daily:dl, dcat:c||"", spent:Number(b.spent||0)+dl}; });
   const unmatched=Object.entries(byCat).filter(([v])=>!used[v]).map(([v,amt])=>({c:catOf(v), amt})).sort((a,b)=>b.amt-a.amt);
   const typed=sum(m.budget||[],b=>b.spent);
-  return {daily, weekly, weeklyN, typed, total:daily+weekly+typed, byCat, days, budget, unmatched};
+  return {daily, weekly, weeklyN, typed, total:daily+weekly+typed, byCat, days, budget, unmatched, pay:payLine(allSp)};
 }
 /* total income logged on the Daily page for every day of a month */
 function dailyIncomeForMonth(d){
@@ -3775,7 +3792,7 @@ function renderMonthly(){
         </div>`},
       {k:"spend", label:"Spending", icon:"receipt", n:ms.days.length||"", html:`
         <div class="ms-total"><span class="pt-s" style="margin:0">All spending this month</span><b>${fmt(ms.total)}</b></div>
-        <div class="ms-parts"><span>Daily <b>${fmt(ms.daily)}</b></span><span>Weekly <b>${fmt(ms.weekly)}</b></span><span>Typed in budget <b>${fmt(ms.typed)}</b></span></div>
+        <div class="ms-parts"><span>Daily <b>${fmt(ms.daily)}</b></span><span>Weekly <b>${fmt(ms.weekly)}</b></span><span>Typed in budget <b>${fmt(ms.typed)}</b></span></div>${ms.pay?`<div class="pay-sum">Daily spends paid by ${ms.pay}</div>`:""}
         ${Object.keys(ms.byCat).length ? `<div class="ms-sub">From Daily, by category</div>${Object.entries(ms.byCat).sort((a,b)=>b[1]-a[1]).map(([v,amt],i)=>{ const c=catOf(v), b=ms.budget.find(x=>x.dcat===v), pct=ms.daily?Math.round(amt/ms.daily*100):0;
             return `<div class="brow"><div class="bh"><span class="bn">${ic(c.i,"s")}${c.n}${b?`<span class="chip-s">in ${escapeHtml(b.name)}</span>`:""}</span><span class="bv">${fmt(amt)} · ${pct}%</span></div><div class="pbar ${["","v","a","c"][i%4]}" style="--i:${i}"><i style="width:${pct}%"></i></div></div>`; }).join("")}` : emptyBox("receipt","Spends you log on the Daily page show up here automatically.")}
         ${ms.days.length?`<div class="ms-sub">By day</div><div class="list" id="msDays">${ms.days.slice().reverse().map(x=>`
@@ -4470,7 +4487,7 @@ function toggleTaskFromModal(i){ const data=dailyData(viewDate); data.tasks[i].d
 function openSpendsModal(){
   const spends=dailyData(viewDate).spends||[], total=sum(spends,x=>x.amt);
   $("#spendsModalSubtitle").textContent = spends.length?`${spends.length} item${spends.length===1?"":"s"} logged`:"Nothing logged yet for this day.";
-  $("#spendsModalBody").innerHTML = spends.length ? `<div class="list">${spends.map(s=>{ const c=catOf(s.cat); return `<div class="li"><div class="it ${c.cls}">${ic(c.i)}</div><div class="gw"><div class="nm">${escapeHtml(s.name)}</div><div class="mt2">${c.n}</div></div><div class="amt">${fmt(s.amt)}</div></div>`; }).join("")}</div>
+  $("#spendsModalBody").innerHTML = spends.length ? `<div class="list">${spends.map(s=>{ const c=catOf(s.cat); return `<div class="li"><div class="it ${c.cls}">${ic(c.i)}</div><div class="gw"><div class="nm">${escapeHtml(s.name)}</div><div class="mt2">${c.n}${s.pay?` · ${payName(s.pay)}`:""}</div></div><div class="amt">${fmt(s.amt)}</div></div>`; }).join("")}</div>
     <div class="sumbox"><span class="lb">Total spent</span><span class="v">${fmt(total)}</span></div>` : emptyBox("receipt","Log a spend from the Daily view to see it here.");
   openModal("spendsModal");
 }
@@ -4659,7 +4676,7 @@ function openEdit(kind, i){
   if(kind==="spend"){ const s=dailyData(viewDate).spends[i]; title="Edit spend";
     html=`<label class="fl" for="edName">What was it?</label><input id="edName" value="${escapeAttr(s.name)}" autocomplete="off">
       <label class="fl" for="edAmt">Amount (${csym().trim()})</label><input id="edAmt" type="number" step="any" inputmode="decimal" value="${s.amt}">
-      <label class="fl">Category</label>${iconSelect("edCat", s.cat, CATEGORIES)}${dayField}`; }
+      <label class="fl">Category</label>${iconSelect("edCat", s.cat, CATEGORIES)}<label class="fl">Paid by</label>${paySeg("edPay", s.pay||"", "edSeg(this)")}${dayField}`; }
   if(kind==="dinc"){ const x=dIncOf(dailyData(viewDate))[i]; title="Edit income";
     html=`<label class="fl" for="edName">Description</label><input id="edName" value="${escapeAttr(x.name)}" autocomplete="off">
       <label class="fl" for="edAmt">Amount (${csym().trim()})</label><input id="edAmt" type="number" step="any" inputmode="decimal" value="${x.amt}">
@@ -4684,7 +4701,7 @@ function saveEdit(){
   if(kind==="spend"||kind==="dinc"){
     const list = kind==="spend" ? "spends" : "income", d=dailyData(viewDate); d.income=dIncOf(d);
     if(!d[list][i]){ closeModal("editModal"); editCtx=null; return; }
-    const upd = kind==="spend" ? {...d.spends[i], name, amt, cat:document.getElementById("edCat").dataset.value}
+    const upd = kind==="spend" ? {...d.spends[i], name, amt, cat:document.getElementById("edCat").dataset.value, ...($("#edPay .on")?{pay:$("#edPay .on").dataset.v}:{})}
                                : {...d.income[i], name, amt, src:document.getElementById("edSrc").dataset.value};
     const day=$("#edDay").value, from=ymd(viewDate);
     if(/^\d{4}-\d{2}-\d{2}$/.test(day) && day!==from){
@@ -4840,11 +4857,11 @@ function buildExportSheets(){
   // Daily
   const dSp=[], dIn=[], dLog=[];
   days.forEach(d=>{ const x=getJSON("daily_"+d,{}); const sp=x.spends||[], inc=dIncOf(x), tasks=x.tasks||[];
-    sp.forEach(s=>dSp.push([date(d), s.name||"", catOf(s.cat).n, money(s.amt)]));
+    sp.forEach(s=>dSp.push([date(d), s.name||"", catOf(s.cat).n, payName(s.pay), money(s.amt)]));
     inc.forEach(e=>dIn.push([date(d), e.name||"", e.src?srcOf(e.src).n:"", money(e.amt)]));
     if(sp.length||inc.length||tasks.length||x.mood||x.win||x.improve||x.notes||Number(x.budget))
       dLog.push([date(d), money(x.budget), money(sum(sp,s=>s.amt)), money(sum(inc,e=>e.amt)), tasks.filter(t=>t.done).length, tasks.length, x.mood||"", x.win||"", x.improve||"", x.notes||""]); });
-  sheets.push(table("Daily spending", ["Date","Item","Category",`Amount (${cur})`], dSp, [3], [14,32,16,14]));
+  sheets.push(table("Daily spending", ["Date","Item","Category","Paid by",`Amount (${cur})`], dSp, [4], [14,32,16,11,14]));
   sheets.push(table("Daily income", ["Date","Where from","Source",`Amount (${cur})`], dIn, [3], [14,32,16,14]));
   sheets.push(table("Daily log", ["Date",`Budget (${cur})`,`Spent (${cur})`,`Earned (${cur})`,"Tasks done","Tasks","Mood","Money win","To improve","Notes"], dLog, [1,2,3], [14,14,14,14,11,8,12,30,30,40], [4,5]));
 
@@ -4885,7 +4902,7 @@ function doExportCSV(from, to){
     const k=localStorage.key(i); let m=/^daily_(\d{4}-\d{2}-\d{2})$/.exec(k);
     if(m){ const d=getJSON(k,{});
       dIncOf(d).forEach(x=>rows.push([m[1], "Income", x.src?srcOf(x.src).n:"Other", x.name||"", Number(x.amt||0), "Daily"]));
-      (d.spends||[]).forEach(x=>rows.push([m[1], "Expense", catOf(x.cat).n, x.name||"", -Number(x.amt||0), "Daily"]));
+      (d.spends||[]).forEach(x=>rows.push([m[1], "Expense", catOf(x.cat).n, x.name||"", -Number(x.amt||0), "Daily", payName(x.pay)]));
       continue; }
     m=/^weekly_(\d{4}-\d{2}-\d{2})$/.exec(k);
     if(m){ const w=getJSON(k,{});
@@ -4902,7 +4919,8 @@ function doExportCSV(from, to){
   if(!rows.length){ closeModal("dataModal"); showSave(from?"Nothing logged in these dates yet.":"Nothing to export yet. Log some income or spending first."); return; }
   rows.sort((a,b)=>a[0]<b[0]?-1:a[0]>b[0]?1:0);
   const cell=v=>{ if(typeof v==="number") return String(v); let t=String(v); if(/^[=+\-@\t\r]/.test(t)) t="'"+t; return /[",\r\n]/.test(t)?'"'+t.replace(/"/g,'""')+'"':t; };
-  const head=["Date","Type","Category / Source","Description","Amount ("+currencyCode()+")","Logged in"];
+  rows.forEach(r=>{ while(r.length<7) r.push(""); });
+  const head=["Date","Type","Category / Source","Description","Amount ("+currencyCode()+")","Logged in","Paid by"];
   const csv="﻿"+[head].concat(rows).map(r=>r.map(cell).join(",")).join("\r\n");
   const url=URL.createObjectURL(new Blob([csv],{type:"text/csv;charset=utf-8"}));
   const a=document.createElement("a"); a.href=url; a.download="finance-planner-"+(from&&to?from+"-to-"+to:todayISO())+".csv"; document.body.appendChild(a); a.click(); a.remove();
