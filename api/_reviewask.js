@@ -1,0 +1,118 @@
+// Review requests (not a route: the file name starts with "_").
+// 3 days after a paid order, the buyer gets one email asking them to rate each product in the order.
+// The email links to /review.html with a signed link, so only that buyer can review that order, and every
+// review is a verified purchase. Reviews are saved on the Razorpay payment's notes (see api/review.js) and
+// listed at /api/reviews?key=YOUR_KEY. The same page has a WhatsApp list (&ask=1) for one-tap reminders.
+//
+// Switch: nothing is emailed until REVIEW_EMAILS is set to "on" in Vercel (Settings → Environment Variables).
+// Runs inside /api/failed-sweep (every 30 minutes from GitHub Actions). Once per order: noted on the Razorpay
+// order as review_asked, so nobody is ever asked twice, even if a run is repeated.
+import crypto from "crypto";
+import { PRODUCT_NAMES } from "./verify-payment.js";
+import { SITE, EXCLUDE_PHONES, EXCLUDE_EMAILS, digits } from "./_failed.js";
+import { sendReviewEmail, validEmail, mainResting } from "./_mail.js";
+
+export const ASK_AFTER = 3 * 86400;   // email 3 days after payment, once they've had time to use it
+const ASK_UNTIL = 7 * 86400;          // ...but not for orders older than 7 days (so turning it on doesn't email old buyers in bulk)
+const PER_RUN = 15;
+
+const secret = () => process.env.RAZORPAY_KEY_SECRET || "";
+export const reviewToken = (pid) => crypto.createHmac("sha256", secret()).update("review|" + pid).digest("hex").slice(0, 24);
+export const reviewLink = (pid) => `${SITE}/review.html?p=${encodeURIComponent(pid)}&t=${reviewToken(pid)}`;
+export function tokenOk(pid, t) {
+  if (!/^pay_[A-Za-z0-9]{6,30}$/.test(String(pid)) || !secret()) return false;
+  const a = Buffer.from(reviewToken(pid)), b = Buffer.from(String(t || ""));
+  return a.length === b.length && crypto.timingSafeEqual(a, b);
+}
+
+// The products in an order, one per item: "A + B + C" → ["A", "B", "C"]
+export const productsOf = (p) => String(PRODUCT_NAMES[(p.notes && p.notes.product) || ""] || p.description || "")
+  .split(" + ").map((s) => s.trim()).filter(Boolean).slice(0, 6);
+
+// One question per product, in English and Malayalam, used in the email and the WhatsApp message.
+const TRADING = ["Did the guide make trading clearer for you?", "ട്രേഡിങ് കൂടുതൽ വ്യക്തമായി മനസ്സിലാക്കാൻ ഗൈഡ് സഹായിച്ചോ?"];
+export const QUESTIONS = {
+  "AI Money Coach Planner": ["Is it helping you see where your money goes each month?", "ഓരോ മാസവും പൈസ എവിടെ പോകുന്നു എന്ന് കാണാൻ ഇത് സഹായിക്കുന്നുണ്ടോ?"],
+  "Debt-Free Tracker": ["Is it easier to keep track of your loans and EMIs now?", "ലോണുകളും EMI-കളും ട്രാക്ക് ചെയ്യാൻ ഇപ്പോൾ എളുപ്പമായോ?"],
+  "2027 Year Reset": ["Have you set your goals for 2027 with it yet?", "2027-ലെ ലക്ഷ്യങ്ങൾ ഇതിൽ സെറ്റ് ചെയ്തു തുടങ്ങിയോ?"],
+  "Wedding Planning Dashboard": ["Is it helping you keep the budget, guests and vendors in one place?", "കല്യാണത്തിന്റെ ബജറ്റും അതിഥികളും വെണ്ടർമാരും ഒരിടത്ത് നോക്കാൻ ഇത് സഹായിക്കുന്നുണ്ടോ?"],
+  "House Construction Tracker": ["Is it easier to see what the house is costing so far?", "വീട് പണിക്ക് ഇതുവരെ എത്ര ചെലവായി എന്ന് കാണാൻ എളുപ്പമായോ?"],
+  "Attendance & CGPA Tracker": ["Can you see your attendance and CGPA at a glance now?", "അറ്റൻഡൻസും CGPA-യും ഒറ്റനോട്ടത്തിൽ കാണാൻ പറ്റുന്നുണ്ടോ?"],
+  "Student Budget Planner": ["Is your money lasting till the end of the month?", "കയ്യിലുള്ള പൈസ മാസാവസാനം വരെ തികയുന്നുണ്ടോ?"],
+  "Board Exam Tracker 2027": ["Is it helping you plan your study for the board exams?", "ബോർഡ് പരീക്ഷയ്ക്കുള്ള പഠനം പ്ലാൻ ചെയ്യാൻ ഇത് സഹായിക്കുന്നുണ്ടോ?"],
+  "Solo Travel Planner": ["Did it make planning your trip easier?", "യാത്ര പ്ലാൻ ചെയ്യാൻ ഇത് എളുപ്പമാക്കിയോ?"],
+  "Job Hunt Tracker": ["Is it easier to keep track of your job applications?", "ജോലി അപേക്ഷകൾ ട്രാക്ക് ചെയ്യാൻ എളുപ്പമായോ?"],
+  "Offer Check": ["Did it help you compare your job offer?", "ജോബ് ഓഫർ താരതമ്യം ചെയ്യാൻ ഇത് സഹായിച്ചോ?"],
+  "Budget Meal Planner": ["Is it helping you plan meals and spend less on groceries?", "ഭക്ഷണം പ്ലാൻ ചെയ്യാനും പലചരക്കിന് കുറച്ച് ചെലവാക്കാനും ഇത് സഹായിക്കുന്നുണ്ടോ?"],
+  "Digital Detox 30-Day Challenge": ["How are the 30 days going so far?", "30 ദിവസത്തെ ചലഞ്ച് ഇതുവരെ എങ്ങനെ പോകുന്നു?"],
+  "NEET Study Tracker": ["Is it helping you keep up with your NEET study plan?", "NEET പഠന പ്ലാൻ പിന്തുടരാൻ ഇത് സഹായിക്കുന്നുണ്ടോ?"],
+  "PSC Exam Prep Tracker": ["Is it helping you plan your PSC study?", "PSC പഠനം പ്ലാൻ ചെയ്യാൻ ഇത് സഹായിക്കുന്നുണ്ടോ?"],
+  "ATS Resume Kit": ["Did it help you get your resume ready?", "റെസ്യൂമെ തയ്യാറാക്കാൻ ഇത് സഹായിച്ചോ?"],
+  "Interview Guide": ["Did it help you prepare for your interview?", "ഇന്റർവ്യൂവിന് തയ്യാറെടുക്കാൻ ഇത് സഹായിച്ചോ?"],
+  "Medicine & Health Tracker": ["Is it easier to keep track of medicines now?", "മരുന്നുകൾ ട്രാക്ക് ചെയ്യാൻ ഇപ്പോൾ എളുപ്പമായോ?"],
+  "Business Order Book": ["Is it easier to keep your orders and payments in order?", "ഓർഡറുകളും പേയ്മെന്റുകളും കൃത്യമായി സൂക്ഷിക്കാൻ എളുപ്പമായോ?"],
+  "Family Docs Tracker": ["Can you find your family's documents and renewal dates quickly now?", "കുടുംബത്തിന്റെ രേഖകളും പുതുക്കേണ്ട തീയതികളും പെട്ടെന്ന് കണ്ടെത്താൻ പറ്റുന്നുണ്ടോ?"],
+  "AI Study Prompts": ["Are the prompts helping you study?", "പഠിക്കാൻ പ്രോംപ്റ്റുകൾ സഹായിക്കുന്നുണ്ടോ?"],
+  "Gym Progress Tracker": ["Can you see your gym progress clearly now?", "ജിമ്മിലെ പുരോഗതി വ്യക്തമായി കാണാൻ പറ്റുന്നുണ്ടോ?"],
+  "Financial Affirmation Cards": ["Are you using the cards every day?", "കാർഡുകൾ ദിവസവും ഉപയോഗിക്കുന്നുണ്ടോ?"],
+  "What Is A Digital Product?": ["Did it help you plan your first digital product?", "ആദ്യത്തെ ഡിജിറ്റൽ പ്രോഡക്റ്റ് പ്ലാൻ ചെയ്യാൻ ഇത് സഹായിച്ചോ?"],
+  "From Zero to Trader": TRADING, "NSE Stock Screener Guide": TRADING, "Chart Setups Bible": TRADING,
+  "Price Action Strategies": TRADING, "Complete Bundle (All 4 Products)": TRADING,
+};
+const DEFAULT_Q = ["How are you finding it so far?", "ഉപയോഗിച്ചിട്ട് എങ്ങനെയുണ്ട്?"];
+export const questionFor = (name) => QUESTIONS[name] || DEFAULT_Q;
+
+// WhatsApp wording (for the one-tap list in /api/reviews?ask=1), Malayalam or English.
+export function waMessage(products, link, lang) {
+  const name = products.length > 1 ? products.slice(0, -1).join(", ") + (lang === "ml" ? " & " : " and ") + products[products.length - 1] : products[0] || "Wiz Designs app";
+  const q = questionFor(products[0]);
+  if (lang === "ml") {
+    return `നമസ്കാരം 👋 Wiz Designs-ൽ നിന്ന് Agnel ആണ്.\n\n${name} ഉപയോഗിച്ചു തുടങ്ങിയോ? ${q[1]}\n\n30 സെക്കൻഡിൽ ഒരു റേറ്റിങ് തരാമോ? മറ്റുള്ളവർക്ക് വാങ്ങണോ എന്ന് തീരുമാനിക്കാൻ അത് വലിയ സഹായമാണ് 🙏\n👉 ${link}\n\nഎന്തെങ്കിലും പ്രശ്നമുണ്ടെങ്കിൽ ഇവിടെ മറുപടി അയച്ചാൽ മതി, ഞാൻ ശരിയാക്കിത്തരാം.`;
+  }
+  return `Hi 👋 Agnel from Wiz Designs here.\n\nHave you started using the ${name}? ${q[0]}\n\nCould you leave a quick rating? It takes 30 seconds and really helps other buyers 🙏\n👉 ${link}\n\nIf anything isn't working, just reply here and I'll fix it.`;
+}
+
+const emailOf = (p) => String((p.notes && (p.notes.emailed_to || p.notes.email)) || (validEmail(p.email) ? p.email : "")).toLowerCase();
+const stamp = () => new Date().toISOString().slice(0, 16).replace("T", " ") + " UTC";
+export const ownPayment = (p) => EXCLUDE_EMAILS.includes(emailOf(p)) || EXCLUDE_PHONES.includes(digits(p.contact).slice(-10));
+// Paid, not refunded, files delivered, not yet reviewed
+export const reviewable = (p) => p.status === "captured" && !Number(p.amount_refunded) && p.notes && p.notes.emailed_at
+  && !p.notes.review_rating && productsOf(p).length > 0 && !ownPayment(p);
+
+export async function reviewSweep(instance, now) {
+  if (String(process.env.REVIEW_EMAILS || "").toLowerCase() !== "on") return { reviewAsked: 0, reviewOff: true };
+  if (mainResting()) return { reviewAsked: 0, reviewPaused: true };
+  const items = [];
+  for (let page = 0; page < 10; page++) {
+    const r = await instance.payments.all({ from: now - ASK_UNTIL, to: now - ASK_AFTER, count: 100, skip: page * 100 });
+    const batch = r.items || [];
+    items.push(...batch);
+    if (batch.length < 100) break;
+  }
+  const asked = new Set(items.filter((p) => p.notes && p.notes.review_asked).map(emailOf));
+  const todo = {};
+  items.filter((p) => reviewable(p) && !p.notes.review_asked && validEmail(emailOf(p))).forEach((p) => {
+    const e = emailOf(p);
+    if (asked.has(e)) return;                                    // one review email per person per week
+    if (!todo[e] || p.created_at > todo[e].created_at) todo[e] = p;
+  });
+  let sent = 0;
+  for (const p of Object.values(todo).slice(0, PER_RUN)) {
+    try {
+      const order = await instance.orders.fetch(p.order_id);
+      if (order.notes && order.notes.review_asked) continue;
+      const when = stamp();
+      // note it on the order first, so nobody is ever asked twice even if sending is retried
+      await instance.orders.edit(p.order_id, { notes: { ...(order.notes || {}), review_asked: when } });
+      const products = productsOf(p);
+      await sendReviewEmail({ to: emailOf(p), products, question: questionFor(products[0]), link: reviewLink(p.id), paymentId: p.id });
+      // and on the payment, for the reviews page (Razorpay allows 15 note keys; the order note is enough)
+      if (Object.keys(p.notes).length < 15) { try { await instance.payments.edit(p.id, { notes: { ...p.notes, review_asked: when } }); } catch (e) { /* fine */ } }
+      sent++;
+    } catch (e) {
+      console.error("Review ask failed", p.id, e && (e.error || e.message || e));
+    }
+  }
+  console.log(`Review requests: ${Object.keys(todo).length} due, ${sent} sent`);
+  return { reviewAsked: sent, reviewWaiting: Math.max(0, Object.keys(todo).length - sent) };
+}
