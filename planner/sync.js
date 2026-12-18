@@ -15,7 +15,7 @@
   function rset(k, v) { try { real.setItem(k, v); } catch (e) {} }
   function rdel(k) { try { real.removeItem(k); } catch (e) {} }
   function allKeys() { var out = []; try { for (var i = 0; i < real.length; i++) { var k = real.key(i); if (k && k.indexOf(P) === 0) out.push(k.slice(P.length)); } } catch (e) {} return out; }
-  var LOCAL = { dk: 1 }; // stays on this device
+  var LOCAL = { dk: 1, ui_tabs: 1, ui_range: 1 }; // stays on this device (light/dark, open tabs, chosen date range)
 
   var meta = (function () { try { return JSON.parse(rget(META)) || {}; } catch (e) { return {}; } })();
   meta.changed = meta.changed || {};   // name -> 1: edited here, not sent yet

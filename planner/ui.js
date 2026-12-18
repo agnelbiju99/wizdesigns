@@ -2,11 +2,11 @@
    planner/sync.js (earlier in the page) does the syncing. */
 (function () {
   var S = window.WizSync; if (!S) return;
-  var right = document.querySelector(".header-right"); if (!right) return;
+  var right = document.querySelector(".header-right") || document.querySelector(".util"); if (!right) return;
   var b = document.createElement("button");
   b.id = "wzSync"; b.type = "button"; b.title = "Sync";
   b.innerHTML = '<span class="d"></span><span class="t">Synced</span>';
-  right.insertBefore(b, right.firstChild);
+  var th = document.getElementById("themeSw"); right.insertBefore(b, th && th.parentNode === right ? th : right.firstChild);
 
   var sheet = document.createElement("div"); sheet.id = "wzSheet";
   sheet.innerHTML = '<div class="in"><h3 id="wzT"></h3><p id="wzM"></p>' +

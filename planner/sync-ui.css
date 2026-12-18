@@ -1,0 +1,22 @@
+/* My Planner: the sync pill in the header and its sheet, in the Finance Planner's own look.
+   Added by planner/build.py. Uses the planner's colour tokens, so it follows light and dark mode. */
+#wzSync{height:46px;padding:0 14px;border-radius:15px;display:inline-flex;align-items:center;gap:8px;cursor:pointer;
+  background:var(--g-ctl);border:1px solid var(--g-line);box-shadow:var(--g-shadow);color:var(--text2);font:500 var(--fs-label) var(--font);white-space:nowrap}
+#wzSync .d{width:8px;height:8px;border-radius:50%;background:#2DBD6E;box-shadow:0 0 0 3px rgba(45,189,110,.18);flex:none}
+#wzSync[data-s=syncing] .d{background:#F5A524;box-shadow:0 0 0 3px rgba(245,165,36,.2);animation:wzp 1s infinite}
+#wzSync:is([data-s=offline],[data-s=nostore]) .d{background:#9AA79F;box-shadow:0 0 0 3px rgba(154,167,159,.2)}
+#wzSync:is([data-s=error],[data-s=badkey]) .d{background:#E0605A;box-shadow:0 0 0 3px rgba(224,96,90,.2)}
+@keyframes wzp{50%{opacity:.35}}
+#wzSync:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+#wzSheet{position:fixed;inset:0;z-index:4000;display:none;align-items:flex-end;justify-content:center;background:rgba(10,20,14,.45)}
+#wzSheet.on{display:flex}
+#wzSheet .in{width:100%;max-width:440px;margin:12px;padding:22px;border-radius:24px;background:var(--surface,#fff);color:var(--text);
+  box-shadow:0 24px 60px -20px rgba(0,0,0,.45);font-family:var(--font)}
+#wzSheet h3{margin:0 0 4px;font-size:20px;font-weight:600}
+#wzSheet p{margin:0 0 16px;color:var(--text2);font-size:14px;line-height:1.5}
+#wzSheet button{width:100%;padding:13px;border-radius:14px;font:600 15px var(--font);cursor:pointer;margin-top:8px;
+  background:transparent;border:1px solid var(--line,rgba(0,0,0,.12));color:var(--text)}
+#wzSheet button.p{background:var(--accent);border-color:transparent;color:#fff}
+#wzSheet button.x{border-color:transparent;color:var(--text2);font-weight:500}
+@media (max-width:900px){#wzSync{height:42px;padding:0 12px;border-radius:13px}}
+@media (max-width:560px){#wzSync .t{display:none}#wzSync{padding:0 13px}}
