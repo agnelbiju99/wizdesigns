@@ -836,7 +836,7 @@ function makeSwipeable(el, onDismiss) {
 // Shows one newly launched product (never the page you're on) once you've scrolled a bit, when no other
 // pop-up is open. Stays 12 seconds; close with × or a swipe. Once per visit.
 const NEW_RELEASES = [
-  { id: "gulf-family-money", url: "/gulf-family-money.html", name: "Gulf Family Money", desc: "Every rupee sent home from the Gulf, and where it went.", price: "₹79", img: "images/card/gfm-home.jpg" },
+  { id: "gulf-family-money", url: "/gulf-family-money.html", name: "Gulf Family Money", desc: "Every rupee sent home from the Gulf, and where it went.", price: "₹84", img: "images/card/gfm-home.jpg" },
   { id: "baby-day-log", url: "/baby-day-log.html", name: "Baby Day Log", desc: "Feeds, sleep and nappies in one tap, for the whole family.", price: "₹79", img: "images/card/bdl-today.jpg" },
   { id: "my-day", url: "/my-day.html", name: "My Day Planner", desc: "Tasks, habits, calendar and lists on one screen. Type many tasks at once.", price: "₹79", img: "images/card/mdy-today.jpg" },
   { id: "solo-travel", url: "/solo-travel.html", name: "Solo Travel Planner", desc: "Your solo trip in one app: plan, bookings, money and I'm safe messages home.", price: "₹77", img: "images/card/stp-today.jpg" },
@@ -922,7 +922,7 @@ const NEW_RELEASES = [
     psc: ["/psc-exam.html", "images/card/psc2-today.jpg", "PSC Exam Prep Tracker", "Kerala PSC, SSC or IBPS: a daily plan with revision built in", "₹66"],
     ats: ["/ats-kit.html", "images/card/ats2-today.jpg", "ATS Resume Kit", "An ATS-friendly resume, matched to each job and saved as PDF", "₹37"],
     interview: ["/interview-guide.html", "images/card/ig-today.jpg", "Interview Guide", "Practise real interviews out loud, round by round, for your job role", "₹269"],
-    gulf: ["/gulf-family-money.html", "images/card/gfm-home.jpg", "Gulf Family Money", "Money sent home from the Gulf, where it went, EMIs, chitty and savings", "₹79"],
+    gulf: ["/gulf-family-money.html", "images/card/gfm-home.jpg", "Gulf Family Money", "Money sent home from the Gulf, where it went, EMIs, chitty and savings", "₹84"],
     baby: ["/baby-day-log.html", "images/card/bdl-today.jpg", "Baby Day Log", "Feeds, sleep and nappies for your newborn, logged by the whole family", "₹79"],
     myday: ["/my-day.html", "images/card/mdy-today.jpg", "My Day Planner", "Tasks, habits, calendar and lists for your whole day on one screen", "₹79"],
     solo: ["/solo-travel.html", "images/card/stp-today.jpg", "Solo Travel Planner", "A day-by-day plan, bookings, trip money and I'm safe messages to family", "₹77"],
