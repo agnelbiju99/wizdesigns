@@ -40,6 +40,7 @@ export const QUESTIONS = {
   "Attendance & CGPA Tracker": ["Can you see your attendance and CGPA at a glance now?", "അറ്റൻഡൻസും CGPA-യും ഒറ്റനോട്ടത്തിൽ കാണാൻ പറ്റുന്നുണ്ടോ?"],
   "Student Budget Planner": ["Is your money lasting till the end of the month?", "കയ്യിലുള്ള പൈസ മാസാവസാനം വരെ തികയുന്നുണ്ടോ?"],
   "Board Exam Tracker 2027": ["Is it helping you plan your study for the board exams?", "ബോർഡ് പരീക്ഷയ്ക്കുള്ള പഠനം പ്ലാൻ ചെയ്യാൻ ഇത് സഹായിക്കുന്നുണ്ടോ?"],
+  "My Day Planner": ["Is it easier to plan your day now?", "ദിവസം പ്ലാൻ ചെയ്യാൻ ഇപ്പോൾ എളുപ്പമായോ?"],
   "Solo Travel Planner": ["Did it make planning your trip easier?", "യാത്ര പ്ലാൻ ചെയ്യാൻ ഇത് എളുപ്പമാക്കിയോ?"],
   "Job Hunt Tracker": ["Is it easier to keep track of your job applications?", "ജോലി അപേക്ഷകൾ ട്രാക്ക് ചെയ്യാൻ എളുപ്പമായോ?"],
   "Offer Check": ["Did it help you compare your job offer?", "ജോബ് ഓഫർ താരതമ്യം ചെയ്യാൻ ഇത് സഹായിച്ചോ?"],
