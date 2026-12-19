@@ -30,6 +30,7 @@ const HOUSE_TRACKER = "/house-tracker-app-b6cafae89245.html";
 const MEDICINE_TRACKER = "/medicine-tracker-app-4c529c795731.html";
 const SOLO_TRAVEL = "/solo-travel-app-d4e5ed3d3f40.html";
 const MY_DAY = "/my-day-app-4ba73fc0b7c5.html";
+const BABY_DAY_LOG = "/baby-day-log-app-30ff3ec90f31.html";
 // New buyers get the redesigned app. Earlier buyers keep the classic one at /debt-free-tracker-app-6c0b6ccc4898.html
 // (same saved data, so either link shows the same loans and payments).
 const DEBT_TRACKER = "/debt-free-tracker-v2-app-647029c07ad3.html";
@@ -160,6 +161,7 @@ export const PRODUCT_NAMES = {
   "medicine-tracker": "Medicine & Health Tracker",
   "solo-travel": "Solo Travel Planner",
   "my-day": "My Day Planner",
+  "baby-day-log": "Baby Day Log",
   "medicine-tracker-docs": "Medicine & Health Tracker + Family Docs Tracker",
   "medicine-tracker-money": "Medicine & Health Tracker + AI Money Coach Planner",
   "medicine-tracker-docs-money": "Medicine & Health Tracker + Family Docs Tracker + AI Money Coach Planner",
@@ -487,6 +489,7 @@ export const PRODUCT_FILES = {
   "medicine-tracker": [{ label: "Open Medicine & Health Tracker", url: MEDICINE_TRACKER }],
   "solo-travel": [{ label: "Open Solo Travel Planner", url: SOLO_TRAVEL }],
   "my-day": [{ label: "Open My Day Planner", url: MY_DAY }],
+  "baby-day-log": [{ label: "Open Baby Day Log", url: BABY_DAY_LOG }],
   "medicine-tracker-docs": [
     { label: "Open Medicine & Health Tracker", url: MEDICINE_TRACKER },
     { label: "Open Family Docs Tracker", url: FAMILY_DOCS },

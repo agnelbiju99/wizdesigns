@@ -23,6 +23,7 @@ APPS = {  # key: (name, short name, accent colour for the Install button)
     "medicine-tracker": ("Medicine & Health Tracker", "Medicines", "#12403C"),
     "solo-travel": ("Solo Travel Planner", "Solo Trip", "#0F4C5C"),
     "my-day": ("My Day Planner", "My Day", "#B5502F"),
+    "baby-day-log": ("Baby Day Log", "Baby Log", "#7656A8"),
     "job-hunt-tracker": ("Job Hunt Tracker", "Job Hunt", "#1E9E58"),
     "meal-planner": ("Budget Meal Planner", "Meal Planner", "#9A6A1E"),
     "money-planner": ("AI Money Coach Planner", "Money Planner", "#1E9E58"),

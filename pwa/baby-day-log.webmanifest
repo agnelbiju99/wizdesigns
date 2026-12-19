@@ -1,0 +1,37 @@
+{
+ "id": "/baby-day-log-app-30ff3ec90f31.html",
+ "name": "Baby Day Log",
+ "short_name": "Baby Log",
+ "description": "Baby Day Log by Wiz Designs. Your data stays on your device.",
+ "start_url": "/baby-day-log-app-30ff3ec90f31.html",
+ "scope": "/baby-day-log-app-30ff3ec90f31.html",
+ "display": "standalone",
+ "background_color": "#FFF9F4",
+ "theme_color": "#FFF9F4",
+ "icons": [
+  {
+   "src": "/pwa/baby-day-log-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "/pwa/baby-day-log-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "/pwa/baby-day-log-maskable.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ],
+ "related_applications": [
+  {
+   "platform": "webapp",
+   "url": "https://wizdesigns.vercel.app/pwa/baby-day-log.webmanifest"
+  }
+ ]
+}
