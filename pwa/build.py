@@ -25,6 +25,7 @@ APPS = {  # key: (name, short name, accent colour for the Install button)
     "my-day": ("My Day Planner", "My Day", "#B5502F"),
     "baby-day-log": ("Baby Day Log", "Baby Log", "#7656A8"),
     "gulf-family-money": ("Gulf Family Money", "Gulf Money", "#1E5F5B"),
+    "challenge-tracker": ("75-Day Challenge Tracker", "75 Days", "#0B0F0C"),
     "job-hunt-tracker": ("Job Hunt Tracker", "Job Hunt", "#1E9E58"),
     "meal-planner": ("Budget Meal Planner", "Meal Planner", "#9A6A1E"),
     "money-planner": ("AI Money Coach Planner", "Money Planner", "#1E9E58"),
