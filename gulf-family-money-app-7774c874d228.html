@@ -305,7 +305,7 @@ html[lang="ml"] .gt,.gt.ml{font-family:var(--ml)}
     requestAnimationFrame(function () { requestAnimationFrame(function () { ov.classList.remove("snap"); }); });
   }
 
-  function floorY() { var tabs = q("nav.tabs"); var r = tabs && tabs.offsetParent !== null ? tabs.getBoundingClientRect() : null; return r && r.height ? r.top - 10 : window.innerHeight; }
+  function floorY() { var tabs = q("nav.tabs"); if (tabs && getComputedStyle(tabs).display !== "none") { var r = tabs.getBoundingClientRect(); if (r.height && r.top > 0) return r.top - 10; } return window.innerHeight; }
 
   function step(i) {
     st.view = "step"; st.i = i;
