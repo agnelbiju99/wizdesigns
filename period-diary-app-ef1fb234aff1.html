@@ -2681,7 +2681,7 @@ var STRINGS = self.STRINGS = {"ml":{"appTitle":"പീരിയഡ് ഡയറ�
 </script>
 <!-- wiz-tour --><style>
 html.gt-lock,html.gt-lock body{overflow:hidden}
-html.gt-lock #wiz-install{display:none!important}
+html.gt-lock #wiz-install{z-index:2147483200!important}
 .gt{--card:var(--glass-solid);--text:var(--ink);--muted:var(--ink2);--rule:var(--line);--soft:var(--field2);--on-accent:var(--on-btn);position:fixed;inset:0;z-index:2147483100;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(17,22,21,.5);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);animation:gtFade .25s ease-out;touch-action:none;}
 .gt[hidden]{display:none}
 .gt-card{position:relative;z-index:2;width:min(380px,100%);max-height:calc(100dvh - 32px);overflow:auto;background:var(--card);color:var(--text);border-radius:24px;padding:24px 18px 14px;box-shadow:0 0 0 1px var(--rule),0 28px 60px -22px rgba(0,0,0,.55);animation:gtIn .4s cubic-bezier(.2,.8,.2,1)}
@@ -3000,8 +3000,11 @@ html.gt-lock #wiz-install{display:none!important}
 
   window.__wizTour = { open: open, close: close, state: function () { return st; } };
 
-  // First open: show it once.
-  if (get(SEEN) !== "done" && !window.__wizNoStorage) setTimeout(function () { if (!st) open(); }, 700);
+  // The install pop-up comes first: if it is showing, the tour waits until it is closed.
+  function installMayShow() { try { var mm = function (x) { return window.matchMedia && window.matchMedia(x).matches; }; if (mm("(display-mode: standalone)") || mm("(display-mode: fullscreen)") || mm("(display-mode: minimal-ui)") || navigator.standalone === true) return false; for (var i = 0; i < sessionStorage.length; i++) if (/^wizInstallLater:/.test(sessionStorage.key(i))) return false; return /Android|iPhone|iPad|iPod|Instagram|FBAN|FBAV|WhatsApp/.test(navigator.userAgent || "") || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1); } catch (e) { return false; } }
+  function afterInstall(fn, waited) { var w = document.getElementById("wiz-install"); if (!w && installMayShow() && (waited || 0) < 3700) { setTimeout(function () { afterInstall(fn, (waited || 0) + 300); }, 300); return; } if (!w || !window.MutationObserver) { fn(); return; } var mo = new MutationObserver(function () { if (!document.getElementById("wiz-install")) { mo.disconnect(); setTimeout(fn, 300); } }); mo.observe(document.body, { childList: true }); }
+    // First open: show it once.
+  if (get(SEEN) !== "done" && !window.__wizNoStorage) setTimeout(function () { afterInstall(function () { if (!st) open(); }); }, 700);
 })();
 </script><!-- /wiz-tour -->
 
