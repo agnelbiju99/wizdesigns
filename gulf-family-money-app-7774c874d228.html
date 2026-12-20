@@ -41,9 +41,10 @@
   var n = 0, t = setInterval(function () { if (!banner.closed) banner(); if (++n > 20) clearInterval(t); }, 500);
   document.addEventListener("DOMContentLoaded", banner);
 })();
-</script><script>/* wiz-tour guard: if the page closed during the walkthrough, put the saved book back before the app reads it. */(function(){try{var k="wizPravasi.v1",b=localStorage.getItem(k+".tourBak");if(b==null)return;if(b==="\u0000none")localStorage.removeItem(k);else localStorage.setItem(k,b);localStorage.removeItem(k+".tourBak")}catch(e){}})();</script>
+</script>
 <link rel="manifest" href="/pwa/gulf-family-money.webmanifest">
 <!-- /wiz-install -->
+<script>/* wiz-tour guard: if the page closed during the walkthrough, put the saved book back before the app reads it. */(function(){try{var k="wizPravasi.v1",b=localStorage.getItem(k+".tourBak");if(b==null)return;if(b==="\u0000none")localStorage.removeItem(k);else localStorage.setItem(k,b);localStorage.removeItem(k+".tourBak")}catch(e){}})();</script>
 <meta name="description" content="See every rupee you sent home, where it went, and how many months your family can manage. Offline, English and Malayalam.">
 <meta name="theme-color" media="(prefers-color-scheme: light)" content="#F5EFE3">
 <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#111615">
@@ -426,7 +427,8 @@ html[lang="ml"] .gt,.gt.ml{font-family:var(--ml)}
   // First open: show it once, unless the page opened from an update link or to print.
   if (get(SEEN) !== "done" && !window.__wizNoStorage && !/^#(u=|print)/.test(location.hash || "")) setTimeout(function () { if (!st && !q("#sheet-root .sheet")) open(); }, 700);
 })();
-</script><!-- /wiz-tour --> <!-- wiz-install --><script>/* Install pop-up for the web apps. Copied inline into each app page by pwa/build.py (the apps'
+</script><!-- /wiz-tour --> 
+<!-- wiz-install --><script>/* Install pop-up for the web apps. Copied inline into each app page by pwa/build.py (the apps'
    security rules allow inline scripts only), with C = { key, name, start, icon, accent, manifest, appleIcon }.
    - Registers /app-sw.js for this app only (works offline, makes Chrome offer "Install").
    - Every time the app is opened in a browser (not from the home screen), a sheet asks to install it:

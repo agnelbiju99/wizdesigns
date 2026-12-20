@@ -50,6 +50,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Period Diary">
 <!-- /wiz-install -->
+<script>/* wiz-tour guard: if the page closed during the walkthrough, put the saved diary back before the app reads it. */(function(){try{var k="wiz_cycle_v1",b=localStorage.getItem(k+".tourBak");if(b==null)return;if(b==="\u0000none")localStorage.removeItem(k);else localStorage.setItem(k,b);localStorage.removeItem(k+".tourBak")}catch(e){}})();</script>
 <link rel="icon" id="fav" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2214%22%20fill%3D%22%2317131A%22%2F%3E%3Cpath%20d%3D%22M42%2040A17%2017%200%200%201%2024%2018a17%2017%200%201%200%2018%2022z%22%20fill%3D%22%23E8A1B0%22%2F%3E%3C%2Fsvg%3E">
 <link rel="apple-touch-icon" id="touchicon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2214%22%20fill%3D%22%2317131A%22%2F%3E%3Cpath%20d%3D%22M42%2040A17%2017%200%200%201%2024%2018a17%2017%200%201%200%2018%2022z%22%20fill%3D%22%23E8A1B0%22%2F%3E%3C%2Fsvg%3E">
 <script>
@@ -2678,6 +2679,332 @@ var STRINGS = self.STRINGS = {"ml":{"appTitle":"പീരിയഡ് ഡയറ�
   window.__app = { store: function () { return store; }, render: render };
 })();
 </script>
+<!-- wiz-tour --><style>
+html.gt-lock,html.gt-lock body{overflow:hidden}
+html.gt-lock #wiz-install{display:none!important}
+.gt{--card:var(--glass-solid);--text:var(--ink);--muted:var(--ink2);--rule:var(--line);--soft:var(--field2);--on-accent:var(--on-btn);position:fixed;inset:0;z-index:2147483100;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(17,22,21,.5);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);animation:gtFade .25s ease-out;touch-action:none;}
+.gt[hidden]{display:none}
+.gt-card{position:relative;z-index:2;width:min(380px,100%);max-height:calc(100dvh - 32px);overflow:auto;background:var(--card);color:var(--text);border-radius:24px;padding:24px 18px 14px;box-shadow:0 0 0 1px var(--rule),0 28px 60px -22px rgba(0,0,0,.55);animation:gtIn .4s cubic-bezier(.2,.8,.2,1)}
+.gt-card:focus{outline:none}
+.gt-card h2{font-weight:700;font-size:1.45rem;line-height:1.25;letter-spacing:-.01em;margin:0 0 8px;color:var(--ink);text-wrap:balance}
+.gt.ml .gt-card h2{font-size:1.25rem;line-height:1.45}
+.gt-card .gt-sub{margin:0;color:var(--muted);line-height:1.6;text-wrap:pretty}
+.gt-welcome{text-align:center}
+.gt-mark{width:76px;height:76px;margin:2px auto 18px;border-radius:24px;background:var(--accent);color:var(--on-accent);display:grid;place-items:center;box-shadow:0 16px 30px -14px rgba(0,0,0,.5);animation:gtPop .55s cubic-bezier(.3,1.4,.5,1) .05s both}
+.gt-mark svg{width:40px;height:40px}
+.gt-acts{display:grid;gap:8px;margin-top:22px}
+.gt-acts .btn,.gt-nav .btn{width:100%;min-height:50px;justify-content:center}
+.gt-nav{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:14px}
+.gt-nav .btn{flex:1 1 0;min-width:0;min-height:46px;padding:0 12px}
+.gt-nav .btn.gt-main{flex-grow:1.8}
+.gt-link{border:0;background:none;min-height:36px;padding:0 6px;color:var(--muted);font:inherit;font-weight:600;font-size:.875rem;cursor:pointer}
+.gt-spot,.gt-arrow{display:none}
+.gt.touring{display:block;padding:0;background:transparent;-webkit-backdrop-filter:none;backdrop-filter:none;animation:none}
+.gt.touring .gt-spot{display:block;position:fixed;z-index:0;pointer-events:none;box-shadow:0 0 0 2px var(--accent),0 0 0 7px var(--soft),0 0 0 200vmax rgba(10,14,13,.58);transition:left .38s cubic-bezier(.2,.8,.2,1),top .38s cubic-bezier(.2,.8,.2,1),width .38s cubic-bezier(.2,.8,.2,1),height .38s cubic-bezier(.2,.8,.2,1)}
+.gt.touring .gt-arrow{display:block;position:fixed;z-index:1;width:16px;height:16px;border-radius:4px;transform:rotate(45deg);background:var(--card);transition:left .38s cubic-bezier(.2,.8,.2,1),top .38s cubic-bezier(.2,.8,.2,1)}
+.gt.touring .gt-card{position:fixed;width:min(340px,calc(100vw - 24px));padding:16px 16px 12px;border-radius:20px;animation:none;transition:left .38s cubic-bezier(.2,.8,.2,1),top .38s cubic-bezier(.2,.8,.2,1)}
+.gt.snap .gt-spot,.gt.snap .gt-arrow,.gt.snap .gt-card{transition:none}
+.gt-step{animation:gtFade .25s ease-out}
+.gt-step h2{font-size:1.15rem;margin:6px 0}
+.gt.ml .gt-step h2{font-size:1.05rem}
+.gt-step .gt-sub{font-size:.9rem}
+.gt-head{display:flex;align-items:flex-start;justify-content:space-between;gap:8px}
+.gt-head .gt-link{margin:-6px -6px 0 0}
+.gt-segs{display:flex;gap:4px;width:112px;margin-bottom:8px}
+.gt-segs i{flex:1;height:5px;border-radius:5px;background:var(--soft)}
+.gt-segs i.f,.gt-segs i.now{background:var(--accent)}
+.gt-count{margin:0;font-size:.78rem;color:var(--muted);font-weight:600}
+@keyframes gtFade{from{opacity:0}}
+@keyframes gtIn{from{opacity:0;transform:translateY(14px) scale(.97)}}
+@keyframes gtPop{from{opacity:0;transform:scale(.6)}}
+@media (prefers-reduced-motion:reduce){.gt,.gt-card,.gt-mark,.gt-step{animation:none!important}.gt.touring .gt-spot,.gt.touring .gt-arrow,.gt.touring .gt-card{transition:none!important}}
+</style><script>/* Walkthrough tour for Period Diary.
+   Shows the app's own sample diary, kept apart from the buyer's diary: the saved diary is copied to
+   KEY + ".tourBak" first and put back when the tour ends (and on the next open, if the tab was closed
+   mid-tour, by the small guard at the top of the page). The diary in memory is swapped for the sample
+   while the tour runs and swapped back after. Opens once by itself; "Take the tour" in More and in
+   How to use opens it again. Never shown in discreet mode or behind the PIN screen. */
+(function () {
+  "use strict";
+  var L = window.LOGIC, C = window.CONFIG, A = window.__app, STR = window.STRINGS;
+  if (!L || !C || !A || !STR || !L.loadSample || !L.emptyState) return;
+  var KEY = C.storageKey, BAK = KEY + ".tourBak", SEEN = KEY + ".tour", NONE = "\u0000none";
+  var TX = {
+    en: {
+      title: "Welcome to Period Diary",
+      sub: "A one-minute look at every screen, using a sample diary. Nothing in your own diary changes.",
+      start: "Take the quick tour", self: "I'll look around myself",
+      skip: "Skip", back: "Back", next: "Next", done: "Got it", setup: "Set up my diary", example: "Sample diary",
+      again: "Take the tour", againSub: "A one-minute look at every screen",
+      steps: [
+        ["Know your next period", "Your cycle day, and when your next period may start, worked out from your recent cycles. Tap here when it starts or ends."],
+        ["Plan around functions", "Add a wedding, exam or trip, and Today tells you if it may fall during your period."],
+        ["Log your day in one tap", "Flow, pain, symptoms and mood. Forgot a day? You can log an earlier day too."],
+        ["Calendar", "Period days, estimated days and the days you logged, month by month."],
+        ["Your patterns", "Average cycle and period length, and a chart of recent cycles. Leave out an unusual cycle so it doesn't throw off the estimate."],
+        ["Doctor, medicines and more", "A doctor sheet to print, medicines and reports, pads and spending, leave days, ready messages for family, and profiles."],
+        ["Private by design", "Everything stays on this phone. Add a PIN, turn on discreet mode, or tap the eye button at the top to hide the screen at once."]
+      ]
+    },
+    ml: {
+      title: "പീരിയഡ് ഡയറിയിലേക്ക് സ്വാഗതം",
+      sub: "ഒരു മാതൃകാ ഡയറി വെച്ച് ഓരോ സ്ക്രീനും ഒരു മിനിറ്റിൽ കാണിച്ചുതരാം. നിങ്ങളുടെ ഡയറിയിൽ ഒന്നും മാറില്ല.",
+      start: "ടൂർ തുടങ്ങാം", self: "ഞാൻ തന്നെ നോക്കിക്കോളാം",
+      skip: "ഒഴിവാക്കാം", back: "തിരികെ", next: "അടുത്തത്", done: "മനസ്സിലായി", setup: "എന്റെ ഡയറി തുടങ്ങാം", example: "മാതൃകാ ഡയറി",
+      again: "ടൂർ കാണാം", againSub: "ഓരോ സ്ക്രീനും ഒരു മിനിറ്റിൽ",
+      steps: [
+        ["അടുത്ത പീരിയഡ് എപ്പോൾ", "സൈക്കിളിലെ ഇന്നത്തെ ദിവസവും അടുത്ത പീരിയഡ് എപ്പോൾ തുടങ്ങാമെന്നും. കഴിഞ്ഞ സൈക്കിളുകൾ വെച്ചാണ് കണക്ക്. തുടങ്ങുമ്പോഴും തീരുമ്പോഴും ഇവിടെ തൊടൂ."],
+        ["ചടങ്ങുകൾക്ക് മുൻകൂട്ടി ഒരുങ്ങാം", "കല്യാണമോ പരീക്ഷയോ യാത്രയോ ചേർത്താൽ, അത് പീരിയഡ് ദിവസങ്ങളിൽ വരാൻ സാധ്യതയുണ്ടോ എന്ന് ഇവിടെ കാണാം."],
+        ["ഒറ്റ ടാപ്പിൽ ഇന്നത്തെ കുറിപ്പ്", "ഒഴുക്ക്, വേദന, ലക്ഷണങ്ങൾ, മനസ്സ്. ഒരു ദിവസം മറന്നുപോയാൽ പിന്നീടും ചേർക്കാം."],
+        ["കലണ്ടർ", "പീരിയഡ് ദിവസങ്ങളും കണക്കാക്കിയ ദിവസങ്ങളും കുറിച്ച ദിവസങ്ങളും, മാസം തിരിച്ച്."],
+        ["നിങ്ങളുടെ രീതി", "ശരാശരി സൈക്കിളും പീരിയഡിന്റെ നീളവും, കഴിഞ്ഞ സൈക്കിളുകളുടെ ചാർട്ടും. അസാധാരണമായ ഒരു സൈക്കിൾ കണക്കിൽ നിന്ന് ഒഴിവാക്കാം."],
+        ["ഡോക്ടർ, മരുന്ന്, പിന്നെ മറ്റുള്ളവ", "ഡോക്ടർക്കുള്ള കുറിപ്പ്, മരുന്നുകളും റിപ്പോർട്ടുകളും, പാഡും ചെലവും, ലീവ് ദിവസങ്ങൾ, വീട്ടുകാർക്ക് അയയ്ക്കാൻ മെസേജ്, പ്രൊഫൈലുകൾ."],
+        ["സ്വകാര്യത ആദ്യം", "എല്ലാം ഈ ഫോണിൽ മാത്രം. പിൻ വെക്കാം, ഡിസ്ക്രീറ്റ് മോഡ് ഓണാക്കാം, അല്ലെങ്കിൽ മുകളിലെ കണ്ണ് ബട്ടണിൽ തൊട്ട് സ്ക്രീൻ ഉടൻ മറയ്ക്കാം."]
+      ]
+    }
+  };
+  function sec(el) { return el ? el.closest("section.card, .card") : null; }
+  var STEPS = [
+    { route: "today", find: function () { return all("#main section.card.hero").slice(0, 1); } },
+    { route: "today", find: function () { return all("#main .card.clash").slice(0, 1); } },
+    { route: "today", find: function () { var b = sec(q('#main .list-head [data-act="log-today"]')); return b ? [b] : []; } },
+    { route: "calendar", find: function () { return all("#main .card.cal").slice(0, 1); } },
+    { route: "insights", find: function () { var s = q("#main .stats"); if (!s) return []; var n = s.nextElementSibling; return n ? [s, n] : [s]; } },
+    { route: "more", find: function () { return all("#main .card.list").slice(0, 1); } },
+    { route: "more", find: function () { var c = sec(q('#main [data-to="privacy"]')); if (!c) return []; var n = c.nextElementSibling; return n && n.classList.contains("honest") ? [c, n] : [c]; } }
+  ];
+  function q(s, r) { return (r || document).querySelector(s); }
+  function all(s, r) { return [].slice.call((r || document).querySelectorAll(s)); }
+  function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
+  function get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+  function set(k, v) { try { localStorage.setItem(k, v); return true; } catch (e) { return false; } }
+  function del(k) { try { localStorage.removeItem(k); } catch (e) {} }
+  function real() { return A.store(); }
+  function lang() { var s = real(); return s && s.settings && s.settings.lang === "ml" && STR.ml ? "ml" : "en"; }
+  function tx() { return TX[lang()]; }
+  function discreet() { var s = real(); return !!(s && s.settings && s.settings.discreet); }
+  function todayKey() { if (window.__TODAY__) return window.__TODAY__; var d = new Date(); return d.getFullYear() + "-" + ("0" + (d.getMonth() + 1)).slice(-2) + "-" + ("0" + d.getDate()).slice(-2); }
+  // the app screen that is free to show the tour: no PIN screen, no hide screen, no open sheet, no recovery screen
+  function appFree() { return !q("#app main.pin") && !q("#app .hide") && !q("#app .sheet") && !!(q("#app nav.tabs") || q("#app main.qs")); }
+  // Replace the diary the app holds in memory, keeping the same object the app points to.
+  function swap(obj) { var s = real(); Object.keys(s).forEach(function (k) { delete s[k]; }); Object.keys(obj).forEach(function (k) { s[k] = obj[k]; }); }
+  function tabNow() { var b = q("#app nav.tabs .tab.on"); return b ? b.getAttribute("data-to") : null; }
+  function nav(to) {
+    var app = q("#app"), b = q('#app nav.tabs [data-act="go"][data-to="' + to + '"]');
+    if (!b) return false;
+    if (app) app.inert = false;
+    b.click();
+    if (app && st) app.inert = true;
+    return true;
+  }
+
+  var ov = document.createElement("div");
+  ov.className = "gt"; ov.hidden = true;
+  ov.innerHTML = '<div class="gt-spot" aria-hidden="true"></div><i class="gt-arrow" aria-hidden="true"></i><div class="gt-card" role="dialog" aria-modal="true" aria-labelledby="gt-h" tabindex="-1"></div>';
+  document.body.appendChild(ov);
+  var spot = q(".gt-spot", ov), arrow = q(".gt-arrow", ov), card = q(".gt-card", ov);
+  var st = null, keyboard = false;
+  document.addEventListener("keydown", function () { keyboard = true; }, true);
+  document.addEventListener("pointerdown", function () { keyboard = false; }, true);
+
+  function btn(act, label, cls) { return '<button type="button" class="btn ' + (cls || "") + '" data-gt="' + act + '">' + esc(label) + "</button>"; }
+  var MARK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16.5 15.2A7 7 0 0 1 9 6.2a7 7 0 1 0 7.5 9z"/></svg>';
+
+  function draw() {
+    var t = tx(), html;
+    ov.classList.toggle("ml", lang() === "ml");
+    if (st.view === "welcome") {
+      html = '<div class="gt-welcome"><div class="gt-mark">' + MARK + '</div><h2 id="gt-h">' + esc(t.title) + '</h2><p class="gt-sub">' + esc(t.sub) + "</p>" +
+        '<div class="gt-acts">' + btn("tour", t.start, "primary gt-main") + btn("close", t.self, "ghost") + "</div></div>";
+    } else {
+      var n = STEPS.length, end = st.i === n - 1, s = t.steps[st.i];
+      html = '<div class="gt-step"><div class="gt-head"><div><div class="gt-segs" aria-hidden="true">' +
+        STEPS.map(function (x, k) { return '<i class="' + (k < st.i ? "f" : k === st.i ? "now" : "") + '"></i>'; }).join("") +
+        '</div><p class="gt-count">' + (st.i + 1) + " / " + n + " · " + esc(t.example) + "</p></div>" +
+        (end ? "" : '<button type="button" class="gt-link" data-gt="close">' + esc(t.skip) + "</button>") + "</div>" +
+        '<h2 id="gt-h">' + esc(s[0]) + '</h2><p class="gt-sub">' + esc(s[1]) + "</p>" +
+        '<div class="gt-nav">' + (st.i ? btn("back", t.back, "ghost") : "") +
+        btn(end ? "close" : "next", end ? (st.firstRun ? t.setup : t.done) : t.next, "primary gt-main") + "</div></div>";
+    }
+    card.innerHTML = html;
+    var main = q(".gt-main", card);
+    if (keyboard && main) main.focus({ preventScroll: true }); else card.focus({ preventScroll: true });
+  }
+
+  function open() {
+    if (st || discreet() || !appFree()) return;
+    var app = q("#app"), r = real();
+    st = { view: "welcome", i: 0, lastFocus: document.activeElement, tab: tabNow(), firstRun: !!q("#app main.qs") || !(r.onboarding && r.onboarding.done) };
+    ov.hidden = false; ov.classList.remove("touring");
+    card.style.left = card.style.top = "";
+    if (app) app.inert = true;
+    document.documentElement.classList.add("gt-lock");
+    draw();
+  }
+
+  function useSample() {
+    if (st.sample) return true;
+    var r = real(), rs = r.settings || {}, raw = get(KEY), lg = lang();
+    if (!set(BAK, raw == null ? NONE : raw)) return false;
+    st.mem = JSON.stringify(r);
+    var d = L.emptyState(lg);
+    d.settings.lang = lg;
+    ["theme", "weekStartsOn", "reminderTime"].forEach(function (k) { if (rs[k] !== undefined) d.settings[k] = rs[k]; });
+    d.onboarding.done = true; d.onboarding.howtoDismissed = true;
+    L.loadSample(d, todayKey(), (STR[lg] || STR.en).sampleName, (STR[lg] || STR.en).sampleWords);
+    swap(d);
+    st.sample = true;
+    A.render();
+    return true;
+  }
+
+  function putBack(mem) {
+    var b = get(BAK);
+    if (b != null) { if (b === NONE) del(KEY); else set(KEY, b); del(BAK); }
+    if (mem) { swap(JSON.parse(mem)); }
+  }
+
+  function startTour() {
+    if (!useSample()) { close(); return; }
+    ov.classList.add("touring", "snap");
+    step(0);
+    requestAnimationFrame(function () { requestAnimationFrame(function () { ov.classList.remove("snap"); }); });
+  }
+
+  function ceilY() { var h = q("#app header.top"); if (h) { var p = getComputedStyle(h).position; if (p === "sticky" || p === "fixed") { var r = h.getBoundingClientRect(); if (r.bottom > 0 && r.bottom < window.innerHeight / 3) return r.bottom + 6; } } return 4; }
+  function floorY() { var tabs = q("nav.tabs"); if (tabs && getComputedStyle(tabs).display !== "none") { var r = tabs.getBoundingClientRect(); if (r.height && r.top > 0 && r.top > window.innerHeight / 2) return r.top - 10; } return window.innerHeight; }
+
+  function step(i) {
+    st.view = "step"; st.i = i;
+    var tok = st.tok = (st.tok || 0) + 1, r = STEPS[i].route;
+    if (tabNow() !== r) nav(r);
+    draw();
+    place();
+    // the screen slides in; place again once it has settled
+    setTimeout(function () { if (st && st.tok === tok) show(i); }, 60);
+    setTimeout(function () { if (st && st.tok === tok) place(); }, 420);
+  }
+
+  function show(i) {
+    var els = STEPS[i].find();
+    if (els.length) {
+      var rs = els.map(function (e) { return e.getBoundingClientRect(); });
+      var top = Math.min.apply(null, rs.map(function (r) { return r.top; }));
+      var h = Math.max.apply(null, rs.map(function (r) { return r.bottom; })) - top;
+      var c0 = ceilY() + 12, off = Math.max(c0, Math.min(c0 + 76, floorY() - (h + 16 + 16 + card.offsetHeight + 12)));
+      window.scrollTo(0, Math.max(0, window.scrollY + top - off));
+    }
+    place();
+  }
+
+  function place() {
+    if (!st || st.view !== "step") return;
+    var els = STEPS[st.i].find();
+    if (!els.length) { spot.style.cssText = "left:50%;top:40%;width:0;height:0"; card.style.left = Math.max(12, (document.documentElement.clientWidth - card.offsetWidth) / 2) + "px"; card.style.top = "30%"; arrow.style.top = "-100px"; return; }
+    var vw = document.documentElement.clientWidth, m = 12, pad = 8, gap = 16, floor = floorY(), ceil = ceilY();
+    var rs = els.map(function (e) { return e.getBoundingClientRect(); });
+    var R = {
+      left: Math.max(4, Math.min.apply(null, rs.map(function (r) { return r.left; })) - pad),
+      top: Math.max(ceil, Math.min.apply(null, rs.map(function (r) { return r.top; })) - pad),
+      right: Math.min(vw - 4, Math.max.apply(null, rs.map(function (r) { return r.right; })) + pad),
+      bottom: Math.max.apply(null, rs.map(function (r) { return r.bottom; })) + pad
+    };
+    var sw = card.offsetWidth, sh = card.offsetHeight, side, y;
+    if (floor - R.bottom - gap - m >= sh) { side = "below"; y = R.bottom + gap; }
+    else if (R.top - gap - m >= sh) { side = "above"; y = R.top - gap - sh; }
+    else { side = "below"; y = floor - m - sh; R.bottom = Math.max(R.top + 48, Math.min(R.bottom, y - gap)); }
+    var cx = (R.left + R.right) / 2;
+    var x = Math.max(m, Math.min(vw - sw - m, cx - sw / 2));
+    y = Math.max(m, y);
+    var rad = els.length === 1 ? (parseFloat(getComputedStyle(els[0]).borderTopLeftRadius) || 14) + pad : 20;
+    spot.style.cssText = "left:" + R.left + "px;top:" + R.top + "px;width:" + (R.right - R.left) + "px;height:" + (R.bottom - R.top) + "px;border-radius:" + rad + "px";
+    card.style.left = x + "px"; card.style.top = y + "px";
+    var ax = Math.max(x + 26, Math.min(x + sw - 26, cx));
+    arrow.style.left = (ax - 8) + "px";
+    arrow.style.top = (side === "below" ? y - 7 : y + sh - 9) + "px";
+  }
+
+  function close() {
+    if (!st) return;
+    set(SEEN, "done");
+    var s = st; st = null;
+    var app = q("#app"); if (app) app.inert = false;
+    if (s.sample) {
+      nav("today");
+      putBack(s.mem);
+      A.render();
+      if (s.tab && s.tab !== "today") nav(s.tab);
+    }
+    ov.hidden = true; ov.classList.remove("touring");
+    document.documentElement.classList.remove("gt-lock");
+    window.scrollTo(0, 0);
+    var back = s.lastFocus;
+    if (back && back !== document.body && document.contains(back)) try { back.focus({ preventScroll: true }); } catch (e) {}
+  }
+
+  card.addEventListener("click", function (ev) {
+    var b = ev.target.closest("[data-gt]"); if (!b) return;
+    var a = b.getAttribute("data-gt");
+    if (a === "tour") startTour();
+    else if (a === "next") step(st.i + 1);
+    else if (a === "back") step(st.i - 1);
+    else if (a === "close") close();
+  });
+  document.addEventListener("keydown", function (ev) {
+    if (!st) return;
+    if (ev.key === "Escape") { ev.preventDefault(); ev.stopImmediatePropagation(); close(); return; }
+    if (st.view === "step" && ev.key === "ArrowRight" && st.i < STEPS.length - 1) { ev.preventDefault(); step(st.i + 1); }
+    else if (st.view === "step" && ev.key === "ArrowLeft" && st.i > 0) { ev.preventDefault(); step(st.i - 1); }
+    else if (ev.key === "Tab") {
+      var f = all("button", card); if (!f.length) return;
+      var a = document.activeElement, first = f[0], last = f[f.length - 1];
+      if (ev.shiftKey && (a === first || a === card)) { ev.preventDefault(); last.focus(); }
+      else if (!ev.shiftKey && a === last) { ev.preventDefault(); first.focus(); }
+    }
+  }, true);
+  window.addEventListener("resize", function () { if (st && st.view === "step") place(); });
+  // Closing the tab mid-tour: put the saved diary back now (the guard at the top also does it on the next open).
+  window.addEventListener("pagehide", function () { if (st && st.sample) { var b = get(BAK); if (b != null) { if (b === NONE) del(KEY); else set(KEY, b); del(BAK); } } });
+
+  // "Take the tour" rows in More and in How to use (not in discreet mode).
+  function addEntry() {
+    var t = tx(), d = discreet();
+    var help = q('#main .item[data-act="howto"]'), old = q("#gt-again");
+    if (old && d) old.remove();
+    if (help && !old && !d) {
+      var row = help.cloneNode(true);
+      row.id = "gt-again"; row.removeAttribute("data-act"); row.type = "button";
+      var b = q(".il", row), sm = q(".is", row);
+      if (b) b.textContent = t.again;
+      if (sm) sm.textContent = t.againSub;
+      help.parentNode.insertBefore(row, help.nextSibling);
+    }
+    var list = q("#main .howto"), old2 = q("#gt-again2");
+    if (old2 && d) old2.remove();
+    if (list && !old2 && !d) {
+      var w = document.createElement("div");
+      w.id = "gt-again2"; w.style.margin = "0 0 14px";
+      w.innerHTML = '<button type="button" class="btn ghost block" style="width:100%">' + esc(t.again) + "</button>";
+      list.parentNode.insertBefore(w, list);
+    }
+  }
+  document.addEventListener("click", function (ev) {
+    var r = ev.target.closest && ev.target.closest("#gt-again, #gt-again2 button");
+    if (!r) return;
+    ev.preventDefault(); ev.stopPropagation();
+    open();
+  }, true);
+  var appEl = q("#app");
+  if (appEl && window.MutationObserver) new MutationObserver(function () { if (!st) addEntry(); }).observe(appEl, { childList: true });
+  addEntry();
+
+  window.__wizTour = { open: open, close: close, state: function () { return st; } };
+
+  // First open: show it once.
+  if (get(SEEN) !== "done" && !window.__wizNoStorage) setTimeout(function () { if (!st) open(); }, 700);
+})();
+</script><!-- /wiz-tour -->
+
 <!-- wiz-install --><script>/* Install pop-up for the web apps. Copied inline into each app page by pwa/build.py (the apps'
    security rules allow inline scripts only), with C = { key, name, start, icon, accent, manifest, appleIcon }.
    - Registers /app-sw.js for this app only (works offline, makes Chrome offer "Install").
