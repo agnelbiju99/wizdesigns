@@ -1,0 +1,37 @@
+{
+ "id": "/period-diary-app-ef1fb234aff1.html",
+ "name": "Period Diary",
+ "short_name": "Period Diary",
+ "description": "Period Diary by Wiz Designs. Your data stays on your device.",
+ "start_url": "/period-diary-app-ef1fb234aff1.html",
+ "scope": "/period-diary-app-ef1fb234aff1.html",
+ "display": "standalone",
+ "background_color": "#17131A",
+ "theme_color": "#17131A",
+ "icons": [
+  {
+   "src": "/pwa/period-diary-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "/pwa/period-diary-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "/pwa/period-diary-maskable.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ],
+ "related_applications": [
+  {
+   "platform": "webapp",
+   "url": "https://wizdesigns.vercel.app/pwa/period-diary.webmanifest"
+  }
+ ]
+}

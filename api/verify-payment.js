@@ -33,6 +33,7 @@ const MY_DAY = "/my-day-app-4ba73fc0b7c5.html";
 const BABY_DAY_LOG = "/baby-day-log-app-30ff3ec90f31.html";
 const GULF_FAMILY_MONEY = "/gulf-family-money-app-7774c874d228.html";
 const CHALLENGE_TRACKER = "/challenge-tracker-app-6a14914a4390.html";
+const PERIOD_DIARY = "/period-diary-app-ef1fb234aff1.html";
 // New buyers get the redesigned app. Earlier buyers keep the classic one at /debt-free-tracker-app-6c0b6ccc4898.html
 // (same saved data, so either link shows the same loans and payments).
 const DEBT_TRACKER = "/debt-free-tracker-v2-app-647029c07ad3.html";
@@ -166,6 +167,7 @@ export const PRODUCT_NAMES = {
   "baby-day-log": "Baby Day Log",
   "gulf-family-money": "Gulf Family Money",
   "challenge-tracker": "75-Day Challenge Tracker",
+  "period-diary": "Period Diary",
   "medicine-tracker-docs": "Medicine & Health Tracker + Family Docs Tracker",
   "medicine-tracker-money": "Medicine & Health Tracker + AI Money Coach Planner",
   "medicine-tracker-docs-money": "Medicine & Health Tracker + Family Docs Tracker + AI Money Coach Planner",
@@ -496,6 +498,7 @@ export const PRODUCT_FILES = {
   "baby-day-log": [{ label: "Open Baby Day Log", url: BABY_DAY_LOG }],
   "gulf-family-money": [{ label: "Open Gulf Family Money", url: GULF_FAMILY_MONEY }],
   "challenge-tracker": [{ label: "Open 75-Day Challenge Tracker", url: CHALLENGE_TRACKER }],
+  "period-diary": [{ label: "Open Period Diary", url: PERIOD_DIARY }],
   "medicine-tracker-docs": [
     { label: "Open Medicine & Health Tracker", url: MEDICINE_TRACKER },
     { label: "Open Family Docs Tracker", url: FAMILY_DOCS },

@@ -42,6 +42,7 @@ export const QUESTIONS = {
   "Board Exam Tracker 2027": ["Is it helping you plan your study for the board exams?", "ബോർഡ് പരീക്ഷയ്ക്കുള്ള പഠനം പ്ലാൻ ചെയ്യാൻ ഇത് സഹായിക്കുന്നുണ്ടോ?"],
   "Gulf Family Money": ["Is it easier to see where the money sent home goes?", "നാട്ടിലേക്ക് അയയ്ക്കുന്ന പണം എവിടെ പോകുന്നു എന്ന് കാണാൻ എളുപ്പമായോ?"],
   "75-Day Challenge Tracker": ["Is it easier to keep your daily habits going?", "ദിവസേനയുള്ള ശീലങ്ങൾ മുടങ്ങാതെ കൊണ്ടുപോകാൻ എളുപ്പമായോ?"],
+  "Period Diary": ["Is it easier to know when your next period may come?", "അടുത്ത പീരിയഡ് എപ്പോൾ വരുമെന്ന് അറിയാൻ ഇപ്പോൾ എളുപ്പമാണോ?"],
   "Baby Day Log": ["Is it easier to keep track of feeds, sleep and nappies?", "കുഞ്ഞിന്റെ ഫീഡും ഉറക്കവും നാപ്പിയും ട്രാക്ക് ചെയ്യാൻ എളുപ്പമായോ?"],
   "My Day Planner": ["Is it easier to plan your day now?", "ദിവസം പ്ലാൻ ചെയ്യാൻ ഇപ്പോൾ എളുപ്പമായോ?"],
   "Solo Travel Planner": ["Did it make planning your trip easier?", "യാത്ര പ്ലാൻ ചെയ്യാൻ ഇത് എളുപ്പമാക്കിയോ?"],
