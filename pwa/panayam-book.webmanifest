@@ -1,0 +1,37 @@
+{
+ "id": "/panayam-book-app-d9d811b2a38e.html",
+ "name": "Panayam Book",
+ "short_name": "Panayam Book",
+ "description": "Panayam Book by Wiz Designs. Your data stays on your device.",
+ "start_url": "/panayam-book-app-d9d811b2a38e.html",
+ "scope": "/panayam-book-app-d9d811b2a38e.html",
+ "display": "standalone",
+ "background_color": "#0E1513",
+ "theme_color": "#0E1513",
+ "icons": [
+  {
+   "src": "/pwa/panayam-book-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "/pwa/panayam-book-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "/pwa/panayam-book-maskable.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ],
+ "related_applications": [
+  {
+   "platform": "webapp",
+   "url": "https://wizdesigns.vercel.app/pwa/panayam-book.webmanifest"
+  }
+ ]
+}

@@ -836,6 +836,7 @@ function makeSwipeable(el, onDismiss) {
 // Shows one newly launched product (never the page you're on) once you've scrolled a bit, when no other
 // pop-up is open. Stays 12 seconds; close with × or a swipe. Once per visit.
 const NEW_RELEASES = [
+  { id: "panayam-book", url: "/panayam-book.html", name: "Panayam Book", desc: "Every family gold loan in one place, with the interest and due date.", price: "₹88", img: "images/card/pnb-today.jpg" },
   { id: "period-diary", url: "/period-diary.html", name: "Period Diary", desc: "Log your period in one tap and see when the next one may start.", price: "₹44", img: "images/card/pdy-today.jpg" },
   { id: "challenge-tracker", url: "/challenge-tracker.html", name: "75-Day Challenge Tracker", desc: "Tick off up to 8 daily habits and watch 75 days turn green.", price: "₹74", img: "images/card/ctk-today.jpg" },
   { id: "gulf-family-money", url: "/gulf-family-money.html", name: "Gulf Family Money", desc: "Every rupee sent home from the Gulf, and where it went.", price: "₹84", img: "images/card/gfm-home.jpg" },
@@ -924,6 +925,7 @@ const NEW_RELEASES = [
     psc: ["/psc-exam.html", "images/card/psc2-today.jpg", "PSC Exam Prep Tracker", "Kerala PSC, SSC or IBPS: a daily plan with revision built in", "₹66"],
     ats: ["/ats-kit.html", "images/card/ats2-today.jpg", "ATS Resume Kit", "An ATS-friendly resume, matched to each job and saved as PDF", "₹37"],
     interview: ["/interview-guide.html", "images/card/ig-today.jpg", "Interview Guide", "Practise real interviews out loud, round by round, for your job role", "₹269"],
+    panayam: ["/panayam-book.html", "images/card/pnb-today.jpg", "Panayam Book", "Gold loans: interest so far, due dates, if gold falls, and a family gold locker", "₹88"],
     period: ["/period-diary.html", "images/card/pdy-today.jpg", "Period Diary", "Next period estimate, clash check for functions, medicines and a doctor sheet", "₹44"],
     challenge: ["/challenge-tracker.html", "images/card/ctk-today.jpg", "75-Day Challenge Tracker", "Daily habits for 75 days: streaks, calendar and WhatsApp check-ins", "₹74"],
     gulf: ["/gulf-family-money.html", "images/card/gfm-home.jpg", "Gulf Family Money", "Money sent home from the Gulf, where it went, EMIs, chitty and savings", "₹84"],
@@ -936,7 +938,7 @@ const NEW_RELEASES = [
     gym: ["/gym-tracker.html", "images/card/gym2-today.jpg", "Gym Progress Tracker", "What to lift today, every set logged, strength charts", "₹84"],
     meal: ["/meal-planner.html", "images/card/meal-cover.jpg", "Budget Meal Planner", "A week of cheap home meals inside your budget", "₹44"],
   };
-  const PICKS = { school: ["neet", "board", "prompts", "challenge", "exam", "detox"], college: ["budget", "att", "myday", "challenge", "period", "ats", "psc", "interview", "prompts", "solo", "college", "gym", "detox"], work: ["myday", "challenge", "period", "gulf", "ats", "interview", "psc", "planner", "solo", "orders", "job", "offer", "gym", "debt"], family: ["baby", "period", "gulf", "meds", "house", "docs", "myday", "planner", "orders", "debt", "wedding", "meal"] };
+  const PICKS = { school: ["neet", "board", "prompts", "challenge", "exam", "detox"], college: ["budget", "att", "myday", "challenge", "period", "ats", "psc", "interview", "prompts", "solo", "college", "gym", "detox"], work: ["myday", "challenge", "period", "gulf", "panayam", "ats", "interview", "psc", "planner", "solo", "orders", "job", "offer", "gym", "debt"], family: ["baby", "period", "panayam", "gulf", "meds", "house", "docs", "myday", "planner", "orders", "debt", "wedding", "meal"] };
   const planner = () => (typeof plannerPriceLive === "function" && plannerPriceLive() ? "₹166" : "₹88");
   function step1() {
     picker.hidden = false; out.hidden = true; out.innerHTML = ""; back.hidden = true; title.textContent = "Who is it for?";
@@ -1844,6 +1846,7 @@ document.querySelectorAll(".offer-countdown[data-deadline]").forEach((box) => {
     "digital-detox": "phone addiction screen time social media detox habit",
     "year-reset-2027": "new year 2027 goals habits vision board resolution",
     "order-book": "business orders customers home business baking tailoring small business",
+    "panayam-book": "panayam gold loan gold pledge pawn jewel loan gold rate interest renewal due date ksfe co-op bank muthoot manappuram ltv loan to value sovereign pavan gold locker ornaments പണയം സ്വർണപ്പണയം സ്വർണം പവൻ",
     "period-diary": "period tracker period diary menstrual cycle menstruation periods calendar next period date pms cramps pain mood women health pads iron tablet irregular periods teen first period doctor gynaecologist പീരിയഡ് ആർത്തവം മാസമുറ",
     "challenge-tracker": "75 day challenge 75 hard 75 soft habit tracker daily habits streak routine fitness workout water reading self improvement discipline new year resolution 30 day 21 day ചലഞ്ച് ശീലം",
     "gulf-family-money": "gulf nri pravasi expat abroad dubai uae saudi qatar kuwait oman bahrain remittance money sent home family budget emi chitty ksfe gold savings aed sar dirham riyal dinar പ്രവാസി ഗൾഫ് പണം",
