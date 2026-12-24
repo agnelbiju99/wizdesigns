@@ -43,6 +43,7 @@ export const QUESTIONS = {
   "Gulf Family Money": ["Is it easier to see where the money sent home goes?", "നാട്ടിലേക്ക് അയയ്ക്കുന്ന പണം എവിടെ പോകുന്നു എന്ന് കാണാൻ എളുപ്പമായോ?"],
   "75-Day Challenge Tracker": ["Is it easier to keep your daily habits going?", "ദിവസേനയുള്ള ശീലങ്ങൾ മുടങ്ങാതെ കൊണ്ടുപോകാൻ എളുപ്പമായോ?"],
   "Period Diary": ["Is it easier to know when your next period may come?", "അടുത്ത പീരിയഡ് എപ്പോൾ വരുമെന്ന് അറിയാൻ ഇപ്പോൾ എളുപ്പമാണോ?"],
+  "Subscription Check": ["Is it easier to see what your subscriptions cost now?", "സബ്സ്ക്രിപ്ഷനുകൾക്ക് എത്ര ചെലവാകുന്നു എന്ന് ഇപ്പോൾ കാണാൻ എളുപ്പമുണ്ടോ?"],
   "Trade Diary": ["Is it easier to stick to your daily limit now?", "ദിവസത്തെ ലിമിറ്റ് പാലിക്കാൻ ഇപ്പോൾ എളുപ്പമുണ്ടോ?"],
   "Panayam Book": ["Is it easier to keep track of your gold loans now?", "സ്വർണപ്പണയങ്ങൾ ഓർത്തുവെക്കാൻ ഇപ്പോൾ എളുപ്പമാണോ?"],
   "Baby Day Log": ["Is it easier to keep track of feeds, sleep and nappies?", "കുഞ്ഞിന്റെ ഫീഡും ഉറക്കവും നാപ്പിയും ട്രാക്ക് ചെയ്യാൻ എളുപ്പമായോ?"],

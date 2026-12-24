@@ -836,6 +836,7 @@ function makeSwipeable(el, onDismiss) {
 // Shows one newly launched product (never the page you're on) once you've scrolled a bit, when no other
 // pop-up is open. Stays 12 seconds; close with × or a swipe. Once per visit.
 const NEW_RELEASES = [
+  { id: "subscription-check", url: "/subscription-check.html", name: "Subscription Check", desc: "Every subscription, trial and auto-debit in one list, with the yearly cost.", price: "₹37", img: "images/card/sbc-today.jpg" },
   { id: "trade-diary", url: "/trade-diary.html", name: "Trade Diary", desc: "A trading journal with a daily loss limit that tells you when to stop.", price: "₹88", img: "images/card/tdy-today.jpg" },
   { id: "panayam-book", url: "/panayam-book.html", name: "Panayam Book", desc: "Every family gold loan in one place, with the interest and due date.", price: "₹88", img: "images/card/pnb-today.jpg" },
   { id: "period-diary", url: "/period-diary.html", name: "Period Diary", desc: "Log your period in one tap and see when the next one may start.", price: "₹44", img: "images/card/pdy-today.jpg" },
@@ -926,6 +927,7 @@ const NEW_RELEASES = [
     psc: ["/psc-exam.html", "images/card/mk/psc-exam-1.jpg", "PSC Exam Prep Tracker", "Kerala PSC, SSC or IBPS: a daily plan with revision built in", "₹66"],
     ats: ["/ats-kit.html", "images/card/mk/ats-kit-1.jpg", "ATS Resume Kit", "An ATS-friendly resume, matched to each job and saved as PDF", "₹37"],
     interview: ["/interview-guide.html", "images/card/ig2-home.jpg", "Interview Guide", "Practise real interviews out loud, round by round, for your job role", "₹135"],
+    subs: ["/subscription-check.html", "images/card/sbc-today.jpg", "Subscription Check", "Every subscription, trial and UPI AutoPay in one list, with what to cancel first", "₹37"],
     trade: ["/trade-diary.html", "images/card/tdy-today.jpg", "Trade Diary", "A trading journal with a daily loss limit, a checklist and what cost you money", "₹88"],
     panayam: ["/panayam-book.html", "images/card/pnb-today.jpg", "Panayam Book", "Gold loans: interest so far, due dates, if gold falls, and a family gold locker", "₹88"],
     period: ["/period-diary.html", "images/card/pdy-today.jpg", "Period Diary", "Next period estimate, clash check for functions, medicines and a doctor sheet", "₹44"],
@@ -940,7 +942,7 @@ const NEW_RELEASES = [
     gym: ["/gym-tracker.html", "images/card/mk/gym-tracker-1.jpg", "Gym Progress Tracker", "What to lift today, every set logged, strength charts", "₹84"],
     meal: ["/meal-planner.html", "images/card/mk/meal-planner-1.jpg", "Budget Meal Planner", "A week of cheap home meals inside your budget", "₹44"],
   };
-  const PICKS = { school: ["neet", "board", "prompts", "challenge", "exam", "detox"], college: ["budget", "att", "myday", "challenge", "period", "ats", "psc", "interview", "prompts", "solo", "college", "gym", "detox"], work: ["myday", "challenge", "period", "gulf", "panayam", "trade", "ats", "interview", "psc", "planner", "solo", "orders", "job", "offer", "gym", "debt"], family: ["baby", "period", "panayam", "gulf", "meds", "house", "docs", "myday", "planner", "orders", "debt", "wedding", "meal"] };
+  const PICKS = { school: ["neet", "board", "prompts", "challenge", "exam", "detox"], college: ["budget", "subs", "att", "myday", "challenge", "period", "ats", "psc", "interview", "prompts", "solo", "college", "gym", "detox"], work: ["myday", "challenge", "period", "gulf", "panayam", "subs", "trade", "ats", "interview", "psc", "planner", "solo", "orders", "job", "offer", "gym", "debt"], family: ["baby", "period", "panayam", "gulf", "meds", "house", "docs", "myday", "planner", "orders", "debt", "wedding", "meal"] };
   const planner = () => (typeof plannerPriceLive === "function" && plannerPriceLive() ? "₹166" : "₹88");
   function step1() {
     picker.hidden = false; out.hidden = true; out.innerHTML = ""; back.hidden = true; title.textContent = "Who is it for?";
@@ -1848,6 +1850,7 @@ document.querySelectorAll(".offer-countdown[data-deadline]").forEach((box) => {
     "digital-detox": "phone addiction screen time social media detox habit",
     "year-reset-2027": "new year 2027 goals habits vision board resolution",
     "order-book": "business orders customers home business baking tailoring small business",
+    "subscription-check": "subscription check subscription tracker free trial trials autopay upi autopay mandate e-mandate auto debit recurring payments netflix spotify youtube premium prime hotstar ott cancel subscription play store app store renewal reminder money saving സബ്സ്ക്രിപ്ഷൻ ഓട്ടോപേ",
     "trade-diary": "trade diary trading journal trading diary trade log f&o options futures intraday nifty banknifty zerodha tradebook daily loss limit stop loss discipline revenge trading checklist p&l charges brokerage ട്രേഡ് ഡയറി ട്രേഡിങ്",
     "panayam-book": "panayam gold loan gold pledge pawn jewel loan gold rate interest renewal due date ksfe co-op bank muthoot manappuram ltv loan to value sovereign pavan gold locker ornaments പണയം സ്വർണപ്പണയം സ്വർണം പവൻ",
     "period-diary": "period tracker period diary menstrual cycle menstruation periods calendar next period date pms cramps pain mood women health pads iron tablet irregular periods teen first period doctor gynaecologist പീരിയഡ് ആർത്തവം മാസമുറ",

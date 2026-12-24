@@ -38,6 +38,8 @@ const PANAYAM_BOOK = "/panayam-book-app-d9d811b2a38e.html";
 const PANAYAM_GUIDE = "/panayam-book-how-to-open.pdf";
 const TRADE_DIARY = "/trade-diary-app-4ac95f478965.html";
 const TRADE_GUIDE = "/trade-diary-how-to-open.pdf";
+const SUBSCRIPTION_CHECK = "/subscription-check-app-e62b252375c8.html";
+const SUBSCRIPTION_GUIDE = "/subscription-check-how-to-open.pdf";
 // New buyers get the redesigned app. Earlier buyers keep the classic one at /debt-free-tracker-app-6c0b6ccc4898.html
 // (same saved data, so either link shows the same loans and payments).
 const DEBT_TRACKER = "/debt-free-tracker-v2-app-647029c07ad3.html";
@@ -175,6 +177,7 @@ export const PRODUCT_NAMES = {
   "period-diary": "Period Diary",
   "panayam-book": "Panayam Book",
   "trade-diary": "Trade Diary",
+  "subscription-check": "Subscription Check",
   "medicine-tracker-docs": "Medicine & Health Tracker + Family Docs Tracker",
   "medicine-tracker-money": "Medicine & Health Tracker + AI Money Coach Planner",
   "medicine-tracker-docs-money": "Medicine & Health Tracker + Family Docs Tracker + AI Money Coach Planner",
@@ -508,6 +511,7 @@ export const PRODUCT_FILES = {
   "period-diary": [{ label: "Open Period Diary", url: PERIOD_DIARY }],
   "panayam-book": [{ label: "Open Panayam Book", url: PANAYAM_BOOK }, { label: "How to open (guide)", url: PANAYAM_GUIDE }],
   "trade-diary": [{ label: "Open Trade Diary", url: TRADE_DIARY }, { label: "How to open (guide)", url: TRADE_GUIDE }],
+  "subscription-check": [{ label: "Open Subscription Check", url: SUBSCRIPTION_CHECK }, { label: "How to open (guide)", url: SUBSCRIPTION_GUIDE }],
   "medicine-tracker-docs": [
     { label: "Open Medicine & Health Tracker", url: MEDICINE_TRACKER },
     { label: "Open Family Docs Tracker", url: FAMILY_DOCS },

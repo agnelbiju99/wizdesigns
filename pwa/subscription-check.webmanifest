@@ -1,0 +1,37 @@
+{
+ "id": "/subscription-check-app-e62b252375c8.html",
+ "name": "Subscription Check",
+ "short_name": "Subs Check",
+ "description": "Subscription Check by Wiz Designs. Your data stays on your device.",
+ "start_url": "/subscription-check-app-e62b252375c8.html",
+ "scope": "/subscription-check-app-e62b252375c8.html",
+ "display": "standalone",
+ "background_color": "#121417",
+ "theme_color": "#121417",
+ "icons": [
+  {
+   "src": "/pwa/subscription-check-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "/pwa/subscription-check-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "/pwa/subscription-check-maskable.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ],
+ "related_applications": [
+  {
+   "platform": "webapp",
+   "url": "https://wizdesigns.vercel.app/pwa/subscription-check.webmanifest"
+  }
+ ]
+}
