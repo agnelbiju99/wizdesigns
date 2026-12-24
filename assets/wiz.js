@@ -843,20 +843,20 @@ const NEW_RELEASES = [
   { id: "gulf-family-money", url: "/gulf-family-money.html", name: "Gulf Family Money", desc: "Every rupee sent home from the Gulf, and where it went.", price: "₹84", img: "images/card/gfm-home.jpg" },
   { id: "baby-day-log", url: "/baby-day-log.html", name: "Baby Day Log", desc: "Feeds, sleep and nappies in one tap, for the whole family.", price: "₹79", img: "images/card/bdl-today.jpg" },
   { id: "my-day", url: "/my-day.html", name: "My Day Planner", desc: "Tasks, habits, calendar and lists on one screen. Type many tasks at once.", price: "₹79", img: "images/card/mdy-today.jpg" },
-  { id: "solo-travel", url: "/solo-travel.html", name: "Solo Travel Planner", desc: "Your solo trip in one app: plan, bookings, money and I'm safe messages home.", price: "₹77", img: "images/card/stp-today.jpg" },
-  { id: "medicine-tracker", url: "/medicine-tracker.html", name: "Medicine & Health Tracker", desc: "Every medicine, dose, refill and reading for the family in one app.", price: "₹86", img: "images/card/mht-today.jpg" },
-  { id: "house-tracker", url: "/house-tracker.html", name: "House Construction Tracker", desc: "Every rupee of your house build, by stage, person and material.", price: "₹87", img: "images/card/hct-dashboard.jpg" },
-  { id: "ats-kit", url: "/ats-kit.html", name: "ATS Resume Kit", desc: "A clean, ATS-friendly resume, matched to every job post.", price: "₹37", img: "images/card/ats2-today.jpg" },
-  { id: "psc-exam", url: "/psc-exam.html", name: "PSC Exam Prep Tracker", desc: "Your syllabus and exam date, turned into a daily study plan.", price: "₹66", img: "images/card/psc2-today.jpg" },
+  { id: "solo-travel", url: "/solo-travel.html", name: "Solo Travel Planner", desc: "Your solo trip in one app: plan, bookings, money and I'm safe messages home.", price: "₹77", img: "images/card/mk/solo-travel-1.jpg" },
+  { id: "medicine-tracker", url: "/medicine-tracker.html", name: "Medicine & Health Tracker", desc: "Every medicine, dose, refill and reading for the family in one app.", price: "₹86", img: "images/card/mk/medicine-tracker-1.jpg" },
+  { id: "house-tracker", url: "/house-tracker.html", name: "House Construction Tracker", desc: "Every rupee of your house build, by stage, person and material.", price: "₹87", img: "images/card/mk/house-tracker-1.jpg" },
+  { id: "ats-kit", url: "/ats-kit.html", name: "ATS Resume Kit", desc: "A clean, ATS-friendly resume, matched to every job post.", price: "₹37", img: "images/card/mk/ats-kit-1.jpg" },
+  { id: "psc-exam", url: "/psc-exam.html", name: "PSC Exam Prep Tracker", desc: "Your syllabus and exam date, turned into a daily study plan.", price: "₹66", img: "images/card/mk/psc-exam-1.jpg" },
   { id: "interview-guide", url: "/interview-guide.html", name: "Interview Guide", desc: "Practise your interview out loud, with questions built for your role and resume.", price: "₹135", img: "images/card/ig2-home.jpg" },
-  { id: "order-book", url: "/order-book.html", name: "Business Order Book", desc: "Every order, due date and balance in one place, with WhatsApp messages.", price: "₹84", img: "images/card/obk3-today.jpg" },
-  { id: "neet-tracker", url: "/neet-tracker.html", name: "NEET Study Tracker", desc: "Countdown, daily plan, all 82 chapters, mocks and revision.", price: "₹64", img: "images/card/neet-hero.jpg" },
-  { id: "student-budget", url: "/student-budget.html", name: "Student Budget Planner", desc: "What you can spend today and still last till money day.", price: "₹44", img: "images/card/sbp-hero.jpg" },
-  { id: "gym-tracker", url: "/gym-tracker.html", name: "Gym Progress Tracker", desc: "Know what to lift today, log it in seconds, watch your strength grow.", price: "₹84", img: "images/card/gym2-today.jpg" },
-  { id: "study-prompts", url: "/study-prompts.html", name: "AI Study Prompts", desc: "Ready prompts that make ChatGPT and Gemini teach and quiz you.", price: "₹78", img: "images/card/asp-cover.jpg" },
-  { id: "college-survival", url: "/college-survival.html", name: "Attendance & CGPA Tracker", desc: "How many classes you can still miss, and the SGPA you need.", price: "₹44", img: "images/csd-cover.jpg" },
-  { id: "family-docs", url: "/family-docs.html", name: "Family Docs Tracker", desc: "Every family document and renewal date in one app.", price: "₹78", img: "images/fd2-cover.jpg" },
-  { id: "board-exam", url: "/board-exam-tracker.html", name: "Board Exam Tracker 2027", desc: "Countdown and study plan for SSLC, Plus Two and CBSE.", price: "₹46", img: "images/board-cover.jpg" },
+  { id: "order-book", url: "/order-book.html", name: "Business Order Book", desc: "Every order, due date and balance in one place, with WhatsApp messages.", price: "₹84", img: "images/card/mk/order-book-1.jpg" },
+  { id: "neet-tracker", url: "/neet-tracker.html", name: "NEET Study Tracker", desc: "Countdown, daily plan, all 82 chapters, mocks and revision.", price: "₹64", img: "images/card/mk/neet-tracker-1.jpg" },
+  { id: "student-budget", url: "/student-budget.html", name: "Student Budget Planner", desc: "What you can spend today and still last till money day.", price: "₹44", img: "images/card/mk/student-budget-1.jpg" },
+  { id: "gym-tracker", url: "/gym-tracker.html", name: "Gym Progress Tracker", desc: "Know what to lift today, log it in seconds, watch your strength grow.", price: "₹84", img: "images/card/mk/gym-tracker-1.jpg" },
+  { id: "study-prompts", url: "/study-prompts.html", name: "AI Study Prompts", desc: "Ready prompts that make ChatGPT and Gemini teach and quiz you.", price: "₹78", img: "images/card/mk/study-prompts-1.jpg" },
+  { id: "college-survival", url: "/college-survival.html", name: "Attendance & CGPA Tracker", desc: "How many classes you can still miss, and the SGPA you need.", price: "₹44", img: "images/mk/college-survival-1.jpg" },
+  { id: "family-docs", url: "/family-docs.html", name: "Family Docs Tracker", desc: "Every family document and renewal date in one app.", price: "₹78", img: "images/mk/family-docs-1.jpg" },
+  { id: "board-exam", url: "/board-exam-tracker.html", name: "Board Exam Tracker 2027", desc: "Countdown and study plan for SSLC, Plus Two and CBSE.", price: "₹46", img: "images/mk/board-exam-tracker-1.jpg" },
 ];
 (function () {
   const here = location.pathname.replace(/\/$/, "/index.html");
@@ -909,22 +909,22 @@ const NEW_RELEASES = [
   const out = document.getElementById("pick-out"), picker = document.getElementById("picker");
   const back = document.getElementById("choose-back"), title = document.getElementById("choose-title");
   const P = {
-    neet: ["/neet-tracker.html", "images/card/neet-hero.jpg", "NEET Study Tracker", "Countdown, daily plan, chapters, mocks and revision", "₹64"],
-    board: ["/board-exam-tracker.html", "images/card/board-cover.jpg", "Board Exam Tracker 2027", "Countdown + daily study plan for SSLC, Plus Two & CBSE", "₹46"],
-    exam: ["/?product=board-exam-detox-yr#packs", "images/card/board-cover.jpg", "Exam Pack", "Exam Tracker + Digital Detox + Year Reset", "₹133"],
-    detox: ["/digital-detox.html", "images/card/detox-cover-v2.jpg", "Digital Detox Challenge", "Less phone, more focus, one small step a day", "₹44"],
-    att: ["/college-survival.html", "images/card/csd-cover.jpg", "Attendance & CGPA Tracker", "Classes you can still miss, and the SGPA you need", "₹44"],
-    college: ["/?product=college-survival-detox-job-budget#packs", "images/card/csd-cover.jpg", "College Pack", "Attendance & CGPA + Detox + Job Hunt + Student Budget", "₹159"],
-    budget: ["/student-budget.html", "images/card/sbp-hero.jpg", "Student Budget Planner", "What you can spend today and still last till money day", "₹44"],
+    neet: ["/neet-tracker.html", "images/card/mk/neet-tracker-1.jpg", "NEET Study Tracker", "Countdown, daily plan, chapters, mocks and revision", "₹64"],
+    board: ["/board-exam-tracker.html", "images/card/mk/board-exam-tracker-1.jpg", "Board Exam Tracker 2027", "Countdown + daily study plan for SSLC, Plus Two & CBSE", "₹46"],
+    exam: ["/?product=board-exam-detox-yr#packs", "images/card/mk/board-exam-tracker-1.jpg", "Exam Pack", "Exam Tracker + Digital Detox + Year Reset", "₹133"],
+    detox: ["/digital-detox.html", "images/card/mk/digital-detox-1.jpg", "Digital Detox Challenge", "Less phone, more focus, one small step a day", "₹44"],
+    att: ["/college-survival.html", "images/card/mk/college-survival-1.jpg", "Attendance & CGPA Tracker", "Classes you can still miss, and the SGPA you need", "₹44"],
+    college: ["/?product=college-survival-detox-job-budget#packs", "images/card/mk/college-survival-1.jpg", "College Pack", "Attendance & CGPA + Detox + Job Hunt + Student Budget", "₹159"],
+    budget: ["/student-budget.html", "images/card/mk/student-budget-1.jpg", "Student Budget Planner", "What you can spend today and still last till money day", "₹44"],
     job: ["/job-hunt-tracker.html", "images/card/jht-cover-v2.jpg", "Job Hunt Tracker", "Every application, follow-up and interview", "₹44"],
-    offer: ["/offer-check.html", "images/card/oc-cover-v3.jpg", "Offer Check", "Your real in-hand salary from the CTC", "₹44"],
+    offer: ["/offer-check.html", "images/card/mk/offer-check-1.jpg", "Offer Check", "Your real in-hand salary from the CTC", "₹44"],
     planner: ["/money-planner.html", "images/fp/fp2-card.jpg", "AI Money Coach Planner", "Our top seller: budget, savings and a Money Coach", null],
     debt: ["/debt-free-tracker.html", "images/card/dft4-hero.jpg", "Debt-Free Tracker", "EMIs, cards, gold loans and chitty in one plan", "₹78"],
-    docs: ["/family-docs.html", "images/card/fd2-cover.jpg", "Family Docs Tracker", "Every document and renewal date for the family", "₹78"],
+    docs: ["/family-docs.html", "images/card/mk/family-docs-1.jpg", "Family Docs Tracker", "Every document and renewal date for the family", "₹78"],
     wedding: ["/wedding-planner.html", "images/card/wedding-cover.jpg", "Wedding Planning Dashboard", "Budget, guests, vendors and sadya in one place", "₹134"],
-    prompts: ["/study-prompts.html", "images/card/asp-cover.jpg", "AI Study Prompts", "Make ChatGPT and Gemini teach you, quiz you and prep you", "₹78"],
-    psc: ["/psc-exam.html", "images/card/psc2-today.jpg", "PSC Exam Prep Tracker", "Kerala PSC, SSC or IBPS: a daily plan with revision built in", "₹66"],
-    ats: ["/ats-kit.html", "images/card/ats2-today.jpg", "ATS Resume Kit", "An ATS-friendly resume, matched to each job and saved as PDF", "₹37"],
+    prompts: ["/study-prompts.html", "images/card/mk/study-prompts-1.jpg", "AI Study Prompts", "Make ChatGPT and Gemini teach you, quiz you and prep you", "₹78"],
+    psc: ["/psc-exam.html", "images/card/mk/psc-exam-1.jpg", "PSC Exam Prep Tracker", "Kerala PSC, SSC or IBPS: a daily plan with revision built in", "₹66"],
+    ats: ["/ats-kit.html", "images/card/mk/ats-kit-1.jpg", "ATS Resume Kit", "An ATS-friendly resume, matched to each job and saved as PDF", "₹37"],
     interview: ["/interview-guide.html", "images/card/ig2-home.jpg", "Interview Guide", "Practise real interviews out loud, round by round, for your job role", "₹135"],
     trade: ["/trade-diary.html", "images/card/tdy-today.jpg", "Trade Diary", "A trading journal with a daily loss limit, a checklist and what cost you money", "₹88"],
     panayam: ["/panayam-book.html", "images/card/pnb-today.jpg", "Panayam Book", "Gold loans: interest so far, due dates, if gold falls, and a family gold locker", "₹88"],
@@ -933,12 +933,12 @@ const NEW_RELEASES = [
     gulf: ["/gulf-family-money.html", "images/card/gfm-home.jpg", "Gulf Family Money", "Money sent home from the Gulf, where it went, EMIs, chitty and savings", "₹84"],
     baby: ["/baby-day-log.html", "images/card/bdl-today.jpg", "Baby Day Log", "Feeds, sleep and nappies for your newborn, logged by the whole family", "₹79"],
     myday: ["/my-day.html", "images/card/mdy-today.jpg", "My Day Planner", "Tasks, habits, calendar and lists for your whole day on one screen", "₹79"],
-    solo: ["/solo-travel.html", "images/card/stp-today.jpg", "Solo Travel Planner", "A day-by-day plan, bookings, trip money and I'm safe messages to family", "₹77"],
-    meds: ["/medicine-tracker.html", "images/card/mht-today.jpg", "Medicine & Health Tracker", "Medicines, doses, refills and BP or sugar readings for the whole family", "₹86"],
-    house: ["/house-tracker.html", "images/card/hct-dashboard.jpg", "House Construction Tracker", "Every rupee of your house build: stages, workers, materials and loan money", "₹87"],
-    orders: ["/order-book.html", "images/card/obk3-today.jpg", "Business Order Book", "Orders, due dates, balances and WhatsApp messages for your home business", "₹84"],
-    gym: ["/gym-tracker.html", "images/card/gym2-today.jpg", "Gym Progress Tracker", "What to lift today, every set logged, strength charts", "₹84"],
-    meal: ["/meal-planner.html", "images/card/meal-cover.jpg", "Budget Meal Planner", "A week of cheap home meals inside your budget", "₹44"],
+    solo: ["/solo-travel.html", "images/card/mk/solo-travel-1.jpg", "Solo Travel Planner", "A day-by-day plan, bookings, trip money and I'm safe messages to family", "₹77"],
+    meds: ["/medicine-tracker.html", "images/card/mk/medicine-tracker-1.jpg", "Medicine & Health Tracker", "Medicines, doses, refills and BP or sugar readings for the whole family", "₹86"],
+    house: ["/house-tracker.html", "images/card/mk/house-tracker-1.jpg", "House Construction Tracker", "Every rupee of your house build: stages, workers, materials and loan money", "₹87"],
+    orders: ["/order-book.html", "images/card/mk/order-book-1.jpg", "Business Order Book", "Orders, due dates, balances and WhatsApp messages for your home business", "₹84"],
+    gym: ["/gym-tracker.html", "images/card/mk/gym-tracker-1.jpg", "Gym Progress Tracker", "What to lift today, every set logged, strength charts", "₹84"],
+    meal: ["/meal-planner.html", "images/card/mk/meal-planner-1.jpg", "Budget Meal Planner", "A week of cheap home meals inside your budget", "₹44"],
   };
   const PICKS = { school: ["neet", "board", "prompts", "challenge", "exam", "detox"], college: ["budget", "att", "myday", "challenge", "period", "ats", "psc", "interview", "prompts", "solo", "college", "gym", "detox"], work: ["myday", "challenge", "period", "gulf", "panayam", "trade", "ats", "interview", "psc", "planner", "solo", "orders", "job", "offer", "gym", "debt"], family: ["baby", "period", "panayam", "gulf", "meds", "house", "docs", "myday", "planner", "orders", "debt", "wedding", "meal"] };
   const planner = () => (typeof plannerPriceLive === "function" && plannerPriceLive() ? "₹166" : "₹88");
@@ -1300,7 +1300,7 @@ setupAddons({
   basePrice: plannerPriceLive() ? 166 : 88,   // planner price: ₹88 until 4 Dec, ₹278 from 5 Dec, ₹166 from 6 Dec
   addons: [
     { id: "debt-addon", key: "debt", price: 48, event: "AddDebtTrackerAddon", imgs: ["images/dft4-hero.jpg", "images/dft4-laptop.jpg", "images/dft4-loans.jpg", "images/dft4-cards.jpg", "images/dft4-malayalam.jpg", "images/dft4-phones.jpg"] },
-    { id: "pl-yr-addon", key: "yr", price: 48, event: "AddYearResetAddon", imgs: ["images/yr-cover.jpg", "images/yr-phone-dashboard.jpg", "images/yr-app-goals.jpg", "images/yr-vision-phone.jpg", "images/yr-habits-phone.jpg", "images/yr-malayalam-phone.jpg"] },
+    { id: "pl-yr-addon", key: "yr", price: 48, event: "AddYearResetAddon", imgs: ["images/mk/year-reset-2027-1.jpg", "images/yr-phone-dashboard.jpg", "images/yr-app-goals.jpg", "images/yr-vision-phone.jpg", "images/yr-habits-phone.jpg", "images/mk/year-reset-2027-3.jpg"] },
   ],
   combos: {
     "":        { product: "money-planner", name: "AI Money Coach Planner", label: "Get the planner", short: "Get the planner" },
@@ -1348,7 +1348,7 @@ setupAddons({
   basePrice: plannerPriceLive() ? 125 : 78,
   addons: [
     { id: "dft-addon", key: "money", price: 89, event: "AddPlannerAddon", imgs: ["images/fp/fp2-cover.jpg", "images/fp/fp2-laptop.jpg", "images/fp/fp2-monthly.jpg", "images/fp/fp2-weekly.jpg", "images/fp/fp2-goals.jpg", "images/fp/fp2-coach.jpg", "images/fp/fp2-phones.jpg"] },
-    { id: "dft-yr-addon", key: "yr", price: 48, event: "AddYearResetAddon", imgs: ["images/yr-cover.jpg", "images/yr-phone-dashboard.jpg", "images/yr-app-goals.jpg", "images/yr-vision-phone.jpg", "images/yr-habits-phone.jpg", "images/yr-malayalam-phone.jpg"] },
+    { id: "dft-yr-addon", key: "yr", price: 48, event: "AddYearResetAddon", imgs: ["images/mk/year-reset-2027-1.jpg", "images/yr-phone-dashboard.jpg", "images/yr-app-goals.jpg", "images/yr-vision-phone.jpg", "images/yr-habits-phone.jpg", "images/mk/year-reset-2027-3.jpg"] },
   ],
   combos: {
     "":         { product: "debt-tracker", name: "Debt-Free Tracker", label: "Get the tracker", short: "Get the tracker" },
@@ -1364,8 +1364,8 @@ setupAddons({
   basePrice: plannerPriceLive() ? 70 : 44,
   addons: [
     { id: "jht-addon", key: "money", price: 48, event: "AddPlannerAddon", imgs: ["images/fp/fp2-cover.jpg", "images/fp/fp2-laptop.jpg", "images/fp/fp2-monthly.jpg", "images/fp/fp2-weekly.jpg", "images/fp/fp2-goals.jpg", "images/fp/fp2-coach.jpg", "images/fp/fp2-phones.jpg"] },
-    { id: "jht-yr-addon", key: "yr", price: 48, event: "AddYearResetAddon", imgs: ["images/yr-cover.jpg", "images/yr-phone-dashboard.jpg", "images/yr-app-goals.jpg", "images/yr-vision-phone.jpg", "images/yr-habits-phone.jpg", "images/yr-malayalam-phone.jpg"] },
-    { id: "jht-oc-addon", key: "offer", price: 39, event: "AddOfferCheckAddon", imgs: ["images/oc-cover-v3.jpg", "images/oc-p-realpay-hd.jpg", "images/oc-p-steps-hd.jpg", "images/oc-p-kerala-hd.jpg", "images/oc-m-sheet.jpg"] },
+    { id: "jht-yr-addon", key: "yr", price: 48, event: "AddYearResetAddon", imgs: ["images/mk/year-reset-2027-1.jpg", "images/yr-phone-dashboard.jpg", "images/yr-app-goals.jpg", "images/yr-vision-phone.jpg", "images/yr-habits-phone.jpg", "images/mk/year-reset-2027-3.jpg"] },
+    { id: "jht-oc-addon", key: "offer", price: 39, event: "AddOfferCheckAddon", imgs: ["images/mk/offer-check-1.jpg", "images/mk/offer-check-2.jpg", "images/mk/offer-check-3.jpg", "images/mk/offer-check-4.jpg", "images/mk/offer-check-6.jpg"] },
   ],
   combos: {
     "":         { product: "job-tracker", name: "Job Hunt Tracker", label: "Get the tracker", short: "Get the tracker" },
@@ -1416,7 +1416,7 @@ setupAddons({
   source: "digital-detox",
   basePrice: plannerPriceLive() ? 70 : 44,
   addons: [
-    { id: "detox-yr-addon", key: "yr", price: 48, event: "AddYearResetAddon", imgs: ["images/yr-cover.jpg", "images/yr-phone-dashboard.jpg", "images/yr-app-goals.jpg", "images/yr-vision-phone.jpg", "images/yr-habits-phone.jpg", "images/yr-malayalam-phone.jpg"] },
+    { id: "detox-yr-addon", key: "yr", price: 48, event: "AddYearResetAddon", imgs: ["images/mk/year-reset-2027-1.jpg", "images/yr-phone-dashboard.jpg", "images/yr-app-goals.jpg", "images/yr-vision-phone.jpg", "images/yr-habits-phone.jpg", "images/mk/year-reset-2027-3.jpg"] },
     { id: "detox-money-addon", key: "money", price: 58, event: "AddPlannerAddon", imgs: ["images/fp/fp2-cover.jpg", "images/fp/fp2-laptop.jpg", "images/fp/fp2-monthly.jpg", "images/fp/fp2-weekly.jpg", "images/fp/fp2-goals.jpg", "images/fp/fp2-coach.jpg", "images/fp/fp2-phones.jpg"] },
   ],
   combos: {
@@ -1432,8 +1432,8 @@ setupAddons({
   source: "board-exam",
   basePrice: plannerPriceLive() ? 74 : 46,
   addons: [
-    { id: "board-detox-addon", key: "detox", price: 39, event: "AddDetoxAddon", imgs: ["images/detox-cover-v2.jpg", "images/detox-p-urge.jpg", "images/detox-p-plan.jpg", "images/detox-p-kerala.jpg", "images/detox-p-wallchart.jpg"] },
-    { id: "board-yr-addon", key: "yr", price: 48, event: "AddYearResetAddon", imgs: ["images/yr-cover.jpg", "images/yr-phone-dashboard.jpg", "images/yr-app-goals.jpg", "images/yr-vision-phone.jpg", "images/yr-habits-phone.jpg", "images/yr-malayalam-phone.jpg"] },
+    { id: "board-detox-addon", key: "detox", price: 39, event: "AddDetoxAddon", imgs: ["images/mk/digital-detox-1.jpg", "images/mk/digital-detox-2.jpg", "images/mk/digital-detox-3.jpg", "images/mk/digital-detox-4.jpg", "images/mk/digital-detox-6.jpg"] },
+    { id: "board-yr-addon", key: "yr", price: 48, event: "AddYearResetAddon", imgs: ["images/mk/year-reset-2027-1.jpg", "images/yr-phone-dashboard.jpg", "images/yr-app-goals.jpg", "images/yr-vision-phone.jpg", "images/yr-habits-phone.jpg", "images/mk/year-reset-2027-3.jpg"] },
   ],
   combos: {
     "":         { product: "board-exam", name: "Board Exam Tracker 2027", label: "Get the exam tracker", short: "Get the exam tracker" },
@@ -1448,7 +1448,7 @@ setupAddons({
   source: "college-survival",
   basePrice: plannerPriceLive() ? 70 : 44,
   addons: [
-    { id: "csd-detox-addon", key: "detox", price: 39, event: "AddDetoxAddon", imgs: ["images/detox-cover-v2.jpg", "images/detox-p-urge.jpg", "images/detox-p-plan.jpg", "images/detox-p-kerala.jpg", "images/detox-p-wallchart.jpg"] },
+    { id: "csd-detox-addon", key: "detox", price: 39, event: "AddDetoxAddon", imgs: ["images/mk/digital-detox-1.jpg", "images/mk/digital-detox-2.jpg", "images/mk/digital-detox-3.jpg", "images/mk/digital-detox-4.jpg", "images/mk/digital-detox-6.jpg"] },
     { id: "csd-job-addon", key: "job", price: 39, event: "AddJobTrackerAddon", imgs: ["images/jht-cover-v2.jpg", "images/jht-p-interviews.jpg", "images/jht-m-message.jpg", "images/jht-p-flatlay.jpg", "images/jht-p-laptop.jpg"] },
     { id: "csd-money-addon", key: "money", price: 58, event: "AddPlannerAddon", imgs: ["images/fp/fp2-cover.jpg", "images/fp/fp2-laptop.jpg", "images/fp/fp2-monthly.jpg", "images/fp/fp2-weekly.jpg", "images/fp/fp2-goals.jpg", "images/fp/fp2-coach.jpg", "images/fp/fp2-phones.jpg"] },
   ],
@@ -1469,8 +1469,8 @@ setupAddons({
   source: "neet-tracker",
   basePrice: plannerPriceLive() ? 102 : 64,
   addons: [
-    { id: "neet-prompts-addon", key: "prompts", price: 39, event: "AddStudyPromptsAddon", imgs: ["images/asp-cover.jpg", "images/asp-p-prompt.jpg", "images/asp-p-routine.jpg", "images/asp-p-malayalam.jpg", "images/asp-p-three.jpg"] },
-    { id: "neet-detox-addon", key: "detox", price: 39, event: "AddDetoxAddon", imgs: ["images/detox-cover-v2.jpg", "images/detox-p-urge.jpg", "images/detox-p-plan.jpg", "images/detox-p-kerala.jpg", "images/detox-p-wallchart.jpg"] },
+    { id: "neet-prompts-addon", key: "prompts", price: 39, event: "AddStudyPromptsAddon", imgs: ["images/mk/study-prompts-1.jpg", "images/mk/study-prompts-2.jpg", "images/mk/study-prompts-5.jpg", "images/mk/study-prompts-6.jpg", "images/mk/study-prompts-7.jpg"] },
+    { id: "neet-detox-addon", key: "detox", price: 39, event: "AddDetoxAddon", imgs: ["images/mk/digital-detox-1.jpg", "images/mk/digital-detox-2.jpg", "images/mk/digital-detox-3.jpg", "images/mk/digital-detox-4.jpg", "images/mk/digital-detox-6.jpg"] },
   ],
   combos: {
     "": { product: "neet-tracker", name: "NEET Study Tracker", label: "Get the tracker", short: "Get the tracker" },
@@ -1485,8 +1485,8 @@ setupAddons({
   source: "student-budget",
   basePrice: plannerPriceLive() ? 70 : 44,
   addons: [
-    { id: "sbp-att-addon", key: "att", price: 39, event: "AddAttendanceAddon", imgs: ["images/csd-cover.jpg", "images/csd-p-subjects.jpg", "images/csd-p-cgpa.jpg", "images/csd-p-malayalam.jpg", "images/csd-p-laptop.jpg"] },
-    { id: "sbp-meal-addon", key: "meal", price: 39, event: "AddMealAddon", imgs: ["images/meal-cover.jpg", "images/meal-p-grocery.jpg", "images/meal-p-kerala.jpg", "images/meal-p-roommates.jpg", "images/meal-p-laptop.jpg"] },
+    { id: "sbp-att-addon", key: "att", price: 39, event: "AddAttendanceAddon", imgs: ["images/mk/college-survival-1.jpg", "images/mk/college-survival-2.jpg", "images/mk/college-survival-5.jpg", "images/mk/college-survival-6.jpg", "images/mk/college-survival-3.jpg"] },
+    { id: "sbp-meal-addon", key: "meal", price: 39, event: "AddMealAddon", imgs: ["images/mk/meal-planner-1.jpg", "images/mk/meal-planner-7.jpg", "images/mk/meal-planner-4.jpg", "images/mk/meal-planner-3.jpg", "images/mk/meal-planner-6.jpg"] },
   ],
   combos: {
     "": { product: "student-budget", name: "Student Budget Planner", label: "Get the planner", short: "Get the planner" },
@@ -1502,7 +1502,7 @@ setupAddons({
   basePrice: plannerPriceLive() ? 125 : 78,
   addons: [
     { id: "fd-money-addon", key: "money", price: 58, event: "AddPlannerAddon", imgs: ["images/fp/fp2-cover.jpg", "images/fp/fp2-laptop.jpg", "images/fp/fp2-monthly.jpg", "images/fp/fp2-weekly.jpg", "images/fp/fp2-goals.jpg", "images/fp/fp2-coach.jpg", "images/fp/fp2-phones.jpg"] },
-    { id: "fd-yr-addon", key: "yr", price: 48, event: "AddYearResetAddon", imgs: ["images/yr-cover.jpg", "images/yr-phone-dashboard.jpg", "images/yr-app-goals.jpg", "images/yr-vision-phone.jpg", "images/yr-habits-phone.jpg", "images/yr-malayalam-phone.jpg"] },
+    { id: "fd-yr-addon", key: "yr", price: 48, event: "AddYearResetAddon", imgs: ["images/mk/year-reset-2027-1.jpg", "images/yr-phone-dashboard.jpg", "images/yr-app-goals.jpg", "images/yr-vision-phone.jpg", "images/yr-habits-phone.jpg", "images/mk/year-reset-2027-3.jpg"] },
   ],
   combos: {
     "":         { product: "family-docs", name: "Family Docs Tracker", label: "Get the tracker", short: "Get the tracker" },
@@ -1517,8 +1517,8 @@ setupAddons({
   source: "study-prompts",
   basePrice: plannerPriceLive() ? 125 : 78,
   addons: [
-    { id: "asp-att-addon", key: "att", price: 39, event: "AddAttendanceAddon", imgs: ["images/csd-cover.jpg", "images/csd-p-subjects.jpg", "images/csd-p-laptop.jpg", "images/csd-p-cgpa.jpg", "images/csd-p-malayalam.jpg"] },
-    { id: "asp-detox-addon", key: "detox", price: 39, event: "AddDetoxAddon", imgs: ["images/detox-cover-v2.jpg", "images/detox-p-urge.jpg", "images/detox-p-plan.jpg", "images/detox-p-kerala.jpg", "images/detox-p-wallchart.jpg"] },
+    { id: "asp-att-addon", key: "att", price: 39, event: "AddAttendanceAddon", imgs: ["images/mk/college-survival-1.jpg", "images/mk/college-survival-2.jpg", "images/mk/college-survival-3.jpg", "images/mk/college-survival-5.jpg", "images/mk/college-survival-6.jpg"] },
+    { id: "asp-detox-addon", key: "detox", price: 39, event: "AddDetoxAddon", imgs: ["images/mk/digital-detox-1.jpg", "images/mk/digital-detox-2.jpg", "images/mk/digital-detox-3.jpg", "images/mk/digital-detox-4.jpg", "images/mk/digital-detox-6.jpg"] },
   ],
   combos: {
     "":          { product: "study-prompts", name: "AI Study Prompts", label: "Get the prompts", short: "Get the prompts" },
@@ -1533,8 +1533,8 @@ setupAddons({
   source: "gym-tracker",
   basePrice: plannerPriceLive() ? 134 : 84,
   addons: [
-    { id: "gym-meal-addon", key: "meal", price: 39, event: "AddMealAddon", imgs: ["images/meal-cover.jpg", "images/meal-p-grocery.jpg", "images/meal-p-kerala.jpg", "images/meal-p-roommates.jpg", "images/meal-p-laptop.jpg"] },
-    { id: "gym-yr-addon", key: "yr", price: 48, event: "AddYearResetAddon", imgs: ["images/yr-cover.jpg", "images/yr-phone-dashboard.jpg", "images/yr-app-goals.jpg", "images/yr-vision-phone.jpg", "images/yr-habits-phone.jpg", "images/yr-malayalam-phone.jpg"] },
+    { id: "gym-meal-addon", key: "meal", price: 39, event: "AddMealAddon", imgs: ["images/mk/meal-planner-1.jpg", "images/mk/meal-planner-7.jpg", "images/mk/meal-planner-4.jpg", "images/mk/meal-planner-3.jpg", "images/mk/meal-planner-6.jpg"] },
+    { id: "gym-yr-addon", key: "yr", price: 48, event: "AddYearResetAddon", imgs: ["images/mk/year-reset-2027-1.jpg", "images/yr-phone-dashboard.jpg", "images/yr-app-goals.jpg", "images/yr-vision-phone.jpg", "images/yr-habits-phone.jpg", "images/mk/year-reset-2027-3.jpg"] },
   ],
   combos: {
     "":        { product: "gym-tracker", name: "Gym Progress Tracker", label: "Get the tracker", short: "Get the tracker" },
@@ -1549,7 +1549,7 @@ setupAddons({
   source: "medicine-tracker",
   basePrice: 86,
   addons: [
-    { id: "mht-docs-addon", key: "docs", price: 48, event: "AddFamilyDocsAddon", imgs: ["images/fd2-cover.jpg", "images/fd2-p-family.jpg", "images/fd2-p-register.jpg", "images/fd2-p-costs.jpg", "images/fd2-p-laptop.jpg", "images/fd2-p-malayalam.jpg", "images/fd2-p-three.jpg"] },
+    { id: "mht-docs-addon", key: "docs", price: 48, event: "AddFamilyDocsAddon", imgs: ["images/mk/family-docs-1.jpg", "images/mk/family-docs-2.jpg", "images/mk/family-docs-4.jpg", "images/mk/family-docs-5.jpg", "images/mk/family-docs-3.jpg", "images/mk/family-docs-6.jpg", "images/mk/family-docs-7.jpg"] },
     { id: "mht-money-addon", key: "money", price: 58, event: "AddPlannerAddon", imgs: ["images/fp/fp2-cover.jpg", "images/fp/fp2-laptop.jpg", "images/fp/fp2-monthly.jpg", "images/fp/fp2-weekly.jpg", "images/fp/fp2-goals.jpg", "images/fp/fp2-coach.jpg", "images/fp/fp2-phones.jpg"] },
   ],
   combos: {
@@ -1613,8 +1613,8 @@ setupAddons({
   source: "psc-exam",
   basePrice: 66,
   addons: [
-    { id: "psc-prompts-addon", key: "prompts", price: 39, event: "AddStudyPromptsAddon", imgs: ["images/asp-cover.jpg", "images/asp-p-prompt.jpg", "images/asp-p-routine.jpg", "images/asp-p-malayalam.jpg", "images/asp-p-three.jpg"] },
-    { id: "psc-budget-addon", key: "budget", price: 39, event: "AddStudentBudgetAddon", imgs: ["images/sbp-hero.jpg", "images/sbp-afford.jpg", "images/sbp-forecast.jpg", "images/sbp-malayalam.jpg", "images/sbp-phones.jpg"] },
+    { id: "psc-prompts-addon", key: "prompts", price: 39, event: "AddStudyPromptsAddon", imgs: ["images/mk/study-prompts-1.jpg", "images/mk/study-prompts-2.jpg", "images/mk/study-prompts-5.jpg", "images/mk/study-prompts-6.jpg", "images/mk/study-prompts-7.jpg"] },
+    { id: "psc-budget-addon", key: "budget", price: 39, event: "AddStudentBudgetAddon", imgs: ["images/mk/student-budget-1.jpg", "images/mk/student-budget-3.jpg", "images/mk/student-budget-2.jpg", "images/mk/student-budget-6.jpg", "images/mk/student-budget-5.jpg"] },
   ],
   combos: {
     "": { product: "psc-exam", name: "PSC Exam Prep Tracker", label: "Get the tracker", short: "Get the tracker" },
