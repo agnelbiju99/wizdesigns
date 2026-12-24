@@ -1622,12 +1622,12 @@ setupAddons({
   },
 });
 
-// ATS Resume Kit page (₹37): Interview Guide ₹149 and Job Hunt Tracker ₹39, only with it.
+// ATS Resume Kit page (₹37): Interview Guide ₹99 and Job Hunt Tracker ₹39, only with it.
 setupAddons({
   source: "ats-kit",
   basePrice: 37,
   addons: [
-    { id: "ats-interview-addon", key: "interview", price: 149, event: "AddInterviewGuideAddon", imgs: ["images/ig-today.jpg", "images/ig-mock.jpg", "images/ig-journey.jpg", "images/ig-questions.jpg", "images/ig-malayalam.jpg"] },
+    { id: "ats-interview-addon", key: "interview", price: 99, event: "AddInterviewGuideAddon", imgs: ["images/ig-today.jpg", "images/ig-mock.jpg", "images/ig-journey.jpg", "images/ig-questions.jpg", "images/ig-malayalam.jpg"] },
     { id: "ats-job-addon", key: "job", price: 39, event: "AddJobTrackerAddon", imgs: ["images/jht-cover-v2.jpg", "images/jht-p-interviews.jpg", "images/jht-m-message.jpg", "images/jht-p-flatlay.jpg", "images/jht-p-laptop.jpg"] },
   ],
   combos: {
