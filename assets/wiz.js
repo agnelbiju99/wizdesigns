@@ -848,7 +848,7 @@ const NEW_RELEASES = [
   { id: "house-tracker", url: "/house-tracker.html", name: "House Construction Tracker", desc: "Every rupee of your house build, by stage, person and material.", price: "₹87", img: "images/card/hct-dashboard.jpg" },
   { id: "ats-kit", url: "/ats-kit.html", name: "ATS Resume Kit", desc: "A clean, ATS-friendly resume, matched to every job post.", price: "₹37", img: "images/card/ats2-today.jpg" },
   { id: "psc-exam", url: "/psc-exam.html", name: "PSC Exam Prep Tracker", desc: "Your syllabus and exam date, turned into a daily study plan.", price: "₹66", img: "images/card/psc2-today.jpg" },
-  { id: "interview-guide", url: "/interview-guide.html", name: "Interview Guide", desc: "Practise your interview out loud, with questions built for your role and resume.", price: "₹135", img: "images/card/ig-today.jpg" },
+  { id: "interview-guide", url: "/interview-guide.html", name: "Interview Guide", desc: "Practise your interview out loud, with questions built for your role and resume.", price: "₹135", img: "images/card/ig2-home.jpg" },
   { id: "order-book", url: "/order-book.html", name: "Business Order Book", desc: "Every order, due date and balance in one place, with WhatsApp messages.", price: "₹84", img: "images/card/obk3-today.jpg" },
   { id: "neet-tracker", url: "/neet-tracker.html", name: "NEET Study Tracker", desc: "Countdown, daily plan, all 82 chapters, mocks and revision.", price: "₹64", img: "images/card/neet-hero.jpg" },
   { id: "student-budget", url: "/student-budget.html", name: "Student Budget Planner", desc: "What you can spend today and still last till money day.", price: "₹44", img: "images/card/sbp-hero.jpg" },
@@ -925,7 +925,7 @@ const NEW_RELEASES = [
     prompts: ["/study-prompts.html", "images/card/asp-cover.jpg", "AI Study Prompts", "Make ChatGPT and Gemini teach you, quiz you and prep you", "₹78"],
     psc: ["/psc-exam.html", "images/card/psc2-today.jpg", "PSC Exam Prep Tracker", "Kerala PSC, SSC or IBPS: a daily plan with revision built in", "₹66"],
     ats: ["/ats-kit.html", "images/card/ats2-today.jpg", "ATS Resume Kit", "An ATS-friendly resume, matched to each job and saved as PDF", "₹37"],
-    interview: ["/interview-guide.html", "images/card/ig-today.jpg", "Interview Guide", "Practise real interviews out loud, round by round, for your job role", "₹135"],
+    interview: ["/interview-guide.html", "images/card/ig2-home.jpg", "Interview Guide", "Practise real interviews out loud, round by round, for your job role", "₹135"],
     trade: ["/trade-diary.html", "images/card/tdy-today.jpg", "Trade Diary", "A trading journal with a daily loss limit, a checklist and what cost you money", "₹88"],
     panayam: ["/panayam-book.html", "images/card/pnb-today.jpg", "Panayam Book", "Gold loans: interest so far, due dates, if gold falls, and a family gold locker", "₹88"],
     period: ["/period-diary.html", "images/card/pdy-today.jpg", "Period Diary", "Next period estimate, clash check for functions, medicines and a doctor sheet", "₹44"],
@@ -1629,7 +1629,7 @@ setupAddons({
   source: "ats-kit",
   basePrice: 37,
   addons: [
-    { id: "ats-interview-addon", key: "interview", price: 99, event: "AddInterviewGuideAddon", imgs: ["images/ig-today.jpg", "images/ig-mock.jpg", "images/ig-journey.jpg", "images/ig-questions.jpg", "images/ig-malayalam.jpg"] },
+    { id: "ats-interview-addon", key: "interview", price: 99, event: "AddInterviewGuideAddon", imgs: ["images/ig2-home.jpg", "images/ig2-practise.jpg", "images/ig2-build.jpg", "images/ig2-coach.jpg", "images/ig2-malayalam.jpg", "images/ig2-phones.jpg", "images/ig2-laptop.jpg"] },
     { id: "ats-job-addon", key: "job", price: 39, event: "AddJobTrackerAddon", imgs: ["images/jht-cover-v2.jpg", "images/jht-p-interviews.jpg", "images/jht-m-message.jpg", "images/jht-p-flatlay.jpg", "images/jht-p-laptop.jpg"] },
   ],
   combos: {
