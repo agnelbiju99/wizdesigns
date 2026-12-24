@@ -435,7 +435,7 @@ const CONFIG = {
   BUILD: 'in',                       // 'in' | 'gl' — set by build.js
   APP_ID: 'wiz_orderbook',
   APP_NAME: { in: 'Business Order Book', gl: 'Business Order Book' }, // v1.2: one name in both builds
-  VERSION: '1.2.0',
+  VERSION: '1.2.1',
   CONTENT_REVIEWED: true,            // Agnel sets true after approving all AGNEL WRITES / AGNEL REVIEWS text
   PRICE: { in: '₹149', gl: '$7' },
   CROSS_SELL_URL: '',                // hidden until a real https:// URL
@@ -596,7 +596,7 @@ const STRINGS = {
     msgPreviewNote: 'Each button opens WhatsApp with this text ready. You check it and tap Send yourself.',
     backupData: 'Backup and data', lastBackup: 'Last backup', backupWeekly: 'Download a backup every week and keep it safe, for example in Google Drive or your email.', downloadBackup: 'Download backup', restoreBackup: 'Restore backup',
     importCsv: 'Import from CSV (Excel or Google Sheets)', importCsvNote: 'Add old orders or customers from a sheet. In Excel or Google Sheets choose File → Download → CSV, then pick the file here. Dates like 25/12/2026 work. Use a template if you are starting a new sheet.', imp_orders: 'Import orders', imp_customers: 'Import customers', tpl_orders: 'Orders template', tpl_customers: 'Customers template', impPreviewOrders: 'Found {n} orders to add{c}.{d}{s}', impPreviewCust: 'Found {n} new customers to add.{d}{s}', impNewCust: ' and {n} new customers', impDup: ' {n} already in the app will be skipped.', impSkip: ' {n} rows can\'t be read (rows {rows}).', impSkip_one: ' 1 row can\'t be read (row {rows}).', impPreviewOrders_one: 'Found 1 order to add{c}.{d}{s}', impPreviewCust_one: 'Found 1 new customer to add.{d}{s}', impNewCust_one: ' and 1 new customer', impDoneOrders_one: '1 order added', impDoneCust_one: '1 customer added', impAdd: 'Add them', impDoneOrders: '{n} orders added', impDoneCust: '{n} customers added', imp_csvEmpty: 'That file has no rows. Save the sheet as CSV and try again.', imp_csvNoName: 'No Customer or Phone column found. Use the template headings.', imp_csvNoDue: 'No Due date column found. Use the template headings.', imp_csvNothing: 'Nothing new to add from that file.', imp_csvAllBad: 'None of the rows could be read. Check the dates and amounts.', 
-    exportCsv: 'Export CSV (opens in Google Sheets or Excel)', csv_orders: 'Orders', csv_payments: 'Payments', csv_customers: 'Customers', storage: 'Storage on this phone',
+    exportCsv: 'Export CSV (opens in Google Sheets or Excel)', csv_orders: 'Orders', csv_upcoming: 'Upcoming (not delivered)', csv_payments: 'Payments', csv_customers: 'Customers', storage: 'Storage on this phone',
     meterLine: '{o} orders · {c} customers · {p} photos ({mb} MB) · data {kb} KB', meterUsed: '{pct}% of browser storage used',
     imp_notBackup: "That file isn't a backup from this app. Nothing was changed.", imp_newer: 'That backup is from a newer version. Please update the app first. Nothing was changed.', imp_otherEdition: 'This backup is from the other edition.',
     restoreConfirm: 'Replace everything on this phone with the backup ({n} orders)?', restore: 'Restore', restored: 'Backup restored · {n} orders', backupDone: 'Backup downloaded',
@@ -799,7 +799,7 @@ const STRINGS = {
     msgPreviewNote: 'ഓരോ ബട്ടണും ഈ വാചകത്തോടെ WhatsApp തുറക്കും. നോക്കിയ ശേഷം നിങ്ങൾ തന്നെ അയയ്ക്കുക തൊടണം.',
     backupData: 'ബാക്കപ്പും വിവരങ്ങളും', lastBackup: 'അവസാന ബാക്കപ്പ്', backupWeekly: 'എല്ലാ ആഴ്ചയും ബാക്കപ്പ് ഡൗൺലോഡ് ചെയ്ത് സൂക്ഷിക്കൂ, ഉദാഹരണത്തിന് ഗൂഗിൾ ഡ്രൈവിലോ ഇമെയിലിലോ.', downloadBackup: 'ബാക്കപ്പ് ഡൗൺലോഡ്', restoreBackup: 'ബാക്കപ്പ് തിരികെ എടുക്കുക',
     importCsv: 'CSV-ൽ നിന്ന് ചേർക്കുക (Excel / Google Sheets)', importCsvNote: 'ഷീറ്റിലുള്ള പഴയ ഓർഡറുകളോ കസ്റ്റമർമാരെയോ ചേർക്കാം. Excel-ലോ Google Sheets-ലോ File → Download → CSV എടുത്ത് ആ ഫയൽ ഇവിടെ തിരഞ്ഞെടുക്കുക. 25/12/2026 പോലുള്ള തീയതികൾ മതി. പുതിയ ഷീറ്റ് ആണെങ്കിൽ template ഉപയോഗിക്കുക.', imp_orders: 'ഓർഡറുകൾ ചേർക്കുക', imp_customers: 'കസ്റ്റമർമാരെ ചേർക്കുക', tpl_orders: 'ഓർഡർ template', tpl_customers: 'കസ്റ്റമർ template', impPreviewOrders: '{n} ഓർഡറുകൾ ചേർക്കാനുണ്ട്{c}.{d}{s}', impPreviewCust: '{n} പുതിയ കസ്റ്റമർമാരെ ചേർക്കാനുണ്ട്.{d}{s}', impNewCust: ', {n} പുതിയ കസ്റ്റമർമാരും', impDup: ' ആപ്പിൽ ഇതിനകമുള്ള {n} എണ്ണം ഒഴിവാക്കും.', impSkip: ' {n} വരികൾ വായിക്കാനായില്ല (വരി {rows}).', impAdd: 'ചേർക്കുക', impDoneOrders: '{n} ഓർഡറുകൾ ചേർത്തു', impDoneCust: '{n} കസ്റ്റമർമാരെ ചേർത്തു', imp_csvEmpty: 'ഈ ഫയലിൽ വരികളില്ല. ഷീറ്റ് CSV ആയി സേവ് ചെയ്ത് വീണ്ടും നോക്കുക.', imp_csvNoName: 'Customer അല്ലെങ്കിൽ Phone കോളം കണ്ടില്ല. Template-ലെ തലക്കെട്ടുകൾ ഉപയോഗിക്കുക.', imp_csvNoDue: 'Due date കോളം കണ്ടില്ല. Template-ലെ തലക്കെട്ടുകൾ ഉപയോഗിക്കുക.', imp_csvNothing: 'ഈ ഫയലിൽ പുതിയതായി ചേർക്കാനൊന്നുമില്ല.', imp_csvAllBad: 'ഒരു വരിയും വായിക്കാനായില്ല. തീയതിയും തുകയും പരിശോധിക്കുക.', 
-    exportCsv: 'CSV (ഗൂഗിൾ ഷീറ്റിലോ എക്സലിലോ തുറക്കാം)', csv_orders: 'ഓർഡറുകൾ', csv_payments: 'പേയ്മെന്റുകൾ', csv_customers: 'കസ്റ്റമർമാർ', storage: 'ഈ ഫോണിലെ സ്ഥലം',
+    exportCsv: 'CSV (ഗൂഗിൾ ഷീറ്റിലോ എക്സലിലോ തുറക്കാം)', csv_orders: 'ഓർഡറുകൾ', csv_upcoming: 'കൊടുക്കാനുള്ളവ', csv_payments: 'പേയ്മെന്റുകൾ', csv_customers: 'കസ്റ്റമർമാർ', storage: 'ഈ ഫോണിലെ സ്ഥലം',
     meterLine: '{o} ഓർഡർ · {c} കസ്റ്റമർ · {p} ഫോട്ടോ ({mb} എം.ബി.) · വിവരങ്ങൾ {kb} കെ.ബി.', meterUsed: 'ബ്രൗസറിലെ സ്ഥലത്തിന്റെ {pct}% ഉപയോഗിച്ചു',
     imp_notBackup: 'ഇത് ഈ ആപ്പിന്റെ ബാക്കപ്പ് ഫയലല്ല. ഒന്നും മാറ്റിയിട്ടില്ല.', imp_newer: 'ഈ ബാക്കപ്പ് പുതിയ പതിപ്പിലേതാണ്. ആദ്യം ആപ്പ് പുതുക്കൂ. ഒന്നും മാറ്റിയിട്ടില്ല.', imp_otherEdition: 'ഈ ബാക്കപ്പ് മറ്റേ എഡിഷനിലേതാണ്.',
     restoreConfirm: 'ഈ ഫോണിലുള്ളതെല്ലാം മാറ്റി ബാക്കപ്പ് ({n} ഓർഡർ) വെക്കട്ടെ?', restore: 'തിരികെ എടുക്കുക', restored: 'ബാക്കപ്പ് തിരികെ എടുത്തു · {n} ഓർഡർ', backupDone: 'ബാക്കപ്പ് ഡൗൺലോഡ് ആയി',
@@ -1341,11 +1341,16 @@ const LOGIC = (function () {
     return /[",\n\r]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s;
   }
   const csv = (rows) => '﻿' + rows.map((r) => r.map(csvCell).join(',')).join('\r\n') + '\r\n';
-  function csvExport(state) {
+  // v1.2.1: orders still to deliver (not delivered, not cancelled), late ones included, in delivery order
+  const toDeliver = (orders, today) => (orders || []).filter((o) => live(o) && o.status !== 'delivered').sort((a, b) => a.dueDate.localeCompare(b.dueDate) || byTime(a, b));
+  function csvExport(state, today) {
     const cust = {}; state.customers.forEach((c) => { cust[c.id] = c; });
     const cn = (id) => (cust[id] ? cust[id].name : '');
-    const orders = [['Order no', 'Created', 'Customer', 'Phone', 'Type', 'Items', 'Delivery charge', 'Total', 'Paid', 'Balance', 'Due date', 'Due time', 'Pickup/Delivery', 'Address', 'Courier', 'Tracking', 'Status', 'Notes']]
-      .concat(state.orders.slice().sort((a, b) => a.no - b.no).map((o) => [o.no, o.createdOn, cn(o.customerId), cust[o.customerId] ? cust[o.customerId].phone : '', o.typeId, itemsLine(o), toUnits(o.deliveryCharge || 0), toUnits(o.total), toUnits(paid(o)), toUnits(balanceDue(o)), o.dueDate, o.dueTime || '', o.mode, o.address || '', o.courier ? o.courier.name : '', o.courier ? o.courier.tracking : '', o.status, o.notes || '']));
+    const HEAD = ['Order no', 'Created', 'Customer', 'Phone', 'Type', 'Items', 'Delivery charge', 'Total', 'Paid', 'Balance', 'Due date', 'Due time', 'Pickup/Delivery', 'Address', 'Courier', 'Tracking', 'Status', 'Notes'];
+    const row = (o) => [o.no, o.createdOn, cn(o.customerId), cust[o.customerId] ? cust[o.customerId].phone : '', o.typeId, itemsLine(o), toUnits(o.deliveryCharge || 0), toUnits(o.total), toUnits(paid(o)), toUnits(balanceDue(o)), o.dueDate, o.dueTime || '', o.mode, o.address || '', o.courier ? o.courier.name : '', o.courier ? o.courier.tracking : '', o.status, o.notes || ''];
+    const orders = [HEAD].concat(state.orders.slice().sort((a, b) => a.no - b.no).map(row));
+    const td = today || '';
+    const upcoming = [['When'].concat(HEAD)].concat(toDeliver(state.orders, td).map((o) => [td && o.dueDate < td ? 'Late' : o.dueDate === td ? 'Today' : 'Upcoming'].concat(row(o))));
     const pays = [['Date', 'Order no', 'Customer', 'Type', 'Method', 'Amount']];
     state.orders.forEach((o) => (o.payments || []).forEach((p) => pays.push([p.date, o.no, cn(o.customerId), p.type, p.method, toUnits(sign(p) * p.amount)])));
     pays.splice(1, pays.length, ...pays.slice(1).sort((a, b) => a[0].localeCompare(b[0]) || a[1] - b[1]));
@@ -1353,7 +1358,7 @@ const LOGIC = (function () {
       const os = state.orders.filter((o) => o.customerId === c.id);
       return [c.name, c.phone || '', c.address || '', c.notes || '', os.length, toUnits(os.reduce((a, o) => a + paid(o), 0))];
     }));
-    return { orders: csv(orders), payments: csv(pays), customers: csv(custs) };
+    return { orders: csv(orders), upcoming: csv(upcoming), payments: csv(pays), customers: csv(custs) };
   }
 
   // ---------- CSV import (orders or customers from Excel / Google Sheets) ----------
@@ -1633,7 +1638,7 @@ const LOGIC = (function () {
     pctChange, periodStats, periodRange, byType, byCustomer, byMethod, byItem, dailySeries, monthlySeries, bestOf,
     todayView, lateOrders, dueOn, dayLoad, wouldExceed, almostFull, mapsUrl, deliveryList, waNumber, waLink, findByPhone, defaultCountryCode, CC_BY_CURRENCY, firstName, telLink, itemsLine,
     msgConfirm, msgPayReminder, msgReady, msgOnTheWay, msgThanks, msgPriceList, plRow, TPL_KEYS, TPL_WORDS, tplDefault, tplCheck, fillTpl, deliveryChargeFor, nextOrderNo, orderValidate, WARNINGS,
-    balanceAsOf, monthReport, defaultSettings, freshState, migrate, validateImport, makeBackup, csvExport, makeExample, parseCsv, csvImport, impDate, impTime, csvTemplate,
+    balanceAsOf, monthReport, defaultSettings, freshState, migrate, validateImport, makeBackup, csvExport, toDeliver, makeExample, parseCsv, csvImport, impDate, impTime, csvTemplate,
   };
 })();
 
@@ -2318,7 +2323,7 @@ const LOGIC = (function () {
     const data = '<div class="between"><span>' + esc(t('lastBackup')) + '</span><b>' + esc(s.lastBackup ? fdate(s.lastBackup, true) : t('never')) + '</b></div><p class="muted small" style="margin-top:6px">' + esc(t('backupWeekly')) + '</p>' +
       '<div class="row wrap" style="margin-top:10px"><button type="button" class="btn sm" data-a="backup">' + icon('download') + esc(t('downloadBackup')) + '</button><label class="btn sm ghost">' + icon('upload') + esc(t('restoreBackup')) + '<input type="file" accept=".json,application/json" data-a2="restore" class="sr"></label></div>' +
       (ui.importErr ? '<div class="err" role="alert">' + esc(t('imp_' + ui.importErr)) + '</div>' : '') +
-      '<div class="field"><span>' + esc(t('exportCsv')) + '</span><div class="row wrap">' + ['orders', 'payments', 'customers'].map((k) => '<button type="button" class="btn sm ghost" data-a="csv" data-v="' + k + '">' + icon('download') + esc(t('csv_' + k)) + '</button>').join('') + '</div></div>' +
+      '<div class="field"><span>' + esc(t('exportCsv')) + '</span><div class="row wrap">' + ['orders', 'upcoming', 'payments', 'customers'].map((k) => '<button type="button" class="btn sm ghost" data-a="csv" data-v="' + k + '">' + icon('download') + esc(t('csv_' + k)) + '</button>').join('') + '</div></div>' +
       '<div class="field"><span>' + esc(t('importCsv')) + '</span><p class="muted small">' + esc(t('importCsvNote')) + '</p><div class="row wrap">' + ['orders', 'customers'].map((k) => '<label class="btn sm ghost">' + icon('upload') + esc(t('imp_' + k)) + '<input type="file" accept=".csv,text/csv,.tsv,.txt" data-a2="csvImp" data-v="' + k + '" class="sr"></label>').join('') + '</div><div class="row wrap" style="margin-top:8px">' + ['orders', 'customers'].map((k) => '<button type="button" class="link inl small" data-a="csvTpl" data-v="' + k + '">' + icon('download') + esc(t('tpl_' + k)) + '</button>').join('') + '</div></div>' +
       '<div class="field"><span>' + esc(t('storage')) + '</span><div id="meter" class="muted small">…</div></div>' +
       '<div class="row wrap" style="margin-top:14px">' + (s.isExample ? '<button type="button" class="btn sm ghost" data-a="removeExample">' + esc(t('removeExample')) + '</button>' : '<button type="button" class="btn sm ghost" data-a="loadExample">' + esc(t('loadExample')) + '</button>') + '</div>';
@@ -2892,8 +2897,8 @@ const LOGIC = (function () {
     dialog(msg, [{ label: t('cancel'), cls: 'ghost', fn: closeDialog }, { label: t('impAdd'), fn: apply, def: true }]);
   }
   function csvDownload(k) {
-    const c = L.csvExport(state);
-    download(FILE_PREFIX + '_' + { orders: 'Orders', payments: 'Payments', customers: 'Customers' }[k] + '_' + stamp() + '.csv', new Blob([c[k]], { type: 'text/csv;charset=utf-8' }));
+    const c = L.csvExport(state, today());
+    download(FILE_PREFIX + '_' + { orders: 'Orders', upcoming: 'Upcoming', payments: 'Payments', customers: 'Customers' }[k] + '_' + stamp() + '.csv', new Blob([c[k]], { type: 'text/csv;charset=utf-8' }));
   }
   function loadExample() {
     const s = state.settings, ex = L.makeExample(today(), B);
