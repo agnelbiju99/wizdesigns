@@ -1,0 +1,37 @@
+{
+ "id": "/abroad-file-app-2287a3d97484.html",
+ "name": "Abroad File",
+ "short_name": "Abroad File",
+ "description": "Abroad File by Wiz Designs. Your data stays on your device.",
+ "start_url": "/abroad-file-app-2287a3d97484.html",
+ "scope": "/abroad-file-app-2287a3d97484.html",
+ "display": "standalone",
+ "background_color": "#10161A",
+ "theme_color": "#10161A",
+ "icons": [
+  {
+   "src": "/pwa/abroad-file-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "/pwa/abroad-file-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "/pwa/abroad-file-maskable.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ],
+ "related_applications": [
+  {
+   "platform": "webapp",
+   "url": "https://wizdesigns.vercel.app/pwa/abroad-file.webmanifest"
+  }
+ ]
+}
