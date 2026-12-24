@@ -11,6 +11,7 @@ SITE = "https://wizdesigns.vercel.app"
 APPS = {  # key: (name, short name, accent colour for the Install button)
     "board-exam": ("Board Exam Tracker", "Board Exam", "#14254A"),
     "college-survival": ("Attendance & CGPA Tracker", "Attendance", "#1F6F5C"),
+    "college-survival-v2": ("Attendance & CGPA Tracker", "Attendance", "#1F6F5C"),   # new version, sold to new buyers from 24 Dec 2026
     "debt-free-tracker": ("Debt-Free Tracker", "Debt-Free", "#1E9E58"),
     "debt-free-tracker-v2": ("Debt-Free Tracker", "Debt-Free", "#1E9E58"),
     "digital-detox": ("Digital Detox 30-Day Challenge", "Detox", "#0F1420"),

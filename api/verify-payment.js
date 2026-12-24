@@ -52,7 +52,8 @@ const DIGITAL_DETOX = "/digital-detox-app-3886733794de.html";
 // Board Exam Tracker 2027: the app itself, hosted on this site at a hard-to-guess address (not linked anywhere, not indexed).
 const BOARD_EXAM = "/board-exam-app-3ed203953c75.html";
 // Attendance & CGPA Tracker: the app itself, hosted on this site at a hard-to-guess address (not linked anywhere, not indexed).
-const COLLEGE_SURVIVAL = "/college-survival-app-31f0de15aa0e.html";
+// New version for buyers from 24 Dec 2026. Earlier buyers keep /college-survival-app-31f0de15aa0e.html (same saved data: one storage key).
+const COLLEGE_SURVIVAL = "/college-survival-v2-app-fdf3d0114d5e.html";
 // Student Budget Planner: the app itself, hosted on this site at a hard-to-guess address (not linked anywhere, not indexed).
 const STUDENT_BUDGET = "/student-budget-app-c1504581743c.html";
 // NEET Study Tracker: the app itself, hosted on this site at a hard-to-guess address (not linked anywhere, not indexed).
