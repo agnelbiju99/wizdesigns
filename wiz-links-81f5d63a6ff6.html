@@ -81,7 +81,8 @@ code{display:block;font-size:12px;color:var(--ink);overflow-wrap:anywhere;opacit
 #lock h1{margin-bottom:6px}
 #lock p{color:var(--mute);font-size:15px;margin:0 0 16px}
 #lock .c{width:100%;margin-top:10px}
-#err{color:var(--bad);font-size:14px;min-height:20px;margin-top:8px}
+#err,#serr{color:var(--bad);font-size:14px;min-height:20px;margin-top:8px}
+#setup{max-width:420px;margin:10vh auto 0;padding:0 20px}#setup h1{margin-bottom:6px}#setup p{color:var(--mute);font-size:15px;margin:0 0 14px}#setup input{margin-top:8px}#setup .c{width:100%;margin-top:12px}#setup .ghost{width:100%;margin-top:8px}
 #toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:999px;font-size:14px;opacity:0;transition:opacity .2s;pointer-events:none}
 #toast.on{opacity:1}
 @media(prefers-reduced-motion:reduce){#toast{transition:none}}
@@ -90,13 +91,25 @@ code{display:block;font-size:12px;color:var(--ink);overflow-wrap:anywhere;opacit
 <body>
 <section id="lock" hidden>
   <h1>Product Links</h1>
-  <p>Type your admin key (the same ADMIN_KEY you use for Wiz HQ). This phone remembers it, so you only type it once.</p>
-  <form id="f"><input id="key" type="password" autocomplete="current-password" placeholder="Admin key" aria-label="Admin key"><button class="c" type="submit">Open</button></form>
+  <p>Type your Product Links key. This phone remembers it, so you only type it once. First time? Type your admin key (the one for Wiz HQ) and you'll choose your own key next.</p>
+  <form id="f"><input id="key" type="password" autocomplete="current-password" placeholder="Key" aria-label="Key"><button class="c" type="submit">Open</button></form>
   <div id="err" role="alert"></div>
+</section>
+<section id="setup" hidden>
+  <h1 id="sh">Choose your key</h1>
+  <p id="sp">Pick a key just for Product Links, at least 8 characters, different from your admin key. After this, only this key opens the app. Your admin key still works for Wiz HQ.</p>
+  <form id="sf">
+    <input id="sadmin" type="password" autocomplete="off" placeholder="Admin key" aria-label="Admin key">
+    <input id="snew" type="password" autocomplete="new-password" placeholder="New key" aria-label="New key">
+    <input id="snew2" type="password" autocomplete="new-password" placeholder="New key again" aria-label="New key again">
+    <button class="c" type="submit">Save key</button>
+    <button class="ghost" id="scancel" type="button">Not now</button>
+  </form>
+  <div id="serr" role="alert"></div>
 </section>
 <div id="app" hidden>
   <header><div class="w">
-    <div class="top"><h1>Product Links</h1><button class="ghost" id="reload" type="button">Refresh</button><button class="ghost" id="out" type="button">Lock</button></div>
+    <div class="top"><h1>Product Links</h1><button class="ghost" id="reload" type="button">Refresh</button><button class="ghost" id="chg" type="button">Key</button><button class="ghost" id="out" type="button">Lock</button></div>
     <p class="s" id="sub">Loading…</p>
     <input id="q" type="search" placeholder="Search a product" autocomplete="off" aria-label="Search a product">
   </div></header>
@@ -117,11 +130,17 @@ let tt;
 const say = (t) => { const x = $("toast"); x.textContent = t; x.classList.add("on"); clearTimeout(tt); tt = setTimeout(() => x.classList.remove("on"), 1800); };
 let products = [];
 
-function showLock(msg){ $("app").hidden = true; $("lock").hidden = false; $("err").textContent = msg || ""; setTimeout(() => $("key").focus(), 50); }
+function showSetup(adminKey, first){
+  $("app").hidden = true; $("lock").hidden = true; $("setup").hidden = false; $("serr").textContent = "";
+  $("sh").textContent = first ? "Choose your key" : "Change your key";
+  $("sadmin").value = adminKey || ""; $("sadmin").hidden = !!adminKey; $("snew").value = ""; $("snew2").value = "";
+  $("scancel").hidden = !!first; setTimeout(() => (adminKey ? $("snew") : $("sadmin")).focus(), 50);
+}
+function showLock(msg){ $("app").hidden = true; $("setup").hidden = true; $("lock").hidden = false; $("err").textContent = msg || ""; setTimeout(() => $("key").focus(), 50); }
 
 async function load(key){
   let r;
-  try { r = await fetch("/api/failed-payments?links=1", { headers: { "x-admin-key": key }, cache: "no-store" }); }
+  try { r = await fetch("/api/failed-payments?links=1", { headers: { "x-links-key": key }, cache: "no-store" }); }
   catch (e) { return { error: "No internet. Try again." }; }
   let j = {}; try { j = await r.json(); } catch (e) {}
   if (r.status === 401) return { error: j.error || "That key isn't right.", bad: true };
@@ -156,9 +175,10 @@ async function open(key, fromForm){
     if (fromForm) return showLock(j.error);
     $("lock").hidden = true; $("app").hidden = false; $("sub").textContent = j.error; return;
   }
-  store.set(KEY, key);
   products = j.products || [];
-  $("lock").hidden = true; $("app").hidden = false;
+  if (j.keySet === false) { store.del(KEY); return showSetup(key, true); }
+  store.set(KEY, key);
+  $("lock").hidden = true; $("setup").hidden = true; $("app").hidden = false;
   render();
 }
 
@@ -171,6 +191,22 @@ function fallbackCopy(u){
 
 $("f").addEventListener("submit", (e) => { e.preventDefault(); const k = $("key").value.trim(); if (!k) return; $("err").textContent = "Checking…"; open(k, true); });
 $("q").addEventListener("input", filter);
+$("chg").addEventListener("click", () => showSetup("", false));
+$("scancel").addEventListener("click", () => { $("setup").hidden = true; $("app").hidden = false; });
+$("sf").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const a = $("sadmin").value.trim(), n = $("snew").value, n2 = $("snew2").value;
+  if (!a) return ($("serr").textContent = "Type your admin key.");
+  if (n.length < 8) return ($("serr").textContent = "Use at least 8 characters.");
+  if (n !== n2) return ($("serr").textContent = "The two new keys don't match.");
+  $("serr").textContent = "Saving…";
+  let r, j = {};
+  try { r = await fetch("/api/failed-payments?links=1&setkey=1", { method: "POST", headers: { "x-admin-key": a, "Content-Type": "application/json" }, body: JSON.stringify({ key: n }), cache: "no-store" }); j = await r.json().catch(() => ({})); }
+  catch (err) { return ($("serr").textContent = "No internet. Try again."); }
+  if (!r.ok) { $("serr").textContent = j.error || "Couldn't save. Try again."; if (r.status === 401) { $("sadmin").hidden = false; $("sadmin").value = ""; } return; }
+  $("sadmin").value = ""; $("snew").value = ""; $("snew2").value = "";
+  say("Key saved"); open(n);
+});
 $("reload").addEventListener("click", () => { const k = store.get(KEY); if (k) { $("sub").textContent = "Loading…"; open(k); } });
 $("out").addEventListener("click", () => { store.del(KEY); products = []; $("list").innerHTML = ""; $("key").value = ""; showLock("Locked. Type the key to open again."); });
 $("list").addEventListener("click", async (e) => {

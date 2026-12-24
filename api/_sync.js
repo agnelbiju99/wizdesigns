@@ -16,7 +16,7 @@ const SPACES = { "1": "myplanner", hq: "wizhq" };
 const MAX = 3 * 1024 * 1024; // encrypted, compressed text
 
 const clean = (v) => String(v || "").trim().replace(/^["']|["']$/g, "").trim();
-function store() {
+export function store() {
   // Use whichever pair is complete: the Vercel Upstash integration's KV_* names, or Upstash's own names.
   for (const [u, t] of [["KV_REST_API_URL", "KV_REST_API_TOKEN"], ["UPSTASH_REDIS_REST_URL", "UPSTASH_REDIS_REST_TOKEN"]]) {
     let url = clean(process.env[u]), token = clean(process.env[t]);
@@ -38,7 +38,7 @@ function reason(err, db) {
   return m.slice(0, 120);
 }
 
-async function redis(db, commands) {
+export async function redis(db, commands) {
   const r = await fetch(db.url + "/pipeline", {
     method: "POST",
     headers: { Authorization: "Bearer " + db.token, "Content-Type": "application/json" },
