@@ -4,6 +4,7 @@ import { PRODUCT_NAMES } from "./verify-payment.js";
 import { pageFor, tip, digits, EXCLUDE_PHONES } from "./_failed.js";
 import biz from "./_biz.js";
 import sync from "./_sync.js";
+import productLinks from "./_links.js";
 
 // Your private follow-up list of failed payments, with one-tap WhatsApp messages.
 // Open: https://wizdesigns.vercel.app/api/failed-payments?key=YOUR_KEY            (last 48 hours)
@@ -30,6 +31,8 @@ export default async function handler(req, res) {
   if (req.query && req.query.biz) return biz(req, res);
   // Private planner sync (x-admin-key header): /api/failed-payments?sync=1
   if (req.query && req.query.sync) return sync(req, res);
+  // Product Links app (x-admin-key header): /api/failed-payments?links=1
+  if (req.query && req.query.links) return productLinks(req, res);
   const key = process.env.ADMIN_KEY || process.env.REVIEWS_KEY;
   if (!key) return res.status(503).send("Set ADMIN_KEY in Vercel to use this page.");
   const given = String((req.query && req.query.key) || "");

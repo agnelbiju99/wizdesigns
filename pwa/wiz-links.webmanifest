@@ -1,0 +1,37 @@
+{
+ "id": "/wiz-links-81f5d63a6ff6.html",
+ "name": "Product Links",
+ "short_name": "Links",
+ "description": "Product Links by Wiz Designs. Your data stays on your device.",
+ "start_url": "/wiz-links-81f5d63a6ff6.html",
+ "scope": "/wiz-links-81f5d63a6ff6.html",
+ "display": "standalone",
+ "background_color": "#0D1114",
+ "theme_color": "#0D1114",
+ "icons": [
+  {
+   "src": "/pwa/wiz-links-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "/pwa/wiz-links-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "/pwa/wiz-links-maskable.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ],
+ "related_applications": [
+  {
+   "platform": "webapp",
+   "url": "https://wizdesigns.vercel.app/pwa/wiz-links.webmanifest"
+  }
+ ]
+}
