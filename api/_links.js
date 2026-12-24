@@ -17,6 +17,7 @@ const SITE = "https://wizdesigns.vercel.app";
 const HASH_KEY = "wizlinks:keyhash";
 const fails = new Map(); // ip -> { n, until }  (per server instance; slows down guessing)
 const sha = (x) => crypto.createHash("sha256").update(String(x)).digest();
+const clean = (v) => String(v || "").trim().replace(/^["']|["']$/g, "").trim();
 const same = (a, b) => crypto.timingSafeEqual(sha(a), sha(b));
 
 function blocked(ip) { const f = fails.get(ip); return f && f.until > Date.now(); }
@@ -83,9 +84,9 @@ export default async function links(req, res) {
     return res.status(200).json({ ok: true });
   }
 
-  const given = String(req.headers["x-links-key"] || "");
+  const given = clean(req.headers["x-links-key"]);
   if (!given) return wrong(ip, res);
-  const envKey = String(process.env.PRODUCT_LINKS_KEY || "").trim();
+  const envKey = clean(process.env.PRODUCT_LINKS_KEY);
   if (envKey && same(given, envKey)) { fails.delete(ip); return res.status(200).json({ products: list(), keySet: true }); }
   if (envKey && !saved) return wrong(ip, res);
   if (saved) {
@@ -94,7 +95,7 @@ export default async function links(req, res) {
     return res.status(200).json({ products: list(), keySet: true });
   }
   // No app key yet: the ADMIN_KEY opens it once, so the app can ask you to choose one.
-  if (!same(given, admin)) return wrong(ip, res);
+  if (!same(given, admin)) return wrong(ip, res, "That key isn't right. Also, the live site doesn't have PRODUCT_LINKS_KEY yet: add it in Vercel (Production) and redeploy the latest main deployment.");
   fails.delete(ip);
   return res.status(200).json({ products: list(), keySet: false });
 }
