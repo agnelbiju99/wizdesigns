@@ -5,7 +5,8 @@ import { store, redis } from "./_sync.js";
 // Owner-only list of every product's private delivery links, for the Product Links app (wiz-links-*.html).
 //   GET  /api/failed-payments?links=1                 header x-links-key  -> { products }
 //   POST /api/failed-payments?links=1&setkey=1        header x-admin-key, body { key }  -> { ok }
-// The app has its own key, chosen inside the app. Only a hash of it is kept (in the same Upstash store
+// Simplest: set PRODUCT_LINKS_KEY in Vercel (Settings → Environment Variables) and redeploy; that key opens it.
+// Or the app's own key, chosen inside the app. Only a hash of it is kept (in the same Upstash store
 // as Wiz HQ sync). Setting or changing it always needs the ADMIN_KEY, so nobody else can set it.
 // Until a links key is set, the ADMIN_KEY opens the list, and the app asks you to choose a key.
 // After that, only the links key opens it; the ADMIN_KEY no longer does (it still works for Wiz HQ).
@@ -84,6 +85,9 @@ export default async function links(req, res) {
 
   const given = String(req.headers["x-links-key"] || "");
   if (!given) return wrong(ip, res);
+  const envKey = String(process.env.PRODUCT_LINKS_KEY || "").trim();
+  if (envKey && same(given, envKey)) { fails.delete(ip); return res.status(200).json({ products: list(), keySet: true }); }
+  if (envKey && !saved) return wrong(ip, res);
   if (saved) {
     if (!check(given, saved)) return wrong(ip, res);
     fails.delete(ip);
