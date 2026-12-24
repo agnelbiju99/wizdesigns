@@ -28,6 +28,7 @@ APPS = {  # key: (name, short name, accent colour for the Install button)
     "challenge-tracker": ("75-Day Challenge Tracker", "75 Days", "#0B0F0C"),
     "period-diary": ("Period Diary", "Period Diary", "#17131A"),
     "panayam-book": ("Panayam Book", "Panayam Book", "#0E1513"),
+    "trade-diary": ("Trade Diary", "Trade Diary", "#0F1214"),
     "job-hunt-tracker": ("Job Hunt Tracker", "Job Hunt", "#1E9E58"),
     "meal-planner": ("Budget Meal Planner", "Meal Planner", "#9A6A1E"),
     "money-planner": ("AI Money Coach Planner", "Money Planner", "#1E9E58"),

@@ -1,0 +1,37 @@
+{
+ "id": "/trade-diary-app-4ac95f478965.html",
+ "name": "Trade Diary",
+ "short_name": "Trade Diary",
+ "description": "Trade Diary by Wiz Designs. Your data stays on your device.",
+ "start_url": "/trade-diary-app-4ac95f478965.html",
+ "scope": "/trade-diary-app-4ac95f478965.html",
+ "display": "standalone",
+ "background_color": "#0F1214",
+ "theme_color": "#0F1214",
+ "icons": [
+  {
+   "src": "/pwa/trade-diary-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "/pwa/trade-diary-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "/pwa/trade-diary-maskable.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ],
+ "related_applications": [
+  {
+   "platform": "webapp",
+   "url": "https://wizdesigns.vercel.app/pwa/trade-diary.webmanifest"
+  }
+ ]
+}
