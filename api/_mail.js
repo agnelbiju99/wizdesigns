@@ -59,7 +59,7 @@ async function send(msg) {
   await mailer(acc).sendMail({ ...msg, from: `"Wiz Designs" <${acc.user}>`, replyTo: replyAddr() });
 }
 
-export async function sendFilesEmail({ to, productName, files, paymentId, giftTo = null }) {
+export async function sendFilesEmail({ to, productName, files, paymentId, giftTo = null, offer = null }) {
   if (!mailReady()) return { sent: false, reason: "not-configured" };
   if (!validEmail(to)) return { sent: false, reason: "bad-email" };
   const buttons = files.map((f) =>
@@ -74,10 +74,11 @@ export async function sendFilesEmail({ to, productName, files, paymentId, giftTo
 <tr><td style="font-size:15px;line-height:1.6;color:#44524b;padding-bottom:12px">Thank you for your order. Tap a button below to open your files. Keep this email: the links work any time, on any phone.</td></tr>
 ${giftTo ? `<tr><td style="font-size:15px;line-height:1.6;color:#7a1626;background:#fdf0f1;border-radius:10px;padding:12px 14px;margin-bottom:10px">🎁 <b>Your gift is on its way.</b> We've emailed it to ${esc(giftTo)} with your message. These links are your copy, in case they need help opening it.</td></tr><tr><td style="height:10px"></td></tr>` : ""}
 ${buttons}
+${offer ? `<tr><td style="padding-top:14px"><div style="font-size:14px;line-height:1.6;color:#5a4410;background:#fbf4e2;border-radius:10px;padding:12px 14px">${esc(offer.text)}: <a href="${esc(abs(offer.url))}" style="color:#8a5a00;font-weight:700">see the offer</a></div></td></tr>` : ""}
 <tr><td style="font-size:14px;line-height:1.6;color:#44524b;padding-top:16px"><b>Tip:</b> open the app link in Chrome or Safari, then tap <b>Add to Home screen</b> so it opens like an app.</td></tr>
 <tr><td style="font-size:13px;line-height:1.6;color:#7a857f;padding-top:18px;border-top:1px solid #eee;margin-top:18px">Order ID: ${esc(paymentId)}<br/>Need help? <a href="${help}" style="color:#00A88C">Message us on WhatsApp</a> or reply to this email.<br/><a href="${SITE}" style="color:#00A88C">wizdesigns.vercel.app</a></td></tr>
 </table></td></tr></table></body></html>`;
-  const text = `Your ${productName} is ready.${giftTo ? `\n\nYour gift is on its way: we've emailed it to ${giftTo} with your message. These links are your copy.` : ""}\n\nOpen your files:\n${list}\n\nTip: open the app link in Chrome or Safari, then tap Add to Home screen.\n\nOrder ID: ${paymentId}\nNeed help? WhatsApp: ${help}\n${SITE}`;
+  const text = `Your ${productName} is ready.${giftTo ? `\n\nYour gift is on its way: we've emailed it to ${giftTo} with your message. These links are your copy.` : ""}\n\nOpen your files:\n${list}${offer ? `\n\n${offer.text}: ${abs(offer.url)}` : ""}\n\nTip: open the app link in Chrome or Safari, then tap Add to Home screen.\n\nOrder ID: ${paymentId}\nNeed help? WhatsApp: ${help}\n${SITE}`;
   await send({
     to,
     subject: `Your ${productName}: download links`,

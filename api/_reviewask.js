@@ -50,6 +50,7 @@ export const QUESTIONS = {
   "Small Stay Book": ["Is it easier to keep track of bookings and avoid double bookings now?", "ബുക്കിംഗുകൾ ശ്രദ്ധിക്കാനും ഡബിൾ ബുക്കിംഗ് ഒഴിവാക്കാനും ഇപ്പോൾ എളുപ്പമുണ്ടോ?"],
   "Subscription Check": ["Is it easier to see what your subscriptions cost now?", "സബ്സ്ക്രിപ്ഷനുകൾക്ക് എത്ര ചെലവാകുന്നു എന്ന് ഇപ്പോൾ കാണാൻ എളുപ്പമുണ്ടോ?"],
   "Trade Diary": ["Is it easier to stick to your daily limit now?", "ദിവസത്തെ ലിമിറ്റ് പാലിക്കാൻ ഇപ്പോൾ എളുപ്പമുണ്ടോ?"],
+  "Debt-Free Kit 2027": ["Is it easier to keep track of your loans and gold loans now?", "ലോണുകളും സ്വർണപ്പണയങ്ങളും ട്രാക്ക് ചെയ്യാൻ ഇപ്പോൾ എളുപ്പമായോ?"],
   "Panayam Book": ["Is it easier to keep track of your gold loans now?", "സ്വർണപ്പണയങ്ങൾ ഓർത്തുവെക്കാൻ ഇപ്പോൾ എളുപ്പമാണോ?"],
   "Baby Day Log": ["Is it easier to keep track of feeds, sleep and nappies?", "കുഞ്ഞിന്റെ ഫീഡും ഉറക്കവും നാപ്പിയും ട്രാക്ക് ചെയ്യാൻ എളുപ്പമായോ?"],
   "My Day Planner": ["Is it easier to plan your day now?", "ദിവസം പ്ലാൻ ചെയ്യാൻ ഇപ്പോൾ എളുപ്പമായോ?"],

@@ -45,6 +45,17 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@1,9..144,400;1,9..144,500&family=Inter:wght@400;500;600;700&family=Sora:wght@600;700;800&display=swap" rel="stylesheet" />
 <link rel="stylesheet" href="assets/wiz.css" />
+<style>
+.owner-offer{margin-top:16px;padding:14px;border-radius:14px;border:1px solid rgba(232,196,106,.35);background:rgba(232,196,106,.07);scroll-margin-top:90px}
+.owner-offer .owner-t{margin:0 0 10px;font-size:15px}
+.owner-offer .owner-l{display:block;font-size:13px;color:var(--muted);margin-bottom:6px}
+.owner-offer .owner-row{display:flex;gap:8px;flex-wrap:wrap}
+.owner-offer input{flex:1 1 160px;min-width:0;height:46px;padding:0 12px;border-radius:12px;border:1px solid rgba(255,255,255,.18);background:rgba(0,0,0,.25);color:inherit;font:500 15px Inter,sans-serif}
+.owner-offer .owner-buy{flex:0 0 auto;width:auto;margin:0;padding:0 18px;height:46px;font-size:15px}
+.owner-offer .owner-buy:disabled{opacity:.45;cursor:not-allowed}
+.owner-offer .owner-h{margin:8px 0 0;font-size:12.5px;color:var(--muted);line-height:1.5}
+.owner-offer .owner-h a{color:var(--gold,#e8c46a)}
+</style>
 <link rel="preload" as="image" href="images/pnb-today.jpg" />
 <script src="https://checkout.razorpay.com/v1/checkout.js" defer></script>
 
@@ -163,6 +174,12 @@ src="https://www.facebook.com/tr?id=3457495557772098&ev=PageView&noscript=1"
     <p class="price-note">One-time payment · Opens instantly on your phone · No monthly fee</p>
     <button class="buy" id="buy-btn" data-product="panayam-book" data-name="Panayam Book" data-amount="8800">Get Panayam Book — ₹88</button>
     <p class="pay-methods"><span><svg class="icon"><use href="#i-lock"/></svg> Secure payment by Razorpay</span><span>UPI · GPay · PhonePe · Paytm · Cards</span><span>Your private app link appears right after payment</span></p>
+    <div class="owner-offer" id="owner">
+      <p class="owner-t"><b>Already have Debt-Free Tracker?</b> Get Panayam Book for <b class="grad-gold">₹79</b>.</p>
+      <label class="owner-l" for="owner-id">Order ID from your Debt-Free Tracker email</label>
+      <div class="owner-row"><input id="owner-id" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="40" placeholder="pay_…" /><button class="buy owner-buy" id="owner-btn" type="button" data-product="panayam-book-owner" data-name="Panayam Book (Debt-Free Tracker owner price)" data-amount="7900" disabled>Get it — ₹79</button></div>
+      <p class="owner-h">It starts with pay_ and is at the bottom of the email with your app link. We check it before you pay. New here? <a href="/debt-free-kit.html">Get both apps in the Debt-Free Kit 2027 for ₹169</a>.</p>
+    </div>
     <a class="wa-btn js-wa" href="#" data-msg="Hi! I'm on the Panayam Book page and have a question before buying."><svg class="icon"><use href="#i-chat"/></svg>Have a question? Ask on WhatsApp</a>
   </div>
 
@@ -383,6 +400,18 @@ src="https://www.facebook.com/tr?id=3457495557772098&ev=PageView&noscript=1"
   </div>
 </div>
 
+<script>
+/* Panayam Book at ₹79 for Debt-Free Tracker owners: the Buy button opens once an Order ID is typed; the server checks it. */
+(function () {
+  var i = document.getElementById("owner-id"), b = document.getElementById("owner-btn");
+  if (!i || !b) return;
+  function sync() { var v = i.value.trim(), ok = /^pay_[A-Za-z0-9]{14}$/.test(v); b.disabled = !ok; if (ok) b.dataset.offer = v; else delete b.dataset.offer; }
+  i.addEventListener("input", sync);
+  var q = new URLSearchParams(location.search).get("own");
+  if (q) i.value = q;
+  sync();
+})();
+</script>
 <script src="assets/wiz.js"></script>
 <script src="assets/winter.js"></script>
 <script src="assets/xmas.js"></script>

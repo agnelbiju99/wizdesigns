@@ -53,11 +53,21 @@
     }
     return OFF;
   }
+  // the Debt-Free Kit shows its real saving (₹213 for both apps bought separately), not the sale look
+  function isKit(box) {
+    for (let el = box, i = 0; el && el !== document.body && i < 5; el = el.parentElement, i++) {
+      const prod = el.querySelector("[data-product]"), link = el.querySelector("a[href]");
+      if (prod) return prod.dataset.product === "debt-free-kit";
+      if (link) return /debt-free-kit/.test(link.getAttribute("href"));
+    }
+    return /^\/debt-free-kit(\.html)?$/.test(location.pathname);
+  }
   const make = (tag, cls, text) => { const e = document.createElement(tag); e.className = cls; e.textContent = text; return e; };
 
   function mark(now, box, opts) {
     if (now.dataset.ws) return;
     const p = num(now.textContent); if (!(p > 0)) return;
+    if (isKit(box)) { now.dataset.ws = "kit"; return; }
     now.dataset.ws = "1";
     const off = offFor(box);
     const w = was(p, off);
@@ -96,7 +106,7 @@
   // countdowns: one in each buy box, a slim bar on the homepage
   const D = '<span><b class="ws-d">0</b>days</span><span><b class="ws-h">00</b>hrs</span><span><b class="ws-m">00</b>min</span><span><b class="ws-s">00</b>sec</span>';
   document.querySelectorAll(".buy-box").forEach((bb) => {
-    if (bb.querySelector(".ws-cd")) return;
+    if (bb.querySelector(".ws-cd") || bb.querySelector('[data-product="debt-free-kit"]')) return;
     const c = document.createElement("div"); c.className = "ws-cd";
     c.innerHTML = '<span class="ws-name">🎄 Christmas Sale</span><p class="ws-t"><b>' + (bb.querySelector('[data-product^="money-planner"]') ? pct(PLANNER_OFF) : pct(OFF)) + ' off</b> until <b>25 Dec, 11:59 PM IST</b>.</p><div class="ws-timer" aria-live="off">' + D + "</div>";
     const after = bb.querySelector(".sales-badge");

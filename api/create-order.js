@@ -1,6 +1,7 @@
 import Razorpay from "razorpay";
 import { findCoupon } from "./_coupons.js";
 import { validEmail } from "./_mail.js";
+import { ownsDebtTrackerOnly } from "./verify-payment.js";
 
 const PRODUCTS = {
   "zero-to-trader": { name: "From Zero to Trader", amount: 28900 },
@@ -103,6 +104,10 @@ const PRODUCTS = {
   "current-bill-kaaval": { name: "Current Bill Kaaval", amount: 4400 },
   "vehicle-book": { name: "Vehicle Book", amount: 5400 },
   "small-stay-book": { name: "Small Stay Book", amount: 5400 },
+  // Debt-Free Kit 2027: Debt-Free Tracker + Panayam Book (₹125 + ₹88 = ₹213 bought separately).
+  "debt-free-kit": { name: "Debt-Free Kit 2027", amount: 16900 },
+  // Panayam Book for people who already own Debt-Free Tracker: only with that earlier order (checked below).
+  "panayam-book-owner": { name: "Panayam Book (Debt-Free Tracker owner price)", amount: 7900 },
   "medicine-tracker-docs": { name: "Medicine & Health Tracker + Family Docs Tracker", amount: 13400 },
   "medicine-tracker-money": { name: "Medicine & Health Tracker + AI Money Coach Planner", amount: 14400 },
   "medicine-tracker-docs-money": { name: "Medicine & Health Tracker + Family Docs Tracker + AI Money Coach Planner", amount: 19200 },
@@ -226,6 +231,19 @@ export default async function handler(req, res) {
       notes.offer_from = p.id;
     } catch (e) {
       return res.status(400).json({ error: "This offer has expired or isn't valid for this purchase." });
+    }
+  }
+
+  if (productId === "panayam-book-owner") {
+    const bad = "That Order ID isn't a Debt-Free Tracker order. Check the Order ID in your Debt-Free Tracker email (it starts with pay_), or message us on WhatsApp.";
+    try {
+      const p = await instance.payments.fetch(String(offerPaymentId || "").trim());
+      if (p.status !== "captured" || Number(p.amount_refunded) || !ownsDebtTrackerOnly((p.notes || {}).product)) {
+        return res.status(400).json({ error: bad });
+      }
+      notes.offer_from = p.id;
+    } catch (e) {
+      return res.status(400).json({ error: bad });
     }
   }
 

@@ -143,6 +143,8 @@ function startCheckout(btn) {
     body: JSON.stringify({ productId, email, gift: pendingGift || undefined, offerPaymentId: btn.dataset.offer || undefined, coupon: btn.dataset.coupon || undefined }),
   })
     .then((orderRes) => {
+      // an offer that needs an earlier order: show the server's reason (e.g. the Order ID isn't valid)
+      if (!orderRes.ok && btn.dataset.offer) return orderRes.json().catch(() => ({})).then((j) => { throw new Error(j.error || "Could not start checkout. Please try again."); });
       if (!orderRes.ok) throw new Error("Could not start checkout. Please try again.");
       return orderRes.json();
     })
@@ -836,6 +838,7 @@ function makeSwipeable(el, onDismiss) {
 // Shows one newly launched product (never the page you're on) once you've scrolled a bit, when no other
 // pop-up is open. Stays 12 seconds; close with × or a swipe. Once per visit.
 const NEW_RELEASES = [
+  { id: "debt-free-kit", url: "/debt-free-kit.html", name: "Debt-Free Kit 2027", desc: "Debt-Free Tracker + Panayam Book: every loan, card and gold pledge in one kit.", price: "₹169", img: "images/card/dfk-cover.jpg" },
   { id: "abroad-file", url: "/abroad-file.html", name: "Abroad File", desc: "Study-abroad applications, documents and the education loan EMI in one place.", price: "₹88", img: "images/card/abf-today.jpg" },
   { id: "bridal-date-book", url: "/bridal-date-book.html", name: "Bridal Date Book", desc: "Bookings, leave-home time plan, clash warnings and advances for bridal makeup and mehendi artists.", price: "₹74", img: "images/card/bdb-today.jpg" },
   { id: "current-bill-kaaval", url: "/current-bill-kaaval.html", name: "Current Bill Kaaval", desc: "Know your KSEB bill before it comes: projected bill, the 500-unit line and what each appliance uses.", price: "₹44", img: "images/card/cbk-today.jpg" },
@@ -939,6 +942,7 @@ const NEW_RELEASES = [
     stay: ["/small-stay-book.html", "images/card/ssb-today.jpg", "Small Stay Book", "For homestays: every room and booking in one calendar, no double bookings", "₹54"],
     subs: ["/subscription-check.html", "images/card/sbc-today.jpg", "Subscription Check", "Every subscription, trial and UPI AutoPay in one list, with what to cancel first", "₹37"],
     trade: ["/trade-diary.html", "images/card/tdy-today.jpg", "Trade Diary", "A trading journal with a daily loss limit, a checklist and what cost you money", "₹88"],
+    kit: ["/debt-free-kit.html", "images/card/dfk-cover.jpg", "Debt-Free Kit 2027", "Debt-Free Tracker + Panayam Book: loans, cards and gold loans in one kit", "₹169"],
     panayam: ["/panayam-book.html", "images/card/pnb-today.jpg", "Panayam Book", "Gold loans: interest so far, due dates, if gold falls, and a family gold locker", "₹88"],
     period: ["/period-diary.html", "images/card/pdy-today.jpg", "Period Diary", "Next period estimate, clash check for functions, medicines and a doctor sheet", "₹44"],
     challenge: ["/challenge-tracker.html", "images/card/ctk-today.jpg", "75-Day Challenge Tracker", "Daily habits for 75 days: streaks, calendar and WhatsApp check-ins", "₹74"],
@@ -952,7 +956,7 @@ const NEW_RELEASES = [
     gym: ["/gym-tracker.html", "images/card/mk/gym-tracker-1.jpg", "Gym Progress Tracker", "What to lift today, every set logged, strength charts", "₹84"],
     meal: ["/meal-planner.html", "images/card/mk/meal-planner-1.jpg", "Budget Meal Planner", "A week of cheap home meals inside your budget", "₹44"],
   };
-  const PICKS = { school: ["neet", "abroad", "board", "prompts", "challenge", "exam", "detox"], college: ["budget", "abroad", "subs", "att", "myday", "challenge", "period", "ats", "psc", "interview", "prompts", "solo", "college", "gym", "detox"], work: ["myday", "challenge", "period", "gulf", "panayam", "subs", "trade", "ats", "interview", "psc", "vehicle", "planner", "solo", "bridal", "stay", "orders", "job", "offer", "gym", "debt"], family: ["baby", "kaaval", "vehicle", "abroad", "period", "panayam", "gulf", "meds", "house", "docs", "myday", "planner", "orders", "debt", "wedding", "meal"] };
+  const PICKS = { school: ["neet", "abroad", "board", "prompts", "challenge", "exam", "detox"], college: ["budget", "abroad", "subs", "att", "myday", "challenge", "period", "ats", "psc", "interview", "prompts", "solo", "college", "gym", "detox"], work: ["myday", "challenge", "period", "gulf", "kit", "panayam", "subs", "trade", "ats", "interview", "psc", "vehicle", "planner", "solo", "bridal", "stay", "orders", "job", "offer", "gym", "debt"], family: ["baby", "kaaval", "vehicle", "abroad", "period", "kit", "panayam", "gulf", "meds", "house", "docs", "myday", "planner", "orders", "debt", "wedding", "meal"] };
   const planner = () => (typeof plannerPriceLive === "function" && plannerPriceLive() ? "₹166" : "₹88");
   function step1() {
     picker.hidden = false; out.hidden = true; out.innerHTML = ""; back.hidden = true; title.textContent = "Who is it for?";
@@ -1867,6 +1871,7 @@ document.querySelectorAll(".offer-countdown[data-deadline]").forEach((box) => {
     "small-stay-book": "small stay book homestay guesthouse guest house hotel rooms booking calendar double booking airbnb booking.com vrbo host channel manager availability block dates ics calendar import cleaning checklist guest register whatsapp messages deposit balance occupancy income kerala tourism ഹോംസ്റ്റേ ബുക്കിംഗ്",
     "subscription-check": "subscription check subscription tracker free trial trials autopay upi autopay mandate e-mandate auto debit recurring payments netflix spotify youtube premium prime hotstar ott cancel subscription play store app store renewal reminder money saving സബ്സ്ക്രിപ്ഷൻ ഓട്ടോപേ",
     "trade-diary": "trade diary trading journal trading diary trade log f&o options futures intraday nifty banknifty zerodha tradebook daily loss limit stop loss discipline revenge trading checklist p&l charges brokerage ട്രേഡ് ഡയറി ട്രേഡിങ്",
+    "debt-free-kit": "debt free kit 2027 bundle combo pack debt-free tracker panayam book loan emi credit card gold loan gold pledge chitty kuri pay later bnpl lent borrowed due dates what to clear first interest ksfe co-op bank kerala gulf malayalam",
     "panayam-book": "panayam gold loan gold pledge pawn jewel loan gold rate interest renewal due date ksfe co-op bank muthoot manappuram ltv loan to value sovereign pavan gold locker ornaments പണയം സ്വർണപ്പണയം സ്വർണം പവൻ",
     "period-diary": "period tracker period diary menstrual cycle menstruation periods calendar next period date pms cramps pain mood women health pads iron tablet irregular periods teen first period doctor gynaecologist പീരിയഡ് ആർത്തവം മാസമുറ",
     "challenge-tracker": "75 day challenge 75 hard 75 soft habit tracker daily habits streak routine fitness workout water reading self improvement discipline new year resolution 30 day 21 day ചലഞ്ച് ശീലം",

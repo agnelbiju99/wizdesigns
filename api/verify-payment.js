@@ -186,6 +186,8 @@ export const PRODUCT_NAMES = {
   "challenge-tracker": "75-Day Challenge Tracker",
   "period-diary": "Period Diary",
   "panayam-book": "Panayam Book",
+  "panayam-book-owner": "Panayam Book",
+  "debt-free-kit": "Debt-Free Kit 2027",
   "trade-diary": "Trade Diary",
   "subscription-check": "Subscription Check",
   "abroad-file": "Abroad File",
@@ -525,6 +527,12 @@ export const PRODUCT_FILES = {
   "challenge-tracker": [{ label: "Open 75-Day Challenge Tracker", url: CHALLENGE_TRACKER }],
   "period-diary": [{ label: "Open Period Diary", url: PERIOD_DIARY }],
   "panayam-book": [{ label: "Open Panayam Book", url: PANAYAM_BOOK }, { label: "How to open (guide)", url: PANAYAM_GUIDE }],
+  "panayam-book-owner": [{ label: "Open Panayam Book", url: PANAYAM_BOOK }, { label: "How to open (guide)", url: PANAYAM_GUIDE }],
+  "debt-free-kit": [
+    { label: "Open Debt-Free Tracker", url: DEBT_TRACKER },
+    { label: "Open Panayam Book", url: PANAYAM_BOOK },
+    { label: "Panayam Book: how to open (guide)", url: PANAYAM_GUIDE },
+  ],
   "trade-diary": [{ label: "Open Trade Diary", url: TRADE_DIARY }, { label: "How to open (guide)", url: TRADE_GUIDE }],
   "subscription-check": [{ label: "Open Subscription Check", url: SUBSCRIPTION_CHECK }, { label: "How to open (guide)", url: SUBSCRIPTION_GUIDE }],
   "abroad-file": [{ label: "Open Abroad File", url: ABROAD_FILE }, { label: "How to open (guide)", url: ABROAD_GUIDE }],
@@ -612,6 +620,15 @@ export function driveDirectDownloadUrl(shareUrl) {
   return fileId ? `https://drive.google.com/uc?export=download&id=${fileId}` : shareUrl;
 }
 
+// The order includes Debt-Free Tracker (new or classic) but not Panayam Book: it can get Panayam Book at the owner price.
+export const ownsDebtTrackerOnly = (productId) => {
+  const urls = (PRODUCT_FILES[productId] || []).map((f) => f.url);
+  return urls.some((u) => /^\/debt-free-tracker-(v2-)?app-/.test(u)) && !urls.includes(PANAYAM_BOOK);
+};
+const ownerOffer = (productId, paymentId) => ownsDebtTrackerOnly(productId)
+  ? { text: "Have gold loans too? Get Panayam Book for ₹79 with this order", url: "/panayam-book.html?own=" + encodeURIComponent(paymentId) + "#owner" }
+  : null;
+
 export const filesFor = (productId) => (PRODUCT_FILES[productId] || []).map((f) => ({ label: f.label, url: driveDirectDownloadUrl(f.url) }));
 
 // Email the buyer their files and note it on the Razorpay payment (emailed_at / emailed_to), so the webhook
@@ -645,7 +662,7 @@ export async function deliverByEmail(instance, paymentId, { force = false, to = 
     if (gifted) { try { await instance.payments.edit(paymentId, { notes }); } catch (e) {} }
     return { sent: false, reason: "no-email", gift: gifted };
   }
-  await sendFilesEmail({ to: email, productName: PRODUCT_NAMES[productId], files: filesFor(productId), paymentId, giftTo: notes.gift_to || null });
+  await sendFilesEmail({ to: email, productName: PRODUCT_NAMES[productId], files: filesFor(productId), paymentId, giftTo: notes.gift_to || null, offer: ownerOffer(productId, paymentId) });
   notes.emailed_at = new Date().toISOString().slice(0, 16).replace("T", " ") + " UTC";
   notes.emailed_to = email.slice(0, 120);
   if (mark) Object.assign(notes, mark);
