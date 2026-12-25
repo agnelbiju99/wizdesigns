@@ -15,6 +15,9 @@ import { store, redis } from "./_sync.js";
 
 const SITE = "https://wizdesigns.vercel.app";
 const HASH_KEY = "wizlinks:keyhash";
+// Public store page for each product: /<key>.html, which is how every listing is named.
+// Only the older ones below use a different file name.
+const PAGE_ALIAS = { "year-reset": "year-reset-2027", "debt-tracker": "debt-free-tracker", "job-tracker": "job-hunt-tracker", "board-exam": "board-exam-tracker" };
 const fails = new Map(); // ip -> { n, until }  (per server instance; slows down guessing)
 const sha = (x) => crypto.createHash("sha256").update(String(x)).digest();
 const clean = (v) => String(v || "").trim().replace(/^["']|["']$/g, "").trim();
@@ -45,6 +48,7 @@ function list() {
     .map((k) => ({
       id: k,
       name: PRODUCT_NAMES[k] || k,
+      page: SITE + "/" + (PAGE_ALIAS[k] || k) + ".html",
       links: (PRODUCT_FILES[k] || []).map((x) => ({
         label: x.label,
         url: x.url.startsWith("/") ? SITE + x.url : x.url,

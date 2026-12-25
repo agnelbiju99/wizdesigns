@@ -73,6 +73,10 @@ h2{font-size:17px;margin:0 0 6px;display:flex;gap:8px;align-items:center}
 .l:first-of-type{border-top:0}
 .t{flex:1;font-size:14px;color:var(--mute)}
 .k{font-size:12px;font-weight:600;color:var(--acc);margin-right:4px}
+.grp{font-size:11px;font-weight:700;letter-spacing:.02em;margin:8px 0 2px;color:var(--mute)}
+.grp.priv{color:var(--bad)}
+.l.pub .k{color:#8fb8ff}
+.l.pub .c{background:#8fb8ff;color:#0b1a33}
 code{display:block;font-size:12px;color:var(--ink);overflow-wrap:anywhere;opacity:.8;user-select:all;-webkit-user-select:all}
 .c{flex:none;min-width:84px;min-height:44px;border:0;border-radius:10px;background:var(--acc);color:var(--on);font-weight:600;font-size:15px}
 .c.ok{background:var(--ink);color:var(--bg)}
@@ -154,8 +158,10 @@ function render(){
   const isNew = (p) => !seen.has(p.id);
   const list = products.slice().sort((a, b) => (isNew(b) - isNew(a)) || a.name.localeCompare(b.name));
   const n = list.filter(isNew).length;
-  $("sub").textContent = products.length + " products" + (n ? " · " + n + " new" : "") + " · the private links buyers get after paying";
+  $("sub").textContent = products.length + " products" + (n ? " · " + n + " new" : "") + " · store pages and private buyer links";
   $("list").innerHTML = list.map((p) => '<li class="p" data-q="' + esc((p.name + " " + p.id).toLowerCase()) + '"><h2>' + esc(p.name) + (isNew(p) ? '<span class="new">New</span>' : "") + "</h2>" +
+    (p.page ? '<div class="grp">Store page · public, safe to share with anyone</div><div class="l pub"><div class="t"><span class="k">Page</span>Product page on the website<code>' + esc(p.page) + '</code></div><button type="button" class="c" data-u="' + esc(p.page) + '">Copy</button></div>' : "") +
+    '<div class="grp priv">Buyer links · private, only after payment</div>' +
     p.links.map((l) => '<div class="l"><div class="t"><span class="k">' + esc(l.kind) + "</span>" + esc(l.label) + "<code>" + esc(l.url) + '</code></div><button type="button" class="c" data-u="' + esc(l.url) + '">Copy</button></div>').join("") + "</li>").join("") +
     '<li class="msg" id="none" hidden>No product matches that.</li>';
   if (!seenRaw) store.set(SEEN, JSON.stringify(products.map((p) => p.id)));
