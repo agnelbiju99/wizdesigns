@@ -104,6 +104,7 @@
   }
   function show(kind) {
     if (sheet || !doc.body) return;
+    if (doc.querySelector(".modal.open")) { clearTimeout(show.t); show.t = setTimeout(function () { show(kind); }, 1500); return; }
     sheet = build(kind);
     doc.body.appendChild(sheet);
     requestAnimationFrame(function () { requestAnimationFrame(function () { sheet && sheet.classList.add("on"); }); });

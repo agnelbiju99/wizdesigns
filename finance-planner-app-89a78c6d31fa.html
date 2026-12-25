@@ -2338,6 +2338,151 @@ html{-webkit-font-smoothing:auto;-moz-osx-font-smoothing:auto;text-rendering:opt
 [data-theme="dark"] .link-in{color:var(--pop)}
 [data-theme="dark"] .net-hint:not(.bad){color:var(--text)}
 @media(max-width:480px){.safe-v{font-size:1.75rem}}
+
+/* =====================================================================
+   2027 update, part A: safe restore, new-month card, undo in the toast.
+   ===================================================================== */
+.toast .t-undo{pointer-events:auto;flex:none;min-height:44px;margin:-11px -10px -11px 4px;padding:0 12px;border:0;background:none;color:inherit;font:600 var(--fs-body) var(--font);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.toast .t-undo:focus-visible{outline:2px solid currentColor;outline-offset:-6px;border-radius:14px}
+.toast.wide{width:max-content;border-radius:22px;line-height:1.4}
+.tick-row{display:flex;align-items:center;gap:12px;width:100%;min-height:52px;padding:8px 0;border:0;border-bottom:1px solid var(--hair);background:none;color:var(--text);text-align:left;cursor:pointer}
+.tick-row:last-child{border-bottom:0}
+.tick-row .tx{flex:1;min-width:0;font:500 var(--fs-body)/1.35 var(--font);overflow-wrap:anywhere}
+.tick-row .tx small{display:block;margin-top:2px;font:400 var(--fs-caption)/1.45 var(--font);color:var(--muted)}
+.tick-row:focus-visible{outline:2px solid var(--pop);outline-offset:2px;border-radius:12px}
+.nm-card{margin-bottom:20px}
+.nm-card .card-t{align-items:flex-start;line-height:1.35}
+.nm-card .card-t .ti{margin-top:-5px}
+.nm-card .card-t .ct{min-width:0;text-wrap:balance}
+.nm-card .acts-l{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+@media(max-width:480px){.nm-card .acts-l .btn{flex:1 1 0;padding:0 14px;white-space:nowrap}}
+#restoreModal .sheet{background:#FBFCFC!important}
+[data-theme="dark"] #restoreModal .sheet{background:#1C2B24!important}
+
+/* =====================================================================
+   2027 update, part B: Salary day.
+   ===================================================================== */
+#paydayModal .sheet{background:#FBFCFC!important}
+[data-theme="dark"] #paydayModal .sheet{background:#1C2B24!important}
+#paydayModal{--field:#EEF1F0;--surface2:#EEF1F0;--hair:#E1E6E4}
+[data-theme="dark"] #paydayModal{--field:rgba(205,240,225,.08);--surface2:rgba(205,240,225,.08);--hair:rgba(205,240,225,.12)}
+#paydayModal .sheet>h3{margin-bottom:16px}
+#paydayModal .btn.ghost{background:var(--field)!important}
+.sd-prog{display:flex;gap:6px}
+.sd-prog i{flex:1;height:5px;border-radius:9px;background:var(--field)}
+.sd-prog i.f{background:var(--pop)}
+.sd-top{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:16px 0 4px}
+.sd-top h4{margin:0;font:500 1.125rem/1.3 var(--font);letter-spacing:-.01em;outline:none}
+.sd-top span{flex:none;font:400 var(--fs-caption) var(--font);color:var(--muted)}
+.sd-note{margin:4px 0 10px;font:400 var(--fs-label)/1.55 var(--font);color:var(--text2);text-wrap:pretty}
+.sd-chips{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.sd-chips.three,.sd-chips.five,.sd-chips.add{display:flex;flex-wrap:wrap}
+.sd-chips button{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 16px;border:0;border-radius:14px;background:var(--field);color:var(--text);font:500 var(--fs-label) var(--font);cursor:pointer}
+.sd-chips.three button,.sd-chips.five button,.sd-chips.add button{flex:0 1 auto;padding:0 14px}
+.sd-chips button.on{background:#1F7A5A;color:#fff}
+.sd-chips button:focus-visible,.sd-more:focus-visible{outline:2px solid var(--pop);outline-offset:2px}
+.sd-day{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:10px;font:500 var(--fs-label) var(--font);color:var(--text2)}
+.sd-day input{width:92px;text-align:center}
+.sd-line{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:44px;margin-top:10px;font:400 var(--fs-label)/1.45 var(--font);color:var(--text2)}
+.sd-line b{font-weight:600;color:var(--text)}
+#paydayModal .link{min-height:44px;padding:0 14px;flex:none;font-size:var(--fs-label);background:var(--field)}
+.sd-row{display:flex;align-items:center;gap:10px;border-bottom:1px solid var(--hair)}
+.sd-row:last-child{border-bottom:0}
+.sd-row .tick-row{border-bottom:0;min-height:60px}
+.sd-row .sd-ed{width:44px;height:44px;opacity:1;color:var(--text2)}
+.sd-row .sd-amt{flex:none;width:104px;text-align:right}
+.sd-row .sd-amt:disabled{opacity:1;color:var(--muted);background:transparent!important;box-shadow:none!important}
+.sd-list .empty{padding:18px 0}
+.sd-form{margin-top:12px;padding:14px;border-radius:18px;background:var(--field)}
+.sd-form .row2{gap:0 12px}
+.sd-form .row2 .fl{margin-top:0}
+.sd-form input{background:var(--surface)!important}
+.sd-form .sd-chips button:not(.on){background:var(--surface)}
+.sd-form .btn.ghost,.sd-form .btn.text-danger{background:var(--surface)!important}
+.sd-fa{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.sd-fa .btn{flex:1 1 auto;padding:0 14px}
+.sd-sum{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-top:16px;font:500 var(--fs-body) var(--font)}
+.sd-sum b{font:600 1.25rem var(--font-num);letter-spacing:-.02em}
+.sd-eq{margin-top:8px}
+.sd-eq>div{display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid var(--hair);font:400 var(--fs-body) var(--font);color:var(--text2)}
+.sd-eq b{font:500 1.0625rem var(--font-num);color:var(--text);letter-spacing:-.01em}
+.sd-eq .tot{border-bottom:0;padding-top:16px;color:var(--text);font-weight:500}
+.sd-eq .tot b{font:600 1.75rem/1.1 var(--font-num);letter-spacing:-.03em}
+.sd-eq b.neg{color:var(--coral-ink)}
+.sd-more{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;min-height:56px;margin-top:8px;padding:10px 16px;border:0;border-radius:16px;background:var(--field);color:var(--text);font:500 var(--fs-body)/1.35 var(--font);text-align:left;cursor:pointer}
+.sd-more small{display:block;margin-top:2px;font:400 var(--fs-caption)/1.45 var(--font);color:var(--muted)}
+.sd-more .ico{flex:none;transition:rotate 200ms ease-out}
+.sd-more[aria-expanded="true"] .ico{rotate:180deg}
+.sd-num{margin-top:12px;padding:22px 20px;border-radius:22px;background:linear-gradient(140deg,#1F7A5A,#145A43);color:#fff}
+[data-theme="dark"] .sd-num{background:linear-gradient(140deg,#1B6B47,#124A31)}
+.sd-num.bad{background:var(--coral-light);color:var(--coral-ink)}
+.sd-big{font:600 2.5rem/1.05 var(--font-num);letter-spacing:-.015em;overflow-wrap:anywhere}
+.sd-big span{font:400 1.0625rem var(--font);letter-spacing:0}
+.sd-until{margin-top:4px;font:500 1.0625rem/1.4 var(--font)}
+.sd-how{margin-top:12px;font:400 var(--fs-label)/1.5 var(--font)}
+.sd-two{display:flex;flex-wrap:wrap;gap:8px}
+.sd-two .btn{flex:1 1 auto;padding:0 14px}
+.sd-stack{display:grid;gap:10px;margin-top:14px}
+.sd-stack .hint{margin-top:-2px}
+.sd-links{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.sd-card .sd-note{margin:-2px 0 0}
+.sd-seg{margin:12px 0 4px}
+.sd-seg button{height:44px;padding:0 10px}
+.sd-today{margin-top:10px;font:400 var(--fs-body)/1.5 var(--font);color:var(--text2)}
+.sd-today b{font-weight:600;color:var(--text)}
+.sd-today.bad b{color:var(--coral-ink)}
+.sd-bill .chip-s{margin:0}
+@media(max-width:480px){.sd-form .row2 .fl{margin-top:12px}.sd-form .row2>div:first-child .fl{margin-top:0}}
+#paydayMain>.acts{position:sticky;bottom:-28px;z-index:3;margin:14px -4px -28px;padding:12px 4px 28px;background:#FBFCFC}
+[data-theme="dark"] #paydayMain>.acts{background:#1C2B24}
+@media(max-width:860px){#paydayMain>.acts{bottom:-22px;margin-bottom:-22px;padding-bottom:22px}}
+.sd-line.flat{min-height:0;margin-top:2px}
+/* while the sheet is open its messages show at the top, clear of Back and Next */
+body:has(#paydayModal.open) .toast{top:calc(12px + env(safe-area-inset-top));bottom:auto;width:max-content}
+.sd-wb{flex-wrap:wrap;justify-content:space-between;gap:8px;padding:10px 0}
+.sd-wb>span{min-width:0;flex:1 1 130px;font:400 var(--fs-body)/1.4 var(--font);overflow-wrap:anywhere}
+.sd-wb b{font-weight:500}
+.sd-wb small{display:block;margin-top:2px;font:400 var(--fs-caption)/1.45 var(--font);color:var(--muted)}
+#safeBills{justify-content:flex-start;gap:8px;margin-top:6px}
+
+/* 2027 update, parts C and D: January reset and What's new */
+#resetModal .sheet,#newsModal .sheet{background:#FBFCFC!important}
+[data-theme="dark"] #resetModal .sheet,[data-theme="dark"] #newsModal .sheet{background:#1C2B24!important}
+#resetModal,#newsModal{--field:#EEF1F0;--surface2:#EEF1F0;--hair:#E1E6E4}
+[data-theme="dark"] #resetModal,[data-theme="dark"] #newsModal{--field:rgba(205,240,225,.08);--surface2:rgba(205,240,225,.08);--hair:rgba(205,240,225,.12)}
+#resetModal .sheet>h3{margin-bottom:16px}
+#resetModal .btn.ghost,#newsModal .btn.ghost{background:var(--field)!important}
+#resetModal .link{min-height:44px;padding:0 14px;background:var(--field);font-size:var(--fs-label);margin-top:12px}
+#resetMain>.acts{position:sticky;bottom:-28px;z-index:3;margin:14px -4px -28px;padding:12px 4px 28px;background:#FBFCFC}
+[data-theme="dark"] #resetMain>.acts{background:#1C2B24}
+@media(max-width:860px){#resetMain>.acts{bottom:-22px;margin-bottom:-22px;padding-bottom:22px}}
+#resetMain .row2{gap:0 12px}
+#resetMain textarea{min-height:72px}
+#resetMain .sd-eq .tot,#resetMain .sd-eq>div:last-child{border-bottom:0}
+.rs-cats{margin-top:0}
+.rs-cats span{display:inline-flex;align-items:center;gap:10px;min-width:0;overflow-wrap:anywhere}
+.rs-need{margin:14px 0 0;padding:14px 16px;border-radius:16px;background:var(--field);font:400 var(--fs-label)/1.5 var(--font);color:var(--text2)}
+.rs-need b{font-weight:600;color:var(--text)}
+.rs-done{display:flex;align-items:center;gap:12px;margin-top:12px;font:400 var(--fs-body)/1.5 var(--font);color:var(--text)}
+.rs-done .ico{flex:none;color:var(--pop)}
+body:has(#resetModal.open) .toast{top:calc(12px + env(safe-area-inset-top));bottom:auto;width:max-content}
+.wn-list{display:grid;gap:18px;margin-top:4px}
+.wn-list>div{display:flex;gap:14px;align-items:flex-start}
+.wn-list .it{flex:none}
+.wn-list b{display:block;font:500 var(--fs-body)/1.4 var(--font);color:var(--text)}
+.wn-list p{margin:2px 0 0;font:400 var(--fs-label)/1.5 var(--font);color:var(--text2)}
+#moreMenu .mi{min-height:44px}
+.mi-foot{margin:6px 12px 4px;padding-top:10px;border-top:1px solid var(--hair);font:400 var(--fs-caption) var(--font);color:var(--text2)}
+#dataModal .mi-foot{margin:14px 0 0}
+/* new parts only: taps of 44px, and a deeper green under white text in dark mode */
+#safeCard .btn.sm.sd-b{min-height:44px;padding:0 16px}
+.sd-bill .ck,.sd-bill .xb{position:relative}
+.sd-bill .ck::before{content:"";position:absolute;inset:-10px}
+.sd-bill .xb{width:44px;height:44px;margin:-5px}
+.sd-bill .amt.bad{color:var(--coral-ink)}
+[data-theme="dark"] :is(#paydayMain,#resetMain,#newsModal,#newMonthCard,#salaryPrompt,#resetCard) .btn.lime,[data-theme="dark"] #safeCard .btn.sd-b.lime,[data-theme="dark"] .sd-seg .nav-ind{background:linear-gradient(140deg,#1C8455,#176B45)!important}
+#moreMenu .menu{background:#FBFCFC!important}
+[data-theme="dark"] #moreMenu .menu{background:#1E2E26!important}
 </style>
 <script>try{if(localStorage.getItem("dk")==="1")document.documentElement.dataset.theme="dark"}catch(e){}</script>
 </head>
@@ -2382,9 +2527,12 @@ html{-webkit-font-smoothing:auto;-moz-osx-font-smoothing:auto;text-rendering:opt
     <div class="curr more-m" id="moreMenu">
       <button class="kebab" onclick="toggleMoreMenu(event)" aria-haspopup="menu" aria-expanded="false" aria-label="More"><svg class="ico" aria-hidden="true"><use href="#i-more"/></svg></button>
       <div class="menu" role="menu">
+        <button class="mi" role="menuitem" onclick="closeMenus();openPayday()"><svg class="ico" aria-hidden="true"><use href="#i-banknote"/></svg>Salary day</button>
+        <button class="mi" role="menuitem" onclick="closeMenus();openReset()"><svg class="ico" aria-hidden="true"><use href="#i-sparkles"/></svg>January reset</button>
         <button class="mi" role="menuitem" onclick="closeMenus();doExportExcel()"><svg class="ico" aria-hidden="true"><use href="#i-sheet"/></svg>Export to Excel</button>
         <button class="mi" role="menuitem" onclick="closeMenus();doExportCSV()"><svg class="ico" aria-hidden="true"><use href="#i-receipt"/></svg>Export as CSV</button>
         <button class="mi" role="menuitem" onclick="closeMenus();openData()"><svg class="ico" aria-hidden="true"><use href="#i-shield"/></svg>Backup &amp; data</button>
+        <div class="mi-foot">2027 edition · v2027.1.1</div>
       </div>
     </div>
     <button class="btn ghost inc-d" onclick="openIncentive()" aria-label="Add incentive or bonus" title="Add incentive or bonus"><svg class="ico" aria-hidden="true"><use href="#i-gift"/></svg></button>
@@ -2404,20 +2552,8 @@ html{-webkit-font-smoothing:auto;-moz-osx-font-smoothing:auto;text-rendering:opt
 <!-- Payday -->
 <div class="modal" id="paydayModal">
   <div class="sheet">
-    <h3><span class="ti"><svg class="ico" aria-hidden="true"><use href="#i-banknote"/></svg></span>Payday</h3>
-    <p class="sub">Enter your income and see how to split it.</p>
-    <div id="paydayMain">
-    <label class="fl" for="paydayInput">Payday amount (<span class="curr-lbl">₹</span>)</label>
-    <input type="number" step="any" inputmode="decimal" id="paydayInput" placeholder="e.g. 75000" oninput="updatePayday()">
-    <div class="split-sw"><label class="sw-l"><input type="checkbox" id="splitOn" role="switch" onchange="toggleSplit(this.checked)"><span class="sw-t" aria-hidden="true"></span><span class="sw-txt">Show my pay split<small id="splitSum"></small></span></label>
-      <button type="button" class="link" id="splitEdit" onclick="openSplitEdit()"><svg class="ico xs" aria-hidden="true"><use href="#i-settings"/></svg>Customize</button></div>
-    <div id="allocations"></div>
-    <div id="goalAllocations"></div>
-    <div class="acts">
-      <button class="btn ghost" onclick="closePayday()">Close</button>
-      <button class="btn lime" onclick="applyPayday()"><svg class="ico s" aria-hidden="true"><use href="#i-check"/></svg>Apply to monthly income</button>
-    </div>
-    </div>
+    <h3><span class="ti"><svg class="ico" aria-hidden="true"><use href="#i-banknote"/></svg></span>Salary day</h3>
+    <div id="paydayMain"></div>
     <div id="splitEditor" hidden></div>
   </div>
 </div>
@@ -2491,17 +2627,39 @@ html{-webkit-font-smoothing:auto;-moz-osx-font-smoothing:auto;text-rendering:opt
       <button class="li" style="width:100%;text-align:left" onclick="document.getElementById('restoreFile').click()"><span class="it s"><svg class="ico" aria-hidden="true"><use href="#i-up"/></svg></span><span class="gw"><span class="nm" style="display:block">Restore from backup</span><span class="mt2" style="display:block">Replaces the data on this device</span></span><svg class="ico s" aria-hidden="true"><use href="#i-chevron-right"/></svg></button>
       <button class="li" style="width:100%;text-align:left" onclick="loadSample()"><span class="it v"><svg class="ico" aria-hidden="true"><use href="#i-sparkles"/></svg></span><span class="gw"><span class="nm" style="display:block">Load sample data</span><span class="mt2" style="display:block">Try the app with two weeks of example numbers</span></span><svg class="ico s" aria-hidden="true"><use href="#i-chevron-right"/></svg></button>
       <button class="li" style="width:100%;text-align:left" onclick="replayTour()"><span class="it a"><svg class="ico" aria-hidden="true"><use href="#i-refresh"/></svg></span><span class="gw"><span class="nm" style="display:block">Replay tour</span><span class="mt2" style="display:block">A quick walk through the app</span></span><svg class="ico s" aria-hidden="true"><use href="#i-chevron-right"/></svg></button>
+      <button class="li" style="width:100%;text-align:left" onclick="closeModal('dataModal');setTimeout(openReset,180)"><span class="it v"><svg class="ico" aria-hidden="true"><use href="#i-sparkles"/></svg></span><span class="gw"><span class="nm" style="display:block">January reset</span><span class="mt2" style="display:block">Look back at 2026 and pick a goal for 2027</span></span><svg class="ico s" aria-hidden="true"><use href="#i-chevron-right"/></svg></button>
       <button class="li" style="width:100%;text-align:left" onclick="openClear()"><span class="it c"><svg class="ico" aria-hidden="true"><use href="#i-trash"/></svg></span><span class="gw"><span class="nm" style="display:block">Clear all data</span><span class="mt2" style="display:block">Start fresh. This can't be undone</span></span><svg class="ico s" aria-hidden="true"><use href="#i-chevron-right"/></svg></button>
     </div>
+    <div class="mi-foot">2027 edition · v2027.1.1</div>
     <div class="acts"><button class="btn ghost" onclick="closeModal('dataModal')">Close</button></div>
   </div>
 </div>
+
+<!-- Restore: asked only after the file has been checked -->
+<div class="modal" id="restoreModal">
+  <div class="sheet">
+    <h3 style="font-size:1.375rem;align-items:flex-start"><span class="ti"><svg class="ico" aria-hidden="true"><use href="#i-up"/></svg></span><span id="restoreTitle">Replace what's in this planner with the backup?</span></h3>
+    <p class="sub" id="restoreSub"></p>
+    <div class="acts">
+      <button class="btn ghost" onclick="closeModal('restoreModal')">Cancel</button>
+      <button class="btn danger" onclick="doRestoreNow()">Replace</button>
+    </div>
+  </div>
+</div>
+
+<!-- January reset -->
+<div class="modal" id="resetModal"><div class="sheet"><h3><span class="ti"><svg class="ico" aria-hidden="true"><use href="#i-sparkles"/></svg></span>January reset</h3><div id="resetMain"></div></div></div>
+
+<!-- What's new, shown once -->
+<div class="modal" id="newsModal"><div class="sheet"><h3><span class="ti"><svg class="ico" aria-hidden="true"><use href="#i-sparkles"/></svg></span>New for 2027</h3><p class="sub">Everything you've logged is still here.</p>
+  <div class="wn-list"><div><span class="it"><svg class="ico" aria-hidden="true"><use href="#i-banknote"/></svg></span><span><b>Salary day</b><p>Payments, savings, then one number you can spend each day until the next salary.</p></span></div><div><span class="it"><svg class="ico" aria-hidden="true"><use href="#i-calendar-days"/></svg></span><span><b>Bring last month over</b><p>A new month can start with your budget limits, assets and debts.</p></span></div><div><span class="it"><svg class="ico" aria-hidden="true"><use href="#i-shield"/></svg></span><span><b>Safer restore</b><p>A wrong or broken backup file no longer touches your data.</p></span></div></div>
+  <div class="acts"><button class="btn ghost" onclick="closeModal('newsModal')">Later</button><button class="btn lime" onclick="closeModal('newsModal');setTimeout(()=>openPayday(),180)">Try Salary day</button></div></div></div>
 
 <!-- Clear -->
 <div class="modal" id="clearModal">
   <div class="sheet">
     <h3><span class="ti" style="background:var(--coral-light);color:var(--coral-ink)"><svg class="ico" aria-hidden="true"><use href="#i-alert"/></svg></span>Clear all data?</h3>
-    <p class="sub">This permanently deletes all your tasks, spends, goals, reflections, chat and history. Your theme is kept. This can't be undone.</p>
+    <p class="sub">This permanently deletes everything in this planner: all your tasks, spends, goals, reflections, chat and history. Your theme is kept. This can't be undone.</p>
     <div class="acts">
       <button class="btn ghost" onclick="closeClear()">Cancel</button>
       <button class="btn danger" onclick="doClear()">Yes, clear everything</button>
@@ -2513,7 +2671,7 @@ html{-webkit-font-smoothing:auto;-moz-osx-font-smoothing:auto;text-rendering:opt
 <div class="modal" id="sampleModal">
   <div class="sheet">
     <h3><span class="ti"><svg class="ico" aria-hidden="true"><use href="#i-sparkles"/></svg></span>Replace with sample data?</h3>
-    <p class="sub">Sample data replaces everything you've entered on this device. Download a backup first if you want to keep it.</p>
+    <p class="sub">Sample data replaces everything you've entered in this planner. Download a backup first if you want to keep it.</p>
     <div class="acts">
       <button class="btn ghost" onclick="closeModal('sampleModal')">Cancel</button>
       <button class="btn ghost" onclick="doBackup()">Download backup</button>
@@ -2649,16 +2807,25 @@ function getJSON(k, def){ try{ const v=localStorage.getItem(k); return v===null?
 function setJSON(k, v){ localStorage.setItem(k, JSON.stringify(v)); showSave(); }
 function getRaw(k, def){ const v=localStorage.getItem(k); return v===null?def:v; }
 function setRaw(k, v){ localStorage.setItem(k, v); }
+/* Other Wiz apps can be saved at the same web address. Clear, sample data, backup and restore
+   only ever touch the keys listed here. A new key must be added to this list. */
+const OWN_KEYS = /^(?:(?:daily|weekly|payrun|affirmIdx)_\d{4}-\d{2}-\d{2}|monthly_\d{4}-\d{2}|savings_goals|pay_split|split_rule|pay_cycle|spend_pay|chat_history|coach_ch|currency|dk|ui_tabs|ui_range|sample_data|fp_onboarding_v1|newmonth_asked|reset_2027|whatsnew_2027)$/;
+const isOwn = (k, v) => OWN_KEYS.test(k) || (/^ms_/.test(k) && /^(?:25|50|75|100)$/.test(v));   // ms_<goal name>: the last milestone reached
+function ownData(){ const o={}; for(let i=0;i<localStorage.length;i++){ const k=localStorage.key(i), v=localStorage.getItem(k); if(isOwn(k,v)) o[k]=v; } return o; }
+function clearOwn(){ Object.keys(ownData()).forEach(k=>localStorage.removeItem(k)); }
 const sum = (arr, f) => (Array.isArray(arr)?arr:[]).reduce((s,x)=>s+Number(f(x)||0),0);
 
 /* toast: saved */
 let saveTimer=null;
-function showSave(msg){
+function showSave(msg, o){
+  o=o||{};
   const t=$("#saveToast");
-  t.innerHTML = ic("check-circle","s") + (msg||"Saved");
+  t.innerHTML = ic(o.icon||"check-circle","s") + (o.ms||o.undo?`<span>${msg}</span>`:(msg||"Saved"));
+  t.classList.toggle("wide", !!(o.ms||o.undo));
+  if(o.undo){ const b=document.createElement("button"); b.type="button"; b.className="t-undo"; b.textContent="Undo"; b.onclick=()=>{ t.classList.remove("on"); o.undo(); }; t.append(b); }
   t.classList.add("on");
   clearTimeout(saveTimer);
-  saveTimer=setTimeout(()=>t.classList.remove("on"), 1600);
+  saveTimer=setTimeout(()=>{ t.classList.remove("on"); const b=t.querySelector(".t-undo"); if(b) b.remove(); }, o.undo?5000:(o.ms||1600));
 }
 
 /* ===== STATE ===== */
@@ -2903,7 +3070,7 @@ function renderDaily(){
   const left = budget-totalSpent;
   const tip = coachTip();
   const inc = dIncOf(data), earned = sum(inc,x=>x.amt), netToday = earned-totalSpent;
-  const sts = safeToSpend(d);
+  const sts = safeToSpend(d), sal = salarySafe(ymd(d));
 
   view(`
     <div class="pagehead">
@@ -2915,6 +3082,7 @@ function renderDaily(){
       ${dateNav("navDay", d.toLocaleDateString("en-IN",{day:"numeric",month:"long",year:"numeric"}), isToday?"Today":(isYest?"Yesterday":""), !isToday)}
     </div>
 
+    ${isToday ? dayPrompt() : ""}
     <div class="affirm banner">
       <div class="af-main"><div class="lb">${ic("sparkles","s")}Today's affirmation</div><div class="q" id="affirmText">${AFFIRMATIONS[affirmIdx]}</div></div>
       <button class="btn sm" onclick="newAffirmation()" aria-label="New affirmation">${ic("refresh","s")}<span>New</span></button>
@@ -2947,8 +3115,9 @@ function renderDaily(){
     </div>
 
 
-    ${sts ? `<div class="card safe mt" id="safeCard">
-      <div class="card-h"><div><div class="card-t"><span class="ti">${ic("shield","s")}</span>Safe to spend ${isToday?"today":"this day"}</div><div class="card-s">From the income you log each day</div></div></div>
+    ${sal && (!sts || safeView()==="salary") ? salarySafeCard(sal, isToday, budget, !!sts) : sts ? `<div class="card safe mt" id="safeCard">
+      <div class="card-h"><div><div class="card-t"><span class="ti">${ic("shield","s")}</span>Safe to spend ${isToday?"today":"this day"}</div><div class="card-s">From the income you log each day</div></div></div>${sal?`
+      ${safeSwitch()}`:""}
       <div class="safe-row"><div class="safe-v ${sts.left<0?'neg':''}">${sts.left>=0?fmt(sts.left):"−"+fmt(-sts.left)}</div>
         <div class="safe-m">${sts.left>=0 ? (sts.spent>0 ? `left of ${fmt(sts.allowance)} (spent ${fmt(sts.spent)})` : `for ${isToday?"today":"this day"}`) : `over the safe amount of ${fmt(sts.allowance)}`}</div></div>
       <div class="safe-calc">Average income ${fmt(Math.round(sts.avg))}/day (last ${sts.span} days)${sts.savePerDay>0?` − savings goals ${fmt(Math.round(sts.savePerDay))}/day`:""}${sts.billsPerDay>0?` − bills due this week ${fmt(Math.round(sts.billsPerDay))}/day`:""}</div>
@@ -3046,7 +3215,7 @@ function focusField(id){
 function navDay(delta){ viewDate = delta===0 ? new Date() : addDays(viewDate, delta); renderDaily(); window.__ui&&window.__ui.afterRender(false); window.__ui&&window.__ui.slide&&window.__ui.slide(delta); }
 function addTask(){
   const v=$("#newTask").value.trim(); if(!v) return;
-  const data=dailyData(viewDate); data.tasks.push({text:v, done:false}); saveDaily(viewDate,data);
+  rollDay(); const data=dailyData(viewDate); data.tasks.push({text:v, done:false}); saveDaily(viewDate,data);
   flashNew="#taskList .li:last-child"; render(); $("#newTask").focus();
 }
 function toggleTask(i){ const data=dailyData(viewDate); data.tasks[i].done=!data.tasks[i].done; saveDaily(viewDate,data); render(); if(data.tasks[i].done) pulseAt(`#taskList .li:nth-child(${i+1}) .ck`); }
@@ -3054,7 +3223,7 @@ function deleteTask(i){ const data=dailyData(viewDate); data.tasks.splice(i,1); 
 function addSpend(){
   const name=$("#spendName").value.trim(), amt=Number($("#spendAmt").value||0), cat=document.getElementById("spendCat").dataset.value;
   if(!name && dMode!=="earn"){ $("#spendName").focus(); return; } if(!(amt>0)){ $("#spendAmt").focus(); return; }
-  const data=dailyData(viewDate);
+  rollDay(); const data=dailyData(viewDate);
   if(dMode==="earn"){ const src=(document.getElementById("earnSrc")||{dataset:{}}).dataset.value||"other"; currentEarnSrc=src; data.income=dIncOf(data); data.income.push({name:name||srcOf(src).n, amt, src}); }
   else data.spends.push({name, amt, cat, pay:currentPay});
   saveDaily(viewDate,data);
@@ -3117,17 +3286,17 @@ function monthSpending(d){
   for(let i=1;i<=n;i++){ const dd=new Date(y,mo,i), sp=getJSON("daily_"+ymd(dd),{}).spends||[], t=sum(sp,x=>x.amt);
     if(t>0){ days.push({d:dd, amt:t, n:sp.length}); sp.forEach(x=>{ const c=catOf(x.cat).v; byCat[c]=(byCat[c]||0)+Number(x.amt||0); allSp.push(x); }); } }
   const daily=sum(days,x=>x.amt);
-  let weekly=0, weeklyN=0;
+  let weekly=0, weeklyN=0, listed=0;
   for(let i=0;i<localStorage.length;i++){ const k=localStorage.key(i), wm=/^weekly_(\d{4}-\d{2}-\d{2})$/.exec(k); if(!wm) continue;
     const wd=new Date(wm[1]+"T00:00"); if(wd>new Date(y,mo+1,0) || addDays(wd,6)<new Date(y,mo,1)) continue;
-    (getJSON(k,{}).ie||[]).forEach(x=>{ if(x.type==="expense" && weeklyExpenseDate(wm[1],x).slice(0,7)===mk){ weekly+=Number(x.amt||0); weeklyN++; } }); }
+    (getJSON(k,{}).ie||[]).forEach(x=>{ if(x.type==="expense" && weeklyExpenseDate(wm[1],x).slice(0,7)===mk){ weekly+=Number(x.amt||0); weeklyN++; if(x.pid) listed+=Number(x.amt||0); } }); }
   const used={};
   const budget=(m.budget||[]).map(b=>{ const nm=String(b.name||"").trim().toLowerCase();
     const c=Object.keys(CAT_ALIASES).find(v=>!used[v] && byCat[v] && CAT_ALIASES[v].includes(nm)); if(c) used[c]=1;
     const dl=c?byCat[c]:0; return {...b, typed:Number(b.spent||0), daily:dl, dcat:c||"", spent:Number(b.spent||0)+dl}; });
   const unmatched=Object.entries(byCat).filter(([v])=>!used[v]).map(([v,amt])=>({c:catOf(v), amt})).sort((a,b)=>b.amt-a.amt);
   const typed=sum(m.budget||[],b=>b.spent);
-  return {daily, weekly, weeklyN, typed, total:daily+weekly+typed, byCat, days, budget, unmatched, pay:payLine(allSp)};
+  return {listed, daily, weekly, weeklyN, typed, total:daily+weekly+typed, byCat, days, budget, unmatched, pay:payLine(allSp)};
 }
 /* total income logged on the Daily page for every day of a month */
 function dailyIncomeForMonth(d){
@@ -3156,7 +3325,7 @@ function useSafeAsBudget(v){ setDailyBudget(v); showSave(`Today's budget set to 
 /* open a day on the Daily page with its Spending section showing (used from the Weekly list) */
 function openDay(ts){ viewDate=new Date(ts); subTab.day="spend"; try{ localStorage.setItem("ui_tabs", JSON.stringify(subTab)); }catch(e){} if(currentTab==="daily") render(); else switchToTab("daily"); }
 function deleteSpend(i){ const data=dailyData(viewDate); data.spends.splice(i,1); saveDaily(viewDate,data); render(); }
-function setDailyBudget(v){ const data=dailyData(viewDate); data.budget=Number(v||0); saveDaily(viewDate,data); render(); }
+function setDailyBudget(v){ rollDay(); const data=dailyData(viewDate); data.budget=Number(v||0); saveDaily(viewDate,data); render(); }
 function setBC(v){
   const data=dailyData(viewDate), budget=Number(data.budget||0);
   if(budget>0){ const correct=(sum(data.spends,x=>x.amt)-budget)>0?'no':'yes'; if(v!==correct) return; }
@@ -3192,7 +3361,7 @@ function renderWeekly(){
   /* Weekly rows are only ever typed in on Weekly (nothing copies Daily entries into them), so the two sources never overlap */
   const income=sum(data.ie.filter(x=>x.type==="income"),x=>x.amt)+dailyInc, expenses=sum(data.ie.filter(x=>x.type==="expense"),x=>x.amt)+dailySpend;
   const fromDaily=[...dailyRows.map(x=>({...x,k:"in"})), ...spendRows.map(x=>({...x,k:"out"}))].sort((a,b)=>a.d-b.d || (a.k==="in"?-1:1));
-  const net=income-expenses, unpaid=data.bills.filter(b=>!b.paid);
+  const net=income-expenses, salB=salaryBills(mon), nBills=data.bills.length+salB.length, unpaid=[...data.bills,...salB].filter(b=>!b.paid);
   const days=weekDays(viewWeekDate), spent=sum(days,x=>x.v);
   const prevSpent=sum(weekDays(addDays(mon,-7)),x=>x.v);
   const ti=days.findIndex(x=>x.today);
@@ -3255,9 +3424,9 @@ function renderWeekly(){
         </div>`},
       {k:"bills", label:"Bills", icon:"clipboard", n:unpaid.length||"", split:true, html:`
         <div>
-          <div class="pt-s">${data.bills.length?`${data.bills.length-unpaid.length} of ${data.bills.length} paid`:"Nothing due yet"}</div>
+          <div class="pt-s">${nBills?`${nBills-unpaid.length} of ${nBills} paid`:"Nothing due yet"}</div>
           <div class="list" id="billList">
-            ${data.bills.length===0 ? emptyBox("clipboard","No bills logged this week") :
+            ${nBills===0 ? emptyBox("clipboard","No bills logged this week") :
               data.bills.map((b,i)=>`
                 <div class="li">
                   <button class="ck ${b.paid?'on':''}" onclick="toggleBill(${i})" role="checkbox" aria-checked="${b.paid}" aria-label="Paid">${ic("check","xs")}</button>
@@ -3265,7 +3434,7 @@ function renderWeekly(){
                   <div class="amt ${b.paid?'':'bad'}">${fmt(b.amt)}</div>
                   <button class="xb" onclick="openEdit('bill',${i})" aria-label="Edit">${ic("pencil","s")}</button>
                   <button class="xb" onclick="delBill(${i})" aria-label="Delete">${ic("x","s")}</button>
-                </div>`).join("")}
+                </div>`).join("") + salB.map(salaryBillRow).join("")}
           </div>
         </div>
         <div class="pt-form">
@@ -3297,19 +3466,23 @@ function setIEType(t){ ieType=t; $$("#ieSeg button").forEach((b,i)=>{ const on=(
 function addIE(){
   const desc=$("#ieDesc").value.trim(), amt=Number($("#ieAmt").value||0);
   if(!desc){ $("#ieDesc").focus(); return; } if(!amt){ $("#ieAmt").focus(); return; }
-  const mon=mondayOf(viewWeekDate), t=new Date(); t.setHours(0,0,0,0);
+  rollDay(); const mon=mondayOf(viewWeekDate), t=new Date(); t.setHours(0,0,0,0);
   const date = t>=mon && t<=addDays(mon,6) ? ymd(t) : ymd(mon);
   const data=weeklyData(viewWeekDate); data.ie.push({desc,type:ieType,amt,date}); saveWeekly(viewWeekDate,data);
   flashNew="#ieList .li:last-child"; render();
 }
-function delIE(i){ const data=weeklyData(viewWeekDate); data.ie.splice(i,1); saveWeekly(viewWeekDate,data); render(); }
+function delIE(i){ const data=weeklyData(viewWeekDate), o=data.ie[i].pid && runOfPid(data.ie[i].pid); if(o){ payFixed(o.r,o.x.id,false); render(); return; } data.ie.splice(i,1); saveWeekly(viewWeekDate,data); render(); }
 function addBill(){
   const name=$("#billName").value.trim(), amt=Number($("#billAmt").value||0), due=$("#billDue").value;
   if(!name){ $("#billName").focus(); return; } if(!amt){ $("#billAmt").focus(); return; }
-  const data=weeklyData(viewWeekDate); data.bills.push({name,amt,due,paid:false}); saveWeekly(viewWeekDate,data);
+  rollDay(); const data=weeklyData(viewWeekDate); data.bills.push({name,amt,due,paid:false}); saveWeekly(viewWeekDate,data);
   flashNew="#billList .li:last-child"; render();
 }
-function toggleBill(i){ const data=weeklyData(viewWeekDate); data.bills[i].paid=!data.bills[i].paid; saveWeekly(viewWeekDate,data); render(); if(data.bills[i].paid) pulseAt(`#billList .li:nth-child(${i+1}) .ck`); }
+function toggleBill(i){ const data=weeklyData(viewWeekDate), q=data.bills[i];
+  /* a bill that is also on the salary list: the payment and its one expense row follow the tick */
+  if(q.pid && q.paid){ const o=runOfPid(q.pid); if(o){ payFixed(o.r,o.x.id,false); render(); return; } }
+  if(!q.paid){ const t=todayISO(), r=currentRun(t), m0=ymd(mondayOf(viewWeekDate)), x=r && ((t>=m0 && t<=isoAdd(m0,6)) || inRun(r,billDue(q,m0))) && r.fixed.find(f=>!f.paid && sameBill(q,f)); if(x){ payFixed(r,x.id,true); render(); showSave("Paid, and added to this week's expenses"); return; } }
+  data.bills[i].paid=!data.bills[i].paid; saveWeekly(viewWeekDate,data); render(); if(data.bills[i].paid) pulseAt(`#billList .li:nth-child(${i+1}) .ck`); }
 function delBill(i){ const data=weeklyData(viewWeekDate); data.bills.splice(i,1); saveWeekly(viewWeekDate,data); render(); }
 function setWeeklyField(f,v){ const data=weeklyData(viewWeekDate); data[f]=v; saveWeekly(viewWeekDate,data); }
 
@@ -3365,13 +3538,14 @@ function lineChartHTML(series){
    Monthly budget categories, counted on the 1st of that month. Income follows the Monthly page: a month's typed
    income counts on the 1st (when no income is typed, or it was copied from Daily, Daily income counts by date),
    and incentives count on their own date (undated ones on the 1st). */
-const RANGE_PRESETS=[{k:"month",n:"This month"},{k:"last",n:"Last month"},{k:"3m",n:"Last 3 months"},{k:"year",n:"This year"},{k:"custom",n:"Custom"}];
+const RANGE_PRESETS=[{k:"month",n:"This month"},{k:"last",n:"Last month"},{k:"3m",n:"Last 3 months"},{k:"year",n:"This year"},{k:"lastyear",n:"Last year"},{k:"custom",n:"Custom"}];
 function rangeState(){ const s=getJSON("ui_range",{})||{}; return {preset:RANGE_PRESETS.some(p=>p.k===s.preset)?s.preset:"month", from:s.from||"", to:s.to||""}; }
 function rangeDates(s){
   const t=new Date(); t.setHours(0,0,0,0); const y=t.getFullYear(), m=t.getMonth();
   if(s.preset==="last") return [new Date(y,m-1,1), new Date(y,m,0)];
   if(s.preset==="3m") return [new Date(y,m-2,1), t];
   if(s.preset==="year") return [new Date(y,0,1), t];
+  if(s.preset==="lastyear") return [new Date(y-1,0,1), new Date(y-1,11,31)];
   if(s.preset==="custom"){ const ok=v=>/^\d{4}-\d{2}-\d{2}$/.test(v); let a=ok(s.from)?new Date(s.from+"T00:00"):new Date(y,m,1), b=ok(s.to)?new Date(s.to+"T00:00"):t; if(a>b) [a,b]=[b,a]; return [a,b]; }
   return [new Date(y,m,1), t];
 }
@@ -3462,12 +3636,12 @@ function renderMonthly(){
   const cats=data.budget.slice().sort((a,b)=>Number(b.spent||0)-Number(a.spent||0));
   const top=cats[0], over=data.budget.find(b=>Number(b.spent)>Number(b.budget));
   const dim=new Date(d.getFullYear(),d.getMonth()+1,0).getDate();
-  const proj = isThis && now.getDate()>0 ? Math.round(totalSpent/now.getDate()*dim) : totalSpent;
-  const delta = prevSpent>0 ? Math.round((totalSpent-prevSpent)/prevSpent*100) : null;
+  const proj = isThis && now.getDate()>0 ? ms.listed+Math.round((totalSpent-ms.listed)/now.getDate()*dim) : totalSpent;   // salary-list payments happen once a month
+  const fair=monthCompare(d, totalSpent, prevSpent), delta=fair.delta;   // up to the same day of last month
 
   view(`
     ${pageHead("Monthly overview", `${d.toLocaleDateString("en-IN",{month:"long"})} <span class="soft">${d.getFullYear()}</span>`, dateNav("navMonth", label, isThis?"This month":"", !isThis))}
-
+    ${isThis ? newMonthCard("nm-month") : ""}
     <div class="g g-hero">
       <div class="hero">
         <div class="hero-row">
@@ -3483,7 +3657,7 @@ function renderMonthly(){
         ${tile({onclick:"askFromTile('How am I doing?')", label: isThis?`Expected spending by the <b>end of the month</b>`:`Total spent in <b>${d.toLocaleDateString("en-IN",{month:"long"})}</b>`, value:fmt(proj)})}
         ${tile({onclick:"askFromTile('Save more tips')", cls:"dark", label: top?`By reducing <b>${escapeHtml(top.name)}</b> by 10%, you'll save`:`Add budget categories and I'll find savings`, value: top?fmt(Math.round(Number(top.spent||0)*0.1)):"—"})}
         ${tile({onclick: data.budget.length?"askFromTile('Top spending?')":"focusField('budName')", label: over?`We suggest setting a limit of <b>${fmt(Math.round(Number(over.budget)))}</b> and sticking to it`:(top?`Your biggest category, <b>${fmt(top.spent)}</b> so far`:`Start with your first budget category`), value: escapeHtml(over?over.name:(top?top.name:"Budget")), word:true, vcls: over?"coral":""})}
-        ${tile({onclick:"askFromTile('Savings timeline?')", cls: delta!==null&&delta<=0?"lime":"", label: delta===null?`Your net worth this month`:`You're spending <b>${Math.abs(delta)}% ${delta>0?"more":"less"}</b> than last month`, value: delta===null?fmt(netWorth):(delta>0?"Ease off":"Nice work"), word: delta!==null})}
+        ${tile({onclick:"askFromTile('Savings timeline?')", cls: delta!==null&&delta<=0?"lime":"", label: delta===null?`Your net worth this month`:`You're spending <b>${Math.abs(delta)}% ${delta>0?"more":"less"}</b> than ${fair.label}`, value: delta===null?fmt(netWorth):(delta>0?"Ease off":"Nice work"), word: delta!==null})}
       </div>
     </div>
 
@@ -3601,6 +3775,80 @@ function previewMGoal(el,i){ const mg=el.closest(".mg"); mg.querySelector(".pbar
 function setMGoalPct(i, v){ const data=monthlyData(viewMonthDate); data.goals[i].pct=Number(v); saveMonthly(viewMonthDate,data); }
 function setMonthlyField(f,v){ const data=monthlyData(viewMonthDate); data[f]=v; saveMonthly(viewMonthDate,data); }
 
+/* ===== 2027: a new month offers last month's plan =====
+   Asked once a month (newmonth_asked). Nothing is copied until the person taps, nothing typed this month is replaced,
+   and the old month is only read. */
+const NM_KEY = "newmonth_asked";
+let nmTick = {budget:true, worth:true, income:true};
+const monthName = d => d.toLocaleDateString("en-IN",{month:"long"});
+const hasPlan = m => !!(m && ((m.budget||[]).length || (m.assets||[]).length || (m.liabilities||[]).length));
+function newMonthSource(){
+  const now=new Date(); if(getRaw(NM_KEY,"")===monthKey(now) || hasPlan(monthlyData(now))) return null;
+  for(let i=1;i<=3;i++){ const d=new Date(now.getFullYear(), now.getMonth()-i, 1), m=getJSON("monthly_"+monthKey(d), null); if(hasPlan(m)) return {d, m}; }
+  return null;
+}
+function tickRow(on, label, small, onclick){ return `<button type="button" class="tick-row" role="checkbox" aria-checked="${!!on}" onclick="${onclick}"><span class="ck ${on?'on':''}" aria-hidden="true">${ic("check","xs")}</span><span class="tx">${label}${small?`<small>${small}</small>`:""}</span></button>`; }
+function newMonthRows(s){
+  const now=new Date(), m=s.m, cats=(m.budget||[]).length, a=sum(m.assets,x=>x.val), l=sum(m.liabilities,x=>x.val), inc=Number(m.income||0), has=Number(monthlyData(now).income||0)>0;
+  const rows=[
+    cats ? tickRow(nmTick.budget, `Budget limits`, `${cats} categor${cats===1?"y":"ies"}, with spent back at ${fmt(0)}`, "nmToggle(this,'budget')") : "",
+    (m.assets||[]).length||(m.liabilities||[]).length ? tickRow(nmTick.worth, `Assets and debts`, `${fmt(a)} in assets, ${fmt(l)} in debts`, "nmToggle(this,'worth')") : "",
+    inc>0 && !has ? tickRow(nmTick.income, `Monthly income`, `${fmt(inc)} to start with. You can change it.`, "nmToggle(this,'income')") : ""];
+  return rows.join("");
+}
+function newMonthCard(cls){
+  const s=newMonthSource(); if(!s) return "";
+  const now=new Date();
+  return `<div class="card nm-card ${cls||''}" id="newMonthCard">
+      <div class="card-h"><div class="card-t"><span class="ti">${ic("calendar-days","s")}</span><span class="ct">${monthName(now)} is new. Bring your ${monthName(s.d)} plan?</span></div></div>
+      <div class="nm-list">${newMonthRows(s)}</div>
+      <div class="acts-l"><button class="btn lime" onclick="bringMonth()">${ic("check","s")}Bring it over</button><button class="btn ghost" onclick="freshMonth()">Start fresh</button></div>
+    </div>`;
+}
+function nmToggle(el, k){ nmTick[k]=!nmTick[k]; el.setAttribute("aria-checked", nmTick[k]); el.querySelector(".ck").classList.toggle("on", nmTick[k]); }
+function nmAnswer(write, msg){
+  const now=new Date(), k="monthly_"+monthKey(now), before=localStorage.getItem(k), asked=localStorage.getItem(NM_KEY);
+  write(now); const after=localStorage.getItem(k); setRaw(NM_KEY, monthKey(now)); nmTick={budget:true, worth:true, income:true}; render();
+  showSave(msg, {undo(){
+    if(localStorage.getItem(k)!==after) return showSave(`You've changed ${monthName(now)} since, so it was left as it is.`, {ms:3500, icon:"alert"});
+    before===null ? localStorage.removeItem(k) : localStorage.setItem(k, before);
+    asked===null ? localStorage.removeItem(NM_KEY) : localStorage.setItem(NM_KEY, asked);
+    render(); if($("#resetModal").classList.contains("open")) drawReset(); showSave("Undone");
+  }});
+}
+function bringMonth(){
+  const s=newMonthSource(); if(!s) return render();
+  if(!nmTick.budget && !nmTick.worth && !nmTick.income) return freshMonth();
+  const t={...nmTick}, copy=v=>JSON.parse(JSON.stringify(v||[]));
+  nmAnswer(now=>{ const m=monthlyData(now);
+    if(t.budget && !m.budget.length) m.budget=copy(s.m.budget).map(b=>({...b, spent:0}));
+    if(t.worth && !m.assets.length && !m.liabilities.length){ m.assets=copy(s.m.assets); m.liabilities=copy(s.m.liabilities); }
+    if(t.income && !(Number(m.income)>0)) m.income=Number(s.m.income||0);
+    saveMonthly(now, m); }, `${monthName(s.d)} plan is in ${monthName(new Date())}`);
+}
+function freshMonth(){ nmAnswer(()=>{}, `${monthName(new Date())} starts empty`); }
+
+/* ===== 2027: fair comparison with last month =====
+   Spending with a date, from the 1st up to a day of the month: Daily spends and Weekly expense rows.
+   Amounts typed in a budget category have no date, so they are left out of this comparison only. */
+function datedSpend(d, upTo){
+  const mk=monthKey(d); let t=0;
+  for(let i=1;i<=upTo;i++) t+=sum(getJSON("daily_"+mk+"-"+String(i).padStart(2,"0"),{}).spends, x=>x.amt);
+  for(let i=0;i<localStorage.length;i++){ const k=localStorage.key(i), wm=/^weekly_(\d{4}-\d{2}-\d{2})$/.exec(k); if(!wm) continue;
+    (getJSON(k,{}).ie||[]).forEach(x=>{ if(x.type!=="expense") return; const dt=weeklyExpenseDate(wm[1],x); if(dt.slice(0,7)===mk && Number(dt.slice(8))<=upTo) t+=Number(x.amt||0); }); }
+  return t;
+}
+/* {delta, label} for the Monthly tile. delta is null when there's nothing fair to compare. */
+function monthCompare(d, total, prevTotal){
+  const now=new Date(), prev=new Date(d.getFullYear(), d.getMonth()-1, 1), pct=(a,b)=>b>0?Math.round((a-b)/b*100):null;
+  if(monthKey(d)>monthKey(now)) return {delta:null};
+  if(monthKey(d)<monthKey(now)) return {delta:pct(total,prevTotal), label:"last month"};
+  const day=now.getDate(); if(day<5) return {delta:null};
+  const n=Math.min(day, new Date(d.getFullYear(), d.getMonth(), 0).getDate());
+  const so=datedSpend(d,day);   // nothing logged yet isn't "100% less"
+  return {delta:so>0?pct(so, datedSpend(prev,n)):null, label:`on 1–${n} ${monthName(prev)}`};
+}
+
 /* =========================================== */
 /* ============== SAVINGS GOALS ============== */
 /* =========================================== */
@@ -3690,8 +3938,8 @@ function openGoalSheet(i, presetCat){
 function readGoalForm(){
   return { name:$("#gmName").value.trim(), goal:Number($("#gmGoal").value||0), saved:Number($("#gmSaved").value||0), monthly:Number($("#gmMonthly").value||0), target:$("#gmTarget").value, cat:document.getElementById("gmCat").dataset.value };
 }
-function addSavingsGoal(){
-  const f=readGoalForm();
+function addSavingsGoal(given){
+  const f=given||readGoalForm();
   if(!f.name){ $("#gmName").focus(); return; } if(!f.goal){ $("#gmGoal").focus(); return; }
   const c=GOAL_CATS.find(x=>x.v===f.cat)||GOAL_CATS[8];
   const goals=getGoals(); goals.push({name:f.name, goal:f.goal, saved:f.saved, monthly:f.monthly, target:f.target, emoji:c.e, cat:c.v});
@@ -3703,6 +3951,7 @@ function saveGoalEdit(){
   const f=readGoalForm(), goals=getGoals(), g=goals[goalSheetIdx]; if(!g) return;
   if(!f.name){ $("#gmName").focus(); return; }
   const old=Number(g.saved||0), c=GOAL_CATS.find(x=>x.v===f.cat)||GOAL_CATS[8];
+  if(f.name!==g.name) getRuns().forEach(r=>{ const x=r.goals.find(x=>goalIndex(goals,x)===goalSheetIdx); if(x){ x.name=f.name; x.at=goalSheetIdx; saveRun(r); } });   // keep salary lists pointing at it
   Object.assign(g,{name:f.name, goal:f.goal||g.goal, saved:f.saved, monthly:f.monthly, target:f.target, emoji:c.e, cat:c.v});
   setGoals(goals); closeModal("goalModal");
   checkMilestone(goalSheetIdx, old, g.saved, g.goal, g.name);
@@ -3788,7 +4037,7 @@ function sparkSVG(arr){
 function buildInsights(){
   const out=[];
   const streak=calcStreak();
-  if(streak>0) out.push(insightCard("flame","",`${streak}-day logging streak!`,`You've shown up for your money <span class="ih">${streak} days in a row</span>. Consistency is the real wealth-building skill.`));
+  if(streak>0) out.push(insightCard("flame","",`${streak}-day logging streak!`,`You've shown up for your money <span class="ih">${streak} day${streak===1?"":"s"} in a row</span>. Consistency is the real wealth-building skill.`));
   const today=dailyData(new Date()), todaySpent=sum(today.spends,x=>x.amt);
   if(today.budget>0){
     const left=today.budget-todaySpent, pct=Math.round(left/today.budget*100);
@@ -3819,7 +4068,7 @@ function buildInsights(){
     out.push(insightCard("gift","v",`${fmt(tot)} extra income this month`,`${mx.length} incentive${mx.length>1?"s":""} on top of your pay.${sv?` Putting <span class="ih v">${sv.p}%</span> (${fmt(Math.round(tot*sv.p/100))}) toward ${escapeHtml(sv.n.toLowerCase())} keeps the extra from vanishing.`:" Decide where it goes before it disappears into spending."}`)); }
   { let dn=0, dt=0; const mon0=mondayOf(new Date()); for(let k=0;k<7;k++){ const x=getJSON("daily_"+ymd(addDays(mon0,k)),null); if(x){ dIncOf(x).forEach(e=>{ dn++; dt+=Number(e.amt||0); }); } }
     if(dn) out.push(insightCard("down","",`${fmt(dt)} earned this week`,`${dn} income entr${dn>1?"ies":"y"} logged on the Daily page. ${dn>1?"They count":"It counts"} in this week's income. On Monthly, tap <span class="ih">Use this</span> to make your daily income the month's income.`)); }
-  const unpaid=week.bills.filter(b=>!b.paid);
+  const unpaid=[...week.bills,...salaryBills(mondayOf(new Date()))].filter(b=>!b.paid);
   if(unpaid.length) out.push(insightCard("clipboard","a",`${unpaid.length} unpaid bill${unpaid.length>1?'s':''} this week`,`Don't forget: <span class="ih a">${unpaid.map(b=>escapeHtml(b.name)).join(", ")}</span>. Pay on time to avoid fees.`));
   if(!out.length) out.push(insightCard("sprout","","Start tracking today","Add a task, log a spend, or create a savings goal. The more you add, the smarter your insights get."));
   return out.map((h,i)=>i===0?h.replace('class="ins"','class="ins lead"'):h).join("");
@@ -3926,7 +4175,7 @@ function renderCoach(){
           <button class="xb" onclick="clearChat()" aria-label="Clear chat" title="Clear chat">${ic("refresh","s")}</button></div>
         <div class="chat-box" id="chatBox" role="log" aria-live="polite"></div>
         <div class="chips" aria-label="Quick questions">
-          ${[["How am I doing?","chart"],["Safe to spend today?","shield"],["My earnings?","down"],["Top spending?","receipt"],["Savings timeline?","target"],["Save more tips","lightbulb"],["Net worth?","gem"],["Motivate me","rocket"],["Weekly focus?","calendar"],["On track?","check-circle"]].map(([q,i])=>`<button class="chip" onclick="askCoach('${q}')">${ic(i,"s")}${q}</button>`).join("")}
+          ${[["How am I doing?","chart"],["Safe to spend today?","shield"],["When is my next salary?","banknote"],["My earnings?","down"],["Top spending?","receipt"],["Savings timeline?","target"],["Save more tips","lightbulb"],["Net worth?","gem"],["Motivate me","rocket"],["Weekly focus?","calendar"],["On track?","check-circle"]].map(([q,i])=>`<button class="chip" onclick="askCoach('${q}')">${ic(i,"s")}${q}</button>`).join("")}
         </div>
         <div class="composer">
           <input id="chatInput" placeholder="Ask anything about your money…" onkeydown="if(event.key==='Enter')sendChat()" autocomplete="off" aria-label="Message the coach">
@@ -4049,7 +4298,7 @@ function buildCoachCtx(){
     totalSpent:msp.total, totalBudget:sum(month.budget,b=>b.budget),
     netWorth:sum(month.assets,a=>a.val)-sum(month.liabilities,l=>l.val),
     weeklyIncome:sum(week.ie.filter(x=>x.type==="income"),x=>x.amt)+weekDaily, weeklyExpenses:sum(week.ie.filter(x=>x.type==="expense"),x=>x.amt)+sum(dailySpendForWeek(new Date()),x=>x.amt),
-    goals, budgetCats:msp.budget, monthIncome:monthIncome(month), unpaidBills:week.bills.filter(b=>!b.paid)
+    goals, budgetCats:msp.budget, monthIncome:monthIncome(month), unpaidBills:[...week.bills,...salaryBills(mondayOf(new Date()))].filter(b=>!b.paid)
   };
 }
 const rrBars = rows => `<div class="rr">${rows.map(r=>`<div class="rr-row"><span>${r.n}</span><b>${r.v}</b><div class="rt"><i class="${r.bad?'c':''}" style="width:${Math.min(100,r.p)}%"></i></div></div>`).join("")}</div>`;
@@ -4058,9 +4307,10 @@ function coachReply(q){
   const c=buildCoachCtx(), Q=q.toLowerCase();
   if(/^(hi|hey|hello|yo|namaste)\b/.test(Q)) return {html:`Hello! ${coachGreeting()}`, mood:"wave"};
   if(/thank/.test(Q)) return {html:"Anytime. Small steps every day, and I'll be here keeping score.", mood:"party"};
+  const sal=coachSalary(Q); if(sal) return sal;
   if(/safe|afford|can i spend|how much can/.test(Q)){
     const s=c.safe;
-    if(!s) return `Log your income on the <strong>Daily</strong> page (Spending, then Earned) for at least 3 days and I'll tell you how much is safe to spend each day.`;
+    if(!s) return `Log your income on the <strong>Daily</strong> page (Spending, then Earned) for at least 3 days and I'll tell you how much is safe to spend each day.<br>Paid once a month? Use Salary day instead.<br><button class="rr-act" onclick="openPayday()">${ic("banknote","xs")}Open salary day</button>`;
     return {html:`Your average income is <strong>${fmt(Math.round(s.avg))}/day</strong> (last ${s.span} days). After savings goals and this week's bills, <strong>${fmt(s.allowance)}</strong> a day is safe to spend.${rrGrid([["Safe today",fmt(s.allowance)],["Spent",fmt(s.spent)],[s.left>=0?"Left":"Over",fmt(Math.abs(s.left))],["Avg income",fmt(Math.round(s.avg))+"/day"]])}${s.short?`<br>Your average income doesn't cover your savings and bills yet. Try a smaller monthly goal, or push for a few more sales this week.`:""}${s.allowance>0?`<br><button class="rr-act" onclick="useSafeAsBudget(${s.allowance})">${ic("check","xs")}Use as today's budget</button>`:""}`, mood: s.left<0||s.short?"worry":"happy"};
   }
   if(/earn|daily income|sales|orders/.test(Q)){
@@ -4113,7 +4363,7 @@ function coachReply(q){
     return {html:msg, mood: net<0?"worry":"happy"};
   }
   if(/today|daily/.test(Q)){
-    if(c.todayEarned>0 && c.todayBudget===0) return {html:`Today: <strong>${fmt(c.todayEarned)}</strong> earned, <strong>${fmt(c.todaySpend)}</strong> spent. Net <strong>${c.todayEarned-c.todaySpend>=0?"+":"−"}${fmt(Math.abs(c.todayEarned-c.todaySpend))}</strong>.${c.safe?` Safe to spend today: <strong>${fmt(c.safe.allowance)}</strong>.`:""}`, mood: c.todayEarned>=c.todaySpend?"happy":"think"};
+    if(c.todayEarned>0 && c.todayBudget===0) return {html:`Today: <strong>${fmt(c.todayEarned)}</strong> earned, <strong>${fmt(c.todaySpend)}</strong> spent. Net <strong>${c.todayEarned-c.todaySpend>=0?"+":"−"}${fmt(Math.abs(c.todayEarned-c.todaySpend))}</strong>.${(s=>s!==null?` Safe to spend today: <strong>${fmt(s)}</strong>.`:"")(salarySafe(todayISO()) && (!c.safe || safeView()==="salary") ? salarySafe(todayISO()).perDay : c.safe ? c.safe.allowance : null)}`, mood: c.todayEarned>=c.todaySpend?"happy":"think"};
     if(c.todaySpend===0 && c.todayBudget===0) return "Nothing logged today yet. <strong>Log a spend or set a budget</strong> on the Daily view so I can track today with you.";
     if(c.todayBudget===0) return `You've spent <strong>${fmt(c.todaySpend)}</strong> today. Set a daily budget so I can flag overruns in real time.`;
     const left=c.todayBudget-c.todaySpend;
@@ -4180,21 +4430,636 @@ function tickChallenge(id){
 /* =========================================== */
 /* ================ PAYDAY =================== */
 /* =========================================== */
-function openPayday(){ const m=monthlyData(new Date()); $("#paydayInput").value=m.income||""; $("#splitEditor").hidden=true; $("#splitEditor").innerHTML=""; $("#paydayMain").hidden=false; updatePayday(); openModal("paydayModal"); }
+/* =====================================================================
+   2027: SALARY DAY
+   pay_cycle            how the person is paid, their fixed payments, and small choices (view, skip)
+   payrun_<YYYY-MM-DD>  one salary: {date, amount, forMonth, next, fixed:[{id,name,amt,kind,paid,pid,on}],
+                        goals:[{name,amt,moved,got}], doneAt,
+                        extra:[{id,amt,date,forMonth}] (optional: more money that came in before the next salary)}. Until doneAt is set it's a draft and changes nothing else.
+   A payment ticked as paid writes one Weekly expense row that carries a pid, so it's never written twice
+   and unticking finds the same row again. Money ticked as moved is added to the goal once.
+   ===================================================================== */
+const dISO = s => new Date(s+"T00:00");
+const isoAdd = (s,n) => ymd(addDays(dISO(s),n));
+const daysBetween = (a,b) => Math.round((dISO(b)-dISO(a))/864e5);   // rounded, so clock changes don't matter
+const isISO = s => /^\d{4}-\d{2}-\d{2}$/.test(s||"") && !isNaN(dISO(s)) && ymd(dISO(s))===s;
+const posNum = v => { const n=Number(v); return isFinite(n) && n>0 ? n : 0; };
+const r3 = n => Math.round(n*1000)/1000;
+const payUid = () => Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+
+/* ----- when is payday ----- */
+function paydayIn(y, m, c){
+  const last=new Date(y,m+1,0);
+  if(c.rule==="last") return last;
+  if(c.rule==="lastWorking"){ const w=last.getDay(); return w===0?addDays(last,-2):w===6?addDays(last,-1):last; }
+  return new Date(y, m, Math.min(Math.max(1,Math.round(Number(c.day)||1)), last.getDate()));
+}
+/* the first payday after `from` */
+function nextPayday(from, c){ const f=dISO(from); for(let k=0;k<3;k++){ const p=ymd(paydayIn(f.getFullYear(), f.getMonth()+k, c)); if(p>from) return p; } }
+/* the latest payday on or before `day` */
+function lastPayday(day, c){ const f=dISO(day); for(let k=0;k<3;k++){ const p=ymd(paydayIn(f.getFullYear(), f.getMonth()-k, c)); if(p<=day) return p; } }
+/* the date a salary has to last until. Paid up to a week early? Then it's the payday after that one. */
+function salaryUntil(date, c){ const n=nextPayday(date,c); return daysBetween(date,n)<=7 ? nextPayday(n,c) : n; }
+/* paid on the 25th or later: it's for next month, unless the person says otherwise */
+const forMonthOf = date => { const d=dISO(date); return monthKey(d.getDate()>=25 ? new Date(d.getFullYear(), d.getMonth()+1, 1) : d); };
+
+/* ----- storage ----- */
+function getCycle(){ const c=getJSON("pay_cycle",null); return c && typeof c==="object" ? {on:true, rule:"day", day:1, ...c, fixed:Array.isArray(c.fixed)?c.fixed:[]} : null; }
+function saveCycle(c){ localStorage.setItem("pay_cycle", JSON.stringify(c)); }
+const runKey = r => "payrun_"+r.date;
+function getRuns(){
+  const out=[]; for(let i=0;i<localStorage.length;i++){ const k=localStorage.key(i); if(!/^payrun_\d{4}-\d{2}-\d{2}$/.test(k)) continue; const r=getJSON(k,null);
+    if(r && isISO(r.date) && isISO(r.next)) out.push({...r, fixed:Array.isArray(r.fixed)?r.fixed:[], goals:Array.isArray(r.goals)?r.goals:[]}); }
+  return out.sort((a,b)=>a.date<b.date?-1:1);
+}
+const doneRuns = () => getRuns().filter(r=>r.doneAt);
+function saveRun(r){ localStorage.setItem(runKey(r), JSON.stringify(r)); }
+/* the newest finished salary that covers a day */
+function currentRun(day){ return doneRuns().filter(r=>r.date<=day && day<r.next).pop() || null; }
+
+/* ----- the maths ----- */
+const runFixed = r => sum(r.fixed,x=>posNum(x.amt)), runGoals = r => sum(r.goals,x=>posNum(x.amt));
+const runExtras = r => Array.isArray(r.extra)?r.extra:[], runExtra = r => sum(runExtras(r),x=>posNum(x.amt));
+const runLeft = r => r3(Number(r.amount||0)+runExtra(r)-runFixed(r)-runGoals(r));
+/* every expense typed from one day to another (both counted): Daily spends + Weekly expense rows, except rows this checklist wrote */
+function expensesIn(a, b){
+  const out=[]; if(b<a) return out;
+  for(let d=a; d<=b; d=isoAdd(d,1)) (getJSON("daily_"+d,{}).spends||[]).forEach((x,i)=>out.push({key:d+":"+i, name:x.name, amt:Number(x.amt||0)}));
+  for(let i=0;i<localStorage.length;i++){ const k=localStorage.key(i), wm=/^weekly_(\d{4}-\d{2}-\d{2})$/.exec(k); if(!wm || wm[1]>b || isoAdd(wm[1],6)<a) continue;
+    (getJSON(k,{}).ie||[]).forEach((x,n)=>{ if(x.type!=="expense" || x.pid) return; const dt=weeklyExpenseDate(wm[1],x); if(dt>=a && dt<=b) out.push({key:k+":"+n, name:x.desc, amt:Number(x.amt||0)}); }); }
+  return out;
+}
+const billDue = (b,monISO) => isISO(b.due) ? b.due : isoAdd(monISO,6), inRun = (r,day) => day>=r.date && day<r.next;
+/* Weekly bills due before the next salary, paid or not. One that is also on the salary list is already in the payments. */
+function weekBills(r){
+  const out=[]; for(let i=0;i<localStorage.length;i++){ const k=localStorage.key(i), wm=/^weekly_(\d{4}-\d{2}-\d{2})$/.exec(k); if(!wm) continue;
+    (getJSON(k,{}).bills||[]).forEach(b=>{ const due=billDue(b,wm[1]); if(b.pid || !posNum(b.amt) || !inRun(r,due) || r.fixed.some(x=>sameBill(b,x))) return; out.push({name:b.name, amt:Number(b.amt), due, paid:!!b.paid}); }); }
+  return out.sort((a,b)=>a.due<b.due?-1:a.due>b.due?1:0);
+}
+const runBills = r => r3(sum(weekBills(r),b=>b.amt)), planLeft = r => r3(runLeft(r)-runBills(r));
+/* a bill that was also typed as an expense comes off once: the bill counts, its expense is left out of the spending */
+function billsTyped(r, bills){
+  const used=new Set(); if(!bills.length) return used;
+  const ex=expensesIn(r.date, isoAdd(r.next,-1)); bills.forEach(b=>{ const e=ex.find(e=>!used.has(e.key) && sameBill(b,e)); if(e) used.add(e.key); }); return used;
+}
+function spentBetween(a, b, skip){ return r3(sum(expensesIn(a,b).filter(e=>!skip || !skip.has(e.key)), e=>e.amt)); }
+/* what's left, shared over the days from `today` up to the day before the next payday */
+function perDay(r, today){
+  const day=today<r.date?r.date:today, days=daysBetween(day,r.next); if(days<1) return null;
+  const wb=weekBills(r), bills=r3(sum(wb,b=>b.amt)), skip=billsTyped(r,wb), later=sum(runExtras(r).filter(x=>x.date>day),x=>posNum(x.amt));   // an earlier day doesn't know about money that came after it
+  const left=r3(runLeft(r)-later-bills), spent=day>r.date?spentBetween(r.date, isoAdd(day,-1), skip):0, room=r3(left-spent);
+  return {left, bills, skip, spent, room, days, perDay:Math.max(0,Math.floor(room/days)), short:room<0?-room:0};
+}
+
+/* ----- a payment is paid / not paid ----- */
+function eachWeek(fn){ const ks=[]; for(let i=0;i<localStorage.length;i++){ const k=localStorage.key(i); if(/^weekly_\d{4}-\d{2}-\d{2}$/.test(k)) ks.push(k); } ks.forEach(k=>{ const w=getJSON(k,null); if(w && fn(w,k)) localStorage.setItem(k, JSON.stringify(w)); }); }
+const sameBill = (b,x) => String(b.name||"").trim().toLowerCase()===String(x.name||"").trim().toLowerCase() && Number(b.amt)===Number(x.amt);
+function payFixed(r, id, on, date){
+  const x=r.fixed.find(f=>f.id===id); if(!x || !!x.paid===!!on) return false;
+  if(on){
+    if(!posNum(x.amt)) return false;
+    const day=date||todayISO(); x.pid=x.pid||"pr"+payUid();
+    const w=weeklyData(dISO(day));
+    if(!w.ie.some(e=>e.pid===x.pid)) w.ie.push({desc:x.name, type:"expense", amt:Number(x.amt), date:day, pid:x.pid});
+    let b=w.bills.find(b=>!b.paid && sameBill(b,x)); if(b){ b.paid=true; b.pid=x.pid; }
+    localStorage.setItem(weekKey(dISO(day)), JSON.stringify(w)); x.paid=true; x.on=day;
+    if(!b) eachWeek((v,k)=>{ if(b) return false; b=(v.bills||[]).find(q=>!q.paid && sameBill(q,x) && inRun(r,billDue(q,k.slice(7)))); if(!b) return false; b.paid=true; b.pid=x.pid; return true; });   // the bill can sit in another week
+  } else {
+    eachWeek(w=>{ let ch=false;
+      if((w.ie||[]).some(e=>e.pid===x.pid)){ w.ie=w.ie.filter(e=>e.pid!==x.pid); ch=true; }
+      (w.bills||[]).forEach(b=>{ if(b.pid===x.pid){ b.paid=false; delete b.pid; ch=true; } }); return ch; });
+    x.paid=false; delete x.on;
+  }
+  saveRun(r); return true;
+}
+/* the same thing, starting from a row on Weekly */
+function runOfPid(pid){ for(const r of getRuns()){ const x=r.fixed.find(f=>f.pid===pid); if(x) return {r,x}; } return null; }
+/* payments on the salary list that belong to the week starting `mon`: unpaid ones show this week, paid ones in the week they were paid.
+   A Weekly bill with the same name and amount stands in for its payment, so it's never listed twice. */
+function salaryBills(mon){
+  const a=ymd(mon), b=ymd(addDays(mon,6)), t=todayISO(), cur=currentRun(t), bills=weeklyData(mon).bills, out=[];
+  doneRuns().forEach(r=>r.fixed.forEach(x=>{ if(!posNum(x.amt)) return;
+    const here = x.paid ? (x.on>=a && x.on<=b) : (cur && cur.date===r.date && t>=a && t<=b);
+    if(here && !bills.some(q=>x.paid ? q.pid===x.pid : (!q.paid && sameBill(q,x)))) out.push({name:x.name, amt:Number(x.amt), paid:!!x.paid, run:r.date, id:x.id}); }));
+  return out;
+}
+
+/* ----- money moved to a goal / taken back ----- */
+function goalIndex(goals, g){ return g.at!==undefined && goals[g.at] && goals[g.at].name===g.name ? g.at : goals.findIndex(x=>x.name===g.name); }
+function moveGoal(r, i, on){
+  const g=r.goals[i]; if(!g || !!g.moved===!!on) return null;
+  const goals=getGoals(), at=goalIndex(goals,g), t=goals[at], amt=on?posNum(g.amt):posNum(g.got); if(on && (!amt || !t)) return null;
+  let before=null;
+  if(t){ before=Number(t.saved||0); t.saved=Math.max(0, r3(before+(on?amt:-amt))); localStorage.setItem("savings_goals", JSON.stringify(goals)); }
+  g.moved=!!on; if(on) g.got=amt; else delete g.got;
+  saveRun(r); return {goal:t||null, at, before};
+}
+
+/* ----- a month's income is the sum of its finished salaries and the extra money for that month.
+   `was` is what was typed before the first of them: one of them carries it, so it can be given back. ----- */
+const hasVal = v => v!==null && v!==undefined;
+const monthRuns = mk => doneRuns().filter(r=>r.forMonth===mk), monthExtras = mk => doneRuns().flatMap(r=>runExtras(r).filter(x=>x.forMonth===mk));
+function syncIncome(mk){
+  const rs=monthRuns(mk), xs=monthExtras(mk), d=dISO(mk+"-01"), m=monthlyData(d); if(!rs.length && !xs.length) return false;
+  const typed=rs.length?0:Number((xs.find(x=>hasVal(x.was))||{}).was||0);   // extra money only: it goes on top of what was typed
+  m.income=r3(typed+sum(rs,r=>r.amount)+sum(xs,x=>x.amt));
+  localStorage.setItem("monthly_"+mk, JSON.stringify(m)); return true;
+}
+/* save a salary after a change: its date can move, and its month can change */
+function commitRun(r, oldKey){
+  const old=oldKey?getJSON(oldKey,null):null;
+  if(oldKey && oldKey!==runKey(r)) localStorage.removeItem(oldKey);
+  if(r.doneAt && r.wasMonth!==r.forMonth){ r.was=Number(monthlyData(dISO(r.forMonth+"-01")).income||0); if(monthRuns(r.forMonth).some(x=>runKey(x)!==runKey(r)) || monthExtras(r.forMonth).length) r.was=null; }
+  const left=old && old.doneAt && old.forMonth!==r.forMonth ? old : null;
+  if(r.doneAt) r.wasMonth=r.forMonth;
+  saveRun(r);
+  if(left) moneyOut(left.forMonth, [{amt:left.amount, was:left.was}], true);
+  if(r.doneAt) syncIncome(r.forMonth);
+}
+/* money that no longer counts for a month: its income is the rest, or what was typed before */
+function moneyOut(mk, gone, salary){
+  const was=gone.map(x=>x.was).find(hasVal);
+  if(hasVal(was)){ const o=monthRuns(mk).find(x=>x.was===null); if(o){ o.was=was; saveRun(o); }
+    else for(const r of doneRuns()){ const x=runExtras(r).find(x=>x.forMonth===mk && !hasVal(x.was)); if(x){ x.was=was; saveRun(r); break; } } }
+  if(syncIncome(mk)) return;
+  const m=monthlyData(dISO(mk+"-01")), had=sum(gone,x=>x.amt)+(salary?0:Number(was||0)); if(Math.round(Number(m.income||0))!==Math.round(had)) return;   // changed by hand since: leave it
+  m.income=Number(was||0); localStorage.setItem("monthly_"+mk, JSON.stringify(m));
+}
+/* ----- more money came in before the next salary: it joins the current one, with no payments or goals of its own ----- */
+function addExtra(r, amt, date, forMonth){
+  const x={id:"x"+payUid(), amt:r3(amt), date, forMonth}; if(!monthRuns(forMonth).length && !monthExtras(forMonth).length) x.was=Number(monthlyData(dISO(forMonth+"-01")).income||0);
+  r.extra=[...runExtras(r), x]; saveRun(r); syncIncome(forMonth); return x;
+}
+function removeExtra(r, id){ const x=runExtras(r).find(x=>x.id===id); if(!x) return; r.extra=runExtras(r).filter(y=>y.id!==id); if(!r.extra.length) delete r.extra; saveRun(r); moneyOut(x.forMonth, [x], false); }
+function removeRun(r){
+  r.fixed.forEach(x=>payFixed(r,x.id,false)); r.goals.forEach((g,i)=>moveGoal(r,i,false));
+  localStorage.removeItem(runKey(r)); if(!r.doneAt) return;
+  [...new Set([r.forMonth, ...runExtras(r).map(x=>x.forMonth)])].forEach(mk=>{ const own=r.forMonth===mk; moneyOut(mk, [...(own?[{amt:r.amount, was:r.was}]:[]), ...runExtras(r).filter(x=>x.forMonth===mk)], own); });
+}
+
+/* ----- is it time? {date, late} when a payday has come and there's no salary for it yet ----- */
+function salaryDue(today){
+  const c=getCycle(); if(!c || c.on===false) return null;
+  const last=doneRuns().filter(r=>r.date<=today).pop();
+  let date=lastPayday(today,c);
+  if(last){ if(last.next>today) return null; if(date<last.next) date=last.next; } const late=daysBetween(date,today); return late<=14 ? {date, late} : null;
+}
+function salaryDraft(today){ const last=doneRuns().pop(), r=getRuns().filter(r=>!r.doneAt).pop(); return r && (!last || r.date>=last.date) && daysBetween(r.date,today)<=10 ? r : null; }
+
+/* what a salaried day looks like: used by the Daily card and the Money Coach */
+function salarySafe(day){
+  const r=currentRun(day); if(!r) return null; const p=perDay(r,day); if(!p) return null;
+  const today=spentBetween(day,day,p.skip); return {...p, run:r, next:r.next, today, rest:r3(p.perDay-today)};
+}
+const longDay = iso => dISO(iso).toLocaleDateString("en-IN",{day:"numeric",month:"long"}), shortDay = iso => dISO(iso).toLocaleDateString("en-IN",{day:"numeric",month:"short"});
+const nth = n => n+(n%100>10&&n%100<14?"th":["th","st","nd","rd"][n%10]||"th");
+const cycleText = c => c.rule==="last"?"on the last day of the month":c.rule==="lastWorking"?"on the last working day of the month":`on the ${nth(c.day)} of the month`;
+
+/* ----- calendar reminder: one event at 9:00 in the phone's own time, with an alarm ----- */
+function salaryICS(date){
+  const d=date.replace(/-/g,""), now=new Date().toISOString().replace(/[-:]|\.\d+/g,"");
+  return ["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//Wiz DesignStore//Finance Planner//EN","CALSCALE:GREGORIAN","METHOD:PUBLISH","BEGIN:VEVENT",
+    "UID:salary-day-"+date+"@finance-planner","DTSTAMP:"+now,"DTSTART:"+d+"T090000","DTEND:"+d+"T091500","SUMMARY:Salary day: 5 minutes in Finance Planner",
+    "DESCRIPTION:Open Finance Planner and tap Payday.","BEGIN:VALARM","ACTION:DISPLAY","DESCRIPTION:Salary day","TRIGGER:PT0S","END:VALARM","END:VEVENT","END:VCALENDAR",""].join("\r\n");
+}
+
+/* ----- the Salary day sheet: five short steps, one per view ----- */
+const PAY_KINDS = [["Rent","rent","home"],["Loan or EMI","loan","trending"],["Electricity","bill","zap"],["Phone","bill","receipt"],["Family","family","piggy"],["Other","other","package"]];
+const kindIcon = x => (PAY_KINDS.find(k=>k[0]===x.name)||PAY_KINDS.find(k=>k[1]===x.kind)||PAY_KINDS[5])[2];
+let pd=null;   // {run, key: saved key or null, step, form: payment being added or changed, split, cyc, again, err}
+const PD_STEPS = ["How much came in?","What must be paid?","Save first","What's left","Your number"];
+
+function newSalary(){
+  const today=todayISO(), c=getCycle()||{on:true, rule:"day", day:null, fixed:[]}, last=getRuns().pop();
+  const now=monthlyData(new Date()), prev=monthlyData(new Date(new Date().getFullYear(), new Date().getMonth()-1, 1));
+  const run={date:today, amount:last?last.amount:(Number(now.income)||Number(prev.income)||0), forMonth:forMonthOf(today), next:"", doneAt:"",
+    fixed:c.fixed.map(x=>({id:x.id, name:x.name, amt:Number(x.amt)||0, kind:x.kind, paid:false})),
+    goals:getGoals().map((g,at)=>({g,at})).filter(o=>Number(o.g.saved||0)<Number(o.g.goal||0)).map(({g,at})=>({name:g.name, at, amt:Math.min(posNum(g.monthly), r3(Number(g.goal)-Number(g.saved||0))), moved:false}))};
+  return {run, key:null, step:1, cyc:c, first:!getCycle()};
+}
+function openPayday(mode){
+  const today=todayISO(), draft=salaryDraft(today), cur=currentRun(today);
+  if(mode!=="new" && draft) pd={run:draft, key:runKey(draft), step:Math.min(4,draft.step||1)};
+  else if(mode!=="new" && cur) pd={run:cur, key:runKey(cur), step:5, again:true};
+  else pd=newSalary();
+  pd.cyc=pd.cyc||getCycle()||{on:true,rule:"day",day:dISO(pd.run.date).getDate(),fixed:[]};
+  $("#splitEditor").hidden=true; $("#splitEditor").innerHTML=""; $("#paydayMain").hidden=false;
+  drawPd(); openModal("paydayModal");
+}
+function pdGo(step){
+  if(pd.key){ if(!pd.run.doneAt) pd.run.step=step; saveRun(pd.run); }
+  pd.step=step; pd.form=null; pd.more=null; pd.err=""; $("#milestoneToast").classList.remove("on"); drawPd();
+  const sh=$("#paydayModal .sheet"); sh.scrollTop=0; const h=$("#pdHead"); if(h) h.focus({preventScroll:true});
+}
+function drawPd(){
+  const r=pd.run, n=pd.step;
+  if(pd.more){ $("#paydayMain").innerHTML=`<div class="sd-top"><h4 id="pdHead" tabindex="-1">More money came in</h4></div>${pdMore(r)}`; return; }
+  $("#paydayMain").innerHTML = `
+    <div class="sd-prog" role="img" aria-label="Step ${n} of 5">${PD_STEPS.map((_,i)=>`<i class="${i<n?'f':''}"></i>`).join("")}</div>
+    <div class="sd-top"><h4 id="pdHead" tabindex="-1">${n===5&&planLeft(r)<0?"This month is short":PD_STEPS[n-1]}</h4><span>${n} of 5</span></div>
+    ${[pdStep1,pdStep2,pdStep3,pdStep4,pdStep5][n-1](r)}`;
+  if(n===4) updatePayday();
+}
+function pdTop(){ drawPd(); $("#paydayModal .sheet").scrollTop=0; const h=$("#pdHead"); if(h) h.focus({preventScroll:true}); }
+
+/* more money came in: one short screen. Close to the next salary day it's most likely the next salary, so the five steps open. */
+const nearNext = (r,day) => daysBetween(day,r.next)<=7;
+function openMore(){
+  const r=pd.run, today=todayISO();
+  if(nearNext(r,today)){ pd=newSalary(); pd.from=r; } else pdMoreOn(r, {amt:"", date:today});
+  pdTop();
+}
+function pdMoreOn(r, m){ pd={run:r, key:runKey(r), step:5, again:true, cyc:getCycle()||{on:true,rule:"day",day:dISO(r.date).getDate(),fixed:[]}, more:m}; pdMoreMonth(); }
+const pdMonths = date => { const d=dISO(date); return [new Date(d.getFullYear(),d.getMonth(),1), new Date(d.getFullYear(),d.getMonth()+1,1)]; };
+function pdMoreMonth(){ const m=pd.more, ks=pdMonths(m.date).map(monthKey); if(!m.set || !ks.includes(m.forMonth)){ m.forMonth=ks.includes(pd.run.forMonth)?pd.run.forMonth:forMonthOf(m.date); m.set=false; } }
+function pdMore(r){
+  const m=pd.more;
+  return `
+    <p class="sd-note">Overtime, a bonus or a refund. It joins your salary from ${longDay(r.date)}. Your payments and savings stay as they are.</p>
+    <label class="fl" for="pdMoreAmt">Amount (${csym().trim()})</label>
+    <input type="number" step="any" inputmode="decimal" id="pdMoreAmt" placeholder="e.g. 5000" value="${m.amt||""}" oninput="pd.more.amt=this.value" onkeydown="if(event.key==='Enter')pdMoreSave()">
+    <label class="fl" for="pdMoreDate">Date it came</label>
+    <input type="date" id="pdMoreDate" value="${m.date}" min="${r.date}" max="${todayISO()}" onchange="if(isISO(this.value)){pd.more.date=this.value;pdMoreMonth();drawPd()}">
+    <div class="fl" id="pdMoreL">This is for</div>
+    <div class="sd-chips" role="radiogroup" aria-labelledby="pdMoreL">${pdMonths(m.date).map(d=>{ const k=monthKey(d), on=k===m.forMonth; return `<button type="button" role="radio" aria-checked="${on}" class="${on?'on':''}" onclick="pd.more.forMonth='${k}';pd.more.set=true;drawPd()">${monthName(d)}</button>`; }).join("")}</div>
+    ${pdErr()}
+    <div class="sd-links"><button type="button" class="link" onclick="pdIsNext()">This is my next salary</button></div>
+    ${pdActs(5, pdNext("pdMoreSave()","Add"))}`;
+}
+function pdIsNext(){ const m=pd.more; pd=newSalary(); if(posNum(m.amt)) pd.run.amount=posNum(m.amt); pd.run.date=m.date; pd.run.forMonth=forMonthOf(m.date); pdTop(); }
+function pdMoreSave(){
+  const m=pd.more, r=pd.run, amt=posNum(m.amt); pd.err=!amt?"Type the amount that came in. It has to be more than 0.":!isISO(m.date)||m.date<r.date||m.date>todayISO()?`Pick a day from ${longDay(r.date)} to today.`:"";
+  if(pd.err) return drawPd();
+  addExtra(r, amt, m.date, m.forMonth); pdGo(5); render();
+}
+function pdMoreDel(id){ removeExtra(pd.run, id); drawPd(); render(); }
+/* a salary that was started but not finished can be thrown away, with any ticks made in it */
+const pdDraftDel = r => pd.key && !r.doneAt ? `<div class="sd-links"><button type="button" class="link" onclick="pdDeleteDraft(this)">${ic("trash","xs")}Delete this draft</button></div>` : "";
+function pdArm(btn, label){
+  if(btn.dataset.armed) return true;
+  btn.dataset.armed="1"; btn.innerHTML=ic("trash","xs")+(label==="Delete this draft"?"Tap again to delete":"Tap again to remove"); setTimeout(()=>{ if(btn.isConnected){ delete btn.dataset.armed; btn.innerHTML=ic("trash","xs")+label; } }, 3000); return false;
+}
+function pdDeleteDraft(btn){
+  if(!pdArm(btn,"Delete this draft")) return;
+  const r=getRuns().find(x=>runKey(x)===pd.key); if(r && !r.doneAt) removeRun(r);   // as it was saved: the date on step 1 may have been changed since
+  closePayday(); render(); showSave("Draft deleted", {ms:2600});
+}
+const pdErr = () => pd.err?`<div class="safe-warn" role="alert">${pd.err}</div>`:"";
+const pdActs = (back,next,icon) => `<div class="acts"><button class="btn ghost" type="button" onclick="${back?`pdGo(${back})`:"closePayday()"}">${back?"Back":"Close"}</button>${next}</div>`;
+const pdNext = (fn,label) => `<button class="btn lime" type="button" onclick="${fn}">${label}</button>`;
+
+/* 1 · how much came in */
+function pdStep1(r){
+  const d=dISO(r.date), months=[new Date(d.getFullYear(),d.getMonth(),1), new Date(d.getFullYear(),d.getMonth()+1,1)], c=pd.cyc, ask=pd.first||pd.askCycle;
+  return `
+    <label class="fl" for="paydayInput">Amount (${csym().trim()})</label>
+    <input type="number" step="any" inputmode="decimal" id="paydayInput" placeholder="e.g. 30000" value="${r.amount||""}" oninput="pd.run.amount=this.value" onkeydown="if(event.key==='Enter')pdSave1()">
+    ${pd.key||!r.amount?"":`<div class="hint">${getRuns().length?"Filled in from last time.":"Filled in from your monthly income."} Change it if this one is different.</div>`}
+    <label class="fl" for="pdDate">Date it came</label>
+    <input type="date" id="pdDate" value="${r.date}" max="${todayISO()}" onchange="pdSetDate(this.value)">
+    <div class="fl" id="pdForL">This is for</div>
+    <div class="sd-chips" role="radiogroup" aria-labelledby="pdForL">${months.map(m=>{ const k=monthKey(m), on=k===r.forMonth; return `<button type="button" role="radio" aria-checked="${on}" class="${on?'on':''}" onclick="pd.run.forMonth='${k}';pd.forSet=true;drawPd()">${monthName(m)}</button>`; }).join("")}</div>
+    ${ask?`<div class="fl" id="pdCycL">When do you usually get paid?</div>
+    <div class="sd-chips three" role="radiogroup" aria-labelledby="pdCycL">${[["day","On a date"],["last","Last day"],["lastWorking","Last working day"]].map(([k,n])=>`<button type="button" role="radio" aria-checked="${c.rule===k}" class="${c.rule===k?'on':''}" onclick="pd.cyc.rule='${k}';drawPd()">${n}</button>`).join("")}</div>
+    ${c.rule==="day"?`<div class="sd-day"><label for="pdDay">Day of the month</label><input id="pdDay" type="number" inputmode="numeric" min="1" max="31" step="1" value="${c.day||dISO(r.date).getDate()}" oninput="pd.cyc.day=this.value"></div>`:""}`
+    :`<div class="sd-line"><span>You're usually paid ${cycleText(c)}.</span><button type="button" class="link" onclick="pd.askCycle=true;drawPd()">Change</button></div>`}
+    ${pdErr()}
+    ${pd.from?`<div class="sd-links"><button type="button" class="link" onclick="pdNotNext()">Extra money, not my next salary</button></div>`:""}
+    ${pdDraftDel(r)}
+    ${pdActs(0, pdNext("pdSave1()","Next"))}`;
+}
+function pdNotNext(){ pdMoreOn(pd.from, {amt:"", date:todayISO()}); pdTop(); }
+function pdSetDate(v){ if(!isISO(v)) return; pd.run.date=v; const d=dISO(v), ok=[monthKey(d), monthKey(new Date(d.getFullYear(),d.getMonth()+1,1))]; if(!pd.forSet || !ok.includes(pd.run.forMonth)){ pd.run.forMonth=forMonthOf(v); pd.forSet=false; } drawPd(); }
+function pdSave1(){
+  const r=pd.run, amt=posNum(r.amount), c=pd.cyc, fail=m=>{ pd.err=m; drawPd(); };
+  if(!amt) return fail("Type the amount that came in. It has to be more than 0.");
+  if(!isISO(r.date) || r.date>todayISO()) return fail("Pick today or an earlier day.");
+  if((pd.first||pd.askCycle) && c.rule==="day"){ const n=Number(c.day||dISO(r.date).getDate()); if(!Number.isInteger(n)||n<1||n>31) return fail("Type a day from 1 to 31."); c.day=n; }
+  if(pd.from && r.date>=pd.from.date && !nearNext(pd.from,r.date)){ pdMoreOn(pd.from, {amt, date:r.date, forMonth:r.forMonth, set:pd.forSet}); return pdTop(); }   // well before the next salary day: extra money
+  if("payrun_"+r.date!==pd.key && localStorage.getItem("payrun_"+r.date)!==null) return fail(`There's already a salary on ${longDay(r.date)}. Add this amount to that one, or pick another date.`);
+  const old=pd.key?getJSON(pd.key,null):null, c2=getCycle();
+  r.amount=r3(amt);
+  if(!r.next || !old || old.date!==r.date || pd.askCycle || r.next<=r.date) r.next=salaryUntil(r.date,c);
+  saveCycle({...c, on:true, fixed:c2?c2.fixed:c.fixed}); pd.first=pd.askCycle=false;
+  if(!r.doneAt) r.step=2;
+  commitRun(r, pd.key); pd.key=runKey(r); pdGo(2);
+}
+
+/* 2 · what must be paid */
+function pdStep2(r){
+  const f=pd.form, tot=runFixed(r), paid=sum(r.fixed.filter(x=>x.paid),x=>x.amt);
+  return `
+    <p class="sd-note">Tick a payment once you've paid it. It's added to your Weekly expenses once, so don't log it again.</p>
+    <div class="sd-list" id="pdFixed">${r.fixed.map(x=>`<div class="sd-row">
+        ${tickRow(x.paid, escapeHtml(x.name), x.paid?`${fmt(x.amt)} · paid ${shortDay(x.on)}`:`${fmt(x.amt)} · not paid yet`, `pdPay('${x.id}')`)}
+        <button type="button" class="xb sd-ed" onclick="pdForm('${x.id}')" aria-label="Change ${escapeAttr(x.name)}">${ic("pencil","s")}</button></div>`).join("") || emptyBox("clipboard","Nothing on your list yet. Add what you pay every month.")}</div>
+    ${f?pdFormHTML(f):`<div class="fl">Add a payment</div><div class="sd-chips add">${PAY_KINDS.map((k,i)=>`<button type="button" onclick="pdForm(null,${i})">${ic(k[2],"s")}${k[0]}</button>`).join("")}</div>`}
+    ${r.fixed.length?`<div class="sd-sum"><span>To pay this month</span><b>${fmt(tot)}</b></div>${paid?`<div class="hint">${fmt(paid)} paid, ${fmt(r3(tot-paid))} still to pay. Your list is kept for next month.</div>`:`<div class="hint">Your list is kept for next month.</div>`}`:""}
+    ${pdWeekBills(r)}
+    ${pdDraftDel(r)}
+    ${pdActs(1, pdNext("pdNext2()","Next"))}`;
+}
+/* bills typed on Weekly that are due before the next salary: they come off the number, and can join the monthly list */
+const pdOpenBills = r => weekBills(r).filter(b=>!b.paid);
+function pdWeekBills(r){
+  const bs=pdOpenBills(r); if(!bs.length) return "";
+  return `<div class="fl">Weekly bills due before ${longDay(r.next)}</div><div class="sd-list" id="pdBills">${bs.map((b,i)=>`<div class="sd-row sd-wb"><span><b>${escapeHtml(b.name)}</b><small>${fmt(b.amt)} · due ${shortDay(b.due)}</small></span><button type="button" class="link" onclick="pdAddBill(${i})">Add to my monthly list</button></div>`).join("")}</div>
+    <div class="hint">These already come off your daily number.</div>`;
+}
+function pdAddBill(i){
+  const r=pd.run, b=pdOpenBills(r)[i], c=getCycle()||pd.cyc; if(!b) return; const item={id:"f"+payUid(), name:b.name, amt:b.amt, kind:"bill"};
+  r.fixed.push({...item, paid:false}); if(!c.fixed.some(x=>sameBill(x,item))) c.fixed.push(item); saveCycle(c); saveRun(r); drawPd(); render();
+}
+function pdFormHTML(f){
+  return `<div class="sd-form"><div class="row2"><div><label class="fl" for="pdfName">Payment</label><input id="pdfName" value="${escapeAttr(f.name)}" placeholder="${f.kind==='other'?"e.g. School fees":""}" maxlength="40" autocomplete="off" oninput="pd.form.name=this.value"></div>
+      <div><label class="fl" for="pdfAmt">Amount (${csym().trim()})</label><input id="pdfAmt" type="number" step="any" inputmode="decimal" value="${f.amt||""}" placeholder="e.g. 9000" oninput="pd.form.amt=this.value" onkeydown="if(event.key==='Enter')pdFormSave()"></div></div>
+    <div class="fl" id="pdfKindL">Type</div>
+    <div class="sd-chips five" role="radiogroup" aria-labelledby="pdfKindL">${[["rent","Rent"],["loan","Loan or EMI"],["bill","Bill"],["family","Family"],["other","Other"]].map(([k,n])=>`<button type="button" role="radio" aria-checked="${f.kind===k}" class="${f.kind===k?'on':''}" onclick="pd.form.kind='${k}';drawPd()">${n}</button>`).join("")}</div>
+    ${pdErr()}
+    <div class="sd-fa">${f.id?`<button type="button" class="btn text-danger" onclick="pdFormRemove()">${ic("trash","s")}Remove</button>`:""}<button type="button" class="btn ghost" onclick="pd.form=null;pd.err='';drawPd()">Cancel</button><button type="button" class="btn lime" onclick="pdFormSave()">${f.id?"Save":"Add"}</button></div></div>`;
+}
+function pdForm(id, i){
+  pd.err="";
+  if(id){ const x=pd.run.fixed.find(f=>f.id===id); if(x.paid){ showSave("Untick it first, then change it.", {ms:3000, icon:"alert"}); return; } pd.form={id, name:x.name, amt:x.amt, kind:x.kind||"other"}; }
+  else { const k=PAY_KINDS[i]; pd.form={id:null, name:k[1]==="other"?"":k[0], amt:"", kind:k[1]}; }
+  drawPd(); const el=$(pd.form.name?"#pdfAmt":"#pdfName"); if(el){ el.focus({preventScroll:true}); el.closest(".sd-form").scrollIntoView({block:"nearest"}); }
+}
+function pdFormSave(){
+  const f=pd.form, name=String(f.name||"").trim(), amt=posNum(f.amt), c=getCycle()||pd.cyc, r=pd.run;
+  if(!name || !amt){ pd.err=!name?"Give the payment a name.":"Type an amount more than 0."; drawPd(); $(!name?"#pdfName":"#pdfAmt").focus(); return false; }
+  const item={id:f.id||"f"+payUid(), name, amt:r3(amt), kind:f.kind};
+  const inRun=r.fixed.find(x=>x.id===item.id), inCyc=c.fixed.find(x=>x.id===item.id);
+  if(inRun) Object.assign(inRun,item); else r.fixed.push({...item, paid:false});
+  if(inCyc) Object.assign(inCyc,item); else c.fixed.push(item);
+  saveCycle(c); saveRun(r); pd.form=null; pd.err=""; drawPd(); return true;
+}
+function pdFormRemove(){ const id=pd.form.id, c=getCycle()||pd.cyc; pd.run.fixed=pd.run.fixed.filter(x=>x.id!==id); c.fixed=c.fixed.filter(x=>x.id!==id); saveCycle(c); saveRun(pd.run); pd.form=null; drawPd(); }
+function pdPay(id){ const x=pd.run.fixed.find(f=>f.id===id); if(!payFixed(pd.run, id, !x.paid)) return; drawPd(); render(); showSave(x.paid?`${escapeHtml(x.name)} added to Weekly expenses`:`${escapeHtml(x.name)} taken out of Weekly expenses`); }
+function pdNext2(){ if(pd.form && (pd.form.amt || pd.form.id || (pd.form.kind==="other" && pd.form.name)) && !pdFormSave()) return; pdGo(3); }
+
+/* 3 · save first */
+function pdStep3(r){
+  return `
+    <p class="sd-note"><b>The app doesn't move money.</b> Do it in your bank, then tick.</p>
+    <div class="sd-list" id="pdGoals">${r.goals.map((g,i)=>{ const goals=getGoals(), t=goals[goalIndex(goals,g)]; return `<div class="sd-row">
+        ${tickRow(g.moved, escapeHtml(g.name), t?`${g.moved?"Moved":"Not moved yet"} · ${fmt(t.saved||0)} of ${fmt(t.goal)}`:"This goal was deleted", `pdMove(${i})`)}
+        <input class="sd-amt" type="number" step="any" min="0" inputmode="decimal" value="${g.amt||""}" placeholder="0" ${g.moved||!t?"disabled":""} oninput="pd.run.goals[${i}].amt=posNum(this.value);pdGoalSum()" aria-label="Amount for ${escapeAttr(g.name)} this month (${csym().trim()})"></div>`; }).join("") || emptyBox("target","No savings goal yet. You can skip this step and add one in Goals any time.")}</div>
+    ${r.goals.length?`<div class="sd-sum"><span>To savings this month</span><b id="pdGoalSum">${fmt(runGoals(r))}</b></div><div class="hint">Changing an amount here is for this month only.</div>`:""}
+    ${pdDraftDel(r)}
+    ${pdActs(2, pdNext("pdGo(4)","Next"))}`;
+}
+function pdGoalSum(){ $("#pdGoalSum").textContent=fmt(runGoals(pd.run)); saveRun(pd.run); }
+function pdMove(i){
+  const g=pd.run.goals[i], goals=getGoals();
+  if(!g.moved && goalIndex(goals,g)<0){ showSave("That goal was deleted.", {ms:3000, icon:"alert"}); return; }
+  if(!g.moved && !posNum(g.amt)){ showSave("Type an amount first.", {ms:3000, icon:"alert"}); return; }
+  const m=moveGoal(pd.run, i, !g.moved); if(!m) return;
+  drawPd(); render(); showSave(g.moved?`${fmt(g.got)} added to ${escapeHtml(g.name)}`:`Taken back from ${escapeHtml(g.name)}`);
+  if(g.moved && m.goal) checkMilestone(m.at, m.before, m.goal.saved, m.goal.goal, m.goal.name);
+}
+
+/* 4 · what's left, with the pay split as a guide */
+function pdStep4(r){
+  const left=planLeft(r), bills=runBills(r), extra=runExtra(r);
+  return `
+    <div class="sd-eq"><div><span>Came in</span><b>${fmt(r.amount)}</b></div>${extra?`<div><span>Extra money</span><b>${fmt(extra)}</b></div>`:""}<div><span>Payments</span><b>${fmt(-runFixed(r)||0)}</b></div><div><span>Savings</span><b>${fmt(-runGoals(r)||0)}</b></div>${bills?`<div><span>Weekly bills</span><b>${fmt(-bills)}</b></div>`:""}
+      <div class="tot"><span>What's left</span><b class="${left<0?'neg':''}">${fmt(left)}</b></div></div>
+    <button type="button" class="sd-more" aria-expanded="${!!pd.split}" onclick="pd.split=!pd.split;drawPd()"><span>See my split<small>Your percentages against this salary. A guide only.</small></span>${ic("chevron-down","s")}</button>
+    <div ${pd.split?"":"hidden"}>
+      <div class="split-sw"><label class="sw-l"><input type="checkbox" id="splitOn" role="switch" onchange="toggleSplit(this.checked)"><span class="sw-t" aria-hidden="true"></span><span class="sw-txt">Show my pay split<small id="splitSum"></small></span></label>
+        <button type="button" class="link" id="splitEdit" onclick="openSplitEdit()">${ic("settings","xs")}Customize</button></div>
+      <div id="allocations"></div>
+    </div>
+    ${pdDraftDel(r)}
+    ${pdActs(3, pdNext("pdFinish()","See my number"))}`;
+}
+/* the split block, against this salary */
 function updatePayday(){
-  const amt=Number($("#paydayInput").value||0), sp=getSplit();
+  const box=$("#allocations"); if(!box || !pd) return;
+  const amt=posNum(pd.run.amount), sp=getSplit();
   $("#splitOn").checked=sp.on; $("#splitOn").closest(".split-sw").classList.toggle("off",!sp.on);
   $("#splitSum").textContent = sp.on ? splitSummary(sp.parts) : "Off";
-  $("#allocations").innerHTML = sp.on ? splitHTML(amt, sp) : `<p class="split-off">The split is off. Turn it on to see how to divide your pay.</p>`;
+  box.innerHTML = sp.on ? splitHTML(amt, sp) : `<p class="split-off">The split is off. Turn it on to see how to divide your pay.</p>`;
   $("#splitEdit").hidden=!sp.on;
-  const goals=getGoals().filter(g=>Number(g.monthly||0)>0);
-  $("#goalAllocations").innerHTML = goals.length ? `<label class="fl" style="margin-top:22px">Your goals' monthly contributions</label>` + goals.map(g=>`<div class="alloc"><div class="an"><span class="it">${ic(goalCat(g).i,"s")}</span>${escapeHtml(g.name)}</div><div class="av">${fmt(g.monthly)}</div></div>`).join("") : "";
 }
-function applyPayday(){
-  const amt=Number($("#paydayInput").value||0); if(!amt){ closeModal("paydayModal"); return; }
-  const data=monthlyData(new Date()); data.income=amt; saveMonthly(new Date(),data);
-  closeModal("paydayModal"); showSave(`Monthly income set to ${fmt(amt)}`);
-  if(currentTab==="monthly"||currentTab==="coach") render();
+
+/* 5 · the number. Getting here finishes the salary: the month's income is set, as "Apply to monthly income" did. */
+function pdFinish(){
+  const r=pd.run; if(!r.doneAt) r.doneAt=new Date().toISOString(); delete r.step;
+  commitRun(r, pd.key); pd.key=runKey(r); pdGo(5); render();
+}
+function pdStep5(r){
+  const today=todayISO(), p=perDay(r, today), mon=monthName(dISO(r.forMonth+"-01")), inc=Number(monthlyData(dISO(r.forMonth+"-01")).income||0), until=longDay(r.next);
+  const planShort=planLeft(r)<0;
+  return `
+    <div class="sd-num ${p&&p.short?'bad':''}">
+      ${!p?`<div class="sd-big">${fmt(0)}</div><div class="sd-until">Your next salary day has come.</div>`
+        :`<div class="sd-big">${fmt(p.perDay)}<span> a day</span></div><div class="sd-until">until ${until}</div>
+          <div class="sd-how">${p.short?(planShort?`You're <b>${fmt(-p.left)}</b> short this month.`:`You've spent <b>${fmt(p.short)}</b> more than this salary had left.`):`${fmt(p.room)} for ${p.days} day${p.days===1?"":"s"}${p.spent?`, after ${fmt(p.spent)} spent since ${shortDay(r.date)}`:""}`}</div>`}
+    </div>
+    ${planShort?`<p class="sd-note">${runBills(r)?"Payments, savings and Weekly bills":"Payments and savings"} come to more than ${runExtra(r)?"what came in":"this salary"}. You can lower a goal for this month, or change a payment.</p>
+      <div class="sd-two">${runGoals(r)>0?`<button type="button" class="btn ghost" onclick="pdGo(3)">Lower a goal</button>`:""}<button type="button" class="btn ghost" onclick="pdGo(2)">Change a payment</button></div>`:""}
+    ${pd.askNext?`<label class="fl" for="pdNextD">Next salary day</label><input type="date" id="pdNextD" value="${r.next}" min="${isoAdd(today>r.date?today:r.date,1)}" onchange="pdSetNext(this.value)">`
+      :`<div class="sd-line"><span>Next salary day: <b>${dISO(r.next).toLocaleDateString("en-IN",{weekday:"short",day:"numeric",month:"short"})}</b></span><button type="button" class="link" onclick="pd.askNext=true;drawPd()">Change</button></div>`}
+    ${runExtras(r).map(x=>`<div class="sd-line"><span><b>${fmt(x.amt)}</b> extra added on ${shortDay(x.date)}${x.forMonth!==r.forMonth?`, for ${monthName(dISO(x.forMonth+"-01"))}`:""}</span><button type="button" class="link" onclick="pdMoreDel('${escapeAttr(x.id)}')" aria-label="Remove the extra ${fmt(x.amt)}">Remove</button></div>`).join("")}
+    <div class="sd-line flat"><span>${mon} income is set to <b>${fmt(inc)}</b>.</span></div>
+    <div class="sd-stack">
+      ${p&&p.perDay>0?`<button type="button" class="btn lime block" onclick="pdBudget(${p.perDay})">${ic("check","s")}Use as my daily budget</button>`:""}
+      <button type="button" class="btn ghost block" onclick="pdRemind()">${ic("calendar","s")}Remind me next salary day</button>
+      <div class="hint">This goes into your phone's calendar. The app can't send notifications.</div>
+    </div>
+    ${pd.again?`<div class="sd-links"><button type="button" class="link" onclick="openMore()">${ic("plus","xs")}More money came in</button><button type="button" class="link" id="pdDel" onclick="pdRemove(this)">${ic("trash","xs")}Remove this salary</button></div>`:""}
+    <div class="acts"><button class="btn ghost" type="button" onclick="pdGo(4)">Back</button><button class="btn ghost" type="button" onclick="closePayday()">Done</button></div>`;
+}
+function pdSetNext(v){ const r=pd.run, t=todayISO(); if(!isISO(v) || v<=r.date || v<=t) return; r.next=v; pd.askNext=false; saveRun(r); drawPd(); render(); }
+function pdBudget(v){ const d=new Date(), data=dailyData(d); data.budget=v; saveDaily(d,data); viewDate=d; closePayday(); render(); showSave(`Today's budget is ${fmt(v)}. Each morning the Daily card has that day's number.`, {ms:4500}); }
+/* a salary entered late: its next salary day may have passed, so the reminder is for the one after today */
+const pdRemindDay = () => { const t=todayISO(); return pd.run.next>t ? pd.run.next : nextPayday(t, pd.cyc); };
+function pdRemind(){
+  const day=pdRemindDay();
+  const url=URL.createObjectURL(new Blob([salaryICS(day)],{type:"text/calendar;charset=utf-8"})), a=document.createElement("a");
+  a.href=url; a.download="salary-day-"+day+".ics"; document.body.appendChild(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(url),1500);
+  showSave("Open the file to add it to your calendar", {ms:3500});
+}
+function pdRemove(btn){
+  if(!pdArm(btn,"Remove this salary")) return;
+  removeRun(pd.run); closePayday(); render(); showSave("Salary, its ticks and its income taken out", {ms:3000});
+}
+
+/* ----- cards on Daily: one question at a time, so the page stays calm ----- */
+function dayPrompt(){ return newMonthCard() || salaryPrompt() || resetCard(); }
+function salaryPrompt(){
+  const t=todayISO(), c=getCycle(), draft=salaryDraft(t), due=salaryDue(t); if(!c || c.skip===t) return "";
+  let title, text, go;
+  if(draft){ title="Finish your salary day"; text=`You stopped at step ${Math.min(4,draft.step||1)} of 5. What you typed is saved.`; go="Carry on"; }
+  else if(due && due.late<=3){ title="Salary day? Take 5 minutes."; text="Payments first, then savings, then one number for each day."; go="Start"; }
+  else if(due && c.skipDue!==due.date){ title="Salary came late?"; text=`It was due on ${longDay(due.date)}. Pick the real date and get your new daily amount.`; go="Start"; }
+  else return "";
+  const late=!draft && due && due.late>3;
+  return `<div class="card nm-card sd-card" id="salaryPrompt"><div class="card-h"><div class="card-t"><span class="ti">${ic("banknote","s")}</span><span class="ct">${title}</span></div></div>
+      <p class="sd-note">${text}</p>
+      <div class="acts-l"><button class="btn lime" onclick="openPayday()">${go}</button><button class="btn ghost" onclick="salarySkip(${late?`'${due.date}'`:""})">${late?"Not this time":"Not today"}</button></div></div>`;
+}
+function salarySkip(due){ const c=getCycle(); if(due) c.skipDue=due; else c.skip=todayISO(); saveCycle(c); render(); }
+
+/* ----- Safe to spend, from the salary ----- */
+const safeView = () => ((getCycle()||{}).view==="daily" ? "daily" : "salary");
+function setSafeView(v){ const c=getCycle(); if(!c) return; c.view=v; saveCycle(c); render(); }
+function safeSwitch(){ const v=safeView(); return `<div class="seg sd-seg" role="radiogroup" aria-label="Work it out from">${[["salary","From salary"],["daily","From daily income"]].map(([k,n])=>`<button type="button" role="radio" aria-checked="${v===k}" class="${v===k?'on':''}" onclick="setSafeView('${k}')">${n}</button>`).join("")}</div>`; }
+function salarySafeCard(s, isToday, budget, both){
+  const day=isToday?"today":"this day";
+  return `<div class="card safe mt" id="safeCard">
+      <div class="card-h"><div><div class="card-t"><span class="ti">${ic("shield","s")}</span>Safe to spend ${day}</div><div class="card-s">From your salary on ${shortDay(s.run.date)}</div></div></div>
+      ${both?safeSwitch():""}
+      <div class="safe-row"><div class="safe-v">${fmt(s.perDay)}</div><div class="safe-m">${s.today>0?"a day":"left a day"} until ${shortDay(s.next)}</div></div>
+      ${s.today>0?`<div class="sd-today ${s.rest<0?'bad':''}">${s.rest>=0?`<b>${fmt(s.rest)}</b> left ${day}, after ${fmt(s.today)} spent`:`<b>${fmt(-s.rest)}</b> over ${day}. Tomorrow's number adjusts by itself.`}</div>`:""}
+      <div class="safe-calc">${s.short?"":`${fmt(s.room)} for ${s.days} day${s.days===1?"":"s"}: what's left of your salary after payments, savings${s.bills?", Weekly bills":""} and spending so far.`}</div>
+      ${s.bills?`<div class="sd-line flat" id="safeBills"><span>Weekly bills</span><b>${fmt(-s.bills)}</b></div>`:""}
+      ${s.short?`<div class="safe-warn">${s.left<0?`You're ${fmt(-s.left)} short this month. You can lower a goal or change a payment.`:`You've spent ${fmt(s.short)} more than your salary had left until ${shortDay(s.next)}.`}</div>`:""}
+      <div class="acts-l">${s.perDay>0 && budget!==s.perDay?`<button class="btn sm lime sd-b" onclick="useSafeAsBudget(${s.perDay})">${ic("check","s")}Use ${fmt(s.perDay)} as ${isToday?"today's":"this day's"} budget</button>`:""}${isToday?`<button class="btn sm ghost sd-b" onclick="openPayday()">Open salary day</button>`:""}</div>
+    </div>`;
+}
+
+/* ----- Weekly: payments from the salary list ----- */
+function salaryBillRow(b){ return `
+                <div class="li sd-bill">
+                  <button class="ck ${b.paid?'on':''}" onclick="toggleSalaryBill('${b.run}','${b.id}')" role="checkbox" aria-checked="${b.paid}" aria-label="Paid">${ic("check","xs")}</button>
+                  <div class="gw"><div class="nm tt ${b.paid?'done':''}">${escapeHtml(b.name)}</div><div class="mt2"><span class="chip-s">Salary list</span></div></div>
+                  <div class="amt ${b.paid?'':'bad'}">${fmt(b.amt)}</div>
+                  <button class="xb" onclick="openPayday()" aria-label="Open Salary day" title="Open Salary day">${ic("arrow-up-right","s")}</button>
+                </div>`; }
+function toggleSalaryBill(date, id){ const r=getRuns().find(x=>x.date===date), x=r&&r.fixed.find(f=>f.id===id); if(!x) return; payFixed(r,id,!x.paid); render(); showSave(x.paid?"Paid, and added to this week's expenses":"Not paid, and taken out of expenses"); }
+
+/* =====================================================================
+   2027: JANUARY RESET (26 Dec 2026 to 31 Jan 2027, or any time from More)
+   reset_2027  {step, went, cost, change, goal:{name,amt,date}, made, doneAt, hide}
+   ===================================================================== */
+const RS_KEY="reset_2027", RS_STEPS=["Your 2026","Three questions","One goal for 2027","Ready for the year"];
+let rs=null;
+const getReset = () => { const s=getJSON(RS_KEY,null); return s && typeof s==="object" ? s : {}; };
+function saveReset(){ localStorage.setItem(RS_KEY, JSON.stringify(rs)); }
+function resetCard(){
+  const t=todayISO(), s=getReset(); if(t<"2026-12-26" || t>"2027-01-31" || s.doneAt || s.hide) return "";
+  return `<div class="card nm-card sd-card" id="resetCard"><div class="card-h"><div class="card-t"><span class="ti">${ic("sparkles","s")}</span><span class="ct">New year, 10 minutes with your money.</span></div></div>
+      <p class="sd-note">${s.step>1?`You stopped at step ${s.step} of 4. What you typed is saved.`:"Look back at 2026, then pick one goal for 2027."}</p>
+      <div class="acts-l"><button class="btn lime" onclick="openReset()">${s.step>1?"Carry on":"Start"}</button><button class="btn ghost" onclick="hideReset()">No thanks</button></div></div>`;
+}
+function hideReset(){ rs=getReset(); rs.hide=true; saveReset(); render(); showSave("You can open January reset from the ⋯ menu any time", {ms:3500}); }
+function openReset(){ rs=getReset(); if(rs.doneAt || !(rs.step>=1 && rs.step<=4)) rs.step=1; rs.goal=rs.goal||{name:"",amt:"",date:"2027-12-31"}; rs.err=""; drawReset(); openModal("resetModal"); }
+function closeReset(){ closeModal("resetModal"); render(); }
+function rsGo(n){ rs.step=n; rs.err=""; saveReset(); drawReset(); $("#resetModal .sheet").scrollTop=0; const h=$("#rsHead"); if(h) h.focus({preventScroll:true}); }
+function drawReset(){
+  const n=rs.step;
+  $("#resetMain").innerHTML=`<div class="sd-prog" role="img" aria-label="Step ${n} of 4">${RS_STEPS.map((_,i)=>`<i class="${i<n?'f':''}"></i>`).join("")}</div>
+    <div class="sd-top"><h4 id="rsHead" tabindex="-1">${RS_STEPS[n-1]}</h4><span>${n} of 4</span></div>
+    ${[rsStep1,rsStep2,rsStep3,rsStep4][n-1]()}`;
+}
+const rsActs = (back,next) => `<div class="acts"><button class="btn ghost" type="button" onclick="${back?`rsGo(${back})`:"closeReset()"}">${back?"Back":"Close"}</button>${next}</div>`;
+
+/* what was logged in 2026, and only that */
+function year2026(){
+  const t=todayISO(), end=t<"2026-12-31"?t:"2026-12-31", r=rangeReport(dISO("2026-01-01"), dISO(end)), days=new Set(), months=new Set();
+  for(let i=0;i<localStorage.length;i++){ const k=localStorage.key(i); let m;
+    if((m=/^daily_(2026-\d{2}-\d{2})$/.exec(k)) && m[1]<=end){ const d=getJSON(k,{}); if((d.spends||[]).length||dIncOf(d).length||(d.tasks||[]).length||d.mood||d.win||d.improve||d.notes) days.add(m[1]); }
+    else if((m=/^weekly_(\d{4}-\d{2}-\d{2})$/.exec(k))) (getJSON(k,{}).ie||[]).forEach(x=>{ const dt=weeklyExpenseDate(m[1],x); if(dt>="2026-01-01" && dt<=end) days.add(dt); });
+    else if((m=/^monthly_(2026-\d{2})$/.exec(k)) && m[1]<=end.slice(0,7)){ const x=getJSON(k,{}); if(Number(x.income)||(x.budget||[]).length||(x.extras||[]).length||(x.assets||[]).length||(x.liabilities||[]).length||(x.goals||[]).length) months.add(m[1]); } }
+  days.forEach(d=>months.add(d.slice(0,7)));
+  const cats=Object.entries(r.cats).filter(([k])=>k!=="w:weekly").map(e=>e[1]).sort((a,b)=>b.amt-a.amt).slice(0,3);
+  return {days:days.size, months:months.size, spent:r.spent, weekly:r.exp.weekly, cats, goals:sum(getGoals(),g=>g.saved)};
+}
+function rsStep1(){
+  const y=year2026(), small=y.days<30, any=y.days||y.months;
+  const intro = !any ? "Nothing is logged for 2026 on this phone. That's fine, the next steps are about 2027."
+    : small && y.days ? `You've logged ${y.days} day${y.days===1?"":"s"}, so here's a small look.` : small ? "This is from your monthly budgets, so here's a small look." : `From the ${y.days} days you logged.`;
+  return `<p class="sd-note">${intro}</p>
+    ${any||y.goals?`<div class="sd-eq">${any?`<div><span>Months used</span><b>${y.months}</b></div><div><span>Spending you logged</span><b>${fmt(y.spent)}</b></div>`:""}${y.goals?`<div><span>In your goals now</span><b>${fmt(y.goals)}</b></div>`:""}</div>`:""}
+    ${y.cats.length?`<div class="fl">Where most of it went</div><div class="sd-eq rs-cats">${y.cats.map(c=>`<div><span>${ic(c.i,"s")}${escapeHtml(c.n)}</span><b>${fmt(c.amt)}</b></div>`).join("")}</div>${y.weekly?`<div class="hint">${fmt(y.weekly)} from the Weekly page has no category, so it isn't in this list.</div>`:""}`:""}
+    ${rsActs(0, pdNext("rsGo(2)","Next"))}`;
+}
+function rsStep2(){
+  const q=(k,t,ph)=>`<label class="fl" for="rs_${k}">${t}</label><textarea id="rs_${k}" rows="2" maxlength="300" placeholder="${ph}" oninput="rs.${k}=this.value;saveReset()">${escapeHtml(rs[k]||"")}</textarea>`;
+  return `<p class="sd-note">Short answers are enough. You can skip any of them.</p>
+    ${q("went","What went well?","e.g. I saved every month")}${q("cost","What cost more than it should?","e.g. Food orders on weekdays")}${q("change","What will you change?","e.g. Cook at home four days a week")}
+    ${rsActs(1, pdNext("rsGo(3)","Next"))}`;
+}
+/* months from today to a date, a part month counted as one */
+function monthsUntil(date){ const a=dISO(todayISO()), b=dISO(date); let n=(b.getFullYear()-a.getFullYear())*12+b.getMonth()-a.getMonth(); if(b.getDate()>a.getDate()) n++; return Math.max(1,n); }
+function rsNeed(){ const g=rs.goal, amt=posNum(g.amt); if(!amt || !isISO(g.date) || g.date<=todayISO()) return null; const n=monthsUntil(g.date); return {n, amt:Math.ceil(r3(amt/n))}; }
+const rsNeedText = () => { const x=rsNeed(); return x?`<b>${fmt(x.amt)} a month</b> for ${x.n} month${x.n===1?"":"s"}, until ${dISO(rs.goal.date).toLocaleDateString("en-IN",{day:"numeric",month:"long",year:"numeric"})}`:"Fill in the amount and date to see what it needs each month."; };
+function rsStep3(){
+  const g=rs.goal;
+  if(rs.made) return `<div class="rs-done">${ic("check-circle","s")}<span><b>${escapeHtml(rs.made)}</b> is in your savings goals.</span></div>
+    <button type="button" class="link" onclick="rs.made='';rs.goal={name:'',amt:'',date:'2027-12-31'};saveReset();drawReset()">${ic("plus","xs")}Add another goal</button>
+    ${rsActs(2, pdNext("rsGo(4)","Next"))}`;
+  return `<p class="sd-note">One is enough. It's added to your savings goals. Leave it empty to skip.</p>
+    <label class="fl" for="rsName">Goal</label><input id="rsName" maxlength="60" autocomplete="off" placeholder="e.g. Emergency fund" value="${escapeAttr(g.name||"")}" oninput="rs.goal.name=this.value;rsNeedShow()">
+    <div class="row2"><div><label class="fl" for="rsAmt">Amount (${csym().trim()})</label><input id="rsAmt" type="number" step="any" inputmode="decimal" placeholder="e.g. 60000" value="${escapeAttr(String(g.amt||""))}" oninput="rs.goal.amt=this.value;rsNeedShow()"></div>
+      <div><label class="fl" for="rsDate">By when</label><input id="rsDate" type="date" min="${isoAdd(todayISO(),1)}" value="${escapeAttr(g.date||"")}" onchange="rs.goal.date=this.value;rsNeedShow()"></div></div>
+    <p class="rs-need" id="rsNeed" aria-live="polite">${rsNeedText()}</p>
+    ${rs.err?`<div class="safe-warn" role="alert">${rs.err}</div>`:""}
+    ${rsActs(2, `<button class="btn lime" type="button" id="rsGoal" onclick="rsAddGoal()">${rsGoalBtn()}</button>`)}`;
+}
+const rsBlank = () => !String(rs.goal.name||"").trim() && !rs.goal.amt, rsGoalBtn = () => rsBlank()?"Skip":"Add goal";
+function rsNeedShow(){ saveReset(); $("#rsNeed").innerHTML=rsNeedText(); $("#rsGoal").textContent=rsGoalBtn(); }
+function rsAddGoal(){
+  if(rsBlank()) return rsGo(4);
+  const g=rs.goal, name=String(g.name||"").trim(), need=rsNeed();
+  rs.err=!name?"Give the goal a name.":!posNum(g.amt)?"Type an amount more than 0.":!need?"Pick a date after today.":getGoals().some(x=>String(x.name).trim().toLowerCase()===name.toLowerCase())?"You already have a goal with this name. Pick another name.":"";
+  if(rs.err) return drawReset();
+  addSavingsGoal({name, goal:posNum(g.amt), saved:0, monthly:need.amt, target:g.date, cat:"custom"});
+  rs.made=name; rsGo(4); showSave(`${escapeHtml(name)} added to your goals`);
+}
+function rsStep4(){
+  const src=newMonthSource(), now=new Date(), c=getCycle(), t=todayISO(), run=currentRun(t), due=run?run.next:c?nextPayday(t,c):"";
+  const jan=t>="2027-01-01", plan = src ? `<div class="sd-list">${newMonthRows(src)}</div><button type="button" class="btn ghost block" onclick="bringMonth();drawReset()">${ic("check","s")}Bring my ${monthName(src.d)} plan over</button>`
+    : `<p class="sd-note">${!jan?"From 1 January, the Daily page asks if you want your December plan in January.":hasPlan(monthlyData(now))?`${monthName(now)} has its plan. You can change it on Monthly.`:`${monthName(now)} starts empty. Add budget limits on Monthly when you're ready.`}</p>`;
+  return `<div class="fl">Your monthly plan</div>${plan}
+    <div class="fl">Your salary day</div>
+    ${due?`<p class="sd-note">Your next salary day is <b>${longDay(due)}</b>.</p>`:`<p class="sd-note">Five short steps when your salary comes: payments, savings, then one number for each day.</p>`}
+    <button type="button" class="btn ghost block" onclick="rsFinish(true)">${ic("banknote","s")}${due?"Open salary day":"Set up salary day"}</button>
+    ${rsActs(3, pdNext("rsFinish()","Finish"))}`;
+}
+function rsFinish(toSalary){ rs.doneAt=new Date().toISOString(); saveReset(); closeReset(); if(toSalary) setTimeout(()=>openPayday(),180); else showSave("Your year is ready. This stays in the ⋯ menu.", {ms:3500}); }
+
+/* ----- What's new: once, for people who already have data ----- */
+const NEWS_KEY="whatsnew_2027";
+function whatsNew(){
+  if(getRaw(NEWS_KEY,"")==="1") return;
+  if(!hasAnyData()){ if(getRaw("fp_onboarding_v1","")!=="done") setRaw(NEWS_KEY,"1"); return; }   // new here: nothing is "new" to them
+  if($(".modal.open") || $("#welcome").classList.contains("on") || $("#wiz-install")){ clearTimeout(whatsNew.t); whatsNew.t=setTimeout(whatsNew,1500); return; }
+  setRaw(NEWS_KEY,"1"); openModal("newsModal");
+}
+
+/* ----- Money Coach ----- */
+function coachSalary(Q){
+  const t=todayISO(), c=getCycle(), r=currentRun(t), btn=n=>`<br><button class="rr-act" onclick="openPayday()">${ic("banknote","xs")}${n}</button>`;
+  if(/(next|when).*(salary|pay ?day|paid)|(salary|pay) ?day/.test(Q)){
+    if(!c) return `I don't know your salary day yet. Set it once and I'll keep count.${btn("Set up salary day")}`;
+    const due=salaryDue(t); if(due) return `Your salary was due on <strong>${longDay(due.date)}</strong>. When it's in, take 5 minutes to plan it.${btn("Open salary day")}`;
+    const d=r?r.next:nextPayday(t,c), n=daysBetween(t,d);
+    return {html:`Your next salary day is <strong>${longDay(d)}</strong>, ${n} day${n===1?"":"s"} from now.`, mood:"happy"};
+  }
+  if(/safe|afford|can i spend|how much can/.test(Q)){
+    const s=salarySafe(t); if(!s || (safeView()==="daily" && safeToSpend(new Date()))) return null;
+    if(s.short) return {html:`${s.left<0?`${s.bills?"Payments, savings and Weekly bills":"Payments and savings"} come to <strong>${fmt(-s.left)}</strong> more than your salary.`:`You've spent <strong>${fmt(s.short)}</strong> more than your salary had left until ${longDay(s.next)}.`} You can lower a goal or change a payment.${btn("Open salary day")}`, mood:"worry"};
+    return {html:`<strong>${fmt(s.perDay)} a day</strong> until ${longDay(s.next)}. That's ${fmt(s.room)} for ${s.days} day${s.days===1?"":"s"}, after your payments${s.bills?", savings and Weekly bills":" and savings"}.${rrGrid([["Safe today",fmt(s.perDay)],["Spent",fmt(s.today)],[s.rest>=0?"Left":"Over",fmt(Math.abs(s.rest))],["Next salary",shortDay(s.next)]])}`, mood:s.rest<0?"worry":"happy"};
+  }
+  return null;
+}
+
+/* ----- Excel: one row for each finished salary ----- */
+function salarySheetRows(X, date, money, month){
+  return doneRuns().map(r=>[date(r.date), month(r.forMonth), money(r.amount), money(runExtra(r)), money(runFixed(r)), money(runGoals(r)), money(runBills(r)), money(planLeft(r)), date(r.next), daysBetween(r.date,r.next), money((perDay(r,r.date)||{perDay:0}).perDay)]);
+}
+
+/* ----- sample data: one finished salary, 5 days ago. Its rent and SIP are the sample's own Weekly rows, so nothing is counted twice. ----- */
+function sampleSalary(put, now, mon){
+  const d=addDays(now,-5), iso=ymd(d), on=iso<ymd(mon)?ymd(mon):iso, c={on:true, rule:"day", day:d.getDate(), fixed:[{id:"s1",name:"Rent",amt:18000,kind:"rent"},{id:"s2",name:"SIP – index fund",amt:5000,kind:"other"},{id:"s3",name:"Bike loan",amt:4200,kind:"loan"}]};
+  const w=weeklyData(mon); w.ie.forEach(x=>{ const f=c.fixed.find(f=>f.name===x.desc && f.amt===x.amt); if(f && x.type==="expense"){ x.date=on; x.pid="sample-"+f.id; } }); put("weekly_"+ymd(mon), w);
+  put("pay_cycle", c);
+  put("payrun_"+iso, {date:iso, amount:68500, forMonth:monthKey(now), wasMonth:monthKey(now), was:68500, next:salaryUntil(iso,c), doneAt:d.toISOString(),
+    fixed:c.fixed.map(f=>f.id==="s3"?{...f,paid:false}:{...f,paid:true,pid:"sample-"+f.id,on}),
+    goals:[{name:"Emergency fund",at:0,amt:6000,moved:true,got:6000},{name:"Goa trip",at:1,amt:4000,moved:true,got:4000},{name:"New laptop",at:2,amt:5000,moved:false}]});
 }
 
 /* ===== detail sheets ===== */
@@ -4215,8 +5080,8 @@ function openSpendsModal(){
 }
 
 /* ===== dialogs ===== */
-function openModal(id){ closeMenus(); document.getElementById(id).classList.add("open"); }
-function closeModal(id){ document.getElementById(id).classList.remove("open"); }
+function openModal(id){ closeMenus(); const lt=$("#saveToast.wide"); if(lt) lt.classList.remove("on"); document.getElementById(id).classList.add("open"); }
+function closeModal(id){ document.getElementById(id).classList.remove("open"); checkDaySoon(); }
 function closePayday(){ closeModal("paydayModal"); }
 function closeTasksModal(){ closeModal("tasksModal"); }
 function closeSpendsModal(){ closeModal("spendsModal"); }
@@ -4224,31 +5089,65 @@ function openData(){ openModal("dataModal"); }
 function openClear(){ closeModal("dataModal"); setTimeout(()=>openModal("clearModal"), 120); }
 function closeClear(){ closeModal("clearModal"); }
 function doClear(){
-  const dk=localStorage.getItem("dk"); localStorage.clear(); if(dk!==null) localStorage.setItem("dk",dk);
+  const dk=localStorage.getItem("dk"); clearOwn(); if(dk!==null) localStorage.setItem("dk",dk);
   closeClear(); init(); showSave("All data cleared");
 }
 
 /* ===== backup / restore ===== */
 function doBackup(){
-  const out={}; for(let i=0;i<localStorage.length;i++){ const k=localStorage.key(i); out[k]=localStorage.getItem(k); }
+  const out=ownData();
   const url=URL.createObjectURL(new Blob([JSON.stringify(out,null,2)],{type:"application/json"}));
   const a=document.createElement("a"); a.href=url; a.download="finance-planner-backup-"+todayISO()+".json"; a.click(); URL.revokeObjectURL(url);
   closeModal("dataModal"); showSave("Backup downloaded");
 }
+/* Restore reads and checks the whole file first. Saved data is only touched after the person taps Replace,
+   and if any write fails, everything goes back as it was. */
+const BACKUP_KEY = /^(?:(?:daily|weekly|payrun)_\d{4}-\d{2}-\d{2}|monthly_\d{4}-\d{2}|savings_goals|pay_split|pay_cycle)$/;
+const NOT_A_BACKUP = "That isn't a Finance Planner backup. Nothing was changed.";
+let restoreData=null;
+function checkBackup(text){
+  let data; try{ data=JSON.parse(String(text).replace(/^\uFEFF/,"")); }catch(e){ return null; }
+  if(!data || typeof data!=="object" || Array.isArray(data)) return null;
+  const out={}; let known=0;
+  for(const [k,v] of Object.entries(data)){
+    const s = typeof v==="string" ? v : JSON.stringify(v);
+    if(BACKUP_KEY.test(k)){
+      let x; try{ x=JSON.parse(s); }catch(e){ return null; }
+      if(k==="savings_goals" ? !Array.isArray(x) : (!x || typeof x!=="object" || Array.isArray(x))) return null;
+      known++;
+    }
+    if(isOwn(k,s)) out[k]=s;   // an older backup can hold other apps' data: leave that out
+  }
+  return known ? out : null;
+}
 function doRestore(e){
   const f=e.target.files[0]; if(!f) return;
   const r=new FileReader();
+  r.onerror=()=>showSave("Couldn't open that file. Nothing was changed.", {ms:4000, icon:"alert"});
   r.onload=ev=>{
-    try{
-      const data=JSON.parse(ev.target.result);
-      if(!confirm("This will overwrite ALL your current data. Continue?")) return;
-      const dk=localStorage.getItem("dk"); localStorage.clear();
-      Object.entries(data).forEach(([k,v])=>localStorage.setItem(k, typeof v==="string"?v:JSON.stringify(v)));
-      if(dk!==null && !data.dk) localStorage.setItem("dk",dk);
-      closeModal("dataModal"); init(); showSave("Restored successfully");
-    }catch(err){ showSave("Couldn't read that backup file"); }
+    restoreData=checkBackup(ev.target.result);
+    if(!restoreData){ closeModal("dataModal"); showSave(NOT_A_BACKUP, {ms:4500, icon:"alert"}); return; }
+    const nm=/(\d{4})-(\d{2})-(\d{2})/.exec(f.name), d=nm?new Date(nm[0]+"T00:00"):new Date(f.lastModified), day=isNaN(d)?"":d.toLocaleDateString("en-IN",{day:"numeric",month:"short",...(d.getFullYear()!==new Date().getFullYear()?{year:"numeric"}:{})});
+    const n=re=>Object.keys(restoreData).filter(k=>re.test(k)).length, days=n(/^daily_/), months=n(/^monthly_/); let goals=0; try{ goals=JSON.parse(restoreData.savings_goals||"[]").length; }catch(x){}
+    const part=(c,w)=>c?`${c} ${w}${c===1?"":"s"}`:"", has=[part(days,"day"),part(months,"month"),part(goals,"goal")].filter(Boolean).join(", ");
+    $("#restoreTitle").textContent=`Replace what's in this planner with the backup${day?" from "+day:""}?`;
+    $("#restoreSub").textContent=`${has?"The backup has "+has+". ":""}Everything in this planner now will be replaced. This can't be undone.`;
+    closeModal("dataModal"); setTimeout(()=>openModal("restoreModal"), 120);
   };
   r.readAsText(f); e.target.value="";
+}
+function doRestoreNow(){
+  const data=restoreData; restoreData=null; closeModal("restoreModal"); if(!data) return;
+  const keep=ownData();
+  const put=o=>Object.entries(o).forEach(([k,v])=>localStorage.setItem(k,v));
+  try{
+    clearOwn(); put(data);
+    if(keep.dk!==undefined && !data.dk) localStorage.setItem("dk", keep.dk);
+  }catch(err){
+    clearOwn(); put(keep);
+    showSave("This phone doesn't have enough free space for that backup. Nothing was changed.", {ms:5000, icon:"alert"}); return;
+  }
+  init(); showSave("Restored successfully");
 }
 
 /* ===== escape helpers ===== */
@@ -4274,12 +5173,41 @@ function migrateLegacy(){
   }catch(e){}
 }
 
+/* ----- The app can stay open past midnight. "Today" moves by itself: pages that were on today, this week or
+   this month follow, and pages the person moved to stay. It waits for an open sheet or menu, and for typing. ----- */
+let dayNow=todayISO();
+function rollDay(){
+  const t=todayISO(); if(t===dayNow) return false;
+  const was=new Date(dayNow+"T00:00"), now=new Date();
+  if(ymd(viewDate)===dayNow) viewDate=now;
+  if(ymd(mondayOf(viewWeekDate))===ymd(mondayOf(was))) viewWeekDate=new Date(now);
+  if(monthKey(viewMonthDate)===monthKey(was)) viewMonthDate=new Date(now);
+  dayNow=t; refreshHeaderDate(); return true;
+}
+function isTyping(){ const e=document.activeElement; return !!e && e.matches("input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=file]),textarea") && e.value!==e.defaultValue; }
+function checkDay(){
+  if(todayISO()===dayNow || $(".modal.open,.curr.open,.esel.open") || $("#welcome").classList.contains("on") || isTyping()) return;
+  /* words typed in an "add" form but not added yet are kept, with the chosen category */
+  const typed=[...$$("#view input[id]:not([onchange]):not([type=range]):not([type=checkbox])")].filter(e=>e.value!==e.defaultValue).map(e=>[e.id,e.value]), picks=[...$$("#view .esel[id]")].map(e=>[e.id,e.dataset.value]), at=document.activeElement&&document.activeElement.id;
+  rollDay(); render();
+  if(typed.length) picks.forEach(([id,v])=>{ const e=document.getElementById(id); if(e && e.dataset.value!==v) selectEsel(id,v,{stopPropagation(){}}); });
+  typed.forEach(([id,v])=>{ const e=document.getElementById(id); if(e) e.value=v; });
+  if(at){ const e=document.getElementById(at); if(e && e!==document.activeElement && $("#view").contains(e)) e.focus({preventScroll:true}); }
+}
+/* a tap also ends typing or closes a sheet, so look again a moment later, once the tap has done its work */
+const checkDaySoon = () => { setTimeout(checkDay, 400); };
+document.addEventListener("visibilitychange", ()=>{ if(!document.hidden) checkDay(); });
+window.addEventListener("pageshow", checkDay); window.addEventListener("focus", checkDay);
+document.addEventListener("focusout", checkDaySoon); document.addEventListener("click", checkDaySoon, true); document.addEventListener("keyup", e=>{ if(e.key==="Escape") checkDaySoon(); });
+setInterval(checkDay, 60000);
+
 /* ===== INIT ===== */
 function init(){
   migrateLegacy();
   applyDark(getRaw("dk","0")==="1");
   refreshCurrencyUI(); refreshHeaderDate(); refreshStreakBadge();
   render({enter:true});
+  setTimeout(whatsNew, 700);
 }
 $$(".modal").forEach(m=>m.addEventListener("click", e=>{ if(e.target===m) m.classList.remove("open"); }));
 $$("#nav [data-tab]").forEach(b=>b.addEventListener("click", ()=>switchToTab(b.dataset.tab)));
@@ -4432,7 +5360,9 @@ function saveEdit(){
       viewDate=to; showSave("Moved to "+to.toLocaleDateString("en-IN",{day:"numeric",month:"short"}));
     } else { d[list][i]=upd; saveDaily(viewDate,d); }
   }
-  if(kind==="ie"){ const w=weeklyData(viewWeekDate); Object.assign(w.ie[i],{desc:name,amt,type:$("#edType .on").dataset.v}); saveWeekly(viewWeekDate,w); }
+  if(kind==="ie"){ const w=weeklyData(viewWeekDate), e=w.ie[i]; Object.assign(e,{desc:name,amt,type:$("#edType .on").dataset.v});
+    const o=e.pid && runOfPid(e.pid); if(o){ if(e.type==="expense") o.x.amt=amt; else { o.x.paid=false; delete o.x.pid; delete e.pid; } saveRun(o.r); }
+    saveWeekly(viewWeekDate,w); }
   if(kind==="bill"){ const w=weeklyData(viewWeekDate); Object.assign(w.bills[i],{name,amt,due:$("#edDue").value}); saveWeekly(viewWeekDate,w); }
   closeModal("editModal"); editCtx=null; render();
 }
@@ -4615,6 +5545,7 @@ function buildExportSheets(){
     {f:`IF(C${n}>0,MIN(1,D${n}/C${n}),"")`, s:S.pct, v:Number(g.goal)>0?Math.min(1,Number(g.saved||0)/Number(g.goal)):undefined}, money(g.monthly), g.target?date(g.target):""]; });
   const sgs=table("Savings goals", ["Goal","Category",`Target (${cur})`,`Saved (${cur})`,`Still to save (${cur})`,"Progress",`Monthly (${cur})`,"Target date"], sg, [2,3,4,6], [26,18,15,15,18,11,15,15], [5]);
   sheets.push(sgs);
+  sheets.push(table("Salary days", ["Salary date","For month",`Came in (${cur})`,`Extra (${cur})`,`Payments (${cur})`,`Savings (${cur})`,`Weekly bills (${cur})`,`Left (${cur})`,"Next salary day","Days",`A day at the start (${cur})`], salarySheetRows(XL,date,money,month), [2,3,4,5,6,7], [14,12,15,13,16,15,18,14,16,8,24], [9,10]));
   return sheets;
 }
 /* every income and spend line as one CSV sheet (customer edition's export), incentives included */
@@ -4628,8 +5559,8 @@ function doExportCSV(from, to){
       continue; }
     m=/^weekly_(\d{4}-\d{2}-\d{2})$/.exec(k);
     if(m){ const w=getJSON(k,{});
-      (w.ie||[]).forEach(x=>rows.push([m[1], x.type==="income"?"Income":"Expense", "", x.desc||"", (x.type==="income"?1:-1)*Number(x.amt||0), "Weekly (week starting)"]));
-      (w.bills||[]).forEach(x=>rows.push([x.due||m[1], "Bill", x.paid?"Paid":"Unpaid", x.name||"", -Number(x.amt||0), "Weekly bills"]));
+      (w.ie||[]).forEach(x=>rows.push([x.pid?weeklyExpenseDate(m[1],x):m[1], x.type==="income"?"Income":"Expense", "", x.desc||"", (x.type==="income"?1:-1)*Number(x.amt||0), x.pid?"Weekly (salary list)":"Weekly (week starting)"]));
+      (w.bills||[]).filter(x=>!(x.pid && runOfPid(x.pid))).forEach(x=>rows.push([x.due||m[1], "Bill", x.paid?"Paid":"Unpaid", x.name||"", -Number(x.amt||0), "Weekly bills"]));
       continue; }
     m=/^monthly_(\d{4}-\d{2})$/.exec(k);
     if(m){ const mm=getJSON(k,{}), base=Number(mm.income||0);
@@ -4993,12 +5924,12 @@ const OB_KEY = "fp_onboarding_v1";
 
 /* ---------- sample data: two weeks of realistic Indian household numbers ---------- */
 function hasAnyData(){
-  for(let i=0;i<localStorage.length;i++){ const k=localStorage.key(i); if(/^(daily_|weekly_|monthly_|savings_goals)/.test(k)) return true; }
+  for(let i=0;i<localStorage.length;i++){ const k=localStorage.key(i); if(/^(daily_|weekly_|monthly_|savings_goals|pay_cycle|payrun_)/.test(k)) return true; }
   return false;
 }
 function writeSample(){
-  const keep={}; ["dk","currency",OB_KEY].forEach(k=>{ const v=localStorage.getItem(k); if(v!==null) keep[k]=v; });
-  localStorage.clear(); Object.entries(keep).forEach(([k,v])=>localStorage.setItem(k,v));
+  const keep={}; ["dk","currency",OB_KEY,"whatsnew_2027"].forEach(k=>{ const v=localStorage.getItem(k); if(v!==null) keep[k]=v; });
+  clearOwn(); Object.entries(keep).forEach(([k,v])=>localStorage.setItem(k,v));
   const now=new Date(), day=n=>{ const x=new Date(now); x.setDate(x.getDate()+n); return x; };
   const put=(k,v)=>localStorage.setItem(k, JSON.stringify(v));
   const spendsBy=[
@@ -5045,6 +5976,7 @@ function writeSample(){
     {name:"New laptop",goal:90000,saved:21000,monthly:5000,target:"",emoji:"💼",cat:"business"},
     {name:"Home down payment",goal:1500000,saved:310000,monthly:15000,target:"",emoji:"🏠",cat:"home"},
   ]);
+  sampleSalary(put, now, mon);
   localStorage.setItem("sample_data","1");
 }
 function loadSample(skipAsk){
@@ -5064,7 +5996,8 @@ function loadSample(skipAsk){
     {icon:"check-circle", tab:"daily", t:"Tasks, spending, notes", b:"Each page keeps its details in one card. Switch sections with these tabs.", target:"#pt-day"},
     {icon:"calendar", t:"Daily, weekly, monthly", b:"Plan the day, review the week, and see the month: budgets, net worth and goals.", target:"#nav .pill"},
     {icon:"target", t:"Goals, insights, coach", b:"Track savings goals, see where your money went, and ask your Money Coach anything.", target:"#nav .rail"},
-    {icon:"banknote", t:"Payday and backups", b:"Payday splits your income into needs, wants and savings. Your data stays on this device. Save a backup now and then.", target:".util .pay-d, #moreMenu"},
+    {icon:"banknote", t:"Salary day", b:"When your salary comes, tap Payday. Tick your payments, move your savings, and get one number to spend each day.", target:".util .pay-d, #nav .pay-m"},
+    {icon:"shield", t:"Backups", b:"Your data stays on this device. Save a backup now and then from this menu.", target:"#moreMenu, #nav .rail .act[onclick='openData()']"},
   ];
   const modal=document.getElementById("welcome"), stack=document.getElementById("obStack"); if(!modal||!stack) return;
   const sheet=modal.querySelector(".sheet"), last=STEPS.length;
@@ -5354,6 +6287,7 @@ function loadSample(skipAsk){
   }
   function show(kind) {
     if (sheet || !doc.body) return;
+    if (doc.querySelector(".modal.open")) { clearTimeout(show.t); show.t = setTimeout(function () { show(kind); }, 1500); return; }
     sheet = build(kind);
     doc.body.appendChild(sheet);
     requestAnimationFrame(function () { requestAnimationFrame(function () { sheet && sheet.classList.add("on"); }); });
