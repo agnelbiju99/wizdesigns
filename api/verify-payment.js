@@ -42,6 +42,8 @@ const SUBSCRIPTION_CHECK = "/subscription-check-app-e62b252375c8.html";
 const SUBSCRIPTION_GUIDE = "/subscription-check-how-to-open.pdf";
 const ABROAD_FILE = "/abroad-file-app-2287a3d97484.html";
 const ABROAD_GUIDE = "/abroad-file-how-to-open.pdf";
+const BRIDAL_DATE_BOOK = "/bridal-date-book-app-b8ddd268519a.html";
+const BRIDAL_GUIDE = "/bridal-date-book-how-to-open.pdf";
 // New buyers get the redesigned app. Earlier buyers keep the classic one at /debt-free-tracker-app-6c0b6ccc4898.html
 // (same saved data, so either link shows the same loans and payments).
 const DEBT_TRACKER = "/debt-free-tracker-v2-app-647029c07ad3.html";
@@ -181,6 +183,7 @@ export const PRODUCT_NAMES = {
   "trade-diary": "Trade Diary",
   "subscription-check": "Subscription Check",
   "abroad-file": "Abroad File",
+  "bridal-date-book": "Bridal Date Book",
   "medicine-tracker-docs": "Medicine & Health Tracker + Family Docs Tracker",
   "medicine-tracker-money": "Medicine & Health Tracker + AI Money Coach Planner",
   "medicine-tracker-docs-money": "Medicine & Health Tracker + Family Docs Tracker + AI Money Coach Planner",
@@ -516,6 +519,7 @@ export const PRODUCT_FILES = {
   "trade-diary": [{ label: "Open Trade Diary", url: TRADE_DIARY }, { label: "How to open (guide)", url: TRADE_GUIDE }],
   "subscription-check": [{ label: "Open Subscription Check", url: SUBSCRIPTION_CHECK }, { label: "How to open (guide)", url: SUBSCRIPTION_GUIDE }],
   "abroad-file": [{ label: "Open Abroad File", url: ABROAD_FILE }, { label: "How to open (guide)", url: ABROAD_GUIDE }],
+  "bridal-date-book": [{ label: "Open Bridal Date Book", url: BRIDAL_DATE_BOOK }, { label: "How to open (guide)", url: BRIDAL_GUIDE }],
   "medicine-tracker-docs": [
     { label: "Open Medicine & Health Tracker", url: MEDICINE_TRACKER },
     { label: "Open Family Docs Tracker", url: FAMILY_DOCS },

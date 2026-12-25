@@ -1,0 +1,37 @@
+{
+ "id": "/bridal-date-book-app-b8ddd268519a.html",
+ "name": "Bridal Date Book",
+ "short_name": "Date Book",
+ "description": "Bridal Date Book by Wiz Designs. Your data stays on your device.",
+ "start_url": "/bridal-date-book-app-b8ddd268519a.html",
+ "scope": "/bridal-date-book-app-b8ddd268519a.html",
+ "display": "standalone",
+ "background_color": "#11150F",
+ "theme_color": "#11150F",
+ "icons": [
+  {
+   "src": "/pwa/bridal-date-book-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "/pwa/bridal-date-book-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "/pwa/bridal-date-book-maskable.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ],
+ "related_applications": [
+  {
+   "platform": "webapp",
+   "url": "https://wizdesigns.vercel.app/pwa/bridal-date-book.webmanifest"
+  }
+ ]
+}

@@ -32,6 +32,7 @@ APPS = {  # key: (name, short name, accent colour for the Install button)
     "trade-diary": ("Trade Diary", "Trade Diary", "#0F1214"),
     "subscription-check": ("Subscription Check", "Subs Check", "#121417"),
     "abroad-file": ("Abroad File", "Abroad File", "#10161A"),
+    "bridal-date-book": ("Bridal Date Book", "Date Book", "#11150F"),
     "job-hunt-tracker": ("Job Hunt Tracker", "Job Hunt", "#1E9E58"),
     "meal-planner": ("Budget Meal Planner", "Meal Planner", "#9A6A1E"),
     "money-planner": ("AI Money Coach Planner", "Money Planner", "#1E9E58"),
