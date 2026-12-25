@@ -3130,6 +3130,16 @@ Object.assign(I18N.en, {
   dlg_ok: "OK", dlg_cancel: "Cancel", dlg_delete: "Delete", dlg_save: "Save", dlg_reset: "Delete everything", dlg_sample: "Load sample data",
   open_cal: "Open Calendar", st_or: "or",
   road_sum: "Loans and cards: {a} now → ₹0 by {x}",
+  // plan messages for gold and interest-only loans
+  plan_io: "You pay only the interest on {x}, so {a} stays.", plan_lump: "{x} is paid in one go at the end.",
+  plan_renew_by: "Close or renew it by {d}.", plan_add_extra: "Add an extra amount above to see a debt-free date.",
+  plan_add_extra_home: "Add an extra amount in Debt-Free Plan to see a debt-free date.",
+  plan_renew_warn: "{x} must be closed or renewed by {d}, before this plan clears it.",
+  // restoring a backup over data already in the app
+  rs_ask: "Replace what's in this app with the backup from {d}? The backup has {list}.", rs_empty: "Replace what's in this app with the backup from {d}? The backup is empty.",
+  rs_loans1: "1 loan", rs_loans: "{n} loans", rs_cards1: "1 card", rs_cards: "{n} cards", rs_chitty1: "1 chitty", rs_chitty: "{n} chitties",
+  rs_bnpl1: "1 Pay Later due", rs_bnpl: "{n} Pay Later dues", rs_people1: "1 lent or borrowed", rs_people: "{n} lent or borrowed",
+  dlg_replace: "Replace", rs_fail: "Couldn't save the backup on this phone, so nothing was changed. Free some space and try again.",
 });
 Object.assign(I18N.ml, {
   tag_gold: "പണയം", tag_card: "കാർഡ്", tag_chitty: "ചിട്ടി", tag_bnpl: "പേ ലേറ്റർ",
@@ -3142,6 +3152,14 @@ Object.assign(I18N.ml, {
   dlg_ok: "ശരി", dlg_cancel: "വേണ്ട", dlg_delete: "ഒഴിവാക്കുക", dlg_save: "സേവ് ചെയ്യുക", dlg_reset: "എല്ലാം ഒഴിവാക്കുക", dlg_sample: "Sample data നോക്കാം",
   open_cal: "കലണ്ടർ തുറക്കുക", st_or: "അല്ലെങ്കിൽ",
   road_sum: "ലോണും കാർഡും: ഇപ്പോൾ {a} → {x}-ഓടെ ₹0",
+  plan_io: "{x}-ന്റെ പലിശ മാത്രമാണ് അടയ്ക്കുന്നത്, അതുകൊണ്ട് {a} അങ്ങനെതന്നെ നിൽക്കും.", plan_lump: "{x} അവസാനം ഒറ്റത്തവണയായി അടച്ചുതീർക്കുന്ന ലോണാണ്.",
+  plan_renew_by: "{d}-നുള്ളിൽ തീർക്കുകയോ പുതുക്കുകയോ ചെയ്യണം.", plan_add_extra: "കടം തീരുന്ന മാസം കാണാൻ മുകളിൽ ഒരു അധിക തുക ചേർക്കൂ.",
+  plan_add_extra_home: "കടം തീരുന്ന മാസം കാണാൻ 'കടം തീർക്കാം' പേജിൽ ഒരു അധിക തുക ചേർക്കൂ.",
+  plan_renew_warn: "{x} {d}-നുള്ളിൽ തീർക്കുകയോ പുതുക്കുകയോ ചെയ്യണം. ഈ plan പ്രകാരം അത് തീരുന്നത് അതിനു ശേഷമാണ്.",
+  rs_ask: "ഈ ആപ്പിലുള്ളതിന് പകരം {d}-ലെ ബാക്കപ്പ് വെക്കണോ? ബാക്കപ്പിൽ {list} ഉണ്ട്.", rs_empty: "ഈ ആപ്പിലുള്ളതിന് പകരം {d}-ലെ ബാക്കപ്പ് വെക്കണോ? ബാക്കപ്പിൽ ഒന്നുമില്ല.",
+  rs_loans1: "1 ലോൺ", rs_loans: "{n} ലോൺ", rs_cards1: "1 കാർഡ്", rs_cards: "{n} കാർഡ്", rs_chitty1: "1 ചിട്ടി", rs_chitty: "{n} ചിട്ടി",
+  rs_bnpl1: "1 പേ ലേറ്റർ", rs_bnpl: "{n} പേ ലേറ്റർ", rs_people1: "1 കൊടുത്തത് / വാങ്ങിയത്", rs_people: "{n} കൊടുത്തത് / വാങ്ങിയത്",
+  dlg_replace: "മാറ്റുക", rs_fail: "ബാക്കപ്പ് ഈ ഫോണിൽ സേവ് ചെയ്യാൻ പറ്റിയില്ല, അതുകൊണ്ട് ഒന്നും മാറ്റിയിട്ടില്ല. കുറച്ച് സ്ഥലം ഒഴിവാക്കി വീണ്ടും നോക്കൂ.",
   // the action buttons said "Paid" / "Finished", which read as if it was already done
   b_pay: "അടച്ചതായി മാർക്ക്", b_settle: "തീർന്നതായി മാർക്ക്", marked: "അടച്ചതായി രേഖപ്പെടുത്തി",
   // labels that were fully English
@@ -3477,7 +3495,7 @@ function togglePaid(d, ym, opts) {
 /* ---------- debt-free plan simulation ---------- */
 function debtsForPlan() {
   const ds = [];
-  S.loans.forEach((l) => { const bal = num(l.outstanding); if (bal > 0) { const r = num(l.rate) / 1200; const min = l.interestOnly ? bal * r : num(l.emi); ds.push({ name: l.name, bal, r, min: Math.max(min, 0), card: false }); } });
+  S.loans.forEach((l) => { const bal = num(l.outstanding); if (bal > 0) { const r = num(l.rate) / 1200; const min = l.interestOnly ? bal * r : num(l.emi); ds.push({ name: l.name, bal, r, min: Math.max(min, 0), card: false, loan: l }); } });
   S.cards.forEach((c) => { const bal = num(c.outstanding); if (bal > 0) ds.push({ name: c.name, bal, r: (isFinite(parseFloat(c.rateM)) ? num(c.rateM) : 3.6) / 100, min: 0, card: true }); });
   return ds;
 }
@@ -3495,15 +3513,40 @@ function simulate(extra, method) {
     ds.forEach((d) => { if (d.done && !d.card) pool += d.min; });
     const order = ds.filter((d) => d.bal > 0.5).sort(method === "snow" ? (a, b) => a.bal - b.bal : (a, b) => b.r - a.r || a.bal - b.bal);
     for (const d of order) { if (pool <= 0) break; const p = Math.min(pool, d.bal); d.bal -= p; pool -= p; }
-    ds.forEach((d) => { if (!d.done && d.bal <= 0.5) { d.done = true; d.bal = 0; cleared.push({ name: d.name, month }); } });
+    ds.forEach((d) => { if (!d.done && d.bal <= 0.5) { d.done = true; d.bal = 0; cleared.push({ name: d.name, month, loan: d.loan }); } });
     const total = ds.reduce((a, d) => a + Math.max(0, d.bal), 0);
     // Guard: payments far below the interest make balances explode toward Infinity/NaN.
     // Stop there and report "never clears" instead of feeding non-numbers to the charts.
-    if (!Number.isFinite(total) || !Number.isFinite(interest) || total > series[0] * 1000) return { months: month, interest: Number.isFinite(interest) ? interest : 0, cleared, stuck: true, series };
+    if (!Number.isFinite(total) || !Number.isFinite(interest) || total > series[0] * 1000) return { months: month, interest: Number.isFinite(interest) ? interest : 0, cleared, stuck: true, series, left: ds.filter((d) => !(d.bal <= 0.5)) };
     series.push(total);
   }
   const stuck = ds.some((d) => d.bal > 0.5);
-  return { months: month, interest, cleared, stuck, series };
+  return { months: month, interest, cleared, stuck, series, left: ds.filter((d) => d.bal > 0.5) };
+}
+/* Why a plan can't finish, and gold loans that must be renewed before the plan clears them.
+   Interest-only loans and loans with no EMI never clear on their own: say so plainly instead of
+   "the payment doesn't cover the interest", which is kept for an EMI that really is too small. */
+function planNotes(sim, home) {
+  const out = [];
+  if (!sim) return out;
+  const ym = ymOf(new Date()), by = (l) => (l.renewDate ? " " + t("plan_renew_by", { d: dateLabel(l.renewDate) }) : "");
+  if (sim.stuck) {
+    let small = false, own = 0;
+    (sim.left || []).forEach((d) => {
+      const l = d.loan;
+      if (l && l.interestOnly) { out.push({ cls: "gold", text: t("plan_io", { x: l.name, a: inr(l.outstanding) }) + by(l) }); own++; }
+      else if (l && !(num(l.emi) > 0)) { out.push({ cls: "gold", text: t("plan_lump", { x: l.name }) + by(l) }); own++; }
+      else small = true;
+    });
+    if (own) out[out.length - 1].text += " " + t(home ? "plan_add_extra_home" : "plan_add_extra");
+    if (small || !own) out.unshift({ cls: "rose", text: t("plan_never") });
+  } else {
+    sim.cleared.forEach((c) => {
+      const l = c.loan;
+      if (l && l.renewDate && l.renewDate.slice(0, 7) < ymAdd(ym, c.month)) out.push({ cls: "gold", text: t("plan_renew_warn", { x: l.name, d: dateLabel(l.renewDate) }) });
+    });
+  }
+  return out;
 }
 
 /* ---------- calculators ---------- */
@@ -3584,7 +3627,8 @@ function renderHome() {
     WZ.area(rc, ser, labels, inrShort);
     if (base && !base.stuck) rc.insertAdjacentHTML("beforeend", `<div class="wz-legend" style="grid-auto-flow:column;justify-content:start;gap:16px;margin-top:6px;font-size:12.5px"><div class="li"><span class="sw" style="background:var(--accent)"></span>${esc(t("road_plan"))}</div><div class="li"><span class="sw" style="background:#D98B2B"></span>${esc(t("road_base"))}</div></div>`);
     rc.insertAdjacentHTML("beforeend", `<div class="road-sum">${esc(t("road_sum", { a: inrShort(sim.series[0]), x: shortMonth(ymAdd(ym, sim.months)) }))}</div>`);
-  } else rc.innerHTML = `<div class="empty">${esc(sim && sim.stuck ? t("plan_never") : t("no_debt_chart"))}</div>`;
+    planNotes(sim, true).forEach((n) => rc.insertAdjacentHTML("beforeend", `<div class="alert ${n.cls}" style="margin:10px 0 0">${esc(n.text)}</div>`));
+  } else rc.innerHTML = sim && sim.stuck ? `<div class="empty">${planNotes(sim, true).map((n) => esc(n.text)).join("<br><br>")}</div>` : `<div class="empty">${esc(t("no_debt_chart"))}</div>`;
   // badge
   const clearedCount = S.loans.filter((l) => num(l.outstanding) <= 0).length + S.cards.filter((c) => num(c.outstanding) <= 0 && Object.keys(S.paid).some((k) => k.startsWith("cards:" + c.id + ":"))).length;
   const anyDebts = S.loans.length + S.cards.length > 0;
@@ -3702,12 +3746,16 @@ function renderPlan() {
   const out = document.getElementById("planOut");
   if (!sim) { out.innerHTML = `<div class="empty">${esc(t("plan_none"))}</div>`; return; }
   let h = `<div class="result">`;
-  if (sim.stuck) h += `<div class="alert rose" style="margin:0 0 10px">${esc(t("plan_never"))}</div>`;
+  const notes = planNotes(sim).map((n) => `<div class="alert ${n.cls}" style="margin:0 0 10px">${esc(n.text)}</div>`).join("");
+  if (sim.stuck) h += `<div class="kv"><span>${esc(t("plan_free"))}</span><b class="big">—</b></div>` + notes;
   else h += `<div class="kv"><span>${esc(t("plan_free"))}</span><b class="big">${esc(shortMonth(ymAdd(ym, sim.months)))}</b></div><div class="kv"><span></span><span>${esc(t("plan_months", { n: sim.months }))}</span></div>`;
-  h += `<div class="kv"><span>${esc(t("plan_extra_used"))}</span><b>${inr(num(S.plan.extra))}</b></div><div class="kv"><span>${esc(t("plan_interest"))}</span><b>${inr(sim.interest)}</b></div>`;
+  h += `<div class="kv"><span>${esc(t("plan_extra_used"))}</span><b>${inr(num(S.plan.extra))}</b></div>`;
+  /* a plan that can't finish has no real total: never show interest piled up over 50 years */
+  if (!sim.stuck) h += `<div class="kv"><span>${esc(t("plan_interest"))}</span><b>${inr(sim.interest)}</b></div>`;
   if (num(S.plan.extra) > 0 && !sim.stuck) {
     if (base && !base.stuck) h += `<div class="kv"><span>${esc(t("plan_saved"))}</span><b style="color:var(--teal)">${inr(base.interest - sim.interest)}</b></div><div class="kv"><span>${esc(t("plan_faster"))}</span><b style="color:var(--teal)">${esc(t("plan_months", { n: base.months - sim.months }))}</b></div>`;
   }
+  if (!sim.stuck && notes) h += `<div style="margin-top:12px">${notes}</div>`;
   h += `</div><h3 style="margin:16px 0 4px;font-size:16px">${esc(t("plan_order"))}</h3><ol class="order">${sim.cleared.map((c) => `<li><b>${esc(c.name)}</b> <span class="m" style="color:var(--muted)">· ${esc(t("plan_cleared", { d: shortMonth(ymAdd(ym, c.month)) }))}</span></li>`).join("")}</ol>`;
   out.innerHTML = h;
 }
@@ -3784,13 +3832,36 @@ document.getElementById("exp").onclick = exportData;
 document.getElementById("imp").addEventListener("change", (e) => {
   const f = e.target.files[0]; if (!f) return;
   const rd = new FileReader();
-  rd.onload = () => { try { const d = JSON.parse(rd.result); if (!d || !Array.isArray(d.loans) || !Array.isArray(d.cards)) throw 0;
+  rd.onload = async () => { let d; try { d = JSON.parse(rd.result); if (!d || !Array.isArray(d.loans) || !Array.isArray(d.cards)) throw 0;
     const isObj = (x) => !!x && typeof x === "object";
     if (["loans", "cards", "chitty", "bnpl", "people"].some((k) => k in d && !(Array.isArray(d[k]) && d[k].every(isObj))) || ["paid", "plan"].some((k) => k in d && !isObj(d[k]))) throw 0;
-    S = Object.assign(blank(), d); if (!S.since) S.since = ymOf(new Date()); save(); renderAll(); notify("✓ " + t("imported")); } catch (er) { ask({ msg: t("bad_file"), info: true }); } e.target.value = ""; };
+    } catch (er) { e.target.value = ""; ask({ msg: t("bad_file"), info: true }); return; }
+    e.target.value = "";
+    /* the file is good: if the app already holds the person's own data, ask before replacing it */
+    const LISTS = ["loans", "cards", "chitty", "bnpl", "people"];
+    if (!S.sample && LISTS.some((k) => Array.isArray(S[k]) && S[k].length)) {
+      const w = new Date(d.lastBackup || f.lastModified || Date.now()), iso = isNaN(w) ? todayISO() : w.getFullYear() + "-" + String(w.getMonth() + 1).padStart(2, "0") + "-" + String(w.getDate()).padStart(2, "0");
+      const list = LISTS.map((k) => { const n = Array.isArray(d[k]) ? d[k].length : 0; return n ? t(n === 1 ? "rs_" + k + "1" : "rs_" + k, { n }) : ""; }).filter(Boolean).join(", ");
+      if (!(await ask({ msg: t(list ? "rs_ask" : "rs_empty", { d: dateLabel(iso), list }), ok: t("dlg_replace"), danger: true }))) return;
+    }
+    const old = S, next = Object.assign(blank(), d); if (!next.since) next.since = ymOf(new Date());
+    try { localStorage.setItem(KEY, JSON.stringify(next)); } catch (er) { S = old; ask({ msg: t("rs_fail"), info: true }); return; }
+    S = next; renderAll(); notify("✓ " + t("imported")); };
   rd.readAsText(f);
 });
 document.getElementById("prn").onclick = () => { renderPrint(); window.print(); };
+/* Left open overnight, draw again once the date changes. Wait while a form, sheet or dialog is open, or someone is typing. */
+(function () {
+  let day = todayISO();
+  const busy = () => { const a = document.activeElement; return !!document.querySelector(".wz-modal.on, #askDlg.on") || !!(a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName) && a.type !== "file"); };
+  const check = () => {
+    if (document.hidden) return;
+    const now = todayISO(); if (now === day || busy()) return;
+    if (calMonth === day.slice(0, 7)) { calMonth = now.slice(0, 7); calSel = null; }
+    day = now; renderAll();
+  };
+  document.addEventListener("visibilitychange", check); window.addEventListener("pageshow", check); setInterval(check, 60000);
+})();
 document.getElementById("rst").onclick = async () => { if (!(await ask({ msg: t("confirm_reset"), ok: t("dlg_reset"), danger: true }))) return; const lang = S.lang; S = blank(); S.lang = lang; S.welcomed = true; save(); renderAll(); };
 
 function loadSample() {
