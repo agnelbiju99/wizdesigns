@@ -24,6 +24,7 @@
   .ws-bar b{color:#9FD3FF}
   .ws-bar .ws-left{font-variant-numeric:tabular-nums;color:var(--text-2,#cfd6df)}
   @media (max-width:480px){.ws-bar{font-size:12.5px;padding:7px 12px;gap:6px;flex-wrap:nowrap;white-space:nowrap}}
+  @media (max-width:374px){.ws-bar{flex-wrap:wrap;white-space:normal;max-width:calc(100vw - 24px)}}
   .ws-strike{color:var(--muted,#9aa4ae);text-decoration:line-through;font-weight:600}
   .price-block .ws-strike{font-size:20px;margin-right:2px}
   .g-price .ws-strike{font-size:14px}

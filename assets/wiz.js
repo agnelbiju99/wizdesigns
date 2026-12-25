@@ -992,7 +992,7 @@ const NEW_RELEASES = [
 })();
 
 // ---------- Homepage: sections as slides ----------
-// Best sellers, New, Packs, Money, Students, Career, Family & life and Trading sit side by side. A swipe moves
+// Best sellers, New, Combo bundles, Money, Students, Career, Family & life and Trading sit side by side. A swipe moves
 // exactly one section (however fast the flick), the slide snaps cleanly into place, and the page jumps to the
 // top of the new section so you start at its first product. Chips, arrows, dots and "Next" do the same.
 // Vertical scrolling works as normal: a swipe only counts once the finger clearly moves sideways.
