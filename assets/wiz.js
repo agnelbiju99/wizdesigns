@@ -838,6 +838,7 @@ function makeSwipeable(el, onDismiss) {
 const NEW_RELEASES = [
   { id: "abroad-file", url: "/abroad-file.html", name: "Abroad File", desc: "Study-abroad applications, documents and the education loan EMI in one place.", price: "₹88", img: "images/card/abf-today.jpg" },
   { id: "bridal-date-book", url: "/bridal-date-book.html", name: "Bridal Date Book", desc: "Bookings, leave-home time plan, clash warnings and advances for bridal makeup and mehendi artists.", price: "₹74", img: "images/card/bdb-today.jpg" },
+  { id: "current-bill-kaaval", url: "/current-bill-kaaval.html", name: "Current Bill Kaaval", desc: "Know your KSEB bill before it comes: projected bill, the 500-unit line and what each appliance uses.", price: "₹44", img: "images/card/cbk-today.jpg" },
   { id: "subscription-check", url: "/subscription-check.html", name: "Subscription Check", desc: "Every subscription, trial and auto-debit in one list, with the yearly cost.", price: "₹37", img: "images/card/sbc-today.jpg" },
   { id: "trade-diary", url: "/trade-diary.html", name: "Trade Diary", desc: "A trading journal with a daily loss limit that tells you when to stop.", price: "₹88", img: "images/card/tdy-today.jpg" },
   { id: "panayam-book", url: "/panayam-book.html", name: "Panayam Book", desc: "Every family gold loan in one place, with the interest and due date.", price: "₹88", img: "images/card/pnb-today.jpg" },
@@ -931,6 +932,7 @@ const NEW_RELEASES = [
     interview: ["/interview-guide.html", "images/card/ig2-home.jpg", "Interview Guide", "Practise real interviews out loud, round by round, for your job role", "₹135"],
     abroad: ["/abroad-file.html", "images/card/abf-today.jpg", "Abroad File", "Study abroad: applications, documents, education loan EMI and a summary for parents", "₹88"],
     bridal: ["/bridal-date-book.html", "images/card/bdb-today.jpg", "Bridal Date Book", "For bridal makeup and mehendi artists: free dates, leave-home times, clashes and advances", "₹74"],
+    kaaval: ["/current-bill-kaaval.html", "images/card/cbk-today.jpg", "Current Bill Kaaval", "Know your KSEB current bill before it comes, and stay under 500 units", "₹44"],
     subs: ["/subscription-check.html", "images/card/sbc-today.jpg", "Subscription Check", "Every subscription, trial and UPI AutoPay in one list, with what to cancel first", "₹37"],
     trade: ["/trade-diary.html", "images/card/tdy-today.jpg", "Trade Diary", "A trading journal with a daily loss limit, a checklist and what cost you money", "₹88"],
     panayam: ["/panayam-book.html", "images/card/pnb-today.jpg", "Panayam Book", "Gold loans: interest so far, due dates, if gold falls, and a family gold locker", "₹88"],
@@ -946,7 +948,7 @@ const NEW_RELEASES = [
     gym: ["/gym-tracker.html", "images/card/mk/gym-tracker-1.jpg", "Gym Progress Tracker", "What to lift today, every set logged, strength charts", "₹84"],
     meal: ["/meal-planner.html", "images/card/mk/meal-planner-1.jpg", "Budget Meal Planner", "A week of cheap home meals inside your budget", "₹44"],
   };
-  const PICKS = { school: ["neet", "abroad", "board", "prompts", "challenge", "exam", "detox"], college: ["budget", "abroad", "subs", "att", "myday", "challenge", "period", "ats", "psc", "interview", "prompts", "solo", "college", "gym", "detox"], work: ["myday", "challenge", "period", "gulf", "panayam", "subs", "trade", "ats", "interview", "psc", "planner", "solo", "bridal", "orders", "job", "offer", "gym", "debt"], family: ["baby", "abroad", "period", "panayam", "gulf", "meds", "house", "docs", "myday", "planner", "orders", "debt", "wedding", "meal"] };
+  const PICKS = { school: ["neet", "abroad", "board", "prompts", "challenge", "exam", "detox"], college: ["budget", "abroad", "subs", "att", "myday", "challenge", "period", "ats", "psc", "interview", "prompts", "solo", "college", "gym", "detox"], work: ["myday", "challenge", "period", "gulf", "panayam", "subs", "trade", "ats", "interview", "psc", "planner", "solo", "bridal", "orders", "job", "offer", "gym", "debt"], family: ["baby", "kaaval", "abroad", "period", "panayam", "gulf", "meds", "house", "docs", "myday", "planner", "orders", "debt", "wedding", "meal"] };
   const planner = () => (typeof plannerPriceLive === "function" && plannerPriceLive() ? "₹166" : "₹88");
   function step1() {
     picker.hidden = false; out.hidden = true; out.innerHTML = ""; back.hidden = true; title.textContent = "Who is it for?";
@@ -1856,6 +1858,7 @@ document.querySelectorAll(".offer-countdown[data-deadline]").forEach((box) => {
     "order-book": "business orders customers home business baking tailoring small business",
     "abroad-file": "abroad file study abroad studying abroad overseas education foreign university admission application deadline uk germany canada ireland usa australia new zealand ielts sop lor documents checklist passport education loan emi moratorium interest student visa nursing abroad parents അബ്രോഡ് വിദേശ പഠനം വിദ്യാഭ്യാസ വായ്പ",
     "bridal-date-book": "bridal date book makeup artist mua bridal makeup mehendi mehndi henna artist booking diary bookings calendar date free enquiry hold date wedding engagement reception kalyanam nischayam time plan leave home clash advance balance payment reminder whatsapp beautician salon ബ്രൈഡൽ മേക്കപ്പ് മെഹന്തി കല്യാണം ബുക്കിംഗ് ഡേറ്റ് അഡ്വാൻസ്",
+    "current-bill-kaaval": "current bill kaaval kseb electricity bill calculator power bill meter reading units 500 units slab tariff kerala estimate projected bill two month bimonthly single phase three phase ac fan fridge water heater save electricity fuel surcharge kserc കറന്റ് ബിൽ കാവൽ വൈദ്യുതി ബിൽ മീറ്റർ റീഡിംഗ് യൂണിറ്റ്",
     "subscription-check": "subscription check subscription tracker free trial trials autopay upi autopay mandate e-mandate auto debit recurring payments netflix spotify youtube premium prime hotstar ott cancel subscription play store app store renewal reminder money saving സബ്സ്ക്രിപ്ഷൻ ഓട്ടോപേ",
     "trade-diary": "trade diary trading journal trading diary trade log f&o options futures intraday nifty banknifty zerodha tradebook daily loss limit stop loss discipline revenge trading checklist p&l charges brokerage ട്രേഡ് ഡയറി ട്രേഡിങ്",
     "panayam-book": "panayam gold loan gold pledge pawn jewel loan gold rate interest renewal due date ksfe co-op bank muthoot manappuram ltv loan to value sovereign pavan gold locker ornaments പണയം സ്വർണപ്പണയം സ്വർണം പവൻ",

@@ -45,6 +45,7 @@ export const QUESTIONS = {
   "Period Diary": ["Is it easier to know when your next period may come?", "അടുത്ത പീരിയഡ് എപ്പോൾ വരുമെന്ന് അറിയാൻ ഇപ്പോൾ എളുപ്പമാണോ?"],
   "Abroad File": ["Is it easier to keep track of your applications and documents now?", "അപേക്ഷകളും രേഖകളും ഓർത്തുവെക്കാൻ ഇപ്പോൾ എളുപ്പമുണ്ടോ?"],
   "Bridal Date Book": ["Is it easier to keep track of your dates, timings and advances now?", "ഡേറ്റുകളും സമയവും അഡ്വാൻസും ഓർത്തുവെക്കാൻ ഇപ്പോൾ എളുപ്പമുണ്ടോ?"],
+  "Current Bill Kaaval": ["Is it easier to know your current bill before it comes now?", "കറന്റ് ബിൽ വരുന്നതിന് മുമ്പേ എത്രയാകുമെന്ന് അറിയാൻ ഇപ്പോൾ എളുപ്പമുണ്ടോ?"],
   "Subscription Check": ["Is it easier to see what your subscriptions cost now?", "സബ്സ്ക്രിപ്ഷനുകൾക്ക് എത്ര ചെലവാകുന്നു എന്ന് ഇപ്പോൾ കാണാൻ എളുപ്പമുണ്ടോ?"],
   "Trade Diary": ["Is it easier to stick to your daily limit now?", "ദിവസത്തെ ലിമിറ്റ് പാലിക്കാൻ ഇപ്പോൾ എളുപ്പമുണ്ടോ?"],
   "Panayam Book": ["Is it easier to keep track of your gold loans now?", "സ്വർണപ്പണയങ്ങൾ ഓർത്തുവെക്കാൻ ഇപ്പോൾ എളുപ്പമാണോ?"],
