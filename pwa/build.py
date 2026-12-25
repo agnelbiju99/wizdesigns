@@ -34,6 +34,8 @@ APPS = {  # key: (name, short name, accent colour for the Install button)
     "abroad-file": ("Abroad File", "Abroad File", "#10161A"),
     "bridal-date-book": ("Bridal Date Book", "Date Book", "#11150F"),
     "current-bill-kaaval": ("Current Bill Kaaval", "Bill Kaaval", "#0F1718"),
+    "vehicle-book": ("Vehicle Book", "Vehicle Book", "#101519"),
+    "small-stay-book": ("Small Stay Book", "Stay Book", "#17120F"),
     "job-hunt-tracker": ("Job Hunt Tracker", "Job Hunt", "#1E9E58"),
     "meal-planner": ("Budget Meal Planner", "Meal Planner", "#9A6A1E"),
     "money-planner": ("AI Money Coach Planner", "Money Planner", "#1E9E58"),

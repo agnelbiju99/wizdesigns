@@ -1,0 +1,37 @@
+{
+ "id": "/small-stay-book-app-d98c5f7250df.html",
+ "name": "Small Stay Book",
+ "short_name": "Stay Book",
+ "description": "Small Stay Book by Wiz Designs. Your data stays on your device.",
+ "start_url": "/small-stay-book-app-d98c5f7250df.html",
+ "scope": "/small-stay-book-app-d98c5f7250df.html",
+ "display": "standalone",
+ "background_color": "#17120F",
+ "theme_color": "#17120F",
+ "icons": [
+  {
+   "src": "/pwa/small-stay-book-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "/pwa/small-stay-book-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "/pwa/small-stay-book-maskable.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ],
+ "related_applications": [
+  {
+   "platform": "webapp",
+   "url": "https://wizdesigns.vercel.app/pwa/small-stay-book.webmanifest"
+  }
+ ]
+}

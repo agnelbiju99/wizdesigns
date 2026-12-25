@@ -101,6 +101,8 @@ const PRODUCTS = {
   "abroad-file": { name: "Abroad File", amount: 8800 },
   "bridal-date-book": { name: "Bridal Date Book", amount: 7400 },
   "current-bill-kaaval": { name: "Current Bill Kaaval", amount: 4400 },
+  "vehicle-book": { name: "Vehicle Book", amount: 5400 },
+  "small-stay-book": { name: "Small Stay Book", amount: 5400 },
   "medicine-tracker-docs": { name: "Medicine & Health Tracker + Family Docs Tracker", amount: 13400 },
   "medicine-tracker-money": { name: "Medicine & Health Tracker + AI Money Coach Planner", amount: 14400 },
   "medicine-tracker-docs-money": { name: "Medicine & Health Tracker + Family Docs Tracker + AI Money Coach Planner", amount: 19200 },
