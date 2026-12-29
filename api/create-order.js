@@ -105,6 +105,9 @@ const PRODUCTS = {
   "vehicle-book": { name: "Vehicle Book", amount: 5400 },
   "small-stay-book": { name: "Small Stay Book", amount: 5400 },
   "savings-challenge": { name: "2027 Savings Challenge", amount: 8800 },
+  "free-days": { name: "Free Days", amount: 8800 },
+  "cab-driver-book": { name: "Cab Driver Earnings Book", amount: 8800 },
+  "office-claim-book": { name: "Office Claim Book", amount: 8800 },
   // Debt-Free Kit 2027: Debt-Free Tracker + Panayam Book (₹125 + ₹88 = ₹213 bought separately).
   "debt-free-kit": { name: "Debt-Free Kit 2027", amount: 16900 },
   // Panayam Book for people who already own Debt-Free Tracker: only with that earlier order (checked below).

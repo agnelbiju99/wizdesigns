@@ -1,0 +1,37 @@
+{
+ "id": "/cab-driver-book-app-9f4633709779.html",
+ "name": "Cab Driver Earnings Book",
+ "short_name": "Cab Book",
+ "description": "Cab Driver Earnings Book by Wiz Designs. Your data stays on your device.",
+ "start_url": "/cab-driver-book-app-9f4633709779.html",
+ "scope": "/cab-driver-book-app-9f4633709779.html",
+ "display": "standalone",
+ "background_color": "#0E1013",
+ "theme_color": "#0E1013",
+ "icons": [
+  {
+   "src": "/pwa/cab-driver-book-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "/pwa/cab-driver-book-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "/pwa/cab-driver-book-maskable.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ],
+ "related_applications": [
+  {
+   "platform": "webapp",
+   "url": "https://wizdesigns.vercel.app/pwa/cab-driver-book.webmanifest"
+  }
+ ]
+}

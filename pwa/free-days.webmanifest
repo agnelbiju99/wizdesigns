@@ -1,0 +1,37 @@
+{
+ "id": "/free-days-app-ae0e1f125f63.html",
+ "name": "Free Days",
+ "short_name": "Free Days",
+ "description": "Free Days by Wiz Designs. Your data stays on your device.",
+ "start_url": "/free-days-app-ae0e1f125f63.html",
+ "scope": "/free-days-app-ae0e1f125f63.html",
+ "display": "standalone",
+ "background_color": "#0E1516",
+ "theme_color": "#0E1516",
+ "icons": [
+  {
+   "src": "/pwa/free-days-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "/pwa/free-days-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "/pwa/free-days-maskable.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ],
+ "related_applications": [
+  {
+   "platform": "webapp",
+   "url": "https://wizdesigns.vercel.app/pwa/free-days.webmanifest"
+  }
+ ]
+}
