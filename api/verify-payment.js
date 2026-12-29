@@ -52,6 +52,7 @@ const SMALL_STAY_BOOK = "/small-stay-book-app-d98c5f7250df.html";
 const SMALL_STAY_GUIDE = "/small-stay-book-how-to-open.pdf";
 const SAVINGS_CHALLENGE = "/savings-challenge-app-3fef76d66496.html";
 const SAVINGS_GUIDE = "/savings-challenge-how-to-open.pdf";
+const CAB_DRIVER_BOOK = "/cab-driver-book-app-9f4633709779.html";
 const FREE_DAYS = "/free-days-app-ae0e1f125f63.html";
 const OFFICE_CLAIM_BOOK = "/office-claim-book-app-d93f48136631.html";
 // New buyers get the redesigned app. Earlier buyers keep the classic one at /debt-free-tracker-app-6c0b6ccc4898.html
@@ -200,6 +201,7 @@ export const PRODUCT_NAMES = {
   "vehicle-book": "Vehicle Book",
   "small-stay-book": "Small Stay Book",
   "savings-challenge": "2027 Savings Challenge",
+  "cab-driver-book": "Cab Driver Earnings Book",
   "free-days": "Free Days",
   "office-claim-book": "Office Claim Book",
   "medicine-tracker-docs": "Medicine & Health Tracker + Family Docs Tracker",
@@ -548,6 +550,7 @@ export const PRODUCT_FILES = {
   "vehicle-book": [{ label: "Open Vehicle Book", url: VEHICLE_BOOK }, { label: "How to open (guide)", url: VEHICLE_GUIDE }],
   "small-stay-book": [{ label: "Open Small Stay Book", url: SMALL_STAY_BOOK }, { label: "How to open (guide)", url: SMALL_STAY_GUIDE }],
   "savings-challenge": [{ label: "Open 2027 Savings Challenge", url: SAVINGS_CHALLENGE }, { label: "How to open (guide)", url: SAVINGS_GUIDE }],
+  "cab-driver-book": [{ label: "Open Cab Driver Earnings Book", url: CAB_DRIVER_BOOK }],
   "free-days": [{ label: "Open Free Days", url: FREE_DAYS }],
   "office-claim-book": [{ label: "Open Office Claim Book", url: OFFICE_CLAIM_BOOK }],
   "medicine-tracker-docs": [

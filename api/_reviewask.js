@@ -48,6 +48,7 @@ export const QUESTIONS = {
   "Current Bill Kaaval": ["Is it easier to know your current bill before it comes now?", "കറന്റ് ബിൽ വരുന്നതിന് മുമ്പേ എത്രയാകുമെന്ന് അറിയാൻ ഇപ്പോൾ എളുപ്പമുണ്ടോ?"],
   "Vehicle Book": ["Do you know what your vehicle really costs each month now?", "വണ്ടിക്ക് മാസം ശരിക്കും എത്ര ചെലവാകുന്നുണ്ടെന്ന് ഇപ്പോൾ അറിയാമോ?"],
   "2027 Savings Challenge": ["Is it easier to keep saving every week now?", "എല്ലാ ആഴ്ചയും സേവ് ചെയ്യാൻ ഇപ്പോൾ എളുപ്പമുണ്ടോ?"],
+  "Cab Driver Earnings Book": ["Do you know what you really take home after each shift now?", "ഓരോ ഷിഫ്റ്റിനു ശേഷവും ശരിക്കും എത്ര കൈയിൽ കിട്ടുന്നുണ്ടെന്ന് ഇപ്പോൾ അറിയാമോ?"],
   "Free Days": ["Is it easier to keep count of your free days and the money you've kept now?", "ഫ്രീ ദിവസങ്ങളും ലാഭിച്ച പണവും എണ്ണി സൂക്ഷിക്കാൻ ഇപ്പോൾ എളുപ്പമാണോ?"],
   "Office Claim Book": ["Is it easier to keep track of your office claims now?", "ഓഫീസ് ക്ലെയിമുകളുടെ കണക്ക് സൂക്ഷിക്കാൻ ഇപ്പോൾ എളുപ്പമുണ്ടോ?"],
   "Small Stay Book": ["Is it easier to keep track of bookings and avoid double bookings now?", "ബുക്കിംഗുകൾ ശ്രദ്ധിക്കാനും ഡബിൾ ബുക്കിംഗ് ഒഴിവാക്കാനും ഇപ്പോൾ എളുപ്പമുണ്ടോ?"],
