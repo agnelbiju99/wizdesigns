@@ -1,0 +1,37 @@
+{
+ "id": "/office-claim-book-app-d93f48136631.html",
+ "name": "Office Claim Book",
+ "short_name": "Claim Book",
+ "description": "Office Claim Book by Wiz Designs. Your data stays on your device.",
+ "start_url": "/office-claim-book-app-d93f48136631.html",
+ "scope": "/office-claim-book-app-d93f48136631.html",
+ "display": "standalone",
+ "background_color": "#F7F6F2",
+ "theme_color": "#F7F6F2",
+ "icons": [
+  {
+   "src": "/pwa/office-claim-book-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "/pwa/office-claim-book-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "/pwa/office-claim-book-maskable.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ],
+ "related_applications": [
+  {
+   "platform": "webapp",
+   "url": "https://wizdesigns.vercel.app/pwa/office-claim-book.webmanifest"
+  }
+ ]
+}
