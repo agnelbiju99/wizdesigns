@@ -40,6 +40,7 @@ APPS = {  # key: (name, short name, accent colour for the Install button)
     "meal-planner": ("Budget Meal Planner", "Meal Planner", "#9A6A1E"),
     "money-planner": ("AI Money Coach Planner", "Money Planner", "#1E9E58"),
     "finance-planner": ("Finance Planner", "Finance Planner", "#1F7A4D"),   # new design, sold to new buyers from 6 Dec 2026
+    "finance-planner-2026": ("Finance Planner 2026", "Planner 2026", "#1F7A4D"),   # the 18 Dec 2026 version, kept at its own private address after the 2027 edition replaced it on 25 Dec
     "neet-tracker": ("NEET Study Tracker", "NEET Tracker", "#B8661B"),
     "offer-check": ("Offer Check", "Offer Check", "#1E9E58"),
     "order-book": ("Business Order Book", "Order Book", "#0F6B5C"),
