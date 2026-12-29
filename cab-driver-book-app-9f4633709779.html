@@ -6730,6 +6730,10 @@ CDB.SELL_SETTINGS = Object.assign(CDB.SELL_SETTINGS, {}); CDB.BUILD = { release:
  "acc.also": "ഇതും ഉപകാരപ്രദം (എണ്ണത്തിൽ ഇല്ല)"
 }); })(typeof CDB !== "undefined" ? CDB : (globalThis.CDB = {}));
 
+(function (NS) { Object.assign(NS.STRINGS.en, { "plan.needPrice": "Type the pass price to compare." });
+ if (NS.STRINGS.hi) Object.assign(NS.STRINGS.hi, { "plan.needPrice": "तुलना के लिए पास की कीमत लिखें।" });
+ if (NS.STRINGS.ml) Object.assign(NS.STRINGS.ml, { "plan.needPrice": "താരതമ്യത്തിന് പാസ് വില നൽകുക." }); })(typeof CDB !== "undefined" ? CDB : (globalThis.CDB = {}));
+
 /* ui/core.js */
 /* UI core: escaping, strings, money display, icons, router, sheets, keypad, toast, forms, share/download helpers.
  * Rendering = small functions returning HTML strings. Every piece of user text goes through esc(). Events are delegated:
@@ -8499,9 +8503,9 @@ CDB.SELL_SETTINGS = Object.assign(CDB.SELL_SETTINGS, {}); CDB.BUILD = { release:
     var body = '<p class="small muted">' + t("plan.what") + '</p><div class="field" style="margin-top:12px"><span class="lbl">' + t("lbl.platform") + '</span><div class="chips scroll">' + st.platforms.map(function (p) { return '<button class="chip" aria-pressed="' + (pid === p.id) + '" data-a="planPid" data-x="' + p.id + '">' + esc(p.name) + "</button>"; }).join("") + "</div></div>" +
       '<div class="chips" style="margin-top:12px">' + [7, 30, 90].map(function (n) { return '<button class="chip" aria-pressed="' + (days === n) + '" data-a="planDays" data-x="' + n + '">' + t("plan.lastN", { n: n }) + "</button>"; }).join("") + "</div>";
     body += '<section class="card" style="margin-top:16px" aria-live="polite"><div class="card-t"><span>' + t("plan.result", { n: hist.length }) + "</span>" + U.calcBtn("plans") + "</div>" +
-      (!hist.length ? '<p class="muted">' + t("plan.noHist") + "</p>" : '<div class="kpis" style="margin-top:8px">' + U.kpi(t("plan.a"), U.M(cmp.a.costP)) + U.kpi(t("plan.b"), U.M(cmp.b.costP)) + "</div>" +
+      (!hist.length ? '<p class="muted">' + t("plan.noHist") + "</p>" : (A.model === "pass" && !(A.priceP > 0)) || (B.model === "pass" && !(B.priceP > 0)) ? '<p class="muted">' + t("plan.needPrice") + "</p>" : '<div class="kpis" style="margin-top:8px">' + U.kpi(t("plan.a"), U.M(cmp.a.costP)) + U.kpi(t("plan.b"), U.M(cmp.b.costP)) + "</div>" +
         '<p class="read" style="margin-top:12px">' + (cmp.cheaper === "same" ? t("plan.same") : t("plan.cheaper", { p: t(cmp.cheaper === "a" ? "plan.a" : "plan.b"), amt: U.M(Math.abs(cmp.diffP)) })) + "</p>" +
-        ((cmp.a.unusedDays || cmp.b.unusedDays) ? '<p class="small muted">' + t("plan.unused", { a: cmp.a.unusedDays, b: cmp.b.unusedDays }) + "</p>" : "")) +
+        [["a", A], ["b", B]].map(function (q) { var r = cmp[q[0]]; return r.unusedDays ? '<p class="small muted">' + t("plan." + q[0]) + ": " + t("plan.unused", { a: r.unusedDays, b: r.passesBought * (q[1].validDays || 1) }) + "</p>" : ""; }).join("")) +
       (be !== null ? '<p class="small" style="margin-top:8px">' + t("plan.breakEven", { amt: U.M(be) }) + "</p>" : "") + "</section>";
     body += '<div class="form" style="margin-top:16px">' + U.fieldsHtml("plans") + "</div>";
     // Passes: expiry, unused days, cap meter.
@@ -8510,7 +8514,7 @@ CDB.SELL_SETTINGS = Object.assign(CDB.SELL_SETTINGS, {}); CDB.BUILD = { release:
     body += passes.length ? '<div class="list" style="margin-top:12px">' + passes.slice(0, 12).map(function (p) { var end = D.addDays(p.boughtOn, (p.validDays || 1) - 1), unused = 0, used = 0;
       for (var i = 0; i < p.validDays; i++) { var dd = D.addDays(p.boughtOn, i); if (dd > today) break; if ((idx.shiftsByDate[dd] || []).some(function (s) { var b = E.computeShift(st, s, idx).plat[p.platformId]; return b && (b.faresP > 0 || b.trips > 0); })) used++; else unused++; }
       var m = E.lookup.feeModelFor(st, p.platformId, p.boughtOn), cap = m.model === "capped_plan" && m.capP > 0 ? T.capUse(capUsed(st, idx, p), m.capP) : null;
-      return U.li({ a: "editPass", x: p.id, icon: "cal", t: U.platName(p.platformId) + " · " + U.M(p.priceP), s: U.dshort(p.boughtOn) + " – " + U.dshort(end) + " · " + t("plan.passUse", { u: used, n: unused }) + (cap ? " · " + t("plan.cap", { p: E.pct(cap.used, 0) }) + (cap.warn ? " " + t("plan.cap." + cap.warn) : "") : ""),
+      return U.li({ a: "editPass", x: p.id, icon: "cal", t: U.platName(p.platformId) + " · " + U.M(p.priceP), s: U.dshort(p.boughtOn) + " – " + U.dshort(end) + " · " + t("plan.passUse", { u: used, n: p.validDays || 1 }) + (cap ? " · " + t("plan.cap", { p: E.pct(cap.used, 0) }) + (cap.warn ? " " + t("plan.cap." + cap.warn) : "") : ""),
         amt: end < today ? U.status("info", t("plan.ended")) : U.status(D.daysBetween(today, end) <= 1 ? "warn" : "ok", t("plan.daysLeft", { n: D.daysBetween(today, end) + 1 })) }); }).join("") + "</div>" : '<p class="small muted" style="margin-top:8px">' + t("plan.noPasses") + "</p>";
     return { title: t("tool.plans"), body: body };
   };
@@ -9502,7 +9506,7 @@ CDB.SELL_SETTINGS = Object.assign(CDB.SELL_SETTINGS, {}); CDB.BUILD = { release:
     var p = U.store.get().profile, langs = Object.keys(NS.STRINGS || { en: 1 });
     function chips(k, opts, cur) { return '<div class="chips">' + opts.map(function (o) { return '<button class="chip" aria-pressed="' + (cur === o[0]) + '" data-a="setPref" data-x="' + k + "|" + o[0] + '">' + o[1] + "</button>"; }).join("") + "</div>"; }
     function tog(k, label, hint) { return '<div class="toggle" data-a="togPref" data-x="' + k + '"><span>' + label + (hint ? '<span class="small faint" style="display:block">' + hint + "</span>" : "") + '</span><button class="sw" role="switch" aria-checked="' + !!p[k] + '" aria-label="' + esc(U.plain(label)) + '"></button></div>'; }
-    var body = '<div class="field"><span class="lbl">' + t("look.lang") + "</span>" + chips("lang", langs.map(function (l) { return [l, esc(((NS.STRINGS[l] || {})["lang.self"]) || l)]; }), p.lang || "en") + '<span class="hint">' + t("look.langNote") + "</span></div>" +
+    var body = '<div class="field"><span class="lbl">' + t("look.lang") + "</span>" + chips("lang", langs.map(function (l) { return [l, esc(((NS.STRINGS[l] || {})["lang.self"]) || l)]; }), p.lang || "en") + "</div>" +
       '<div class="field"><span class="lbl">' + t("look.theme") + "</span>" + chips("theme", [["auto", t("look.auto")], ["night", t("look.night")], ["sun", t("look.sun")]], p.theme || "auto") + '<span class="hint">' + t("look.sunHint") + "</span></div>" +
       '<div class="field"><span class="lbl">' + t("look.size") + "</span>" + chips("textSize", [["normal", t("look.normal")], ["large", t("look.large")], ["xl", t("look.xl")]], p.textSize || "normal") + "</div>" +
       '<div class="field"><span class="lbl">' + t("look.bg") + " · " + t("look.bgSky") + '</span><div class="bgp">' + [["auto", t("look.auto")], ["dawn", t("sky.dawn")], ["day", t("sky.day")], ["golden", t("sky.golden")], ["dusk", t("sky.dusk")], ["night", t("sky.night")]].map(function (o) { return '<button data-a="setPref" data-x="sky|' + o[0] + '" aria-pressed="' + ((p.sky || "auto") === o[0]) + '">' + U.sceneTile(o[0], "") + '<span class="nm">' + o[1] + "</span></button>"; }).join("") + "</div></div>" +
@@ -9667,7 +9671,7 @@ CDB.SELL_SETTINGS = Object.assign(CDB.SELL_SETTINGS, {}); CDB.BUILD = { release:
     var body = '<section class="card"><div class="card-t"><span>' + esc(C.appName) + '</span><span class="small faint">v' + esc(C.version) + '</span></div><p class="read">' + t("about.what") + '</p><div class="banner info" style="margin-top:12px">' + U.ic("shield") + "<div><b>" + t("about.local") + "</b> " + t("about.localMore") + "</div></div></section>" +
       sec(t("about.facts")) + '<p class="small muted">' + t("about.factsWhat") + '</p><div class="list" style="margin-top:8px">' + facts.map(function (f) { return '<div class="li" style="cursor:default;align-items:flex-start"><span class="grow"><span class="t" style="display:block">' + t("about.f." + f[0]) + '</span><span class="s" style="display:block">' + t("lbl.verifiedOn", { d: f[1].verifiedOn, c: t("conf." + f[1].confidence) }) + "</span>" + '<span class="s small faint" style="display:block">' + t("about.n." + f[0]) + "</span>" + "</span></div>"; }).join("") + "</div>" +
       (U.sellLinks().length ? sec(t("about.more")) + '<div class="list">' + U.sellLinks().map(function (c) { return '<a class="li" href="' + esc(U.sellUrl(c.key)) + '" target="_blank" rel="noopener"><span class="ic-box">' + U.ic("link") + '</span><span class="grow"><span class="t" style="display:block">' + t(c.label) + '</span><span class="s">' + t(c.label + "S") + "</span></span></a>"; }).join("") + "</div>" : "") +
-      '<p class="small faint" style="margin-top:16px">' + t("foot.disclaimer") + "</p>" + (U.supportHtml() ? sec(t("about.supT")) + U.supportHtml() : "") + '<p class="small faint" style="margin-top:8px">' + t("about.langReview") + "</p>";
+      '<p class="small faint" style="margin-top:16px">' + t("foot.disclaimer") + "</p>" + (U.supportHtml() ? sec(t("about.supT")) + U.supportHtml() : "");
     return { title: t("about.title"), body: body };
   };
   M.install = function () {
@@ -9696,7 +9700,7 @@ CDB.SELL_SETTINGS = Object.assign(CDB.SELL_SETTINGS, {}); CDB.BUILD = { release:
   var CLASSES = ["hatch", "sedan", "suv", "muv", "auto", "bike"], FUELS = ["cng", "petrol", "diesel", "ev", "petrol_cng"];
   // Starting points only; the driver edits every number. Not facts about any vehicle.
   var EFF = { cng: 22, petrol: 15, diesel: 18, ev: 7, petrol_cng: 20 };
-  function draft() { return U.setupDraft || (U.setupDraft = { step: 0, lang: (U.store.get().profile.lang) || guessLang(), vclass: "hatch", fuel: "cng", name: "", plate: "", fuelPriceP: null, homeRateP: null, publicRateP: null, efficiency: null,
+  function draft() { if (!U.setupDraft) ["suV", "suC", "suN"].forEach(function (id) { U.resetForm(id); }); return U.setupDraft || (U.setupDraft = { step: 0, lang: (U.store.get().profile.lang) || guessLang(), vclass: "hatch", fuel: "cng", name: "", plate: "", fuelPriceP: null, homeRateP: null, publicRateP: null, efficiency: null,
     emiP: null, insuranceYearP: null, permitYearP: null, otherMonthP: null, serviceP: null, serviceKm: 5000, tyresP: null, tyresKm: 40000, plats: [{ name: "", model: "percent", ratePct: null, flatP: null }], monthlyNeedP: null, workingDays: C.workingDaysPerMonth }); }
   function guessLang() { var l = (navigator.language || "en").slice(0, 2).toLowerCase(); return NS.STRINGS && NS.STRINGS[l] ? l : "en"; }
 
