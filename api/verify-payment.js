@@ -50,6 +50,8 @@ const VEHICLE_BOOK = "/vehicle-book-app-2cb2ed7f5d8f.html";
 const VEHICLE_GUIDE = "/vehicle-book-how-to-open.pdf";
 const SMALL_STAY_BOOK = "/small-stay-book-app-d98c5f7250df.html";
 const SMALL_STAY_GUIDE = "/small-stay-book-how-to-open.pdf";
+const SAVINGS_CHALLENGE = "/savings-challenge-app-3fef76d66496.html";
+const SAVINGS_GUIDE = "/savings-challenge-how-to-open.pdf";
 // New buyers get the redesigned app. Earlier buyers keep the classic one at /debt-free-tracker-app-6c0b6ccc4898.html
 // (same saved data, so either link shows the same loans and payments).
 const DEBT_TRACKER = "/debt-free-tracker-v2-app-647029c07ad3.html";
@@ -195,6 +197,7 @@ export const PRODUCT_NAMES = {
   "current-bill-kaaval": "Current Bill Kaaval",
   "vehicle-book": "Vehicle Book",
   "small-stay-book": "Small Stay Book",
+  "savings-challenge": "2027 Savings Challenge",
   "medicine-tracker-docs": "Medicine & Health Tracker + Family Docs Tracker",
   "medicine-tracker-money": "Medicine & Health Tracker + AI Money Coach Planner",
   "medicine-tracker-docs-money": "Medicine & Health Tracker + Family Docs Tracker + AI Money Coach Planner",
@@ -540,6 +543,7 @@ export const PRODUCT_FILES = {
   "current-bill-kaaval": [{ label: "Open Current Bill Kaaval", url: BILL_KAAVAL }, { label: "How to open (guide)", url: BILL_KAAVAL_GUIDE }],
   "vehicle-book": [{ label: "Open Vehicle Book", url: VEHICLE_BOOK }, { label: "How to open (guide)", url: VEHICLE_GUIDE }],
   "small-stay-book": [{ label: "Open Small Stay Book", url: SMALL_STAY_BOOK }, { label: "How to open (guide)", url: SMALL_STAY_GUIDE }],
+  "savings-challenge": [{ label: "Open 2027 Savings Challenge", url: SAVINGS_CHALLENGE }, { label: "How to open (guide)", url: SAVINGS_GUIDE }],
   "medicine-tracker-docs": [
     { label: "Open Medicine & Health Tracker", url: MEDICINE_TRACKER },
     { label: "Open Family Docs Tracker", url: FAMILY_DOCS },
