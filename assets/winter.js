@@ -1,10 +1,11 @@
-/* Christmas Sale, until 25 Dec 2026, 11:59 PM IST. (Ran as the Winter Sale until 15 Dec.)
+/* Christmas Sale, until 31 Dec 2026, 11:59 PM IST. (Ran as the Winter Sale until 15 Dec, then the Christmas Sale until
+   25 Dec; it ended then and came back on 29 Dec for the rest of the year.)
    Prices don't change: this only shows a struck-out "was" price next to every price (the price that makes today's
    price 45% off, rounded to the rupee), a "45% off" tag, and a countdown in each buy box and on the homepage.
    Loaded after assets/wiz.js (so it reads the final prices). After the deadline it does nothing, and an open page
    reloads at that moment so the sale look goes away everywhere at once. To end it early, change END. */
 (function () {
-  const END = Date.parse("2026-12-25T18:30:00Z");
+  const END = Date.parse("2026-12-31T18:30:00Z");   // 1 Jan 2027, 12:00 AM IST
   const OFF = 0.45;
   const PLANNER_OFF = 0.65;   // the AI Money Coach Planner shows 65% off (₹166 now, ₹474 struck out)
   if (Date.now() >= END) return;
@@ -109,7 +110,7 @@
   document.querySelectorAll(".buy-box").forEach((bb) => {
     if (bb.querySelector(".ws-cd") || bb.querySelector('[data-product="debt-free-kit"]')) return;
     const c = document.createElement("div"); c.className = "ws-cd";
-    c.innerHTML = '<span class="ws-name">🎄 Christmas Sale</span><p class="ws-t"><b>' + (bb.querySelector('[data-product^="money-planner"]') ? pct(PLANNER_OFF) : pct(OFF)) + ' off</b> until <b>25 Dec, 11:59 PM IST</b>.</p><div class="ws-timer" aria-live="off">' + D + "</div>";
+    c.innerHTML = '<span class="ws-name">🎄 Christmas Sale</span><p class="ws-t"><b>' + (bb.querySelector('[data-product^="money-planner"]') ? pct(PLANNER_OFF) : pct(OFF)) + ' off</b> until <b>31 Dec, 11:59 PM IST</b>.</p><div class="ws-timer" aria-live="off">' + D + "</div>";
     const after = bb.querySelector(".sales-badge");
     if (after) after.after(c); else bb.prepend(c);
   });
