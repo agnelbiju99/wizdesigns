@@ -170,7 +170,7 @@ const APP_INCREASE = {
   "job-tracker": 2600, "offer-check": 2600, "meal-planner": 2600, "digital-detox": 2600, "college-survival": 2600,
   "student-budget": 2600,
   "neet-tracker": 3800,
-  "board-exam": 2800,
+  "board-exam": 200,   // Board Exam Tracker ₹48 from 31 Dec 2026 (was +2800 = ₹74); add-ons stay ₹39 / ₹48
   "debt-tracker": 4700, "family-docs": 4700, "study-prompts": 4700,
   "affirmation-cards": 5300, "year-reset": 5300,
   "wedding-planner": 8000,

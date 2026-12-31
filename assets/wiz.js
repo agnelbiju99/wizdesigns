@@ -895,7 +895,7 @@ const NEW_RELEASES = [
   { id: "study-prompts", url: "/study-prompts.html", name: "AI Study Prompts", desc: "Ready prompts that make ChatGPT and Gemini teach and quiz you.", price: "₹78", img: "images/card/mk/study-prompts-1.jpg" },
   { id: "college-survival", url: "/college-survival.html", name: "Attendance & CGPA Tracker", desc: "How many classes you can still miss, and the SGPA you need.", price: "₹44", img: "images/mk/college-survival-1.jpg" },
   { id: "family-docs", url: "/family-docs.html", name: "Family Docs Tracker", desc: "Every family document and renewal date in one app.", price: "₹78", img: "images/mk/family-docs-1.jpg" },
-  { id: "board-exam", url: "/board-exam-tracker.html", name: "Board Exam Tracker 2027", desc: "Countdown and study plan for SSLC, Plus Two and CBSE.", price: "₹46", img: "images/mk/board-exam-tracker-1.jpg" },
+  { id: "board-exam", url: "/board-exam-tracker.html", name: "Board Exam Tracker 2027", desc: "Countdown and study plan for SSLC, Plus Two and CBSE.", price: "₹48", img: "images/mk/board-exam-tracker-1.jpg" },
 ];
 (function () {
   const here = location.pathname.replace(/\/$/, "/index.html");
@@ -949,8 +949,8 @@ const NEW_RELEASES = [
   const back = document.getElementById("choose-back"), title = document.getElementById("choose-title");
   const P = {
     neet: ["/neet-tracker.html", "images/card/mk/neet-tracker-1.jpg", "NEET Study Tracker", "Countdown, daily plan, chapters, mocks and revision", "₹64"],
-    board: ["/board-exam-tracker.html", "images/card/mk/board-exam-tracker-1.jpg", "Board Exam Tracker 2027", "Countdown + daily study plan for SSLC, Plus Two & CBSE", "₹46"],
-    exam: ["/?product=board-exam-detox-yr#packs", "images/card/mk/board-exam-tracker-1.jpg", "Exam Pack", "Exam Tracker + Digital Detox + Year Reset", "₹133"],
+    board: ["/board-exam-tracker.html", "images/card/mk/board-exam-tracker-1.jpg", "Board Exam Tracker 2027", "Countdown + daily study plan for SSLC, Plus Two & CBSE", "₹48"],
+    exam: ["/?product=board-exam-detox-yr#packs", "images/card/mk/board-exam-tracker-1.jpg", "Exam Pack", "Exam Tracker + Digital Detox + Year Reset", "₹135"],
     detox: ["/digital-detox.html", "images/card/mk/digital-detox-1.jpg", "Digital Detox Challenge", "Less phone, more focus, one small step a day", "₹44"],
     att: ["/college-survival.html", "images/card/mk/college-survival-1.jpg", "Attendance & CGPA Tracker", "Classes you can still miss, and the SGPA you need", "₹44"],
     college: ["/?product=college-survival-detox-job-budget#packs", "images/card/mk/college-survival-1.jpg", "College Pack", "Attendance & CGPA + Detox + Job Hunt + Student Budget", "₹159"],
@@ -1477,10 +1477,10 @@ setupAddons({
   },
 });
 
-// Board Exam Tracker page: Digital Detox ₹39 and 2027 Year Reset ₹48, only with the exam tracker.
+// Board Exam Tracker page (₹48): Digital Detox ₹39 and 2027 Year Reset ₹48, only with the exam tracker.
 setupAddons({
   source: "board-exam",
-  basePrice: plannerPriceLive() ? 74 : 46,
+  basePrice: 48,   // ₹48 from 31 Dec 2026 (was ₹74)
   addons: [
     { id: "board-detox-addon", key: "detox", price: 39, event: "AddDetoxAddon", imgs: ["images/mk/digital-detox-1.jpg", "images/mk/digital-detox-2.jpg", "images/mk/digital-detox-3.jpg", "images/mk/digital-detox-4.jpg", "images/mk/digital-detox-6.jpg"] },
     { id: "board-yr-addon", key: "yr", price: 48, event: "AddYearResetAddon", imgs: ["images/mk/year-reset-2027-1.jpg", "images/yr-phone-dashboard.jpg", "images/yr-app-goals.jpg", "images/yr-vision-phone.jpg", "images/yr-habits-phone.jpg", "images/mk/year-reset-2027-3.jpg"] },
