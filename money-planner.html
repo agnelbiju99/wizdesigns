@@ -296,7 +296,7 @@ src="https://www.facebook.com/tr?id=3457495557772098&ev=PageView&noscript=1"
   <!-- ===== PAYMENT PROOF ===== -->
   <section id="payments" class="reveal">
     <p class="eyebrow">Real orders</p>
-    <h2><span class="grad-gold">100+ planners sold</span> so far</h2>
+    <h2><span class="grad-gold" id="planner-sold-count">950+ planners sold</span> so far</h2>
     <p class="sub-note">Recent planner orders from our Razorpay dashboard. Tap any screenshot to zoom in.</p>
     <div class="marquee rtl" id="proof-marquee" style="--dur:30s">
       <div class="marquee-track">
@@ -481,6 +481,19 @@ src="https://www.facebook.com/tr?id=3457495557772098&ev=PageView&noscript=1"
 </div>
 
 <script src="assets/wiz.js"></script>
+<script>
+// "Real orders" heading: the same live count as the sales badge above (every paid order that includes the planner,
+// from /api/recent-orders, your own test payments left out). Until it loads, or if it can't, it keeps "950+",
+// a true number on 31 Dec 2026 (976 then).
+(function () {
+  var el = document.getElementById("planner-sold-count");
+  if (!el || !window.fetch) return;
+  fetch("/api/recent-orders?product=planner-all&days=365")
+    .then(function (r) { return r.ok ? r.json() : null; })
+    .then(function (d) { if (d && d.total >= 950) el.textContent = d.total.toLocaleString("en-IN") + " planners sold"; })
+    .catch(function () {});
+})();
+</script>
 <script src="assets/winter.js"></script>
 <script src="assets/xmas.js"></script>
 
