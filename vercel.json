@@ -20,6 +20,21 @@
       "source": "/note500",
       "destination": "/money-planner.html?src=last500note",
       "permanent": false
+    },
+    {
+      "source": "/helmet",
+      "destination": "/vehicle-book.html?src=helmetknows",
+      "permanent": false
+    },
+    {
+      "source": "/book17",
+      "destination": "/board-exam-tracker.html?src=unopenedbook",
+      "permanent": false
+    },
+    {
+      "source": "/note16",
+      "destination": "/debt-free-tracker.html?src=16thnote",
+      "permanent": false
     }
   ]
 }
