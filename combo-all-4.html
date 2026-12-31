@@ -1132,6 +1132,25 @@ src="https://www.facebook.com/tr?id=3457495557772098&ev=PageView&noscript=1"
     }
   });
 
+  // Where the buyer came from (a reel link such as /note500): the same 7-day tag as assets/wiz.js.
+  // Notes only; never the price. No tag, or storage blocked: checkout works as before.
+  function cleanSource(v) { v = String(v || "").trim().toLowerCase(); return /^[a-z0-9][a-z0-9_-]{0,31}$/.test(v) ? v : ""; }
+  const pageSource = (function () {
+    try {
+      const s = cleanSource(new URLSearchParams(location.search).get("src"));
+      if (s) { try { localStorage.setItem("wizSrc", JSON.stringify({ s, at: Date.now() })); } catch (e) {} }
+      return s;
+    } catch (e) { return ""; }
+  })();
+  function buyerSource() {
+    if (pageSource) return pageSource;
+    try {
+      const v = JSON.parse(localStorage.getItem("wizSrc") || "null");
+      if (v && Date.now() - Number(v.at) < 7 * 86400000) return cleanSource(v.s);
+    } catch (e) {}
+    return "";
+  }
+
   function startCheckout(btn) {
     const productId = btn.dataset.product;
     const productName = btn.dataset.name;
@@ -1157,7 +1176,7 @@ src="https://www.facebook.com/tr?id=3457495557772098&ev=PageView&noscript=1"
     fetch("/api/create-order", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ productId }),
+      body: JSON.stringify({ productId, source: buyerSource() || undefined }),
     })
       .then((orderRes) => {
         if (!orderRes.ok) throw new Error("Could not start checkout. Please try again.");

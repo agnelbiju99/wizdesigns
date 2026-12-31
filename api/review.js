@@ -61,6 +61,7 @@ export default async function handler(req, res) {
     notes.review_ok = ok ? "yes" : "no";            // the buyer's permission to show it on the website
     notes.review_at = new Date().toISOString().slice(0, 16).replace("T", " ") + " UTC";
     if (Object.keys(notes).length > 15) delete notes.review_asked;   // Razorpay's limit; the order keeps that note
+    if (Object.keys(notes).length > 15) delete notes.source;         // same: the order keeps it
     await instance.payments.edit(pid, { notes });
     return res.status(200).json({ ok: true });
   } catch (err) {

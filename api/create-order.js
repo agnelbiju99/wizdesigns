@@ -186,7 +186,7 @@ export default async function handler(req, res) {
     return res.status(405).json({ error: "Method not allowed" });
   }
 
-  const { productId, offerPaymentId, coupon, email, gift } = req.body || {};
+  const { productId, offerPaymentId, coupon, email, gift, source } = req.body || {};
   const product = PRODUCTS[productId];
 
   if (!product) {
@@ -212,6 +212,10 @@ export default async function handler(req, res) {
   // where to email the files after payment (asked on the site before checkout)
   const em = String(email || "").trim().toLowerCase();
   if (validEmail(em)) notes.email = em;
+  // where the buyer came from (a reel link such as /note500 → source: last500note). Notes only:
+  // it never changes the price or the delivery. Anything but a short plain tag is ignored.
+  const src = typeof source === "string" ? source.trim().toLowerCase() : "";
+  if (/^[a-z0-9][a-z0-9_-]{0,31}$/.test(src)) notes.source = src;
   // Bought as a gift: the app link is also emailed to the recipient, with the buyer's message.
   // Two notes only (Razorpay allows 15 per payment): gift_to, and gift_note = {"n": to-name, "f": from-name, "m": message}.
   if (gift && typeof gift === "object") {

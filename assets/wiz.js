@@ -7,6 +7,32 @@
 document.querySelectorAll("source[data-srcset]").forEach((s) => { s.srcset = s.dataset.srcset; });
 document.querySelectorAll("img[data-shot]").forEach((img) => { img.src = img.dataset.shot; });
 
+// ---------- Where the buyer came from (reel links) ----------
+// A short link like /note500 (vercel.json) opens a page with ?src=last500note. The tag is kept on this
+// device for 7 days and sent with each order, so the Razorpay order notes show source: last500note.
+// It never changes the price or what is delivered. No tag, or storage blocked: checkout works as before.
+const SOURCE_DAYS = 7;
+let pageSource = "";
+function cleanSource(v) { v = String(v || "").trim().toLowerCase(); return /^[a-z0-9][a-z0-9_-]{0,31}$/.test(v) ? v : ""; }
+try {
+  const u = new URL(location.href);
+  const s = cleanSource(u.searchParams.get("src"));
+  if (s) {
+    pageSource = s;
+    try { localStorage.setItem("wizSrc", JSON.stringify({ s, at: Date.now() })); } catch (e) {}
+    u.searchParams.delete("src");   // a shared copy of this page's address won't carry the tag
+    try { history.replaceState(history.state, "", u.pathname + u.search + u.hash); } catch (e) {}
+  }
+} catch (e) {}
+function buyerSource() {
+  if (pageSource) return pageSource;
+  try {
+    const v = JSON.parse(localStorage.getItem("wizSrc") || "null");
+    if (v && Date.now() - Number(v.at) < SOURCE_DAYS * 86400000) return cleanSource(v.s);
+  } catch (e) {}
+  return "";
+}
+
 // ---------- Scheduled price change: 4 Dec 2026, 12:00 AM IST ----------
 // The ₹749-bundle prices are back as a sale until 3 Dec, 11:59 PM IST (first switch was 4 Nov).
 // Before this moment those prices show; from it, every price on the page switches
@@ -140,7 +166,7 @@ function startCheckout(btn) {
   fetch("/api/create-order", {
     method: "POST",
     headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ productId, email, gift: pendingGift || undefined, offerPaymentId: btn.dataset.offer || undefined, coupon: btn.dataset.coupon || undefined }),
+    body: JSON.stringify({ productId, email, gift: pendingGift || undefined, offerPaymentId: btn.dataset.offer || undefined, coupon: btn.dataset.coupon || undefined, source: buyerSource() || undefined }),
   })
     .then((orderRes) => {
       // an offer that needs an earlier order: show the server's reason (e.g. the Order ID isn't valid)
