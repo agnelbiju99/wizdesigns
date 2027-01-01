@@ -3,7 +3,10 @@ import Razorpay from "razorpay";
 import { sendFilesEmail, sendGiftEmail, validEmail, maskEmail, mailReady } from "./_mail.js";
 
 const ZERO_TO_TRADER = "https://drive.google.com/file/d/1WUH-JyctTKCeYb7d5OA5NIgyymOKeBHJ/view?usp=sharing";
-const SCREENER_GUIDE = "https://drive.google.com/file/d/1bCGHwBVjoOmcaCyIO5xd6bthgoT_7KH6/view?usp=sharing";
+// NSE Stock Screener Guide (Jan 2027 edition, without the Breakout Scanner), hosted on this site at a
+// hard-to-guess address (not linked anywhere, not indexed). Earlier buyers' emails point to the old
+// Drive copy, which is left as it is so their links keep working.
+const SCREENER_GUIDE = "/nse-stock-screener-guide-fb3368361b22.pdf";
 const CHART_SETUPS_BIBLE = "https://drive.google.com/drive/folders/1EsqJa6mxVbJ4f3QZl6uyzD7vbxFGnYxB?usp=drive_link";
 const PRICE_ACTION_STRATEGIES = "https://drive.google.com/file/d/1ZGTOkevnGxMnDw8JH41OXJkJ9QB9F7pM/view?usp=sharing";
 const PRODUCT_JOURNEY = "https://drive.google.com/file/d/1ZPNMTz7gwHV4HU3ID5-bUoerLGnjr0BR/view?usp=sharing";

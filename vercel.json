@@ -36,5 +36,16 @@
       "destination": "/debt-free-tracker.html?src=16thnote",
       "permanent": false
     }
+  ],
+  "headers": [
+    {
+      "source": "/nse-stock-screener-guide-fb3368361b22.pdf",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        }
+      ]
+    }
   ]
 }
