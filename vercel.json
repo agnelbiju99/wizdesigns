@@ -50,6 +50,21 @@
       "source": "/underbed",
       "destination": "/savings-challenge.html?src=underthebed",
       "permanent": false
+    },
+    {
+      "source": "/invitation",
+      "destination": "/wedding-planner.html?src=lastinvitation",
+      "permanent": false
+    },
+    {
+      "source": "/9days",
+      "destination": "/gym-tracker.html?src=9days",
+      "permanent": false
+    },
+    {
+      "source": "/tiffin",
+      "destination": "/order-book.html?src=tiffincameback",
+      "permanent": false
     }
   ],
   "headers": [
