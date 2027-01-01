@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>The NSE Stock Screener Guide — Find the Right Stocks Every Evening | Wiz Designs</title>
 <link rel="canonical" href="https://wizdesigns.vercel.app/screener-guide.html" />
-<meta name="description" content="A practical guide to screening NSE stocks with free tools: a filter framework, a 15-minute nightly routine, position sizing and a real scanner walkthrough. Pay once, instant access." />
+<meta name="description" content="A practical guide to screening NSE stocks with free tools: a filter framework, a 15-minute nightly routine and position sizing. Pay once, instant access." />
 <meta name="theme-color" content="#07090D" />
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2307090D'/%3E%3Cpath d='M12 18l8 28 8-20 8 20 8-28' fill='none' stroke='%2300C9A7' stroke-width='6' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='52' cy='18' r='4' fill='%23E8C46A'/%3E%3C/svg%3E" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -126,7 +126,7 @@ src="https://www.facebook.com/tr?id=3457495557772098&ev=PageView&noscript=1"
       <span class="now grad-gold">₹399</span>
       <span class="save-badge">ONE-TIME</span>
     </div>
-    <p class="price-note">One-time payment · 30-page PDF + free Breakout Scanner access · Yours to keep</p>
+    <p class="price-note">One-time payment · 30-page PDF · Yours to keep</p>
     <button class="buy" id="buy-btn" data-product="screener-guide" data-name="NSE Stock Screener Guide" data-amount="39900">Get the guide — ₹399</button>
     <p class="pay-methods"><span><svg class="icon"><use href="#i-lock"/></svg> Secure payment by Razorpay</span><span>UPI · GPay · PhonePe · Paytm · Cards</span><span>Download links appear on screen right after payment</span></p>
     <a class="wa-btn js-wa" href="#" data-msg="Hi! I'm on the NSE Stock Screener Guide page and have a question before buying."><svg class="icon"><use href="#i-chat"/></svg>Have a question? Ask on WhatsApp</a>
@@ -142,7 +142,7 @@ src="https://www.facebook.com/tr?id=3457495557772098&ev=PageView&noscript=1"
   </div>
   <a class="peek-link" href="#samples"><svg class="icon"><use href="#i-eye"/></svg>See real pages from inside</a>
 
-  <ul class="quick-list reveal"><li><svg class="icon"><use href="#i-check-circle"/></svg><span><strong>The 4 pillars of screening</strong> — and why most screeners fail beginners</span></li><li><svg class="icon"><use href="#i-check-circle"/></svg><span><strong>A filter table</strong> that works on Upstox, TradingView, Chartink or any screener</span></li><li><svg class="icon"><use href="#i-check-circle"/></svg><span><strong>A 15-minute nightly routine</strong> + next-morning checklist</span></li><li><svg class="icon"><use href="#i-check-circle"/></svg><span><strong>Real scanner walkthrough</strong> — from a breakout flag to a full trade plan</span></li><li><svg class="icon"><use href="#i-check-circle"/></svg><span><strong>FREE:</strong> Breakout Scanner access</span></li></ul>
+  <ul class="quick-list reveal"><li><svg class="icon"><use href="#i-check-circle"/></svg><span><strong>The 4 pillars of screening</strong> — and why most screeners fail beginners</span></li><li><svg class="icon"><use href="#i-check-circle"/></svg><span><strong>A filter table</strong> that works on Upstox, TradingView, Chartink or any screener</span></li><li><svg class="icon"><use href="#i-check-circle"/></svg><span><strong>A 15-minute nightly routine</strong> + next-morning checklist</span></li></ul>
 
   <!-- ===== LOOK INSIDE ===== -->
   <section id="samples" class="reveal">
@@ -150,9 +150,9 @@ src="https://www.facebook.com/tr?id=3457495557772098&ev=PageView&noscript=1"
     <h2>Real pages from the guide</h2>
     <p class="sub-note">Swipe to browse. Tap any page to zoom in.</p>
     <div class="peek-track" id="peek-track">
-      <figure class="peek"><img src="images/sample-screener-index.jpg" alt="NSE Stock Screener Guide index" loading="lazy" width="909" height="772" /><figcaption><strong>NSE Stock Screener Guide</strong>Everything inside, in 4 parts</figcaption></figure>
+      <figure class="peek"><img src="images/sample-screener-filter-table.jpg" alt="The Filter Table page: volume, resistance, RSI and index filters" loading="lazy" width="909" height="784" /><figcaption><strong>NSE Stock Screener Guide</strong>The filters that work on any screener</figcaption></figure>
       <figure class="peek"><img src="images/sample-screener-nightly-routine.jpg" alt="Nightly screening routine page" loading="lazy" width="909" height="752" /><figcaption><strong>NSE Stock Screener Guide</strong>A 15-minute evening routine, step by step</figcaption></figure>
-      <figure class="peek"><img src="images/sample-screener-titan-trade-plan.jpg" alt="TITAN breakout to trade plan walkthrough" loading="lazy" width="909" height="920" /><figcaption><strong>NSE Stock Screener Guide</strong>From scanner signal to a full trade plan</figcaption></figure>
+      <figure class="peek"><img src="images/sample-screener-pre-trade-check.jpg" alt="5-Gate Pre-Trade Check page" loading="lazy" width="909" height="593" /><figcaption><strong>NSE Stock Screener Guide</strong>Five checks before any trade</figcaption></figure>
     </div>
     <div class="peek-nav">
       <button type="button" class="round-btn peek-btn" data-dir="-1" aria-label="Previous page"><svg class="icon"><use href="#i-left"/></svg></button>
@@ -195,14 +195,12 @@ src="https://www.facebook.com/tr?id=3457495557772098&ev=PageView&noscript=1"
   <!-- ===== CONTENTS ===== -->
   <section class="reveal">
     <p class="eyebrow">Contents</p>
-    <h2>Inside the 4 parts</h2>
+    <h2>Inside the 3 parts</h2>
     <p class="part-label">Part 1 · Foundations</p>
     <div class="pattern-chips"><span>The Four Pillars of Screening</span><span>Why Screeners Fail</span></div>
     <p class="part-label">Part 2 · Framework</p>
     <div class="pattern-chips"><span>The Filter Table</span><span>Filter Stacking Order</span><span>Applying Filters in Upstox</span><span>Marking Resistance</span><span>Free Tools: Screener.in, TradingView, NSE, Trendlyne/Tickertape</span><span>Sector Momentum Check</span><span>Catalyst Check</span><span>Score &amp; Rank</span><span>5-Gate Pre-Trade Check</span><span>Position Sizing &amp; Risk (3 parts)</span><span>The Nightly Routine</span></div>
-    <p class="part-label">Part 3 · Scanner walkthrough</p>
-    <div class="pattern-chips"><span>Meet BreakoutScan</span><span>Breakout Signals vs Watch Zone</span><span>TITAN: Flag to Trade Plan</span></div>
-    <p class="part-label">Part 4 · Reference</p>
+    <p class="part-label">Part 3 · Reference</p>
     <div class="pattern-chips"><span>Next Morning Checklist</span><span>Common Mistakes</span><span>FAQ</span><span>Glossary</span><span>One-Page Reference</span></div>
 
   </section>
@@ -211,7 +209,7 @@ src="https://www.facebook.com/tr?id=3457495557772098&ev=PageView&noscript=1"
   <section class="reveal">
     <p class="eyebrow">What you get</p>
     <h2>Format &amp; delivery</h2>
-    <div class="format-grid"><div class="fact card"><div class="k"><svg class="icon"><use href="#i-book"/></svg>Guide</div><div class="v">30-page PDF</div></div><div class="fact card"><div class="k"><svg class="icon"><use href="#i-radar"/></svg>Bonus</div><div class="v">Breakout Scanner access</div></div><div class="fact card"><div class="k"><svg class="icon"><use href="#i-search"/></svg>Tools needed</div><div class="v">Free ones only</div></div><div class="fact card"><div class="k"><svg class="icon"><use href="#i-infinity"/></svg>Access</div><div class="v">Yours forever</div></div></div>
+    <div class="format-grid"><div class="fact card"><div class="k"><svg class="icon"><use href="#i-book"/></svg>Guide</div><div class="v">30-page PDF</div></div><div class="fact card"><div class="k"><svg class="icon"><use href="#i-zap"/></svg>Delivery</div><div class="v">Instant download</div></div><div class="fact card"><div class="k"><svg class="icon"><use href="#i-search"/></svg>Tools needed</div><div class="v">Free ones only</div></div><div class="fact card"><div class="k"><svg class="icon"><use href="#i-infinity"/></svg>Access</div><div class="v">Yours forever</div></div></div>
   </section>
 
   <!-- ===== WHO IT'S FOR ===== -->
@@ -250,7 +248,6 @@ src="https://www.facebook.com/tr?id=3457495557772098&ev=PageView&noscript=1"
     <p class="eyebrow">FAQ</p>
     <h2>Frequently asked questions</h2>
     <details class="faq"><summary>Do I need paid tools?<svg class="icon"><use href="#i-plus"/></svg></summary><p>No. The guide uses free tools — Screener.in, TradingView, the NSE website and Trendlyne/Tickertape — and the filters work on Upstox or any screener.</p></details>
-    <details class="faq"><summary>Is the Breakout Scanner included?<svg class="icon"><use href="#i-plus"/></svg></summary><p>Yes, access to the web-based Breakout Scanner comes free with the guide.</p></details>
     <details class="faq"><summary>What language is it in?<svg class="icon"><use href="#i-plus"/></svg></summary><p>Simple, easy English — written for beginners, with no heavy jargon. Every term is explained when it first appears.</p></details>
     <details class="faq"><summary>How do I get it after paying?<svg class="icon"><use href="#i-plus"/></svg></summary><p>As soon as payment succeeds, download buttons appear on this page. Tap to save the files to your phone or laptop. If anything goes wrong, message us your payment ID on WhatsApp and we'll send the files right away.</p></details>
     <details class="faq"><summary>Can I read it on my phone?<svg class="icon"><use href="#i-plus"/></svg></summary><p>Yes. It's a standard PDF — it opens in any phone's PDF viewer, Google Drive, or a browser.</p></details>
@@ -263,7 +260,7 @@ src="https://www.facebook.com/tr?id=3457495557772098&ev=PageView&noscript=1"
   <section class="final-cta reveal">
     <p class="eyebrow">Start today</p>
     <h2>Build a watchlist you trust</h2>
-    <p class="fp">30-page guide + free Breakout Scanner · <b class="grad-gold">₹399</b></p>
+    <p class="fp">30-page guide · <b class="grad-gold">₹399</b></p>
     <button class="buy js-buy-proxy">Get the guide — ₹399</button>
     <p class="pay-methods"><span><svg class="icon"><use href="#i-lock"/></svg> Pay by UPI · GPay · PhonePe · Cards</span><span>Instant download</span></p>
     <a class="btn-outline" style="margin-top:12px;" href="/combo-all-4.html"><svg class="icon"><use href="#i-sparkle"/></svg>Or get all 4 guides for ₹749</a>
@@ -275,7 +272,7 @@ src="https://www.facebook.com/tr?id=3457495557772098&ev=PageView&noscript=1"
     <div class="op-grid">
       <a class="op-card card" href="/combo-all-4.html">
         <div class="op-thumb"><img src="images/combo-all-4-cover-v4-small.jpg" alt="Complete Bundle — All 4 Guides" loading="lazy" /></div>
-        <div class="op-body"><div class="op-name">Complete Bundle — All 4 Guides</div><div class="op-sub">All 4 guides + Trading Journal + Breakout Scanner</div><div class="op-price"><span class="strike">₹986</span><span class="now">₹749</span></div></div>
+        <div class="op-body"><div class="op-name">Complete Bundle — All 4 Guides</div><div class="op-sub">All 4 guides + Trading Journal</div><div class="op-price"><span class="strike">₹986</span><span class="now">₹749</span></div></div>
       </a>
       <a class="op-card card" href="/zero-to-trader.html">
         <div class="op-thumb"><img src="images/zero-to-trader-2.jpg" alt="From Zero to Trader" loading="lazy" /></div>
