@@ -69,7 +69,7 @@ const PLANNER_CHANGE_AT = Date.parse("2026-12-04T18:30:00Z");
 const plannerPriceLive = () => Date.now() >= PLANNER_CHANGE_AT;
 // shown prices of the apps after the change (for prices built in this script)
 const APP_LATER = { "₹64": "₹102", "₹84": "₹134", "₹44": "₹70", "₹46": "₹74", "₹78": "₹125", "₹88": "₹141", "₹89": "₹142", "₹134": "₹214", "₹133": "₹161", "₹122": "₹148", "₹159": "₹185" };
-const appPrice = (t) => (plannerPriceLive() && APP_LATER[t] ? APP_LATER[t] : t);
+const appPrice = (t) => { const v = plannerPriceLive() && APP_LATER[t] ? APP_LATER[t] : t; return typeof febPriceLive === "function" && febPriceLive() ? febText(v) : v; };
 if (plannerPriceLive()) {
   document.querySelectorAll(".offer-countdown, .pre-strike").forEach((el) => el.remove());
   document.querySelectorAll("[data-later]").forEach((el) => { el.textContent = el.dataset.later; });
@@ -83,6 +83,33 @@ if (!newPricesLive()) {
     el.textContent = plannerPriceLive() && el.dataset.saleTextLater ? el.dataset.saleTextLater : el.dataset.saleText;
   });
   document.querySelectorAll("[data-sale-amount]").forEach((b) => { b.dataset.amount = b.dataset.saleAmount; });
+}
+
+// ---------- New prices from 1 Feb 2027, 12:00 AM IST ----------
+// Until 31 Jan, 11:59 PM IST today's prices stay (the New Year offer) and assets/offer.js shows each 1 Feb price
+// struck out next to today's price. From 1 Feb every price on the page switches to its 1 Feb price, and the server
+// (api/create-order.js FEB_AMOUNTS, the same table in paise) charges it. To cancel the rise, move FEB_CHANGE_AT here
+// and in api/create-order.js, and take assets/offer.js off the pages.
+//   WIZ_FEB: product id → 1 Feb price (₹).  FEB_TEXT: a price written on the pages today → its 1 Feb price
+//   (apps, add-ons, bundles, and the "save" and "just ₹… more" amounts worked out from them).
+//   data-feb="₹…" on an element: its exact 1 Feb text (where the same amount means two things).
+//   data-feb-fixed: an area whose ₹ amounts are examples, not prices (left as they are).
+const FEB_CHANGE_AT = Date.parse("2027-01-31T18:30:00Z");
+const febPriceLive = () => Date.now() >= FEB_CHANGE_AT;
+const WIZ_FEB = {"zero-to-trader":907, "screener-guide":1271, "chart-setups-bible":544, "price-action-strategies":544, "combo-all-4":2325, "combo-all-4-planner":2415, "money-planner":474, "money-planner-cards":561, "money-planner-debt":561, "money-planner-yr":561, "money-planner-debt-yr":648, "affirmation-cards":256, "combo-zero-screener":998, "combo-price-chart":325, "product-journey":162, "wedding-planner":389, "wedding-planner-money":494, "wedding-planner-debt":476, "wedding-planner-money-debt":581, "year-reset":258, "year-reset-money":363, "year-reset-debt":345, "year-reset-money-debt":450, "debt-tracker":227, "debt-tracker-money":389, "debt-tracker-yr":314, "debt-tracker-money-yr":476, "job-tracker":127, "job-tracker-money":214, "job-tracker-yr":214, "job-tracker-money-yr":301, "job-tracker-offer":198, "job-tracker-money-offer":285, "job-tracker-yr-offer":285, "job-tracker-money-yr-offer":372, "offer-check":127, "offer-check-job":198, "offer-check-money":214, "offer-check-job-money":285, "meal-planner":127, "meal-planner-money":232, "meal-planner-debt":214, "meal-planner-money-debt":319, "digital-detox":127, "digital-detox-yr":214, "digital-detox-money":232, "digital-detox-yr-money":319, "board-exam":87, "board-exam-detox":158, "board-exam-yr":174, "board-exam-detox-yr":245, "college-survival":127, "college-survival-detox":198, "college-survival-job":198, "college-survival-money":232, "college-survival-detox-job":269, "college-survival-detox-money":303, "college-survival-job-money":303, "college-survival-detox-job-money":374, "college-survival-detox-job-budget":336, "student-budget":127, "neet-tracker":185, "neet-tracker-prompts":256, "neet-tracker-detox":256, "neet-tracker-prompts-detox":327, "student-budget-att":198, "student-budget-meal":198, "student-budget-att-meal":269, "psc-exam":120, "psc-exam-prompts":191, "psc-exam-budget":191, "psc-exam-prompts-budget":262, "ats-kit":67, "ats-kit-interview":247, "ats-kit-job":138, "ats-kit-interview-job":318, "interview-guide":245, "interview-guide-job":316, "interview-guide-money":350, "interview-guide-job-money":421, "house-tracker":158, "house-tracker-money":263, "house-tracker-debt":245, "house-tracker-money-debt":350, "medicine-tracker":156, "solo-travel":140, "my-day":144, "baby-day-log":144, "gulf-family-money":153, "challenge-tracker":135, "period-diary":80, "panayam-book":160, "trade-diary":160, "subscription-check":67, "abroad-file":160, "bridal-date-book":135, "current-bill-kaaval":80, "vehicle-book":98, "small-stay-book":98, "savings-challenge":160, "cab-driver-book":160, "free-days":160, "office-claim-book":160, "debt-free-kit":307, "panayam-book-owner":144, "medicine-tracker-docs":243, "medicine-tracker-money":261, "medicine-tracker-docs-money":348, "order-book":244, "order-book-money":349, "order-book-debt":331, "order-book-money-debt":436, "family-docs":227, "family-docs-money":332, "family-docs-yr":314, "family-docs-money-yr":419, "study-prompts":227, "study-prompts-att":298, "study-prompts-detox":298, "study-prompts-att-detox":369, "gym-tracker":244, "gym-tracker-meal":315, "gym-tracker-yr":331, "gym-tracker-meal-yr":402, "combo-all-4-offer":1771};
+const FEB_TEXT = {"37":67, "39":71, "44":80, "48":87, "49":90, "54":98, "58":105, "66":120, "70":127, "74":135, "77":140, "79":144, "84":153, "86":156, "87":158, "88":160, "89":162, "95":172, "96":174, "99":180, "102":185, "125":227, "134":244, "135":245, "141":256, "142":258, "166":474, "169":307, "179":325, "185":336, "213":387, "214":389, "267":485, "299":544, "305":554, "419":763, "499":907, "517":941, "549":998, "580":1054, "598":1088, "649":1180, "699":1271, "780":1418, "974":1771, "980":1781, "1198":2178, "1279":2325, "1328":2415, "1796":3266};
+function febText(t) {
+  return t.replace(/₹(\s?)(\d[\d,]*\d|\d)/g, (m, sp, v) => { const n = FEB_TEXT[v.replace(/,/g, "")]; return n ? "₹" + sp + n.toLocaleString("en-IN") : m; });
+}
+window.WIZ_FEB = WIZ_FEB; window.WIZ_FEB_TEXT = FEB_TEXT; window.WIZ_FEB_AT = FEB_CHANGE_AT;
+if (febPriceLive()) {
+  document.querySelectorAll("[data-feb]").forEach((el) => { el.textContent = el.dataset.feb; });
+  const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+  let node;
+  while ((node = walker.nextNode())) {
+    if (node.nodeValue.indexOf("₹") !== -1 && !node.parentElement.closest("[data-feb], [data-feb-fixed], script, style")) node.nodeValue = febText(node.nodeValue);
+  }
+  document.querySelectorAll("[data-product][data-amount]").forEach((b) => { if (WIZ_FEB[b.dataset.product]) b.dataset.amount = WIZ_FEB[b.dataset.product] * 100; });
 }
 
 // ============ SETTINGS — EDIT THIS ============
@@ -992,7 +1019,7 @@ const NEW_RELEASES = [
     meal: ["/meal-planner.html", "images/card/mk/meal-planner-1.jpg", "Budget Meal Planner", "A week of cheap home meals inside your budget", "₹44"],
   };
   const PICKS = { school: ["neet", "abroad", "board", "prompts", "challenge", "exam", "detox"], college: ["quit", "budget", "savings", "abroad", "subs", "att", "myday", "challenge", "period", "ats", "psc", "interview", "prompts", "solo", "college", "gym", "detox"], work: ["cab", "claims", "quit", "myday", "savings", "challenge", "period", "gulf", "kit", "panayam", "subs", "trade", "ats", "interview", "psc", "vehicle", "planner", "solo", "bridal", "stay", "orders", "job", "offer", "gym", "debt"], family: ["quit", "baby", "kaaval", "savings", "vehicle", "abroad", "period", "kit", "panayam", "gulf", "meds", "house", "docs", "myday", "planner", "orders", "debt", "wedding", "meal"] };
-  const planner = () => (typeof plannerPriceLive === "function" && plannerPriceLive() ? "₹166" : "₹88");
+  const planner = () => appPrice(typeof plannerPriceLive === "function" && plannerPriceLive() ? "₹166" : "₹88");
   function step1() {
     picker.hidden = false; out.hidden = true; out.innerHTML = ""; back.hidden = true; title.textContent = "Who is it for?";
     picker.querySelectorAll("button").forEach((x) => x.setAttribute("aria-pressed", "false"));
@@ -1269,6 +1296,13 @@ const NEW_RELEASES = [
       o.price = newPriceText(o.price);
     });
   }
+  if (febPriceLive()) {
+    [BASE, PLUS].forEach((o) => {
+      o.amount = WIZ_FEB[o.product] * 100;
+      o.label = febText(o.label);
+      o.price = febText(o.price);
+    });
+  }
   const PLANNER_IMGS = ["images/fp/fp2-cover.jpg", "images/fp/fp2-laptop.jpg", "images/fp/fp2-monthly.jpg", "images/fp/fp2-weekly.jpg", "images/fp/fp2-goals.jpg", "images/fp/fp2-coach.jpg", "images/fp/fp2-phones.jpg"];
 
   function apply() {
@@ -1285,7 +1319,7 @@ const NEW_RELEASES = [
   }
   check.addEventListener("change", () => {
     apply();
-    if (check.checked && typeof fbq === "function") fbq("trackCustom", "AddPlannerAddon", { value: 49, currency: "INR" });
+    if (check.checked && typeof fbq === "function") fbq("trackCustom", "AddPlannerAddon", { value: (PLUS.amount - BASE.amount) / 100, currency: "INR" });
   });
   apply();
 
@@ -1308,6 +1342,11 @@ function setupAddons(cfg) {
   const btn = document.getElementById("buy-btn");
   const checks = cfg.addons.map((a) => document.getElementById(a.id + "-check"));
   if (!btn || checks.some((c) => !c)) return;
+  // from 1 Feb 2027: the app's 1 Feb price, and each add-on's (so every total equals WIZ_FEB for that combination)
+  if (febPriceLive()) {
+    cfg.basePrice = WIZ_FEB[cfg.combos[""].product];
+    cfg.addons.forEach((a) => { a.price = FEB_TEXT[a.price]; });
+  }
 
   function apply() {
     const on = cfg.addons.filter((a, i) => checks[i].checked);
@@ -1744,7 +1783,8 @@ setupAddons({
   const box = document.getElementById("coupon-box"); if (!box) return;
   const input = document.getElementById("coupon-input"), msg = document.getElementById("coupon-msg");
   const priceEls = [document.querySelector(".price-block .now"), document.querySelector(".title-price b")].filter(Boolean);
-  const base = box.dataset.base, product = box.dataset.product;
+  const product = box.dataset.product;
+  const base = febPriceLive() && WIZ_FEB[product] ? String(WIZ_FEB[product]) : box.dataset.base;   // from 1 Feb 2027, the 1 Feb price
   async function apply(code) {
     code = String(code || "").trim(); if (!code) return;
     msg.textContent = "Checking…";
@@ -1935,7 +1975,15 @@ document.querySelectorAll(".offer-countdown[data-deadline]").forEach((box) => {
       const a = card.querySelector("a.g-img[href]"); if (!a) return;
       const url = a.getAttribute("href"); if (seen[url]) return; seen[url] = 1;
       const img = card.querySelector("img"), name = card.querySelector("h3");
-      const now = card.querySelector(".g-price .now"), m = /₹\s*[\d,]+/.exec(now ? now.textContent : "");
+      const now = card.querySelector(".g-price .now");
+      let shown = now ? now.textContent : "";
+      if (now && doc !== document) {   // the homepage read from the network: its scripts haven't set today's prices
+        const later = now.querySelector("[data-later]"), feb = now.closest("[data-feb]") || now.querySelector("[data-feb]");
+        if (later && plannerPriceLive()) shown = later.dataset.later;
+        if (newPricesLive() && !card.closest("[data-price-fixed]")) shown = newPriceText(shown);
+        if (febPriceLive()) shown = feb ? feb.dataset.feb : febText(shown);
+      }
+      const m = /₹\s*[\d,]+/.exec(shown);
       const slug = url.replace(/^\//, "").replace(/\.html$/, "");
       const item = {
         url, slug, name: name ? name.textContent.trim() : slug,

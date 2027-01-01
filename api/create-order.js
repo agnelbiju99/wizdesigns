@@ -137,7 +137,7 @@ const PRODUCTS = {
 
 // Planner-buyer offer: the bundle at ₹974 within 48 hours of a paid planner order.
 const OFFER_WINDOW_SECONDS = 48 * 60 * 60;
-const PLANNER_AMOUNTS = [69900, 79800, 8800, 18700, 27800, 37700, 13600, 32600, 18400, 37400, 16600, 21400, 26200];
+const PLANNER_AMOUNTS = [69900, 79800, 8800, 18700, 27800, 37700, 13600, 32600, 18400, 37400, 16600, 21400, 26200, 47400, 56100, 64800];   // last 3: planner-page prices from 1 Feb 2027
 
 // Scheduled price change. The ₹749-bundle prices (the amounts above) are back as a sale until
 // 3 Dec 2026, 11:59 PM IST; from 4 Dec 2026, 12:00 AM IST these amounts are charged instead.
@@ -181,6 +181,142 @@ function appIncrease(id) {
   return 0;
 }
 
+// New prices from 1 Feb 2027, 12:00 AM IST. Until then today's prices are charged (the New Year offer), and the
+// website shows each of these struck out next to today's price as the price "from 1 Feb". From that moment these
+// amounts are charged instead; assets/wiz.js (WIZ_FEB, the same table in rupees) switches the shown prices then.
+// Apps and bundles: the struck-out price shown in the Christmas sale (today's price ÷ 0.55; the planner ÷ 0.35).
+// Add-on combinations: the app's 1 Feb price + each add-on's 1 Feb price (₹39→71, ₹48→87, ₹58→105, ₹89→162, ₹99→180).
+// To cancel the rise: move FEB_CHANGE_AT here and in assets/wiz.js to a later date, and take assets/offer.js off
+// the pages, so the site stops showing these as the 1 Feb prices.
+const FEB_CHANGE_AT = Date.parse("2027-01-31T18:30:00Z");
+const FEB_AMOUNTS = {
+  "zero-to-trader": 90700,
+  "screener-guide": 127100,
+  "chart-setups-bible": 54400,
+  "price-action-strategies": 54400,
+  "combo-all-4": 232500,
+  "combo-all-4-planner": 241500,
+  "money-planner": 47400,
+  "money-planner-cards": 56100,
+  "money-planner-debt": 56100,
+  "money-planner-yr": 56100,
+  "money-planner-debt-yr": 64800,
+  "affirmation-cards": 25600,
+  "combo-zero-screener": 99800,
+  "combo-price-chart": 32500,
+  "product-journey": 16200,
+  "wedding-planner": 38900,
+  "wedding-planner-money": 49400,
+  "wedding-planner-debt": 47600,
+  "wedding-planner-money-debt": 58100,
+  "year-reset": 25800,
+  "year-reset-money": 36300,
+  "year-reset-debt": 34500,
+  "year-reset-money-debt": 45000,
+  "debt-tracker": 22700,
+  "debt-tracker-money": 38900,
+  "debt-tracker-yr": 31400,
+  "debt-tracker-money-yr": 47600,
+  "job-tracker": 12700,
+  "job-tracker-money": 21400,
+  "job-tracker-yr": 21400,
+  "job-tracker-money-yr": 30100,
+  "job-tracker-offer": 19800,
+  "job-tracker-money-offer": 28500,
+  "job-tracker-yr-offer": 28500,
+  "job-tracker-money-yr-offer": 37200,
+  "offer-check": 12700,
+  "offer-check-job": 19800,
+  "offer-check-money": 21400,
+  "offer-check-job-money": 28500,
+  "meal-planner": 12700,
+  "meal-planner-money": 23200,
+  "meal-planner-debt": 21400,
+  "meal-planner-money-debt": 31900,
+  "digital-detox": 12700,
+  "digital-detox-yr": 21400,
+  "digital-detox-money": 23200,
+  "digital-detox-yr-money": 31900,
+  "board-exam": 8700,
+  "board-exam-detox": 15800,
+  "board-exam-yr": 17400,
+  "board-exam-detox-yr": 24500,
+  "college-survival": 12700,
+  "college-survival-detox": 19800,
+  "college-survival-job": 19800,
+  "college-survival-money": 23200,
+  "college-survival-detox-job": 26900,
+  "college-survival-detox-money": 30300,
+  "college-survival-job-money": 30300,
+  "college-survival-detox-job-money": 37400,
+  "college-survival-detox-job-budget": 33600,
+  "student-budget": 12700,
+  "neet-tracker": 18500,
+  "neet-tracker-prompts": 25600,
+  "neet-tracker-detox": 25600,
+  "neet-tracker-prompts-detox": 32700,
+  "student-budget-att": 19800,
+  "student-budget-meal": 19800,
+  "student-budget-att-meal": 26900,
+  "psc-exam": 12000,
+  "psc-exam-prompts": 19100,
+  "psc-exam-budget": 19100,
+  "psc-exam-prompts-budget": 26200,
+  "ats-kit": 6700,
+  "ats-kit-interview": 24700,
+  "ats-kit-job": 13800,
+  "ats-kit-interview-job": 31800,
+  "interview-guide": 24500,
+  "interview-guide-job": 31600,
+  "interview-guide-money": 35000,
+  "interview-guide-job-money": 42100,
+  "house-tracker": 15800,
+  "house-tracker-money": 26300,
+  "house-tracker-debt": 24500,
+  "house-tracker-money-debt": 35000,
+  "medicine-tracker": 15600,
+  "solo-travel": 14000,
+  "my-day": 14400,
+  "baby-day-log": 14400,
+  "gulf-family-money": 15300,
+  "challenge-tracker": 13500,
+  "period-diary": 8000,
+  "panayam-book": 16000,
+  "trade-diary": 16000,
+  "subscription-check": 6700,
+  "abroad-file": 16000,
+  "bridal-date-book": 13500,
+  "current-bill-kaaval": 8000,
+  "vehicle-book": 9800,
+  "small-stay-book": 9800,
+  "savings-challenge": 16000,
+  "cab-driver-book": 16000,
+  "free-days": 16000,
+  "office-claim-book": 16000,
+  "debt-free-kit": 30700,
+  "panayam-book-owner": 14400,
+  "medicine-tracker-docs": 24300,
+  "medicine-tracker-money": 26100,
+  "medicine-tracker-docs-money": 34800,
+  "order-book": 24400,
+  "order-book-money": 34900,
+  "order-book-debt": 33100,
+  "order-book-money-debt": 43600,
+  "family-docs": 22700,
+  "family-docs-money": 33200,
+  "family-docs-yr": 31400,
+  "family-docs-money-yr": 41900,
+  "study-prompts": 22700,
+  "study-prompts-att": 29800,
+  "study-prompts-detox": 29800,
+  "study-prompts-att-detox": 36900,
+  "gym-tracker": 24400,
+  "gym-tracker-meal": 31500,
+  "gym-tracker-yr": 33100,
+  "gym-tracker-meal-yr": 40200,
+  "combo-all-4-offer": 177100,
+};
+
 export default async function handler(req, res) {
   if (req.method !== "POST") {
     return res.status(405).json({ error: "Method not allowed" });
@@ -197,6 +333,7 @@ export default async function handler(req, res) {
   if (Date.now() >= PRICE_CHANGE_AT && NEW_AMOUNTS[productId]) amount = NEW_AMOUNTS[productId];
   if (Date.now() >= PLANNER_CHANGE_AT && PLANNER_NEW_AMOUNTS[productId]) amount = PLANNER_NEW_AMOUNTS[productId];
   if (Date.now() >= PLANNER_CHANGE_AT) amount += appIncrease(productId);
+  if (Date.now() >= FEB_CHANGE_AT && FEB_AMOUNTS[productId]) amount = FEB_AMOUNTS[productId];
 
   const instance = new Razorpay({
     key_id: process.env.RAZORPAY_KEY_ID,
