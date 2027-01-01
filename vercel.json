@@ -35,6 +35,21 @@
       "source": "/note16",
       "destination": "/debt-free-tracker.html?src=16thnote",
       "permanent": false
+    },
+    {
+      "source": "/tanks",
+      "destination": "/money-planner.html?src=twotanks",
+      "permanent": false
+    },
+    {
+      "source": "/declare",
+      "destination": "/ats-kit.html?src=iherebydeclare",
+      "permanent": false
+    },
+    {
+      "source": "/underbed",
+      "destination": "/savings-challenge.html?src=underthebed",
+      "permanent": false
     }
   ],
   "headers": [
