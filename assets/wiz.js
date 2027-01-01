@@ -311,7 +311,8 @@ const mainBuyBtn = document.getElementById("buy-btn");
 if (mainBuyBtn && !mainBuyBtn.dataset.offer) {
   const g = document.createElement("button");
   g.type = "button"; g.className = "gift-link";
-  g.textContent = Date.now() < Date.parse("2026-12-31T18:30:00Z") ? "🎁 Send it as a Christmas gift" : "🎁 Send it as a gift";
+  g.textContent = Date.now() < Date.parse("2026-12-31T18:30:00Z") ? "🎁 Send it as a Christmas gift"
+    : Date.now() < Date.parse("2027-01-31T18:30:00Z") ? "🎁 Send it as a New Year gift" : "🎁 Send it as a gift";
   g.addEventListener("click", () => { giftMode = true; mainBuyBtn.click(); if (typeof fbq === "function") fbq("trackCustom", "GiftStart", { content_name: mainBuyBtn.dataset.name }); });
   mainBuyBtn.after(g);
 }
@@ -452,7 +453,7 @@ function askEmail() {
         '<label class="es-l" for="es-g-name">Their name</label><input type="text" id="es-g-name" maxlength="40" autocomplete="off" placeholder="e.g. Amma" />' +
         '<label class="es-l" for="es-g-to">Their email: we send the app here</label><input type="email" id="es-g-to" maxlength="120" autocomplete="off" inputmode="email" placeholder="them@gmail.com" />' +
         '<label class="es-l" for="es-g-from">From: your name, shown on the gift</label><input type="text" id="es-g-from" maxlength="40" autocomplete="name" placeholder="Your name" />' +
-        '<label class="es-l" for="es-g-msg">Your message (optional)</label><textarea id="es-g-msg" maxlength="140" rows="2" placeholder="Merry Christmas! 🎄"></textarea>' +
+        '<label class="es-l" for="es-g-msg">Your message (optional)</label><textarea id="es-g-msg" maxlength="140" rows="2" placeholder="' + (Date.now() < Date.parse("2026-12-31T18:30:00Z") ? "Merry Christmas! 🎄" : Date.now() < Date.parse("2027-01-31T18:30:00Z") ? "Happy New Year! ✨" : "Enjoy this little gift 💛") + '"></textarea>' +
         "</div>" +
         '<p class="es-err" role="alert"></p>' +
         '<button type="submit" class="es-go">Continue to payment</button>' +
