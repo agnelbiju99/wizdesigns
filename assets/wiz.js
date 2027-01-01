@@ -38,13 +38,15 @@ function buyerSource() {
 // Before this moment those prices show; from it, every price on the page switches
 // to the new one. The server (api/create-order.js) switches what it charges at the same moment.
 const PRICE_CHANGE_AT = Date.parse("2026-12-03T18:30:00Z");
+// From 1 Jan 2027 the Complete Bundle is ₹749 again (₹798 with the planner) until the 1 Feb prices, so ₹749 / ₹798 and
+// 74900 / 79800 are no longer switched; its "save" amount is today's guides (₹1,796) minus ₹749 = ₹1,047.
 const PRICE_TEXT_AFTER = {
-  "749": "1,279", "998": "1,528", "986": "1,796", "237": "517",
+  "998": "1,528", "986": "1,796", "237": "1,047",
   "289": "499", "399": "699", "149": "299",
   "688": "1,198", "298": "598", "139": "649", "119": "419",
-  "460": "780", "350": "580", "600": "980", "299": "829", "798": "1,328"
+  "460": "780", "350": "580", "600": "980", "299": "829"
 };
-const PRICE_AMOUNT_AFTER = { "28900": "49900", "39900": "69900", "14900": "29900", "74900": "127900", "99800": "152800", "79800": "132800" };
+const PRICE_AMOUNT_AFTER = { "28900": "49900", "39900": "69900", "14900": "29900", "99800": "152800" };
 const newPricesLive = () => Date.now() >= PRICE_CHANGE_AT;
 function newPriceText(t) {
   return t.replace(/₹([\d,]+)/g, (m, v) => (PRICE_TEXT_AFTER[v] ? "₹" + PRICE_TEXT_AFTER[v] : m));
@@ -97,11 +99,14 @@ if (!newPricesLive()) {
 const FEB_CHANGE_AT = Date.parse("2027-01-31T18:30:00Z");
 const febPriceLive = () => Date.now() >= FEB_CHANGE_AT;
 const WIZ_FEB = {"zero-to-trader":907, "screener-guide":1271, "chart-setups-bible":544, "price-action-strategies":544, "combo-all-4":2325, "combo-all-4-planner":2415, "money-planner":302, "money-planner-cards":389, "money-planner-debt":389, "money-planner-yr":389, "money-planner-debt-yr":476, "affirmation-cards":256, "combo-zero-screener":998, "combo-price-chart":325, "product-journey":162, "wedding-planner":389, "wedding-planner-money":494, "wedding-planner-debt":476, "wedding-planner-money-debt":581, "year-reset":258, "year-reset-money":363, "year-reset-debt":345, "year-reset-money-debt":450, "debt-tracker":227, "debt-tracker-money":389, "debt-tracker-yr":314, "debt-tracker-money-yr":476, "job-tracker":127, "job-tracker-money":214, "job-tracker-yr":214, "job-tracker-money-yr":301, "job-tracker-offer":198, "job-tracker-money-offer":285, "job-tracker-yr-offer":285, "job-tracker-money-yr-offer":372, "offer-check":127, "offer-check-job":198, "offer-check-money":214, "offer-check-job-money":285, "meal-planner":127, "meal-planner-money":232, "meal-planner-debt":214, "meal-planner-money-debt":319, "digital-detox":127, "digital-detox-yr":214, "digital-detox-money":232, "digital-detox-yr-money":319, "board-exam":87, "board-exam-detox":158, "board-exam-yr":174, "board-exam-detox-yr":245, "college-survival":127, "college-survival-detox":198, "college-survival-job":198, "college-survival-money":232, "college-survival-detox-job":269, "college-survival-detox-money":303, "college-survival-job-money":303, "college-survival-detox-job-money":374, "college-survival-detox-job-budget":336, "student-budget":127, "neet-tracker":185, "neet-tracker-prompts":256, "neet-tracker-detox":256, "neet-tracker-prompts-detox":327, "student-budget-att":198, "student-budget-meal":198, "student-budget-att-meal":269, "psc-exam":120, "psc-exam-prompts":191, "psc-exam-budget":191, "psc-exam-prompts-budget":262, "ats-kit":67, "ats-kit-interview":247, "ats-kit-job":138, "ats-kit-interview-job":318, "interview-guide":245, "interview-guide-job":316, "interview-guide-money":350, "interview-guide-job-money":421, "house-tracker":158, "house-tracker-money":263, "house-tracker-debt":245, "house-tracker-money-debt":350, "medicine-tracker":156, "solo-travel":140, "my-day":144, "baby-day-log":144, "gulf-family-money":153, "challenge-tracker":135, "period-diary":80, "panayam-book":160, "trade-diary":160, "subscription-check":67, "abroad-file":160, "bridal-date-book":135, "current-bill-kaaval":80, "vehicle-book":98, "small-stay-book":98, "savings-challenge":160, "cab-driver-book":160, "free-days":160, "office-claim-book":160, "debt-free-kit":307, "panayam-book-owner":144, "medicine-tracker-docs":243, "medicine-tracker-money":261, "medicine-tracker-docs-money":348, "order-book":244, "order-book-money":349, "order-book-debt":331, "order-book-money-debt":436, "family-docs":227, "family-docs-money":332, "family-docs-yr":314, "family-docs-money-yr":419, "study-prompts":227, "study-prompts-att":298, "study-prompts-detox":298, "study-prompts-att-detox":369, "gym-tracker":244, "gym-tracker-meal":315, "gym-tracker-yr":331, "gym-tracker-meal-yr":402, "combo-all-4-offer":1771};
-const FEB_TEXT = {"37":67, "39":71, "44":80, "48":87, "49":90, "54":98, "58":105, "66":120, "70":127, "74":135, "77":140, "79":144, "84":153, "86":156, "87":158, "88":160, "89":162, "95":172, "96":174, "99":180, "102":185, "125":227, "134":244, "135":245, "141":256, "142":258, "166":302, "169":307, "179":325, "185":336, "213":387, "214":389, "267":485, "299":544, "305":554, "419":763, "499":907, "517":941, "549":998, "580":1054, "598":1088, "649":1180, "699":1271, "780":1418, "974":1771, "980":1781, "1198":2178, "1279":2325, "1328":2415, "1796":3266};
+const FEB_TEXT = {"37":67, "39":71, "44":80, "48":87, "49":90, "54":98, "58":105, "66":120, "70":127, "74":135, "77":140, "79":144, "84":153, "86":156, "87":158, "88":160, "89":162, "95":172, "96":174, "99":180, "102":185, "125":227, "134":244, "135":245, "141":256, "142":258, "166":302, "169":307, "179":325, "185":336, "213":387, "214":389, "267":485, "299":544, "305":554, "419":763, "499":907, "517":941, "549":998, "580":1054, "598":1088, "649":1180, "699":1271, "780":1418, "974":1771, "980":1781, "1198":2178, "1279":2325, "1328":2415, "1796":3266, "749":2325, "798":2415, "1047":941};
 function febText(t) {
   return t.replace(/₹(\s?)(\d[\d,]*\d|\d)/g, (m, sp, v) => { const n = FEB_TEXT[v.replace(/,/g, "")]; return n ? "₹" + sp + n.toLocaleString("en-IN") : m; });
 }
 window.WIZ_FEB = WIZ_FEB; window.WIZ_FEB_TEXT = FEB_TEXT; window.WIZ_FEB_AT = FEB_CHANGE_AT;
+// Planner-buyer bundle offer: only while it is cheaper than the regular bundle. The bundle is ₹749 in January 2027
+// (the offer would be ₹974), so it is off until the 1 Feb prices (offer ₹1,771, bundle ₹2,325).
+const bundleOfferLive = () => febPriceLive();
 if (febPriceLive()) {
   document.querySelectorAll("[data-feb]").forEach((el) => { el.textContent = el.dataset.feb; });
   const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
@@ -371,14 +376,15 @@ function showDownloadLink(productName, files, paymentId, productId, payment, res
   // Thank-you offer for planner buyers: the bundle at ₹974 for 48 hours (checked on the server).
   const old = document.getElementById("offer-box");
   if (old) old.remove();
-  // The ₹974 thank-you offer is paused during the ₹749 sale (the regular bundle is cheaper then).
-  if ((productId === "money-planner" || productId === "money-planner-cards" || productId === "money-planner-debt" || productId === "money-planner-yr" || productId === "money-planner-debt-yr") && newPricesLive()) {
+  // The thank-you offer is paused while the regular bundle is ₹749 (January 2027: cheaper than the ₹974 offer).
+  // It comes back with the 1 Feb prices (₹1,771 instead of ₹2,325).
+  if ((productId === "money-planner" || productId === "money-planner-cards" || productId === "money-planner-debt" || productId === "money-planner-yr" || productId === "money-planner-debt-yr") && bundleOfferLive()) {
     const box = document.createElement("div");
     box.className = "offer-box";
     box.id = "offer-box";
     box.innerHTML =
       '<div class="ob-top">Thank-you offer · next 48 hours</div>' +
-      '<div class="ob-title">All 4 trading guides for <b>₹974</b> <s>₹1,279</s></div>' +
+      '<div class="ob-title">All 4 trading guides for <b>' + febText("₹974") + '</b> <s>' + febText("₹1,279") + '</s></div>' +
       '<p class="ob-text">From Zero to Trader, NSE Screener Guide, Chart Setups Bible and Price Action Strategies — only for planner buyers.</p>' +
       '<a class="ob-btn" href="/bundle-offer.html?p=' + encodeURIComponent(paymentId) + '" target="_blank" rel="noopener">See the offer →</a>';
     document.querySelector("#success-overlay .success-box").insertBefore(box, document.querySelector("#success-overlay .close-note").nextSibling);
@@ -1291,7 +1297,7 @@ const NEW_RELEASES = [
   const PLUS = { product: "combo-all-4-planner", name: "Complete Bundle + AI Money Coach Planner", amount: 79800, label: "Get Bundle + Planner — ₹798", short: "Get Bundle + Planner", price: "₹798" };
   if (newPricesLive()) {
     [BASE, PLUS].forEach((o) => {
-      o.amount = +PRICE_AMOUNT_AFTER[o.amount];
+      o.amount = +(PRICE_AMOUNT_AFTER[o.amount] || o.amount);
       o.label = newPriceText(o.label);
       o.price = newPriceText(o.price);
     });
@@ -1830,8 +1836,8 @@ document.querySelectorAll(".offer-countdown[data-deadline]").forEach((box) => {
 (function () {
   const page = document.getElementById("offer-page");
   if (!page) return;
-  // During the ₹749 sale the regular bundle is cheaper than this offer, so send buyers there.
-  if (!newPricesLive()) { location.replace("/combo-all-4.html"); return; }
+  // While the regular bundle is cheaper than this offer (the ₹749 sales), send buyers there.
+  if (!bundleOfferLive()) { location.replace("/combo-all-4.html"); return; }
   const pid = new URLSearchParams(location.search).get("p") || "";
   const show = (id) => { ["offer-checking", "offer-valid", "offer-expired"].forEach((x) => { document.getElementById(x).hidden = x !== id; }); };
   fetch("/api/offer-status?p=" + encodeURIComponent(pid))

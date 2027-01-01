@@ -16,8 +16,6 @@ const PRODUCTS = {
   "money-planner-yr": { name: "AI Money Coach Planner + 2027 Year Reset", amount: 13600 },
   "money-planner-debt-yr": { name: "AI Money Coach Planner + Debt-Free Tracker + 2027 Year Reset", amount: 18400 },
   "affirmation-cards": { name: "Financial Affirmation Cards", amount: 8800 },
-  "combo-zero-screener": { name: "From Zero to Trader + NSE Screener Guide", amount: 54900 },
-  "combo-price-chart": { name: "Price Action Strategies + Chart Setups Bible", amount: 17900 },
   "product-journey": { name: "What Is A Digital Product?", amount: 8900 },
   "wedding-planner": { name: "Wedding Planning Dashboard", amount: 13400 },
   "wedding-planner-money": { name: "Wedding Planning Dashboard + AI Money Coach Planner", amount: 19200 },
@@ -148,8 +146,8 @@ const NEW_AMOUNTS = {
   "screener-guide": 69900,
   "chart-setups-bible": 29900,
   "price-action-strategies": 29900,
-  "combo-all-4": 127900,
-  "combo-all-4-planner": 132800,
+  // The Complete Bundle was ₹1,279 (₹1,328 with the planner) from 4 Dec 2026. From 1 Jan 2027 it is ₹749 again
+  // (₹798 with the ₹49 planner add-on): the amounts in PRODUCTS above, until the 1 Feb prices (FEB_AMOUNTS) start.
 };
 
 // Scheduled price change for the planner and all the apps: offer prices until 4 Dec 2026, 11:59 PM IST;
@@ -203,8 +201,6 @@ const FEB_AMOUNTS = {
   "money-planner-yr": 38900,
   "money-planner-debt-yr": 47600,
   "affirmation-cards": 25600,
-  "combo-zero-screener": 99800,
-  "combo-price-chart": 32500,
   "product-journey": 16200,
   "wedding-planner": 38900,
   "wedding-planner-money": 49400,
@@ -318,23 +314,38 @@ const FEB_AMOUNTS = {
   "combo-all-4-offer": 177100,
 };
 
+// Today's price of a product, in paise.
+function priceOf(productId) {
+  let amount = PRODUCTS[productId].amount;
+  if (Date.now() >= PRICE_CHANGE_AT && NEW_AMOUNTS[productId]) amount = NEW_AMOUNTS[productId];
+  if (Date.now() >= PLANNER_CHANGE_AT && PLANNER_NEW_AMOUNTS[productId]) amount = PLANNER_NEW_AMOUNTS[productId];
+  if (Date.now() >= PLANNER_CHANGE_AT) amount += appIncrease(productId);
+  if (Date.now() >= FEB_CHANGE_AT && FEB_AMOUNTS[productId]) amount = FEB_AMOUNTS[productId];
+  return amount;
+}
+
+// The two 2-guide combos were taken off sale on 1 Jan 2027 (the Complete Bundle is the way to get them together).
+// People who bought them still get their files: api/verify-payment.js and "Email me again" keep both lists.
+const RETIRED = new Set(["combo-zero-screener", "combo-price-chart"]);
+
 export default async function handler(req, res) {
   if (req.method !== "POST") {
     return res.status(405).json({ error: "Method not allowed" });
   }
 
   const { productId, offerPaymentId, coupon, email, gift, source } = req.body || {};
+  if (RETIRED.has(productId)) {
+    return res.status(400).json({ error: "This combo isn't sold any more. The Complete Bundle has all 4 guides: wizdesigns.vercel.app/combo-all-4.html" });
+  }
   const product = PRODUCTS[productId];
 
   if (!product) {
     return res.status(400).json({ error: "Invalid product" });
   }
 
-  let amount = product.amount;
-  if (Date.now() >= PRICE_CHANGE_AT && NEW_AMOUNTS[productId]) amount = NEW_AMOUNTS[productId];
-  if (Date.now() >= PLANNER_CHANGE_AT && PLANNER_NEW_AMOUNTS[productId]) amount = PLANNER_NEW_AMOUNTS[productId];
-  if (Date.now() >= PLANNER_CHANGE_AT) amount += appIncrease(productId);
-  if (Date.now() >= FEB_CHANGE_AT && FEB_AMOUNTS[productId]) amount = FEB_AMOUNTS[productId];
+  let amount = priceOf(productId);
+  // The planner-buyer offer never costs more than the regular bundle (in January 2027 the bundle is ₹749, below ₹974).
+  if (productId === "combo-all-4-offer") amount = Math.min(amount, priceOf("combo-all-4"));
 
   const instance = new Razorpay({
     key_id: process.env.RAZORPAY_KEY_ID,
