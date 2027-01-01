@@ -137,7 +137,7 @@ const PRODUCTS = {
 
 // Planner-buyer offer: the bundle at ₹974 within 48 hours of a paid planner order.
 const OFFER_WINDOW_SECONDS = 48 * 60 * 60;
-const PLANNER_AMOUNTS = [69900, 79800, 8800, 18700, 27800, 37700, 13600, 32600, 18400, 37400, 16600, 21400, 26200, 47400, 56100, 64800];   // last 3: planner-page prices from 1 Feb 2027
+const PLANNER_AMOUNTS = [69900, 79800, 8800, 18700, 27800, 37700, 13600, 32600, 18400, 37400, 16600, 21400, 26200, 30200, 38900, 47600];   // last 3: planner-page prices from 1 Feb 2027
 
 // Scheduled price change. The ₹749-bundle prices (the amounts above) are back as a sale until
 // 3 Dec 2026, 11:59 PM IST; from 4 Dec 2026, 12:00 AM IST these amounts are charged instead.
@@ -184,7 +184,8 @@ function appIncrease(id) {
 // New prices from 1 Feb 2027, 12:00 AM IST. Until then today's prices are charged (the New Year offer), and the
 // website shows each of these struck out next to today's price as the price "from 1 Feb". From that moment these
 // amounts are charged instead; assets/wiz.js (WIZ_FEB, the same table in rupees) switches the shown prices then.
-// Apps and bundles: the struck-out price shown in the Christmas sale (today's price ÷ 0.55; the planner ÷ 0.35).
+// Apps and bundles: the struck-out price shown in the Christmas sale (today's price ÷ 0.55); the planner too
+// (₹302, chosen on 1 Jan instead of its ₹474 Christmas strike).
 // Add-on combinations: the app's 1 Feb price + each add-on's 1 Feb price (₹39→71, ₹48→87, ₹58→105, ₹89→162, ₹99→180).
 // To cancel the rise: move FEB_CHANGE_AT here and in assets/wiz.js to a later date, and take assets/offer.js off
 // the pages, so the site stops showing these as the 1 Feb prices.
@@ -196,11 +197,11 @@ const FEB_AMOUNTS = {
   "price-action-strategies": 54400,
   "combo-all-4": 232500,
   "combo-all-4-planner": 241500,
-  "money-planner": 47400,
-  "money-planner-cards": 56100,
-  "money-planner-debt": 56100,
-  "money-planner-yr": 56100,
-  "money-planner-debt-yr": 64800,
+  "money-planner": 30200,
+  "money-planner-cards": 38900,
+  "money-planner-debt": 38900,
+  "money-planner-yr": 38900,
+  "money-planner-debt-yr": 47600,
   "affirmation-cards": 25600,
   "combo-zero-screener": 99800,
   "combo-price-chart": 32500,
