@@ -70,6 +70,11 @@
       "source": "/deadphone",
       "destination": "/debt-free-tracker.html?src=deadphone",
       "permanent": false
+    },
+    {
+      "source": "/claypot",
+      "destination": "/money-planner.html?src=claypot",
+      "permanent": false
     }
   ],
   "headers": [
