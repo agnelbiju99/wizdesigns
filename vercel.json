@@ -65,6 +65,11 @@
       "source": "/tiffin",
       "destination": "/order-book.html?src=tiffincameback",
       "permanent": false
+    },
+    {
+      "source": "/deadphone",
+      "destination": "/debt-free-tracker.html?src=deadphone",
+      "permanent": false
     }
   ],
   "headers": [
