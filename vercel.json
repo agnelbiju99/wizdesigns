@@ -81,6 +81,15 @@
           "value": "noindex, nofollow"
         }
       ]
+    },
+    {
+      "source": "/price-action-strategies-01dae5cf45cf.pdf",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        }
+      ]
     }
   ]
 }

@@ -8,7 +8,10 @@ const ZERO_TO_TRADER = "https://drive.google.com/file/d/1WUH-JyctTKCeYb7d5OA5NIg
 // Drive copy, which is left as it is so their links keep working.
 const SCREENER_GUIDE = "/nse-stock-screener-guide-fb3368361b22.pdf";
 const CHART_SETUPS_BIBLE = "https://drive.google.com/drive/folders/1EsqJa6mxVbJ4f3QZl6uyzD7vbxFGnYxB?usp=drive_link";
-const PRICE_ACTION_STRATEGIES = "https://drive.google.com/file/d/1ZGTOkevnGxMnDw8JH41OXJkJ9QB9F7pM/view?usp=sharing";
+// Price Action Strategies (Jan 2027 edition: page 5 no longer mentions the Breakout Scanner), hosted on this
+// site at a hard-to-guess address (not linked anywhere, not indexed). Earlier buyers' emails point to the old
+// Drive copy, which is left as it is so their links keep working.
+const PRICE_ACTION_STRATEGIES = "/price-action-strategies-01dae5cf45cf.pdf";
 const PRODUCT_JOURNEY = "https://drive.google.com/file/d/1ZPNMTz7gwHV4HU3ID5-bUoerLGnjr0BR/view?usp=sharing";
 // AI Money Coach Planner: Google Drive folder holding
 // finance_productivity_planner.html + README.txt (share: "Anyone with the link").
